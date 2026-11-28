@@ -606,3 +606,10 @@ From a 1,224-fight playtest of the Olympian Court, the Road and the Fallen Thron
   - If the board is ever left with the match over and nothing to tap for 6 seconds, a "Match over · Continue" button appears (the result is already saved).
 - Checked with an automated player that plays real fights by tapping (about an hour across runs): memory, timers and listeners stay flat over 20 matches.
 - Tests: `validate-v265.cjs`.
+
+## v267 — Blitz countdown you can't miss
+- The Moves left tile drains as you play (a bar along its foot), turns amber at 5 moves, red and pulsing at 3, and reads **Last move** at 1. Each move spent makes the number tick.
+- At 5, 3 and 1 moves the board flashes the count (amber, then red, then "LAST MOVE") with a warning beep, and a buzz on phones that support it. It fades by itself and never blocks a tap.
+- The goal bar says "last move" instead of "1 moves left".
+- The opponent's Elite/Rival/Intro badge uses the compact number lettering, so "Stage 3 of 4" fits again in the wider Olympus and Throne fonts.
+- Tests: `validate-v267.cjs`.

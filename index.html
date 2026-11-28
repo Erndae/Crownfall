@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=266"></script>
-<script src="piece-designs.js?v=266"></script>
-<script src="character-style.js?v=266"></script>
-<script src="campaign-opponents.js?v=266"></script>
-<script src="campaign-dialogue.js?v=266"></script>
-<link rel="stylesheet" href="character-style.css?v=266">
+<script src="gameplay-polish.js?v=267"></script>
+<script src="piece-designs.js?v=267"></script>
+<script src="character-style.js?v=267"></script>
+<script src="campaign-opponents.js?v=267"></script>
+<script src="campaign-dialogue.js?v=267"></script>
+<link rel="stylesheet" href="character-style.css?v=267">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=266">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=266">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=266">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=267">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=267">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=267">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,10 +2306,10 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=266">
-<link rel="stylesheet" href="ruler-style.css?v=266">
-<link rel="stylesheet" href="gameplay-polish.css?v=266">
-<link rel="stylesheet" href="storybook.css?v=266">
+<link rel="stylesheet" href="city-board.css?v=267">
+<link rel="stylesheet" href="ruler-style.css?v=267">
+<link rel="stylesheet" href="gameplay-polish.css?v=267">
+<link rel="stylesheet" href="storybook.css?v=267">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3703,7 +3703,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 266;
+const GAME_VERSION = 267;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7549,8 +7549,31 @@ function drawBoard(){
     else if(sel !== null) tb.innerHTML = 'Gold = safe. <b style="color:var(--mult)">Red</b> = an enemy can take you there.';
     else tb.innerHTML = 'Tap one of your pieces to see its moves and scores.'; }
 }
+/* v267 BLITZ COUNTDOWN: the Moves left tile drains as you play (a bar along its foot), turns amber at 5, red and pulsing
+   at 3, and reads LAST MOVE at 1. Every move spent ticks the number; at 5, 3 and 1 the board flashes the count with a
+   warning sound (and a buzz on phones that can). Nothing to tap: it never stops the fight. */
+let mvShown = null, mvFor = null;
+function blitzCount(){
+  const el = $('#mv'); if(!el || !B) return; const bx = el.closest('.blitzmv'); if(!bx) return;
+  const n = Math.max(0, B.moves), start = Math.max(1, B.movesStart || n || 1), st = n <= 1 ? 'last' : n <= 3 ? 'low' : n <= 5 ? 'warn' : '';
+  bx.classList.toggle('warn', st === 'warn'); bx.classList.toggle('low', st === 'low' || st === 'last'); bx.classList.toggle('last', st === 'last');
+  bx.style.setProperty('--mvf', Math.min(1, n / start).toFixed(3));
+  const lab = bx.querySelector('small'); if(lab) lab.textContent = n === 1 ? 'Last move' : n === 0 ? 'No moves' : 'Moves left';
+  if(mvFor !== B){ mvFor = B; mvShown = n; return; }   // a new fight (or a reload): no fanfare
+  if(n < mvShown){ el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); if(n === 5 || n === 3 || n === 1) blitzAlarm(n); else if(n === 2 || n === 4) blitzBeep(1); }
+  mvShown = n;
+}
+function blitzBeep(k){ if(!soundOn) return; for(let i = 0; i < k; i++) tone({f:k === 3 ? 1180 : 920, type:'square', dur:0.07, vol:0.05, at:i * 0.13}); }
+function blitzAlarm(n){
+  blitzBeep(n === 1 ? 3 : n === 3 ? 2 : 1);
+  try{ if(navigator.vibrate) navigator.vibrate(n === 1 ? [70, 60, 70, 60, 70] : n === 3 ? [60, 60, 60] : 50); }catch(e){}
+  const bw = $('#bw'); if(!bw) return; bw.querySelectorAll('.mvflash').forEach(x => x.remove());
+  const f = document.createElement('div'); f.className = 'mvflash ' + (n === 1 ? 'last' : n === 3 ? 'low' : 'warn'); f.setAttribute('aria-live', 'polite');
+  f.innerHTML = n === 1 ? '<b>Last move</b>' : `<b>${n}</b><small>moves left</small>`;
+  bw.appendChild(f); setTimeout(() => f.remove(), 1500);
+}
 function updateHud(){ try{ purseSpill(); }catch(e){}   // v209
-  const mvEl = $('#mv'); if(mvEl){ mvEl.textContent = B.moves; const bx = mvEl.closest('.blitzmv'); if(bx) bx.classList.toggle('low', B.moves <= 3); } $('#sw').textContent = B.swaps; { const ce = $('#cash'); if(ce) ce.textContent = '$' + RUN.money; }
+  const mvEl = $('#mv'); if(mvEl){ mvEl.textContent = B.moves; blitzCount(); }   // v267 $('#sw').textContent = B.swaps; { const ce = $('#cash'); if(ce) ce.textContent = '$' + RUN.money; }
   { const tp = $('#tacPips'); if(tp) tp.innerHTML = pips(tacState().n); } shadowHud();
   $('#swapBtn').textContent = `Swap (${B.swaps})`;
   const tb = $('#trapBtn'); if(tb){ tb.textContent = trapMode ? 'Cancel' : `Trap (${B.trapsLeft || 0})`; tb.classList.toggle('red', trapMode); tb.classList.toggle('used', !(B.trapsLeft > 0) && !trapMode); }
