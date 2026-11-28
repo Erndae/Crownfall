@@ -619,3 +619,12 @@ From a 1,224-fight playtest of the Olympian Court, the Road and the Fallen Thron
 - It now closes on the tap itself, and any card that can close itself now always does when you tap inside it.
 - Tested with iPhone touch emulation and a mouse: v267 stayed stuck, v268 closes on every tap.
 - Tests: `validate-v268.cjs`; v265 check updated.
+
+## v269 — Armor knockback on a checker; no more invisible tap-blocker
+- **Knockback (Ernesto's choice):** when an Armored enemy piece is checking your King, your attack on it breaks one layer and knocks it back one square, straight away from your attacker, or to the nearest open square that ends the check (never onto a piece or a crate). If no square ends the check, the attack still isn't allowed. Your attacks only; the enemy answers your checks as before (v255). The move preview shows where it goes.
+- **A refused tap says why:** "Your King is in check, that move doesn't get it out…", "…would leave your King in check", or why an Armored checker can't be knocked out of check.
+- **Fix (since v254):** selecting a piece that could attack an Armored enemy crashed the board drawing partway, so some move dots never appeared.
+- **Fix (likely the after-match freeze):** a challenge banner puts an invisible tap-catcher over the screen. On phones it could never close itself (blocking the touch also cancels the click it waited for), and if the match ended with a banner up it was never removed, leaving an invisible sheet over the store or map that ate every tap. It now closes on the touch, leaving a fight clears it, and the safety check removes any empty one.
+- **Fix (since v265):** an achievement banner over a window (like the Journey) couldn't be tapped away; now it can.
+- The "Who moves first?" dice result now stays until you tap (it used to vanish in under a second).
+- Tests: `validate-v269.cjs`; v254 and v255 checks updated for the new rule.

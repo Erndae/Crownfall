@@ -17,5 +17,5 @@ assert.equal(E('checksKing(B.board,20)'),true);assert.equal(E('armorBlockSq(38,2
 // your own pieces' Armor is untouched by this (only enemy targets)
 setup("b[19]={t:'R',side:'me',sh:1,id:5}");assert.equal(E('armorBlockSq(36,19)'),-1);
 assert(src.includes("{ const asq = armorBlockSq(from, to); if(asq >= 0) return armorBounce(from, to, asq, mover, victim, bonusMove, strike); }   // v254"));
-assert(src.includes("async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){")&&src.includes("const scoreText=blocked?'Enemy Armor blocks this attack · no capture, one layer breaks'"));
+assert(src.includes("async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){")&&src.includes(":blocked?'Enemy Armor blocks this attack · no capture, one layer breaks'"));
 console.log('PASS: your attacks on Armored enemies bounce (one layer, no capture, no score; King knocked back), the preview says so; checking pieces and your own Armor unchanged; version');

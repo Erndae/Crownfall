@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=268"></script>
-<script src="piece-designs.js?v=268"></script>
-<script src="character-style.js?v=268"></script>
-<script src="campaign-opponents.js?v=268"></script>
-<script src="campaign-dialogue.js?v=268"></script>
-<link rel="stylesheet" href="character-style.css?v=268">
+<script src="gameplay-polish.js?v=269"></script>
+<script src="piece-designs.js?v=269"></script>
+<script src="character-style.js?v=269"></script>
+<script src="campaign-opponents.js?v=269"></script>
+<script src="campaign-dialogue.js?v=269"></script>
+<link rel="stylesheet" href="character-style.css?v=269">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=268">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=268">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=268">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=269">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=269">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=269">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,10 +2306,10 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=268">
-<link rel="stylesheet" href="ruler-style.css?v=268">
-<link rel="stylesheet" href="gameplay-polish.css?v=268">
-<link rel="stylesheet" href="storybook.css?v=268">
+<link rel="stylesheet" href="city-board.css?v=269">
+<link rel="stylesheet" href="ruler-style.css?v=269">
+<link rel="stylesheet" href="gameplay-polish.css?v=269">
+<link rel="stylesheet" href="storybook.css?v=269">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2527,7 +2527,7 @@ function unlockAch(id, needCircuit){
   const el = document.createElement('div'); el.className = 'achtoast';
   el.innerHTML = `<small>Achievement unlocked</small><b>${a.name}</b><span>${a.desc}</span>`;
   el.style.setProperty('--ac', (CIRCUITS.find(c => c.id === a.c) || {}).col || (a.pk ? PACK_COL[a.pk] : '') || (a.story ? '#d9707a' : '') || '#ffe14d');
-  document.body.appendChild(el); let gone = false; el._gone = () => { if(gone) return; gone = true; el.classList.add('out'); setTimeout(() => el.remove(), 500); }; tapTimer(el._gone, 3200);   // v265: until tapped
+  document.body.appendChild(el); let gone = false; el._gone = () => { if(gone) return; gone = true; el.classList.add('out'); setTimeout(() => el.remove(), 500); }; el.addEventListener('pointerdown', el._gone); tapTimer(el._gone, 3200);   // v269: a tap on it closes it   // v265: until tapped
   try{ kit.horn(0, 0.3); kit.kick(0); }catch(e){}
 }
 const PACK_COL = {street:'#ffe14d', medieval:'#d9a441', greek:'#7fb2ff', fantasy:'#b18cff', throne:'#e0263f'};
@@ -3703,7 +3703,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 268;
+const GAME_VERSION = 269;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -4982,13 +4982,27 @@ function armorOnlyEscape(b, t){   // true when capturing the piece on t is the d
       if(!inCheck(applyMove(b, i, q), d)) return false; } }
   return true; }
 const armorHolds = (b, t) => { const v = b[t]; return !!(v && v.sh > 0 && v.t !== 'K' && !(checksKing(b, t) && armorOnlyEscape(b, t))); };
+/* v269 KNOCKBACK ON AN ARMORED CHECKER: when an Armored enemy piece is checking your King, your attack on it breaks one
+   layer AND knocks it back one square, if that ends the check. It goes straight away from your attacker when it can,
+   otherwise to the open neighbouring square nearest that line (never onto a piece or a crate). Your attacks only: the
+   enemy still answers your checks the v255 way. Returns the square, or null when no knockback ends the check. */
+function ckbSquare(b, from, t){
+  const a = b[from], v = b[t]; if(!a || !v || a.side !== 'me' || v.side !== 'en' || !(v.sh > 0) || v.t === 'K' || !checksKing(b, t)) return null;
+  const [r0, c0] = rc(from), [r, c] = rc(t), dr = Math.sign(r - r0), dc = Math.sign(c - c0), crates = (B && b === B.board && B.crates) || [];
+  let best = null;
+  for(const [er, ec] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){ if(!inb(r + er, c + ec)) continue; const q = ix(r + er, c + ec);
+    if(b[q] || crates.includes(q)) continue;
+    const nb = b.slice(); nb[q] = {...v, sh:v.sh - 1}; nb[t] = null; if(inCheck(nb, 'me')) continue;
+    const off = Math.abs(er - dr) + Math.abs(ec - dc);   // 0 = straight away from the attacker
+    if(!best || off < best.off) best = {q, off}; }
+  return best ? best.q : null; }
 function legalFor(b, i){ const p = b[i]; if(!p) return [];
   const m = movesFor(b, i, false); if(B && b === B.board){ if(p.t === 'K') m.push(...castleMoves(b, i)); if(p.t === 'P') m.push(...epMoves(b, i)); }
   return m.filter(t => {
     const v = b[t];
     if(v && v.side !== p.side && armorHolds(b, t)){                         // an attack on Armor never captures (v114), unless that piece is giving check (v121):
       if(p.t === 'K') return kbSquares(b, i, t).length > 0;                 // a King is knocked back to a safe square, or it can't attack at all
-      const nb = b.slice(); nb[t] = {...v, sh:v.sh - 1}; return !inCheck(nb, p.side); }   // any other attacker stays put: legal only if that leaves its King safe
+      const nb = b.slice(); nb[t] = {...v, sh:v.sh - 1}; return !inCheck(nb, p.side) || (p.side === 'me' && ckbSquare(b, i, t) != null); }   // any other attacker stays put: legal only if that leaves its King safe (v269: or knocks the checker away)
     return !(v && v.t === 'K') && !inCheck(applyMove(b, i, t), p.side); }); }
 function anyLegal(b, side){ for(let i=0;i<64;i++){ const p = b[i]; if(p && p.side === side && legalFor(b, i).length) return true; } return false; }
 // A legal move or a swap that frees a move counts as a way out.
@@ -5845,7 +5859,7 @@ function leaveBoard(dialogs = false){
   battleView++;
   app.classList.remove('play'); document.body.dataset.mood = 'calm'; document.body.classList.remove('peeking');
   document.querySelectorAll('.peekbar').forEach(x => { if(x._stop) x._stop(); x.remove(); });
-  document.querySelectorAll('#speech,.lachat,.laring,.oppin,.carrive,.reinf,.vict,.coach,.initbar').forEach(x => x.remove());
+  document.querySelectorAll('#speech,.lachat,.laring,.oppin,.carrive,.reinf,.vict,.coach,.initbar,.toastcatch').forEach(x => x.remove());   // (v269: + the banner tap-catcher)
   if(dialogs){ document.querySelectorAll('.modal,.recintro').forEach(x => x.remove()); }
   clearTimeout(say.t); clearTimeout(tacSpotT); hideTip();
   if(csHz.ro) csHz.ro.disconnect();
@@ -6212,7 +6226,7 @@ function msgDismiss(el){ msgInner = true; try{ if(el._wake) el._wake(); else if(
   if(!el.classList.contains('vict')) setTimeout(() => { if(el.isConnected && !el.classList.contains('out')) el.remove(); }, 700); }
 document.addEventListener('pointerdown', e => {
   if(msgInner || !e.isTrusted) return;                                            // (our own dismiss signals, or scripted events)
-  if(e.target.closest && e.target.closest('.modal, .tip')) return;                     // P1 choices and tips handle their own taps
+  if(e.target.closest && e.target.closest('.modal, .tip')){ document.querySelectorAll('.achtoast:not(.out)').forEach(x => { if(!x.contains(e.target)) msgDismiss(x); }); return; }   // P1 choices and tips handle their own taps (v269: an achievement banner over a window still goes away)
   const p3 = [...document.querySelectorAll(MSG_P3)].filter(x => !x.classList.contains('out'));
   if(p3.length){ if(!e.target.closest('button, a')) msgSwallow = performance.now() + 700; p3.forEach(x => { if(!x.contains(e.target)) msgDismiss(x); else if(x._gone && !x._ownTap) setTimeout(() => { if(x.isConnected && !x.classList.contains('out')) x._gone(); }, 0); }); return; }   // v268: a card that can close itself always does on a tap
   const p4 = [...document.querySelectorAll(MSG_P4)].filter(x => !x.classList.contains('out'));
@@ -6802,7 +6816,9 @@ async function dicePanel(){
   res.innerHTML = `${r.me} vs ${r.en}<br>${first === 'me' ? '<b class="fxg">You move first</b>' : '<b style="color:#ff5a72">They move first</b>'}`;
   try{ tone({f:first === 'me' ? 880 : 330, type:'triangle', dur:0.2, vol:0.06}); }catch(e){}
   logPos(`Initiative: you rolled ${r.me}, enemy ${r.en}${r.rounds.length > 1 ? ` (${r.rounds.length - 1} tie${r.rounds.length > 2 ? 's' : ''})` : ''} · ${first === 'me' ? 'you move first' : 'the enemy moves first'}`, -1, -1, 'fx');
-  await sleep(calm ? 1000 : T(850));
+  // v269: the result waits for your tap (anywhere), like every other message
+  if(window.__msgScale || window.__noRoll) await sleep(calm ? 1000 : T(850));
+  else { const fight = B; tapCue(m); await sleep(350); await new Promise(r => { const go = () => { document.removeEventListener('pointerdown', go, true); clearInterval(iv); r(); }; const iv = setInterval(() => { if(!m.isConnected || B !== fight) go(); }, 500); document.addEventListener('pointerdown', go, true); }); if(B !== fight){ m.remove(); return; } }
   { const bd = $('#board'); m.classList.add('rollgone'); m.remove(); if(bd && B){ bd.classList.add('settle'); drawBoard(); setTimeout(() => bd.classList.remove('settle'), 600); } }
   if(!B || B.done) return;
   if(first === 'me'){ busy = false; drawBoard(); $('#hand').textContent = 'Your move · tap a piece, then a target'; return; }
@@ -7423,9 +7439,10 @@ function previewMove(from,to){
   movePreview={from,to,board:B.board,position:after};drawBoard();
   const el=$('#pinfo');if(!el)return;pieceInfo(null);el.style.setProperty('--confirm-height',Math.max(52,el.getBoundingClientRect().height)+'px');el.className='pinfo move-preview';
   const blocked=armorBlockSq(from,to)>=0;   // v254
-  const scoreText=blocked?'Enemy Armor blocks this attack · no capture, one layer breaks':sc?.rep?'Repeated check · no points':points?`Estimated +${points.toLocaleString()} points`:'Quiet move · no points';
+  const knock=blocked&&inCheck(B.board,'me')?ckbSquare(B.board,from,to):null;   // v269
+  const scoreText=knock!=null?`Armor holds, one layer breaks, and the checking piece is knocked back to ${sqName(knock)}`:blocked?'Enemy Armor blocks this attack · no capture, one layer breaks':sc?.rep?'Repeated check · no points':points?`Estimated +${points.toLocaleString()} points`:'Quiet move · no points';
   const detail=`${scoreText}${promotion}. ${risk?'Enemy attacks this destination':'No enemy attacks this destination'}${crate&&p&&p.t!=='P'?' · supply crate':''}${light?' · green light: +1 move':''}${vant?' · vantage point: +1 Tactic':''}${bnty?` · bounty: double score, +$${B.bounty.pay}`:''}${bann?' · banner: +1 Tactic':''}${!victim&&RULE('tax')?' · quiet move costs $1':''}${victim&&B.score+points>=B.target?' · Target capture must survive the reply.':''}`;
-  el.innerHTML=`<div class="preview-copy" aria-live="polite" title="${CrownfallPolish.escape(detail)}"><b>${sqName(from)} → ${sqName(to)}</b><span>${blocked?'Armor blocks · −1 layer':points?'+'+points.toLocaleString()+' points':'Confirm move'}${risk?' · attacked':''}${crate&&p&&p.t!=='P'?' · supplies':''}${!victim&&RULE('tax')?' · −$1':''}</span>${bonuses||promotion ? `<small class="preview-effects">${CrownfallPolish.escape([bonuses,promotion.slice(3)].filter(Boolean).join(' · '))}</small>` : ''}<span class="sr-only">${CrownfallPolish.escape(detail)}</span></div><button type="button" class="move-confirm" id="cancelPreview" aria-label="Cancel move" title="Cancel move">✕</button><button type="button" class="move-confirm accept" id="commitPreview" aria-label="Confirm move" title="Confirm move">✓</button>`;
+  el.innerHTML=`<div class="preview-copy" aria-live="polite" title="${CrownfallPolish.escape(detail)}"><b>${sqName(from)} → ${sqName(to)}</b><span>${knock!=null?`−1 layer · knocked to ${sqName(knock)}`:blocked?'Armor blocks · −1 layer':points?'+'+points.toLocaleString()+' points':'Confirm move'}${risk?' · attacked':''}${crate&&p&&p.t!=='P'?' · supplies':''}${!victim&&RULE('tax')?' · −$1':''}</span>${bonuses||promotion ? `<small class="preview-effects">${CrownfallPolish.escape([bonuses,promotion.slice(3)].filter(Boolean).join(' · '))}</small>` : ''}<span class="sr-only">${CrownfallPolish.escape(detail)}</span></div><button type="button" class="move-confirm" id="cancelPreview" aria-label="Cancel move" title="Cancel move">✕</button><button type="button" class="move-confirm accept" id="commitPreview" aria-label="Confirm move" title="Confirm move">✓</button>`;
   el.querySelector('#commitPreview').onclick=commitMovePreview;
   el.querySelector('#cancelPreview').onclick=cancelMovePreview;
 }
@@ -7527,7 +7544,7 @@ function drawBoard(){
         captureBonus = captureBonusText(sc);
         if(captureBonus) inner += '<span class="capture-bonus-mark" aria-hidden="true"></span>';
         const assumption = isPromo(B.board,sel,i) ? ' (Queen promotion estimate)' : '';
-        captureBonus = [`+${sc.total.toLocaleString()} points${assumption}`, captureBonus].filter(Boolean).join(' · ');
+        captureBonus = sc ? [`+${sc.total.toLocaleString()} points${assumption}`, captureBonus].filter(Boolean).join(' · ') : (inCheck(B.board, 'me') && ckbSquare(B.board, sel, i) != null ? `Armor holds · knocked back to ${sqName(ckbSquare(B.board, sel, i))}` : 'Armor blocks · −1 layer');   // v269: an attack on Armor scores nothing (this used to crash the board)
       }
       if(sc) inner += `<span class="pv">+${sc.total.toLocaleString()}</span>`;
       if(risk)inner += '<span class="preview-warning" aria-label="Attacked destination">!</span>';
@@ -7669,6 +7686,8 @@ async function tapSquare(i){
     return;
   }
   if(!busy && mateNow()) return;                                            // v156
+  { const why = sel !== null && B.board[sel] && !legalMoves(sel).includes(i) ? whyNot(sel, i) : null;   // v269: a refused move says why
+    if(why){ sfx.bad(); showTip(why); $('#hand').textContent = why.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return; } }
   if(!p && !swapMode && !(sel !== null && legalMoves(sel).includes(i))){ const mk = boardMarkAt(i); if(mk){ showTip(mk); const t = $('#tip'); if(t){ t.classList.add('bktip'); clearTimeout(tipT); tipT = tapTimer(hideTip, 9000); } return; } }   // v199: what this mark does
   if(sel !== null && legalMoves(sel).includes(i)){
     if(confirmMoves()){previewMove(sel,i);return;}
@@ -7680,6 +7699,17 @@ async function tapSquare(i){
   if(p && p.side === 'en'){ sfx.enemyTap(); sel = null; drawBoard(); pieceInfo(p); $('#hand').textContent = 'Tap a piece, then a target'; return; }
   if(!p) sfx.tick();
   sel = null; drawBoard(); pieceInfo(null);
+}
+// v269: why your selected piece can't go to i (only for squares it could normally reach), or null
+function whyNot(from, i){
+  const p = B.board[from], v = B.board[i]; if(!p || p.side !== 'me' || (v && v.side === 'me')) return null;
+  if(!movesFor(B.board, from, false).includes(i)) return null;
+  if(v && v.t === 'K') return null;
+  const chk = inCheck(B.board, 'me'), arm = v && v.side === 'en' && armorHolds(B.board, i);
+  if(chk && arm) return `<b>Your King is in check</b><br>This ${TYPE[v.t].name}'s Armor holds, and hitting it can't knock it out of check from here. Move your King, block, or take a different checker.`;
+  if(chk) return '<b>Your King is in check</b><br>That move doesn’t get it out. Move your King, block the attack, or capture the checking piece.';
+  if(arm && p.t === 'K') return '<b>No room to bounce</b><br>Your King would be knocked back, but every square around it is unsafe or taken.';
+  return `<b>Your King would be exposed</b><br>Moving this ${TYPE[p.t].name} there would leave your King in check.`;
 }
 function pop(i, txt, cls){
   const bw = $('#bw'), sq = document.querySelector(`.sq[data-i="${i}"]`); if(!bw || !sq) return;
@@ -8187,11 +8217,14 @@ async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){
   const a = document.querySelector(`.sq[data-i="${from}"] .pc`), sa = document.querySelector(`.sq[data-i="${from}"]`), sb = document.querySelector(`.sq[data-i="${asq}"]`);
   if(a && sa && sb && !calm){ try{ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
     a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`, offset:.45},{transform:`translate(${dx*0.4}px,${dy*0.4}px) rotate(-18deg)`, offset:.7},{transform:'translate(0,0)'}], {duration:T(520), easing:'ease-out'}).finished.catch(() => {}); }catch(e){} }
-  const nb = B.board.slice(); nb[asq] = {...victim, sh:victim.sh - 1}; if(kb != null){ nb[kb] = nb[from]; nb[from] = null; } B.board = nb;
-  const left = B.board[asq].sh;
+  const nb = B.board.slice(); nb[asq] = {...victim, sh:victim.sh - 1}; if(kb != null){ nb[kb] = nb[from]; nb[from] = null; }
+  const ckb = kb == null && inCheck(nb, 'me') ? ckbSquare(B.board, from, asq) : null;   // v269: an Armored checker is knocked back
+  B.board = nb; const left = B.board[asq].sh;
   kit.clap(0, 0.4); tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
   pop(asq, left ? `Armor holds! ${left} left` : 'Armor broken!', 'fxg');
-  $('#hand').textContent = kb != null ? `The enemy ${TYPE[victim.t].name}'s Armor knocks your King back` : `The enemy ${TYPE[victim.t].name}'s Armor blocks your ${TYPE[mover.t].name}${left ? ` (${left} left)` : ', Armor broken'}`;
+  if(ckb != null){ await sleep(T(160)); const kv = B.board[asq]; B.board = B.board.slice(); B.board[ckb] = kv; B.board[asq] = null; drawBoard(); try{ await animateMove(asq, ckb); }catch(e){} drawBoard(); pop(ckb, 'Knocked back!', 'fxg'); kit.kick(0, 0.3);
+    logPos(`You: your ${TYPE[mover.t].name} knocks the checking ${TYPE[victim.t].name} back to ${sqName(ckb)}`, asq, ckb, 'me'); }
+  $('#hand').textContent = ckb != null ? `Knocked back! The enemy ${TYPE[victim.t].name} loses a layer and stops checking your King` : kb != null ? `The enemy ${TYPE[victim.t].name}'s Armor knocks your King back` : `The enemy ${TYPE[victim.t].name}'s Armor blocks your ${TYPE[mover.t].name}${left ? ` (${left} left)` : ', Armor broken'}`;
   logPos(`You: ${TYPE[mover.t].name} attacks the Armored ${TYPE[victim.t].name} on ${sqName(asq)}, ${left ? 'one layer breaks' : 'its Armor breaks'}${kb != null ? `, King knocked back to ${sqName(kb)}` : ''}`, from, kb != null ? kb : from, 'me');
   if(!strike) B.enemyOwes = true;
   if(B.moveCount == null) B.moveCount = Math.max(0, (B.movesStart || 0) - B.moves);
@@ -9319,8 +9352,10 @@ function toastCatch(){
   if(c) return;
   c = document.createElement('div'); c.className = 'toastcatch'; document.body.appendChild(c);
   const stop = e => { e.preventDefault(); e.stopPropagation(); };
-  c.addEventListener('pointerdown', stop); c.addEventListener('touchstart', stop, {passive:false}); c.addEventListener('mousedown', stop);
-  c.addEventListener('click', e => { stop(e); document.querySelectorAll('#bw .chaltoast').forEach(t => { t._dying = true; t.classList.remove('on'); setTimeout(() => t.remove(), 200); }); c.remove(); });
+  // v269: close on the touch itself. On phones, blocking the touch also cancels the click, so a catcher that waited
+  // for a click stayed forever as an invisible sheet over the screen, eating every tap until the app was closed.
+  const close = e => { stop(e); document.querySelectorAll('#bw .chaltoast').forEach(t => { t._dying = true; t.classList.remove('on'); setTimeout(() => t.remove(), 200); }); c.remove(); msgSwallow = performance.now() + 700; };
+  c.addEventListener('pointerdown', close); c.addEventListener('touchstart', stop, {passive:false}); c.addEventListener('mousedown', stop); c.addEventListener('click', close);
 }
 let conceding = false;
 /* ---------- Lone King: the army is gone ---------- */
@@ -9989,6 +10024,7 @@ function vRescue(err){ try{ console.error(err); }catch(e){} document.querySelect
    would have gone (the store, or the title screen when the run has ended). */
 let stallSince = 0;
 function stallCheck(){ try{
+  { const c = document.querySelector('.toastcatch'); if(c && ![...document.querySelectorAll('#bw .chaltoast')].some(t => t.classList.contains('on') || !t._dying)) c.remove(); }   // v269: never an invisible sheet with nothing under it
   const dead = app.classList.contains('play') && !document.body.classList.contains('peeking') && (!B || B.done)
     && !document.querySelector('.modal, .vict, .endhold, .ending, .lwalk, .passage, .lachap, .landintro, .coach, .recintro, .carrive, #splash');
   if(!dead){ stallSince = 0; return; }

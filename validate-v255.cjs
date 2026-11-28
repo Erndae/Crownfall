@@ -11,7 +11,7 @@ board("b[60]={t:'K',side:'me',id:1};b[4]={t:'K',side:'en'};b[28]={t:'R',side:'en
 assert.equal(E('checksKing(B.board,28)'),true);
 assert.equal(E('armorOnlyEscape(B.board,28)'),false,'the King can step off the e-file');
 assert.equal(E('armorHolds(B.board,28)'),true,'so the Armor holds');
-assert.equal(E('legalFor(B.board,46).includes(28)'),false,'the Bishop’s bounce would leave the King in check: not legal');
+assert.equal(E('legalFor(B.board,46).includes(28)'),true,'v269: the Bishop’s attack knocks the Armored checker back, which ends the check');assert(E('ckbSquare(B.board,46,28)')!==null);
 // 2) Same check, but the King is boxed in: capturing is the only way out, so the capture goes through
 board("b[60]={t:'K',side:'me',id:1};b[4]={t:'K',side:'en'};b[28]={t:'R',side:'en',sh:2};b[46]={t:'B',side:'me',id:2};b[59]={t:'R',side:'me',id:3};b[61]={t:'R',side:'me',id:4};b[51]={t:'P',side:'me',id:5};b[53]={t:'P',side:'me',id:6}");
 assert.equal(E('armorOnlyEscape(B.board,28)'),true,'boxed in, nothing can block: capture is the only way');
