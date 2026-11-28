@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=267"></script>
-<script src="piece-designs.js?v=267"></script>
-<script src="character-style.js?v=267"></script>
-<script src="campaign-opponents.js?v=267"></script>
-<script src="campaign-dialogue.js?v=267"></script>
-<link rel="stylesheet" href="character-style.css?v=267">
+<script src="gameplay-polish.js?v=268"></script>
+<script src="piece-designs.js?v=268"></script>
+<script src="character-style.js?v=268"></script>
+<script src="campaign-opponents.js?v=268"></script>
+<script src="campaign-dialogue.js?v=268"></script>
+<link rel="stylesheet" href="character-style.css?v=268">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=267">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=267">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=267">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=268">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=268">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=268">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,10 +2306,10 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=267">
-<link rel="stylesheet" href="ruler-style.css?v=267">
-<link rel="stylesheet" href="gameplay-polish.css?v=267">
-<link rel="stylesheet" href="storybook.css?v=267">
+<link rel="stylesheet" href="city-board.css?v=268">
+<link rel="stylesheet" href="ruler-style.css?v=268">
+<link rel="stylesheet" href="gameplay-polish.css?v=268">
+<link rel="stylesheet" href="storybook.css?v=268">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3703,7 +3703,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 267;
+const GAME_VERSION = 268;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5665,7 +5665,7 @@ function circuitArrival(){
     </article>`;
     document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
     const done = () => { if(!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 300); };
-    tapCue(el.querySelector('article') || el); el._gone = done; el.addEventListener('click', done); tapTimer(done, myst ? 7000 : MSG_INTRO_MS); };   // v265: a tap anywhere closes it   // v154   // (v134: long enough to read one line; v143: a clue line adds time)
+    tapCue(el.querySelector('article') || el); el._gone = done; const t0 = performance.now(); el.addEventListener('pointerdown', () => { if(performance.now() - t0 > 350) done(); }); tapTimer(done, myst ? 7000 : MSG_INTRO_MS); };   // v265: a tap anywhere closes it; v268: on the tap itself (its click was being swallowed)   // v154   // (v134: long enough to read one line; v143: a clue line adds time)
   setTimeout(go, 120);
 }
 /* v189: after an update, say so once. The last build seen is remembered on the device; a first visit says nothing. */
@@ -6214,7 +6214,7 @@ document.addEventListener('pointerdown', e => {
   if(msgInner || !e.isTrusted) return;                                            // (our own dismiss signals, or scripted events)
   if(e.target.closest && e.target.closest('.modal, .tip')) return;                     // P1 choices and tips handle their own taps
   const p3 = [...document.querySelectorAll(MSG_P3)].filter(x => !x.classList.contains('out'));
-  if(p3.length){ if(!e.target.closest('button, a')) msgSwallow = performance.now() + 700; p3.forEach(x => { if(!x.contains(e.target)) msgDismiss(x); }); return; }
+  if(p3.length){ if(!e.target.closest('button, a')) msgSwallow = performance.now() + 700; p3.forEach(x => { if(!x.contains(e.target)) msgDismiss(x); else if(x._gone && !x._ownTap) setTimeout(() => { if(x.isConnected && !x.classList.contains('out')) x._gone(); }, 0); }); return; }   // v268: a card that can close itself always does on a tap
   const p4 = [...document.querySelectorAll(MSG_P4)].filter(x => !x.classList.contains('out'));
   const tip = document.getElementById('tip'); if(tip && !tip.contains(e.target)) hideTip();
   if(!p4.length) return;

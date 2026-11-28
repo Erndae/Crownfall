@@ -613,3 +613,9 @@ From a 1,224-fight playtest of the Olympian Court, the Road and the Fallen Thron
 - The goal bar says "last move" instead of "1 moves left".
 - The opponent's Elite/Rival/Intro badge uses the compact number lettering, so "Stage 3 of 4" fits again in the wider Olympus and Throne fonts.
 - Tests: `validate-v267.cjs`.
+
+## v268 — fix: the circuit arrival card was stuck
+- The circuit arrival card ("Knights of Ruin · Circuit 3 of 4…") fills the screen, so every tap lands on it. It waited for a "click", but the tap rules (v154) throw away the click that follows a tap on a card, so it never closed. Before v265 its timer hid this; with text waiting for your tap, it stuck.
+- It now closes on the tap itself, and any card that can close itself now always does when you tap inside it.
+- Tested with iPhone touch emulation and a mouse: v267 stayed stuck, v268 closes on every tap.
+- Tests: `validate-v268.cjs`; v265 check updated.

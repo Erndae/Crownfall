@@ -14,7 +14,7 @@ assert(src.includes('const t = ms >= TAP_HOLD ? 0 : setTimeout(r, calm ? Math.mi
 assert((src.match(/tapCue\(/g)||[]).length>=8,'"Tap to continue" on the cards that wait');
 // 2. nothing can swallow taps forever or leave the board dead
 assert(src.includes("if(!el.classList.contains('vict')) setTimeout(() => { if(el.isConnected && !el.classList.contains('out')) el.remove(); }, 700); }"),'a message that ignores a tap is removed');
-assert(src.includes("el._gone = done; el.addEventListener('click', done);"),'the circuit arrival card closes from a tap anywhere');
+assert(src.includes("el._gone = done; const t0 = performance.now(); el.addEventListener('pointerdown'"),'the circuit arrival card closes from a tap anywhere (v268: on the tap itself)');
 assert(/el\._wake = \(\) => \{ if\(performance\.now\(\) - t0 > 700\) done\(\);[^\n]*\n\s*el\.addEventListener\('pointerdown', el\._wake\); iv = setInterval\(\(\) => \{ if\(!el\.isConnected\) done\(\); \}, 400\);/.test(src),'the first reinforcement banner can never hang the fight');
 assert((src.match(/\.catch\(vRescue\)\.then\(/g)||[]).length===2,'a broken victory animation still reaches the rewards (campaign and Daily Run)');
 assert(src.includes('function stallCheck()')&&src.includes("m.querySelector('#stallgo').onclick")&&src.includes('if(iv && iv.unref) iv.unref();'),'dead-board safety net');
