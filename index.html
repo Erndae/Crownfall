@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=269"></script>
-<script src="piece-designs.js?v=269"></script>
-<script src="character-style.js?v=269"></script>
-<script src="campaign-opponents.js?v=269"></script>
-<script src="campaign-dialogue.js?v=269"></script>
-<link rel="stylesheet" href="character-style.css?v=269">
+<script src="gameplay-polish.js?v=270"></script>
+<script src="piece-designs.js?v=270"></script>
+<script src="character-style.js?v=270"></script>
+<script src="campaign-opponents.js?v=270"></script>
+<script src="campaign-dialogue.js?v=270"></script>
+<link rel="stylesheet" href="character-style.css?v=270">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=269">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=269">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=269">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=270">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=270">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=270">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,10 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=269">
-<link rel="stylesheet" href="ruler-style.css?v=269">
-<link rel="stylesheet" href="gameplay-polish.css?v=269">
-<link rel="stylesheet" href="storybook.css?v=269">
+<link rel="stylesheet" href="city-board.css?v=270">
+<link rel="stylesheet" href="ruler-style.css?v=270">
+<link rel="stylesheet" href="gameplay-polish.css?v=270">
+<link rel="stylesheet" href="storybook.css?v=270">
+<link rel="stylesheet" href="outfitter.css?v=270">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2841,6 +2842,136 @@ function landPassage(l, then){
    The satchel carries one charm per World Crown won before that Land. Skip intro or a tap ends it early. */
 const WALK = {street:['bg-street','fig-city'], medieval:['bg-medieval','fig-c1'], greek:['bg-greek','fig-c2'], fantasy:['bg-fantasy','fig-c3'], throne:['bg-throne','fig-c4']};
 const walkArt = n => `assets/intro/${n}.webp`;
+/* Outfits are campaign purchases. Ownership survives a new campaign, and each
+   earned World Crown hangs from the same fitting on every bag. */
+const OUTFIT = {
+  cloak: [
+    {id:'ash',name:'Ash traveller',cost:0}, {id:'burgundy',name:'City burgundy',cost:12},
+    {id:'slate',name:'Iron blue',cost:24}, {id:'ivory',name:'Olympian ivory',cost:38},
+    {id:'violet',name:'Twilight violet',cost:54}
+  ],
+  bag: [
+    {id:'russet',name:'Russet satchel',cost:0}, {id:'courier',name:'Winged courier',cost:18},
+    {id:'iron',name:'Ironbound satchel',cost:36}, {id:'laurel',name:'Laurel satchel',cost:58}
+  ],
+  pin: [
+    {id:'plain',name:'No pin',cost:0}, {id:'raven',name:'Brass raven',cost:10},
+    {id:'oak',name:'Bronze oak',cost:22}, {id:'moon',name:'Moonstone crescent',cost:48}
+  ]
+};
+const outfitSlots = {cloak:'Cloaks',bag:'Bags',pin:'Pins'};
+const outfitArt = id => `assets/intro/outfit/${id}.webp`;
+const outfitOwned = item => !item.cost || !!ACH['outfit_owned_'+item.id];
+function wornOutfit(){
+  const worn = {};
+  for(const [slot, items] of Object.entries(OUTFIT)){
+    const saved = ACH['outfit_worn_'+slot];
+    worn[slot] = (items.find(i => i.id === saved && outfitOwned(i)) || items[0]).id;
+  }
+  return worn;
+}
+function runnerFigure(worn = wornOutfit()){
+  const earned = BASE_LANDS.map(landWon);
+  const count = earned.filter(Boolean).length;
+  const paintedSet = worn.cloak === 'ash' && earned.every((has,i) => has === (i<count));
+  const base = paintedSet ? walkArt(WALK[BASE_LANDS[count] || 'throne'][1]) :
+    worn.cloak === 'ash' ? walkArt('fig-city') : outfitArt(worn.cloak);
+  const layer = (id,x,y,w,h) => `<img alt="" src="${outfitArt(id)}" style="left:${x/780*100}%;top:${y/1548*100}%;width:${w/780*100}%;height:${h/1548*100}%">`;
+  const charms = [[103,1392,63,98],[175,1392,61,95],[237,1392,66,87],[311,1392,76,92]];
+  return `<span class="outfit-figure" role="img" aria-label="Your Crownrunner wearing ${OUTFIT.cloak.find(i=>i.id===worn.cloak).name} with ${OUTFIT.bag.find(i=>i.id===worn.bag).name} and ${count} World Crowns">
+    <img alt="" src="${base}">${worn.bag==='russet'?'':layer(worn.bag,80,1080,344,312)}
+    ${layer('satchel-return',77,1080,62,264)}
+    ${worn.pin==='plain'?'':layer(worn.pin,491,730,70,66)}
+    ${paintedSet?'':BASE_LANDS.map((l,i)=>earned[i]?layer('charm-'+l,...charms[i]):'').join('')}</span>`;
+}
+// Receipts live in the same run record as the debit. Replaying a receipt
+// repairs the lifetime collection after an interrupted write, without charging again.
+function restoreOutfitReceipts(){
+  let changed = false;
+  for(const items of Object.values(OUTFIT)) for(const item of items){
+    if(Array.isArray(RUN?.outfitReceipts) && RUN.outfitReceipts.includes(item.id) && !outfitOwned(item)){
+      ACH['outfit_owned_'+item.id] = 1;
+      changed = true;
+    }
+  }
+  if(changed) saveAch();
+}
+function payForOutfit(item){
+  if(!RUN || RUN.gauntlet || MATCH || MODE!=='campaign' || !item.cost || outfitOwned(item) || RUN.money<item.cost) return false;
+  try{
+    const disk=JSON.parse(localStorage.getItem('gambit-run') || 'null');
+    if(!disk?.RUN || JSON.stringify(disk.RUN)!==JSON.stringify(RUN)) return false;
+    const stats = {...RUN.stats, spent:(RUN.stats?.spent || 0)+item.cost};
+    const paid = {...RUN,money:RUN.money-item.cost,stats,outfitReceipts:[...(RUN.outfitReceipts || []),item.id]};
+    localStorage.setItem('gambit-run',JSON.stringify({...disk,RUN:paid}));
+    Object.assign(RUN,paid);
+  }catch(e){ return false; }
+  ACH['outfit_owned_'+item.id]=1;
+  if(RUN.stats.spent>=60) unlockAch('mm_spender');
+  return true;
+}
+function outfitThumb(slot,item){
+  if(slot==='cloak' || item.id==='russet'){
+    const src=slot==='cloak' && item.cost ? outfitArt(item.id) : walkArt('fig-city');
+    return `<span class="fit-thumb crop-${slot}" style="background-image:url('${src}')"></span>`;
+  }
+  return item.id==='plain' ? '<span class="fit-thumb empty-pin">—</span>' : `<span class="fit-thumb"><img src="${outfitArt(item.id)}" alt=""></span>`;
+}
+function characterScreen(canShop=false,after){
+  if(document.querySelector('.outfitter')) return;
+  const dialog=document.createElement('dialog');
+  dialog.className='outfitter'; dialog.setAttribute('aria-labelledby','fit-heading');
+  const here=LAND_ART[land()]?land():'street', landName=PACKS.find(x=>x.id===here).name;
+  let slot='cloak', selected=wornOutfit()[slot], changed=false, applying=false;
+  dialog.innerHTML=`<div class="fit-layout"><header><button type="button" class="fit-back" aria-label="Back">‹ Back</button><h2 id="fit-heading">${canShop?'Outfitter':'Character'}</h2><span class="fit-cash"></span></header>
+    <div class="fit-scene" style="background-image:linear-gradient(90deg,#151619e8,transparent 80%),url('${LAND_ART[here]}')">
+      <div class="fit-caption"><small>${landName}</small><strong></strong><span>${worldCrowns()} / 4 World Crowns</span></div><div class="fit-model"></div>
+    </div><nav class="fit-tabs" aria-label="Equipment categories">${Object.entries(outfitSlots).map(([k,n])=>`<button type="button" data-slot="${k}">${n}</button>`).join('')}</nav>
+    <div class="fit-list"></div><footer><span class="fit-notice" role="status"></span><button class="fit-action" type="button"></button><button class="fit-army" type="button">Edit name &amp; army pieces</button></footer></div>`;
+  document.body.append(dialog);
+  const q=s=>dialog.querySelector(s);
+  function draw(message=''){
+    const worn=wornOutfit(), item=OUTFIT[slot].find(i=>i.id===selected);
+    const equipped=worn[slot]===selected, owned=outfitOwned(item);
+    q('.fit-caption strong').textContent=nameOr();
+    q('.fit-cash').textContent=canShop?`$${RUN.money}`:'';
+    q('.fit-model').innerHTML=runnerFigure({...worn,[slot]:selected});
+    dialog.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slot===slot)));
+    q('.fit-list').innerHTML=OUTFIT[slot].map(i=>`<button class="fit-item" data-item="${i.id}" aria-pressed="${selected===i.id}">${outfitThumb(slot,i)}<span><b>${i.name}</b><small>${worn[slot]===i.id?'Equipped':outfitOwned(i)?'Owned':'$'+i.cost}</small></span></button>`).join('');
+    const action=q('.fit-action');
+    action.textContent=equipped?'Equipped':owned?'Equip '+item.name:canShop?RUN.money>=item.cost?'Buy & equip · $'+item.cost:'Need $'+(item.cost-RUN.money)+' more':'Available in the Outfitter · $'+item.cost;
+    action.disabled=equipped || (!owned && (!canShop || RUN.money<item.cost));
+    q('.fit-notice').textContent=message || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
+  }
+  q('.fit-tabs').onclick=e=>{
+    const b=e.target.closest('[data-slot]');if(!b || applying)return;
+    slot=b.dataset.slot;selected=wornOutfit()[slot];draw();q('.fit-list').scrollTop=0;
+  };
+  q('.fit-list').onclick=e=>{
+    const b=e.target.closest('[data-item]');if(!b || applying)return;
+    selected=b.dataset.item;draw();q('[data-item="'+selected+'"]').focus({preventScroll:true});
+  };
+  q('.fit-action').onclick=async()=>{
+    if(applying)return;
+    const item=OUTFIT[slot].find(i=>i.id===selected);
+    if(!item || wornOutfit()[slot]===selected)return;
+    applying=true;
+    try{
+      const apply=()=>{
+        if(!dialog.open)return;
+        if(!outfitOwned(item) && (!canShop || !payForOutfit(item))){draw('Purchase could not be saved. Reopen the shop to try again.');return;}
+        ACH['outfit_worn_'+slot]=item.id;saveAch();changed=true;draw(item.name+' equipped.');
+      };
+      if(navigator.locks?.request) await navigator.locks.request('crownfall-outfitter',apply);else apply();
+    }finally{applying=false;}
+  };
+  q('.fit-army').onclick=()=>CrownfallCharacter.open();
+  dialog.addEventListener('focusin',()=>{q('.fit-caption strong').textContent=nameOr();});
+  q('.fit-back').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{dialog.remove();if(changed && after)after();},{once:true});
+  draw();dialog.showModal();
+}
+
 function footstep(l, k){   // a soft step: a low thud and a little grit (wet cobbles in Crown City, stone and ash elsewhere)
   const v = k % 2 ? 0.8 : 1;
   tone({f:95, f2:52, dur:0.1, vol:0.14 * v});
@@ -2851,7 +2982,7 @@ function landWalk(l, then){
   const W = WALK[l]; if(!W){ then(); return; }
   const P = PACKS.find(x => x.id === l), el = document.createElement('div');
   el.className = 'lwalk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Land ${LAND_NUM[l] || ''}: ${P.name}`);
-  el.innerHTML = `<div class="lw-bg"><img src="${walkArt(W[0])}" alt=""></div><div class="lw-fig"><img src="${walkArt(W[1])}" alt="Your hooded Crownrunner walks toward ${P.name}"></div>
+  el.innerHTML = `<div class="lw-bg"><img src="${walkArt(W[0])}" alt=""></div><div class="lw-fig">${runnerFigure()}</div>
     <span class="lw-shade"></span><div class="lw-head"><small>Land ${LAND_NUM[l] || ''}</small><b>${P.name}</b></div><button class="lw-skip" type="button">Skip intro</button>`;
   document.body.appendChild(el);
   let done = false, steps = 0, stepT = null, endT = null;
@@ -3643,7 +3774,7 @@ const CLOUD = {doc:null, state:'off', last:0, timer:null, busy:false, again:fals
 function stamp(){ savedAt = Date.now(); try{ localStorage.setItem('gambit-savedAt', String(savedAt)); }catch(e){} cloudSoon(); }
 function save(){ if(B && B.cr && !enSnap) crSync(); if(MATCH) return matchWrite(); laEnsure(); purseSpill();   // v209   // v127: a Crown Match never touches the Campaign save
   try{ localStorage.setItem('gambit-run', enSnap && B && !B.done ? enSnap : JSON.stringify({RUN, B})); }catch(e){} stamp(); }   // a move in flight saves its clean boundary (v118)
-function loadRun(){ try{ const x = JSON.parse(localStorage.getItem('gambit-run')); if(x && x.RUN){ RUN = migRun(normLv(x.RUN)); B = x.B; migrateIntroRule(RUN, B); return true; } }catch(e){} return false; }
+function loadRun(){ try{ const x = JSON.parse(localStorage.getItem('gambit-run')); if(x && x.RUN){ RUN = migRun(normLv(x.RUN)); B = x.B; migrateIntroRule(RUN, B); restoreOutfitReceipts(); return true; } }catch(e){} return false; }
 function clearRun(){ try{ localStorage.removeItem('gambit-run'); }catch(e){} RUN = null; B = null; stamp(); }
 let BEST = {ante:0, hand:0}; try{ BEST = Object.assign(BEST, JSON.parse(localStorage.getItem('gambit-best')||'{}')); }catch(e){}
 const saveBest = () => { try{ localStorage.setItem('gambit-best', JSON.stringify(BEST)); }catch(e){} stamp(); };
@@ -3703,7 +3834,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 269;
+const GAME_VERSION = 270;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5238,7 +5369,7 @@ function personaOf(id){ const n = bossName(id);
   if(PERSONA[n]) return storyLines({name:n, ...PERSONA[n], ruler:id === 'ruler'}); if(SIMPLE_TALK[n]) return storyLines({name:n, ...SIMPLE_TALK[n], simple:true}); return null; }
 /* v237: a painted opponent shows only its painting. (Before, the old drawn face sat underneath and showed for a moment
    while the painting sheet loaded.) The sheets are also loaded and decoded ahead of time, see preloadOppSheets. */
-const OPP_SHEET = {medieval:'iron-kingdom', greek:'olympian-court', fantasy:'shattered-realm', throne:'fallen-throne'};
+const OPP_SHEET = {street:'crown-city', medieval:'iron-kingdom', greek:'olympian-court', fantasy:'shattered-realm', throne:'fallen-throne'};
 const oppSheetImgs = {};   // kept so the decoded images stay in memory
 function preloadOppSheet(sheet){
   if(!sheet || oppSheetImgs[sheet]) return;
@@ -5728,7 +5859,7 @@ function title(){
     ${inC && worldCrowns() ? `<p class="savebadge runnertag" style="color:#ffd23d;font-family:var(--tag);font-size:15px">${runnerTitle()}</p>` : ''}
     <div class="titlenav"><button class="btn ghost landsbtn" id="lands">${inC ? `${crownRow(PACK)} Journey · ${worldCrowns()}/${WORLD_TOTAL}` : 'Campaign Journey'}</button>
     <button class="btn ghost" id="achb">${inC ? `Achievements ${Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length}/${ACHS.length}` : 'Achievements'}</button><button class="btn ghost" id="how">How to play</button>
-    <button class="btn ghost character-menu" id="customCharacter"><span data-character-token="badge">${CrownfallCharacter.svg()}</span> Customize</button></div>
+    <button class="btn ghost character-menu" id="customCharacter"><span data-character-token="badge">${CrownfallCharacter.svg()}</span> ${inC?'Character':'Customize'}</button></div>
     <p class="savebadge">${saveBadgeText()}</p>
     ${inC ? `<div class="bests"><span>Best stage <b>${BEST.ante || '—'}</b></span><span>Best capture <b>${BEST.hand ? BEST.hand.toLocaleString() : '—'}</b></span>${bestCampaign() ? `<span>Best campaign <b>$${bestCampaign().toLocaleString('en-US')}</b></span>` : ''}</div>` : ''}
     <div class="setg three"><button class="btn ghost" id="mus">Music: ${musicOn?'On':'Off'}</button><button class="btn ghost" id="snd">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="spd">Speed: ${fast?'Fast':'Normal'}</button></div>
@@ -5738,7 +5869,7 @@ function title(){
   </section>`;
   { const c = $('#cont'); if(c) c.onclick = () => inC ? continueCampaign() : goMode('campaign', 'cont'); }
   if(inC && !RUN && !getCarry() && draftGet() && !draftGet().seen && !window.__draftResumed){ window.__draftResumed = true; return teamIntro(); }   // v155: a refresh during "Meet your army" comes back to it
-  $('#customCharacter').onclick=()=>CrownfallCharacter.open();
+  $('#customCharacter').onclick=()=>inC ? characterScreen() : CrownfallCharacter.open();
   $('#new').onclick = () => inC ? (hasCampaign() ? newGameAsk() : startNewGame()) : goMode('campaign', 'new');   // NEW CAMPAIGN always replaces the whole campaign
   { const c = $('#gcont'); if(c) c.onclick = () => MODE === 'gauntlet' ? gContinue() : goMode('gauntlet', 'cont'); }
   $('#gnew').onclick = () => gs ? gNewAsk(gs) : (MODE === 'gauntlet' ? gNewRun() : goMode('gauntlet', 'new'));
@@ -6280,9 +6411,12 @@ function blindSelect(){
     <div class="levels">${Object.keys(TYPE).map(k => k === 'K' ? kingLvCell() : `<div class="lv">${pieceSVG(k,'me')}<div><b>${TYPE[k].name} ${lvLabel(k)}</b><br><span class="fxc">${TYPE[k].chips + TYPE[k].lc*(effLv(k)-1)}</span> × <span class="fxm">${TYPE[k].mult + TYPE[k].lm*(effLv(k)-1)}</span></div></div>`).join('')}</div>
     <p class="muted" style="font-size:13px;text-align:center">${UI.card}s: ${(RUN.cards||[]).map(id => `<b style="color:${C(id).col}">${C(id).name}</b>`).join(', ') || 'none'}</p>
     ${armyStrip()}
+    ${MODE==='campaign' && !MATCH && !RUN.gauntlet ? '<button class="fit-launch" id="stageCharacter"><span class="fit-mini">'+runnerFigure()+'</span><b>Character</b><span aria-hidden="true">›</span></button>' : ''}
     <p class="muted" style="font-size:13px;text-align:center"><button id="menu" style="text-decoration:underline">Title screen</button></p>
   </section>`;
   bindRelicTips(app); bindArmy(app);
+  const outfitButton=$('#stageCharacter');
+  if(outfitButton)outfitButton.onclick=()=>characterScreen(false,()=>{outfitButton.querySelector('.fit-mini').innerHTML=runnerFigure();});
   $('#stageShop').onclick = () => shop();
   $('#trainbtn').onclick = () => trainingModal(blindSelect);
   $('#play').onclick = () => hungerAsk(startBlind);   // v223: the Hunger may offer a bargain first
@@ -11487,6 +11621,7 @@ function shop(){ purseSpill();   // v209
       ${cardRow()}
       ${armyStrip()}
     </div>
+    ${MODE==='campaign' && !MATCH ? '<button class="fit-launch" data-shop-anchor="outfitter" id="openOutfitter"><span class="fit-mini">'+runnerFigure()+'</span><b>Crownrunner Outfitter</b><span aria-hidden="true">›</span></button>' : ''}
     ${recruitSec}
     <h3 class="ssec" data-shop-anchor="section-training" style="--sc:#19b5ff">${UI.training} <button type="button" class="training-help" id="trainingHelp">How it works</button></h3>${trainPanelHTML(true)}
     ${sections}
@@ -11494,6 +11629,8 @@ function shop(){ purseSpill();   // v209
     <div class="offer lifeo wide"><span class="tagline">Extra life · max ${maxLives()}</span><h3><span>Buy a life</span>${hearts(1, true)}</h3><p>A second chance. If you lose a round, you can retry instead of ending your run. <span class="muted">Applies to checkmate, stalemate, Concede, or running out of moves in a Blitz. One purchase per Land; each costs more than the last. You have ${L}.</span></p><button class="btn red" id="buylife" ${cash(lifeCost()) || full || bought ? 'disabled' : ''}>${full ? 'Lives full' : bought ? 'Life purchased this Land' : `$${lifeCost()}`}</button></div>
     <div class="shopfoot"><button class="btn ghost" id="reroll" ${cash(restockCost()) ? 'disabled' : ''}>${UI.restock === 'Restock' ? 'Restock shop' : UI.restock} · $${restockCost()}</button><button class="btn" id="next">${RUN.gauntlet ? `Wave ${RUN.gWave}` : 'Next round'}</button></div>
   </section>`);
+  const outfitter=$('#openOutfitter');
+  if(outfitter)outfitter.onclick=()=>characterScreen(true,shop);
   bindRelicTips(app, k => { const r = R(RUN.relics[k]); RUN.money += Math.floor(r.cost/2); RUN.relics.splice(k,1); sfx.coin(); save(); shop(); });
   if(RUN.ev && RUN.ev.pend) setTimeout(evShow, 0);   // v139: a pending event comes first
   else setTimeout(forgeResume, 0);   // v138: reopen a Forge step that was open before a refresh

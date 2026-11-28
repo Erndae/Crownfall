@@ -264,6 +264,8 @@ function spec(name){
 }
 // Names follow the painted cells from left to right, then top to bottom.
 const sheets = {
+  'crown-city': [...Object.keys(FACES.street), ...Object.keys(BOSSES.street)],
+  'road-company': [...Object.keys(OTHERS.street), ...Object.keys(OTHERS.medieval), ...Object.keys(OTHERS.greek)],
   'iron-kingdom': [
     "Warden Osric", "Fordkeeper Elwen", "Tollguard Cedric", "Rampart Ysella",
     "Bailey Roderic", "Banneret Hester", "Meadowguard Ansel", "Stablemaster Fenwick",
