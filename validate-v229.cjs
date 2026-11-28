@@ -8,7 +8,7 @@ const core=list('FILES'),later=list('LATER');
 assert.equal(core.filter(f=>f==='./index.html').length,1,'the page is downloaded once');assert(!core.includes('./'),'not again as ./');
 assert.equal(new Set(core).size,core.length,'no duplicates');for(const f of later)assert(!core.includes(f),'not in both: '+f);
 assert(later.length>=15&&later.every(f=>/^\.\/assets\/(ending|intro)\//.test(f)),'later: ending paintings and later walk-ins');
-for(const f of ['./assets/intro/bg-street.webp','./assets/intro/fig-city.webp','./crownfall-logo.webp','./manifest.webmanifest'])assert(core.includes(f),'first session needs '+f);
+for(const f of ['./assets/intro/bg-street.webp','./assets/intro/fig-city.webp','./crownfall-logo.webp',"./"+src.match(/rel="manifest" href="([^"]+)"/)[1]])assert(core.includes(f),'first session needs '+f);
 for(const f of [...core,...later]){const p=__dirname+'/'+f.slice(2).split('?')[0];assert(fs.existsSync(p),'exists: '+f);}
 const size=l=>l.reduce((s,f)=>s+fs.statSync(__dirname+'/'+f.slice(2).split('?')[0]).size,0);
 assert(size(core)<8e6,'first download under 8 MB: '+(size(core)/1e6).toFixed(2));
