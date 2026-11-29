@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=287"></script>
-<script src="piece-designs.js?v=287"></script>
-<script src="character-style.js?v=287"></script>
-<script src="campaign-opponents.js?v=287"></script>
-<script src="campaign-dialogue.js?v=287"></script>
-<link rel="stylesheet" href="character-style.css?v=287">
+<script src="gameplay-polish.js?v=288"></script>
+<script src="piece-designs.js?v=288"></script>
+<script src="character-style.js?v=288"></script>
+<script src="campaign-opponents.js?v=288"></script>
+<script src="campaign-dialogue.js?v=288"></script>
+<link rel="stylesheet" href="character-style.css?v=288">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=287">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=287">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=287">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=288">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=288">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=288">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=287">
-<link rel="stylesheet" href="ruler-style.css?v=287">
-<link rel="stylesheet" href="gameplay-polish.css?v=287">
-<link rel="stylesheet" href="storybook.css?v=287">
-<link rel="stylesheet" href="outfitter.css?v=287">
+<link rel="stylesheet" href="city-board.css?v=288">
+<link rel="stylesheet" href="ruler-style.css?v=288">
+<link rel="stylesheet" href="gameplay-polish.css?v=288">
+<link rel="stylesheet" href="storybook.css?v=288">
+<link rel="stylesheet" href="outfitter.css?v=288">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3395,7 +3395,7 @@ const ngTargetMult = (blitz = false) => 1 + ngTargetPct(ngLevel(), blitz) / 100;
    target: score target multiplier · blitz: extra Blitz moves · rating: enemy AI rating · rand: looseness of the enemy's
    move choice · money: each new army's starting $ · lives: a new army's lives */
 const CDIFF = {
-  easy: {name:'Easy', target:0.75, blitz:2,  rating:-150, rand:1.5, money:2,  lives:2,  desc:'Lower score targets, a weaker enemy AI, 5 lives, 22 points for your starting army, more starting money and 2 extra moves in Blitz fights.'},
+  easy: {name:'Easy', target:0.75, blitz:2,  rating:-150, rand:1.5, money:2,  lives:2,  desc:'Lower score targets, a weaker enemy AI, gentler Rulers, 5 lives, 22 points for your starting army, more starting money and 2 extra moves in Blitz fights.'},
   hard: {name:'Hard', target:1.2,  blitz:-1, rating:150,  rand:0.6, money:-1, lives:-1, desc:'Higher score targets, a sharper enemy AI, 2 lives, 15 points for your starting army, less starting money and 1 fewer move in Blitz fights.'}};
 const cdiff = () => (CDIFF[ACH.cdiff] && !MATCH && !(RUN && RUN.gauntlet)) ? ACH.cdiff : 'normal';
 const DX = k => (CDIFF[cdiff()] || {})[k] || 0;
@@ -4002,7 +4002,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 287;
+const GAME_VERSION = 288;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -4669,17 +4669,21 @@ function aiSlot(){
   const p = RUN.rebuildProtection, second = !!p.rulerRebuild && p.effectiveTier === SOFTER[SOFTER[tierFor(REBUILD_CIRCUIT)]];
   return {ci: second ? 0 : Math.max(0, ci - 1), prot: second ? 2 : 1, base:ci};
 }
+/* v288 EASY RULERS: on Easy every Ruler plays a little softer (enemy strength −100) and the four Land Rulers bring one
+   piece fewer (the Fallen Throne's last fight keeps its own scripted armies). Normal and Hard are unchanged. */
+const EASY_RULER_AI = -100;   // (and one Pawn fewer in the Ruler's formation: rulerArmy)
+const easyRuler = () => !!(RUN && !RUN.gauntlet && !MATCH && RUN.circuit === 'ruler' && cdiff() === 'easy');
 function aiRating(){
   if(!RUN) return 600;
   if(MATCH) return matchDiff().rating;
   if(RUN.gauntlet) return gRating();   // v151
   const lad = AI_LADDER[land()] || AI_LADDER.street, st = RUN.circuit === 'ruler' ? 0 : STAGE_AI[clamp(RUN.ante, 1, 4) - 1];
-  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (cdiff() === 'easy' ? easyRating() : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + NG_WEIGHT_AI * ngWeight()));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
+  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (cdiff() === 'easy' ? easyRating() : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + NG_WEIGHT_AI * ngWeight() + (easyRuler() ? EASY_RULER_AI : 0)));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
 }
 function armySize(){
   if(RUN && RUN.gauntlet) return gEnemyN();   // v151
   const [lo, hi] = (ARMY_SIZE[land()] || ARMY_SIZE.street)[aiSlot().ci];
-  if(RUN.circuit === 'ruler') return hi;
+  if(RUN.circuit === 'ruler') return hi - (easyRuler() && land() !== 'throne' ? 1 : 0);   // v288: Easy, one fewer (when a Ruler's own formation can't be laid out)
   const x = lo + (hi - lo) * STAGE_SIZE[clamp(RUN.ante, 1, 4) - 1];
   return Math.min(16, RUN.blind === 2 ? Math.ceil(x) : Math.round(x));          // the Stage boss takes the upper end
 }
@@ -5025,7 +5029,8 @@ function fallenThroneArmy(board){
   openGate.last = false; return armyOK(b, list.length + 1, true) ? b : null;
 }
 function rulerArmy(board, l){
-  const specs = (RULER_ARMY[l] || RULER_ARMY.street).split('|').map(x => x.split(' '));
+  let specs = (RULER_ARMY[l] || RULER_ARMY.street).split('|').map(x => x.split(' '));
+  if(easyRuler() && l !== 'throne') specs = specs.flatMap(sp => { const ps = sp.map((x, j) => x[0] === 'P' ? j : -1).filter(j => j >= 0); return ps.length ? ps.reverse().map(k => sp.filter((_, j) => j !== k)) : [sp]; });   // v288: Easy, one Pawn fewer (any Pawn whose removal still leaves a fair opening)
   return specs.flatMap(spec => [false, true].map(mirror => { const b = board.slice();
     spec.forEach(x => { const t = x[0], c = x.charCodeAt(1) - 97, r = 8 - +x[2], i = r * 8 + (mirror ? 7 - c : c); if(!b[i]) b[i] = {t, side:'en', id:uid++}; });
     return b; }));
