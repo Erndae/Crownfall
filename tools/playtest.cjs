@@ -39,23 +39,23 @@ E(`globalThis.__ptFight=(cfg)=>{window.__noRoll=true;MATCH=null;ACH.cdiff=cfg.d=
   for(const t of 'PNBRQ')RUN.lv[t]=cfg.lv;normLv(RUN);
   startBlind();
   if(cfg.armor)B.board.map((q,i)=>({q,i})).filter(x=>x.q&&x.q.side==='en'&&x.q.t!=='K').sort((a,b)=>TYPE[b.q.t].val-TYPE[a.q.t].val).slice(0,cfg.armor).forEach(x=>{x.q.sh=(x.q.sh||0)+1;});
-  const tgt=B.target,lim=B.moveLimit?B.moves:null,rating=B.ai&&B.ai.rating;let res='timeout',myMoves=0,armorHits=0;
+  const tgt=B.target,lim=B.moveLimit?B.moves:null,rating=B.ai&&B.ai.rating;let res='timeout',myMoves=0,armorHits=0,thralls=0;B.enTurns=0;B.thrall=null;
   for(let i=0;i<140;i++){
     const m=CFAI.choose(B.board,{side:'me',rating:cfg.me,ref:CFAI.material(B.board),rng:Math.random,budgetMs:60});
     if(!m){res=inCheck(B.board,'me')?'mated':'stalemate';break;}
     const asq=typeof armorBlockSq==='function'?armorBlockSq(m.from,m.to):-1;
     if(asq>=0){const nb=B.board.slice();nb[asq]={...nb[asq],sh:nb[asq].sh-1};B.board=nb;armorHits++;}   // v258: your attack bounces off enemy Armor
-    else{const sc=scoreCapture(m.from,m.to,m.promo||m.pt);if(sc&&sc.total)B.score+=sc.total;B.board=applyMove(B.board,m.from,m.to,m.promo||m.pt);}
+    else{const sc=scoreCapture(m.from,m.to,m.promo||m.pt);if(sc&&sc.total)B.score+=sc.total;const vic=B.board[m.to];if(typeof thrallMark==='function'&&vic)thrallMark(vic,m.to);B.board=applyMove(B.board,m.from,m.to,m.promo||m.pt);}   // v282: Hunger's Thralls (New Game+ 5+)
     myMoves++;if(B.moveLimit)B.moves--;
     if(scoreGoalReady()){res='target';break;}
     if(!anyLegal(B.board,'en')){res=inCheck(B.board,'en')?'mate':'stalemate';break;}
     if(B.moveLimit&&B.moves<=0){res='outofmoves';break;}
     let p=null;try{p=enemyPlan(0)}catch(e){}
     if(!p){res=inCheck(B.board,'en')?'mate':'stalemate';break;}
-    B.board=applyMove(B.board,p.from,p.to,p.promo||p.pt);
+    B.board=applyMove(B.board,p.from,p.to,p.promo||p.pt);B.enTurns=(B.enTurns||0)+1;if(B.thrall&&typeof thrallRise==='function'){thrallRise();if(B.thrall.done&&B.thrall.sq!=null)thralls++;}
     if(!anyLegal(B.board,'me')){res=inCheck(B.board,'me')?'mated':'stalemate';break;}
   }
-  return JSON.stringify({res,myMoves,score:B.score,target:tgt,lim,rating,armorHits});}`);
+  return JSON.stringify({res,myMoves,score:B.score,target:tgt,lim,rating,armorHits,thralls});}`);
 
 const rows=[];let n=0;
 const plan=[];for(const d of DIFFS)for(const land of LANDS)for(const ci of CIRCS)for(const ante of (ci==='ruler'?[1]:STAGES))for(const blind of (ci==='ruler'?[2]:BLINDS))for(const ng of NGS)for(const me of MES)for(let s=0;s<SEEDS;s++)plan.push({d,ng,land,c:ci,ante,blind,me,lv:LEVEL==='auto'?AUTO_LV[land]:+LEVEL,armor:ARMOR,boss:BOSS||null,roster:ROSTER});

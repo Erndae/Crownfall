@@ -655,3 +655,11 @@ body[data-pack="street"] .relic-art { inset:9% }
 .record .rec-l[data-p=street]{--lc:#ff5ec4}.record .rec-l[data-p=medieval]{--lc:#c9a14a}.record .rec-l[data-p=greek]{--lc:#7fd3ff}.record .rec-l[data-p=fantasy]{--lc:#b98cff}.record .rec-l[data-p=throne]{--lc:#ff6b7d}
 .record .rec-note{margin:10px 0 0;font-size:12px;text-align:center}
 @media (max-width:340px){.record .rec-t b{font-size:22px}.record .rec-g{gap:6px}}
+/* v282 Hunger's Thralls: a raised enemy piece glows with the Hunger's sickly light */
+#board .sq.thrall::after{content:"";position:absolute;inset:6%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(150,255,170,.0) 40%,rgba(120,255,150,.38) 70%,rgba(80,200,110,0) 100%);animation:thrallPulse 2.4s ease-in-out infinite}
+#board .sq.thrall .thrall-mark{position:absolute;left:6%;bottom:6%;width:22%;height:22%;border-radius:50%;background:#7dffa0;box-shadow:0 0 6px #7dffa0,0 0 0 2px rgba(0,0,0,.55);pointer-events:none;z-index:3}
+#board .sq.thrall-rise{animation:thrallRise .8s ease-out}
+@keyframes thrallPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes thrallRise{0%{filter:brightness(2.2) saturate(.3)}100%{filter:none}}
+.ngask .ng-thrall{margin:0;padding:8px 10px;border-left:3px solid #7dffa0;background:rgba(125,255,160,.07);font-style:italic}
+@media (prefers-reduced-motion:reduce){#board .sq.thrall::after,#board .sq.thrall-rise{animation:none}}
