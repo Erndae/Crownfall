@@ -39,6 +39,5 @@ assert(src.includes("'#speech,.lachat,.laring,.oppin,.carrive,.reinf,.vict,.coac
 assert(src.includes("if(c && ![...document.querySelectorAll('#bw .chaltoast')].some(t => t.classList.contains('on') || !t._dying)) c.remove(); }"),'an empty one is removed');
 assert(src.includes("el.addEventListener('pointerdown', el._gone); tapTimer(el._gone, 3200);"),'an achievement banner closes when tapped');
 assert(src.includes("document.querySelectorAll('.achtoast:not(.out)').forEach(x => { if(!x.contains(e.target)) msgDismiss(x); }); return; }"),'and when you tap inside a window');
-assert(src.includes("else { const fight = B; tapCue(m); await sleep(350); await new Promise(r =>"),'the Who moves first result waits for your tap');
-assert(src.includes("if(!m.isConnected || B !== fight) go();"),'and never waits on a fight you left');
-console.log('PASS: v269 Armored checker knocked back (straight away, else nearest square that ends the check; yours only; preview + refused-tap reasons); banner tap-catcher never lingers; achievement banners and the dice result wait for a tap and close on it');
+assert(src.includes("await sleep(calm ? 1000 : T(850));   // (v271: back to the v268 timing"),'v271: the Who moves first result closes by itself again');
+console.log('PASS: v269 Armored checker knocked back (straight away, else nearest square that ends the check; yours only; preview + refused-tap reasons); banner tap-catcher never lingers; achievement banners wait for a tap and close on it');

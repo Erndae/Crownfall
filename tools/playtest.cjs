@@ -15,6 +15,9 @@
      --circuits=downtown,rooftop,harbor,midnight,ruler
      --stages=1,4                 Circuit stages to test (fight 0 = first fight, fight 2 = Stage Battle)
      --ng=0,1,2,3                 New Game+ cycles to test (0 = first campaign)
+     --boss=clock                 force this boss rule at the tested stages (e.g. clock = Speedy Rico in Crown City)
+     --roster=RBNPPPP             your starting army besides the King (default: the Classic draft)
+     --blinds=0,2                 which fights of each stage (2 = the Stage Battle)
      --armor=0                    give the enemy's N strongest pieces one layer of Armor (like the Hunger's Fury bargain)
      --out=results.json           also save every fight
    Example: node tools/playtest.cjs --lands=greek --diffs=normal --seeds=2   (about a minute) */
@@ -23,7 +26,7 @@ const ROOT=path.join(__dirname,'..');
 const arg=(k,d)=>{const a=process.argv.find(x=>x.startsWith(`--${k}=`));return a?a.slice(k.length+3):d;};
 const list=(k,d)=>arg(k,d).split(',').map(s=>s.trim()).filter(Boolean);
 const LANDS=list('lands','street,medieval'),DIFFS=list('diffs','easy,normal,hard'),MES=list('me','900,1400').map(Number);
-const NGS=list('ng','0').map(Number),ARMOR=+arg('armor','0'),SEEDS=+arg('seeds','4'),LEVEL=arg('level','auto'),CIRCS=list('circuits','downtown,rooftop,harbor,midnight,ruler'),STAGES=list('stages','1,4').map(Number),OUT=arg('out','');
+const BOSS=arg('boss',''),ROSTER=arg('roster','')?['K',...arg('roster','').toUpperCase().split('')]:null,BLINDS=list('blinds','0,2').map(Number),NGS=list('ng','0').map(Number),ARMOR=+arg('armor','0'),SEEDS=+arg('seeds','4'),LEVEL=arg('level','auto'),CIRCS=list('circuits','downtown,rooftop,harbor,midnight,ruler'),STAGES=list('stages','1,4').map(Number),OUT=arg('out','');
 const AUTO_LV={street:1,medieval:2,greek:3,fantasy:4,throne:4};
 
 process.chdir(ROOT);
@@ -32,7 +35,7 @@ c.CrownfallCharacter={get:()=>({name:'Runner'}),art:()=>'',save:()=>true,palette
 c.fetch=()=>new Promise(()=>{});c.Image=function(){this.decode=()=>Promise.resolve();};
 E('musicOn=false;soundOn=false');
 E(`globalThis.__ptFight=(cfg)=>{window.__noRoll=true;MATCH=null;ACH.cdiff=cfg.d==='normal'?undefined:cfg.d;ACH.ngplus=cfg.ng||0;ACH.edicts=[];
-  setPack(cfg.land);newRun(cfg.c);RUN.ante=cfg.c==='ruler'?nStages():cfg.ante;RUN.blind=cfg.blind;RUN.introRuleFree=true;RUN.pactKey='x';RUN.fightTarget=null;
+  setPack(cfg.land);newRun(cfg.c);if(cfg.boss)RUN.bosses[cfg.ante-1]=cfg.boss;if(cfg.roster)RUN.roster=cfg.roster.slice();RUN.ante=cfg.c==='ruler'?nStages():cfg.ante;RUN.blind=cfg.blind;RUN.introRuleFree=true;RUN.pactKey='x';RUN.fightTarget=null;
   for(const t of 'PNBRQ')RUN.lv[t]=cfg.lv;normLv(RUN);
   startBlind();
   if(cfg.armor)B.board.map((q,i)=>({q,i})).filter(x=>x.q&&x.q.side==='en'&&x.q.t!=='K').sort((a,b)=>TYPE[b.q.t].val-TYPE[a.q.t].val).slice(0,cfg.armor).forEach(x=>{x.q.sh=(x.q.sh||0)+1;});
@@ -55,7 +58,7 @@ E(`globalThis.__ptFight=(cfg)=>{window.__noRoll=true;MATCH=null;ACH.cdiff=cfg.d=
   return JSON.stringify({res,myMoves,score:B.score,target:tgt,lim,rating,armorHits});}`);
 
 const rows=[];let n=0;
-const plan=[];for(const d of DIFFS)for(const land of LANDS)for(const ci of CIRCS)for(const ante of (ci==='ruler'?[1]:STAGES))for(const blind of (ci==='ruler'?[2]:[0,2]))for(const ng of NGS)for(const me of MES)for(let s=0;s<SEEDS;s++)plan.push({d,ng,land,c:ci,ante,blind,me,lv:LEVEL==='auto'?AUTO_LV[land]:+LEVEL,armor:ARMOR});
+const plan=[];for(const d of DIFFS)for(const land of LANDS)for(const ci of CIRCS)for(const ante of (ci==='ruler'?[1]:STAGES))for(const blind of (ci==='ruler'?[2]:BLINDS))for(const ng of NGS)for(const me of MES)for(let s=0;s<SEEDS;s++)plan.push({d,ng,land,c:ci,ante,blind,me,lv:LEVEL==='auto'?AUTO_LV[land]:+LEVEL,armor:ARMOR,boss:BOSS||null,roster:ROSTER});
 for(const f of plan){let r;try{r=JSON.parse(E(`__ptFight(${JSON.stringify(f)})`));}catch(e){r={res:'error',err:String(e).slice(0,160)};}
   rows.push({...f,...r});if(++n%20===0)process.stderr.write(`\r${n}/${plan.length} fights`);}
 process.stderr.write(`\r${n}/${plan.length} fights\n`);

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=270"></script>
-<script src="piece-designs.js?v=270"></script>
-<script src="character-style.js?v=270"></script>
-<script src="campaign-opponents.js?v=270"></script>
-<script src="campaign-dialogue.js?v=270"></script>
-<link rel="stylesheet" href="character-style.css?v=270">
+<script src="gameplay-polish.js?v=271"></script>
+<script src="piece-designs.js?v=271"></script>
+<script src="character-style.js?v=271"></script>
+<script src="campaign-opponents.js?v=271"></script>
+<script src="campaign-dialogue.js?v=271"></script>
+<link rel="stylesheet" href="character-style.css?v=271">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=270">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=270">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=270">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=271">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=271">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=271">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=270">
-<link rel="stylesheet" href="ruler-style.css?v=270">
-<link rel="stylesheet" href="gameplay-polish.css?v=270">
-<link rel="stylesheet" href="storybook.css?v=270">
-<link rel="stylesheet" href="outfitter.css?v=270">
+<link rel="stylesheet" href="city-board.css?v=271">
+<link rel="stylesheet" href="ruler-style.css?v=271">
+<link rel="stylesheet" href="gameplay-polish.css?v=271">
+<link rel="stylesheet" href="storybook.css?v=271">
+<link rel="stylesheet" href="outfitter.css?v=271">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3277,8 +3277,8 @@ const ngTargetMult = (blitz = false) => 1 + ngTargetPct(ngLevel(), blitz) / 100;
    target: score target multiplier · blitz: extra Blitz moves · rating: enemy AI rating · rand: looseness of the enemy's
    move choice · money: each new army's starting $ · lives: a new army's lives */
 const CDIFF = {
-  easy: {name:'Easy', target:0.75, blitz:2,  rating:-150, rand:1.5, money:2,  lives:2,  desc:'Lower score targets, a weaker enemy AI, 5 lives, more starting money and 2 extra moves in Blitz fights.'},
-  hard: {name:'Hard', target:1.2,  blitz:-1, rating:150,  rand:0.6, money:-1, lives:-1, desc:'Higher score targets, a sharper enemy AI, 2 lives, less starting money and 1 fewer move in Blitz fights.'}};
+  easy: {name:'Easy', target:0.75, blitz:2,  rating:-150, rand:1.5, money:2,  lives:2,  desc:'Lower score targets, a weaker enemy AI, 5 lives, 22 points for your starting army, more starting money and 2 extra moves in Blitz fights.'},
+  hard: {name:'Hard', target:1.2,  blitz:-1, rating:150,  rand:0.6, money:-1, lives:-1, desc:'Higher score targets, a sharper enemy AI, 2 lives, 15 points for your starting army, less starting money and 1 fewer move in Blitz fights.'}};
 const cdiff = () => (CDIFF[ACH.cdiff] && !MATCH && !(RUN && RUN.gauntlet)) ? ACH.cdiff : 'normal';
 const DX = k => (CDIFF[cdiff()] || {})[k] || 0;
 const easyOn = () => cdiff() === 'easy';
@@ -3288,7 +3288,7 @@ const easyRating = () => EASY_RATING[RUN && land()] ?? CDIFF.easy.rating;
 function diffPick(then){
   const card = (id, name, desc) => `<button class="ed-card" data-d="${id}"><b>${name}</b><span>${desc}</span></button>`;
   const m = modal(`<div class="edicts dpickc"><small>For this whole campaign</small><h2>Choose difficulty</h2>
-    ${card('easy', 'Easy', CDIFF.easy.desc)}${card('normal', 'Normal', 'The full challenge.')}${card('hard', 'Hard', CDIFF.hard.desc)}
+    ${card('easy', 'Easy', CDIFF.easy.desc)}${card('normal', 'Normal', 'The full challenge, with 20 points for your starting army.')}${card('hard', 'Hard', CDIFF.hard.desc)}
     <p class="muted ed-held">Enemy armies are the same size on every difficulty. Your choice stays until you start a new campaign.</p></div>`);
   m.querySelectorAll('.ed-card').forEach(b => b.onclick = () => { m.remove(); ACH.cdiff_next = b.dataset.d; saveAch(); then(); });
 }
@@ -3342,7 +3342,7 @@ function ngAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); ACH.ng_next = next; ACH.ng_story_next = st; saveAch(); edictPick(() => diffPick(() => wheelName(() => draftScreen()))); };   // v259   // v231: then the difficulty   // v226: choose an Edict first
 }
-const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_)/.test(k) || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
+const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_)/.test(k) || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'rico_beat';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
 function mergeAch(local, cloud){
   const le = +local.campaign_epoch || 0, ce = +cloud.campaign_epoch || 0, out = {};
   for(const k in cloud) if(!isCampaignKey(k)) out[k] = cloud[k];
@@ -3388,10 +3388,16 @@ function newGameAsk(){
 // v156: the 15-point budget is the only limit: no per-type caps, 1-15 companions (16 pieces with the King), never a
 // second King. A drafted army keeps every character even above a Land's recruiting limit (that limit only governs NEW
 // recruits; the normal per-type recruit caps also only stop new recruits).
-const DRAFT_BUDGET = 15, DRAFT_MIN = 1, DRAFT_MAX = 15, DRAFT_TOTAL = 16, DRAFT_LOW = 5;     // DRAFT_LOW: unused points that earn the "Challenging start" note
+const DRAFT_MIN = 1, DRAFT_MAX = 15, DRAFT_TOTAL = 16, DRAFT_LOW = 5;     // DRAFT_LOW: unused points that earn the "Challenging start" note
+// v271: the budget depends on the difficulty chosen for this campaign (Easy 22, Normal 20, Hard 15; it was 15 for all).
+// Playtest, Speedy Rico's Blitz on Normal, casual player: 15 points won 63%, an extra Rook (20) 81%, Queen + Rook (20) 88%.
+const DRAFT_BUDGETS = {easy:22, normal:20, hard:15};
+const draftDiff = () => ACH.cdiff_next !== undefined ? (CDIFF[ACH.cdiff_next] ? ACH.cdiff_next : 'normal') : cdiff();   // while drafting, the choice isn't applied yet
+const draftBudget = () => DRAFT_BUDGETS[draftDiff()] || 15;
 const DRAFT_COST = {Q:9, R:5, B:3, N:3, P:1}, DRAFT_ORDER = ['Q', 'R', 'B', 'N', 'P'];
-const DRAFT_PRESETS = [{id:'classic', name:'Classic', c:{R:1, B:1, N:1, P:4}}, {id:'heavy', name:'Heavy hitters', c:{Q:1, R:1, P:1}},
-  {id:'minor', name:'Minor pieces', c:{N:2, B:2, P:3}}, {id:'knights', name:'Four Knights', c:{N:4, P:3}}, {id:'pawns', name:'All Pawns', c:{P:15}}];
+// v271: Quick picks spend the whole budget (at 15 they are exactly the old ones)
+const draftPresets = (b = draftBudget()) => [{id:'classic', name:'Classic', c:b >= 20 ? {R:2, B:1, N:1, P:b - 16} : {R:1, B:1, N:1, P:b - 11}}, {id:'heavy', name:'Heavy hitters', c:{Q:1, R:1, P:b - 14}},
+  {id:'minor', name:'Minor pieces', c:{N:2, B:2, P:b - 12}}, {id:'knights', name:'Four Knights', c:{N:4, P:b - 12}}, {id:'pawns', name:'All Pawns', c:{P:Math.min(b, DRAFT_MAX)}}];
 const draftCost = c => DRAFT_ORDER.reduce((a, t) => a + (c[t] | 0) * DRAFT_COST[t], 0);
 const draftN = c => DRAFT_ORDER.reduce((a, t) => a + (c[t] | 0), 0);
 const draftList = c => ['K', ...DRAFT_ORDER.flatMap(t => Array(Math.max(0, c[t] | 0)).fill(t))];
@@ -3399,7 +3405,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 // why one more of type t can't be added ('' = it can)
 function draftWhyNot(c, t){
   if(t === 'K') return 'Your King is already in the army. There is only ever one King.';
-  const nm = TYPE[t].name, left = DRAFT_BUDGET - draftCost(c);
+  const nm = TYPE[t].name, left = draftBudget() - draftCost(c);
   if(draftN(c) >= DRAFT_MAX) return `Your army is full: ${DRAFT_TOTAL} pieces with your King.`;
   if(DRAFT_COST[t] > left) return `Not enough points: a ${nm} costs ${DRAFT_COST[t]} and you have ${left} left.`;
   return '';
@@ -3412,7 +3418,7 @@ function draftInvalid(c){
   const n = draftN(c), p = draftCost(c);
   if(n < DRAFT_MIN) return 'Choose at least one companion. A King can’t start alone.';
   if(n > DRAFT_MAX) return `At most ${DRAFT_MAX} companions (${DRAFT_TOTAL} pieces with your King).`;
-  if(p > DRAFT_BUDGET) return `Over budget: ${p} of ${DRAFT_BUDGET} points.`;
+  if(p > draftBudget()) return `Over budget: ${p} of ${draftBudget()} points.`;
   return '';
 }
 const draftNames = list => { const n = {}; list.forEach(t => n[t] = (n[t] || 0) + 1); return ['K', ...DRAFT_ORDER].filter(t => n[t]).map(t => n[t] > 1 ? `${n[t]} ${TYPE[t].name}s` : TYPE[t].name).join(' · '); };
@@ -3440,18 +3446,18 @@ function draftScreen(init){
   sceneMusic('menu'); leaveBoard(); onTitle = false; setCircuitData(''); setLandBg(null); window.scrollTo(0, 0);
   const c = Object.assign({Q:0, R:0, B:0, N:0, P:0}, init || {}); let msg = '', bad = false;
   const draw = () => {
-    const pts = draftCost(c), n = draftN(c), why = draftInvalid(c), left = DRAFT_BUDGET - pts, list = draftList(c);
+    const pts = draftCost(c), n = draftN(c), why = draftInvalid(c), left = draftBudget() - pts, list = draftList(c); const BUD = draftBudget();
     const note = msg ? msg : why ? why : left >= DRAFT_LOW ? `<b>Challenging start</b> — You are beginning with fewer resources than available.`
-      : left ? `Ready. ${plural(left, 'point')} unused (unused points don’t carry over).` : 'Ready. All 15 points spent.';
+      : left ? `Ready. ${plural(left, 'point')} unused (unused points don’t carry over).` : `Ready. All ${BUD} points spent.`;
     app.innerHTML = `<section class="screen draft">
       <div class="dr-top"><h2>Assemble your army</h2><button class="btn ghost" id="drback">Back</button></div>
-      <div class="dr-meter" aria-live="polite"><span class="dr-pts ${pts > DRAFT_BUDGET ? 'over' : ''}"><small>Points used</small><b>${pts} / ${DRAFT_BUDGET}</b><small>budget ${DRAFT_BUDGET}</small></span>
+      <div class="dr-meter" aria-live="polite"><span class="dr-pts ${pts > BUD ? 'over' : ''}"><small>Points used</small><b>${pts} / ${BUD}</b><small>budget ${BUD}</small></span>
         <span class="${n < DRAFT_MIN ? 'short' : ''}"><small>Companions</small><b>${n}</b><small>+ King (free)</small></span><span><small>Total army</small><b>${n + 1} / ${DRAFT_TOTAL}</b><small>pieces</small></span></div>
-      <div class="dr-bar" aria-hidden="true"><i style="width:${Math.min(100, pts / DRAFT_BUDGET * 100)}%"></i></div>
+      <div class="dr-bar" aria-hidden="true"><i style="width:${Math.min(100, pts / BUD * 100)}%"></i></div>
       <div class="dr-list">${DRAFT_ORDER.map(t => { const no = draftWhyNot(c, t), nm = TYPE[t].name;
         return `<div class="dr-row ${c[t] ? 'has' : ''}"><span class="dr-pc">${pieceSVG(t, 'me')}</span><span class="dr-nm"><b>${nm}</b><small>${plural(DRAFT_COST[t], 'point')}</small></span>
           <button class="dr-b" data-m="${t}" aria-label="Remove a ${nm}" ${c[t] ? '' : 'disabled'}>−</button><b class="dr-q" aria-label="${c[t]} ${nm}${c[t] === 1 ? '' : 's'}">${c[t]}</b><button class="dr-b ${no ? 'no' : ''}" data-p="${t}" aria-label="Add a ${nm}" aria-disabled="${no ? 'true' : 'false'}">+</button></div>`; }).join('')}</div>
-      <div class="dr-pre"><small>Quick picks</small>${DRAFT_PRESETS.map(p => `<button class="dr-chip" data-pre="${p.id}">${p.name} <i>${draftCost(p.c)}</i></button>`).join('')}</div>
+      <div class="dr-pre"><small>Quick picks</small>${draftPresets().map(p => `<button class="dr-chip" data-pre="${p.id}">${p.name} <i>${draftCost(p.c)}</i></button>`).join('')}</div>
       <div class="dr-army"><small>Your army · ${plural(list.length, 'piece')}</small><div class="dr-form" aria-hidden="true">${draftForm(list)}</div><span>${draftNames(list)}</span>
         <em class="dr-cap">${list.length > 9 ? `Above Crown City’s limit of 9: every piece stays; no recruits until under a Land’s limit.` : `Crown City recruits up to 9 pieces, one recruit per Circuit.`}</em></div>
       <p class="dr-msg ${msg || why ? 'warn' : left >= DRAFT_LOW ? 'low' : 'ok'}" role="status">${note}</p>
@@ -3461,7 +3467,7 @@ function draftScreen(init){
     app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const t = b.dataset.p, no = draftWhyNot(c, t);
       if(no){ msg = no; try{ sfx.bad(); }catch(e){} } else { c[t]++; try{ sfx.tick(); }catch(e){} } draw(); });
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const t = b.dataset.m; if(c[t] > 0){ c[t]--; try{ sfx.tick(); }catch(e){} } draw(); });
-    app.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = DRAFT_PRESETS.find(x => x.id === b.dataset.pre); DRAFT_ORDER.forEach(t => c[t] = p.c[t] | 0); try{ sfx.ui(); }catch(e){} draw(); });
+    app.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = draftPresets().find(x => x.id === b.dataset.pre); DRAFT_ORDER.forEach(t => c[t] = p.c[t] | 0); try{ sfx.ui(); }catch(e){} draw(); });
     $('#drback').onclick = title;
     $('#drok').onclick = () => { if(draftInvalid(c)){ msg = draftInvalid(c); try{ sfx.bad(); }catch(e){} return draw(); } draftConfirm(c); };
   };
@@ -3834,7 +3840,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 270;
+const GAME_VERSION = 271;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -3973,7 +3979,7 @@ const target = () => targetFor(RUN.blind);
 const rc = i => [Math.floor(i/8), i%8], ix = (r,c) => r*8+c, inb = (r,c) => r>=0 && r<8 && c>=0 && c<8;
 let uid = 1;
 // v156: any drafted composition: pieces beyond their home squares fill the back rank from the centre out (a back rank
-// always has room: at most 5 non-Pawns fit a 15-point draft), Pawns fill the second rank and then the third (never the
+// always has room: at most 5 non-Pawns fit a 15-point draft; v271's 20-22 point drafts that need more go to the next free squares), Pawns fill the second rank and then the third (never the
 // back rank), so 15 Pawns stand on two ranks with moves available.
 function deploy(roster){
   const board = Array(64).fill(null);
@@ -6457,7 +6463,7 @@ function moveLimitFor(par, bossKey, baseOnly){
     const n = typeof m === 'number' ? m : m && typeof m.par === 'number' ? par + m.par : null;
     if(n != null) lim = lim == null ? n : Math.min(lim, n); }
   if(lim == null) return null;
-  const extra = !baseOnly && RUN && RUN.land === 'street' ? (CITY_BLITZ[bossRuleName(id)] || 0) : 0;
+  const extra = !baseOnly && RUN && RUN.land === 'street' ? (CITY_BLITZ[bossRuleName(id)] || 0) + ricoFirst(id) : 0;
   const grace = !baseOnly ? BLITZ_GRACE + Math.max(0, DX('blitz')) : 0;   // v238: 2 grace moves on every difficulty, plus Easy's own 2 (none of them raise the target)
   return Math.max(Math.ceil(lim * 0.6), lim + blitzBonus() + extra + grace - Math.min(3, ngLevel() + Math.max(0, -DX('blitz'))) - (edictOn('fuse') ? 1 : 0));   // v231 difficulty (v232: Hard's cut and New Game+'s together stop at 3; the 60% floor stays)   // v226: Short Fuse   // v210: New Game+ tightens Blitz by 1 per cycle (never below 60% of par)
 }
@@ -6465,6 +6471,8 @@ function moveLimitFor(par, bossKey, baseOnly){
    Every difficulty now gets 2 grace moves, and Easy keeps its own 2 on top. Grace moves (and Easy's) are left out of the
    target, so the target doesn't rise with them. */
 const BLITZ_GRACE = 2;
+// v271: Speedy Rico's Blitz gives 2 more moves on Easy and Normal until you beat him once this campaign (Hard: no help)
+function ricoFirst(id){ return (bossRuleName(id) === 'Speedy Rico' && !(typeof ACH !== 'undefined' && ACH && ACH.rico_beat) && cdiff() !== 'hard' && !(RUN && RUN.gauntlet) && !(typeof MATCH !== 'undefined' && MATCH)) ? 2 : 0; }
 const blitzOn = () => !!(B && B.moveLimit);
 /* v132 opponent identity (presentation only): tier = normal | rival | boss | ruler | crownless, plus one of five
    reusable treatments chosen from the signature army or the boss rule. Nothing in the rules reads these. */
@@ -6950,9 +6958,7 @@ async function dicePanel(){
   res.innerHTML = `${r.me} vs ${r.en}<br>${first === 'me' ? '<b class="fxg">You move first</b>' : '<b style="color:#ff5a72">They move first</b>'}`;
   try{ tone({f:first === 'me' ? 880 : 330, type:'triangle', dur:0.2, vol:0.06}); }catch(e){}
   logPos(`Initiative: you rolled ${r.me}, enemy ${r.en}${r.rounds.length > 1 ? ` (${r.rounds.length - 1} tie${r.rounds.length > 2 ? 's' : ''})` : ''} · ${first === 'me' ? 'you move first' : 'the enemy moves first'}`, -1, -1, 'fx');
-  // v269: the result waits for your tap (anywhere), like every other message
-  if(window.__msgScale || window.__noRoll) await sleep(calm ? 1000 : T(850));
-  else { const fight = B; tapCue(m); await sleep(350); await new Promise(r => { const go = () => { document.removeEventListener('pointerdown', go, true); clearInterval(iv); r(); }; const iv = setInterval(() => { if(!m.isConnected || B !== fight) go(); }, 500); document.addEventListener('pointerdown', go, true); }); if(B !== fight){ m.remove(); return; } }
+  await sleep(calm ? 1000 : T(850));   // (v271: back to the v268 timing at Ernesto's request: the result closes by itself)
   { const bd = $('#board'); m.classList.add('rollgone'); m.remove(); if(bd && B){ bd.classList.add('settle'); drawBoard(); setTimeout(() => bd.classList.remove('settle'), 600); } }
   if(!B || B.done) return;
   if(first === 'me'){ busy = false; drawBoard(); $('#hand').textContent = 'Your move · tap a piece, then a target'; return; }
@@ -10284,6 +10290,7 @@ function captureFinishHTML(points){
 function winBlind(){
   if(!B || (!B.mate && guardsLeft() > 0)) return;
   if(MATCH) return matchEnd(true, B.mate ? 'CHECKMATE' : 'SCORE');
+  if(B.moveLimit && RUN && RUN.land === 'street' && !RUN.gauntlet && bossRuleName(bossId()) === 'Speedy Rico' && !ACH.rico_beat){ ACH.rico_beat = 1; saveAch(); }   // v271
   laClear();
   ptelFlush('win');
   B.won = true;

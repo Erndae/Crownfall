@@ -628,3 +628,11 @@ From a 1,224-fight playtest of the Olympian Court, the Road and the Fallen Thron
 - **Fix (since v265):** an achievement banner over a window (like the Journey) couldn't be tapped away; now it can.
 - The "Who moves first?" dice result now stays until you tap (it used to vanish in under a second).
 - Tests: `validate-v269.cjs`; v254 and v255 checks updated for the new rule.
+
+## v271 — a bigger starting army, Speedy Rico's first race, and the old dice
+- **Starting-army budget by difficulty:** Easy 22 points, Normal 20, Hard 15 (it was 15 for everyone). The difficulty choices say so. Quick picks spend the whole budget (Classic on Normal: 2 Rooks, Bishop, Knight, 4 Pawns; Heavy hitters: Queen, Rook, 6 Pawns); on Hard they are the old 15-point ones. Applies to new campaigns (the draft happens at the start).
+- Playtest, Speedy Rico's Blitz on Normal (casual player, 32 fights each): 15 points won 63%; an extra Rook (20) 81%; Queen and Rook (20) 88%. A solid player won every time with each.
+- **Speedy Rico's first race:** on Easy and Normal his Blitz gives 2 more moves until you beat him once in this campaign (16 → 18 on Normal). Hard gets no help. This helps campaigns already in progress too.
+- **Dice:** "Who moves first?" is back to the v268 behaviour, closing by itself after the result (Ernesto's request).
+- Playtest tool: `--boss`, `--roster` and `--blinds` options.
+- Tests: `validate-v271.cjs`; v269 check updated for the dice.
