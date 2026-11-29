@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=283"></script>
-<script src="piece-designs.js?v=283"></script>
-<script src="character-style.js?v=283"></script>
-<script src="campaign-opponents.js?v=283"></script>
-<script src="campaign-dialogue.js?v=283"></script>
-<link rel="stylesheet" href="character-style.css?v=283">
+<script src="gameplay-polish.js?v=284"></script>
+<script src="piece-designs.js?v=284"></script>
+<script src="character-style.js?v=284"></script>
+<script src="campaign-opponents.js?v=284"></script>
+<script src="campaign-dialogue.js?v=284"></script>
+<link rel="stylesheet" href="character-style.css?v=284">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=283">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=283">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=283">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=284">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=284">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=284">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=283">
-<link rel="stylesheet" href="ruler-style.css?v=283">
-<link rel="stylesheet" href="gameplay-polish.css?v=283">
-<link rel="stylesheet" href="storybook.css?v=283">
-<link rel="stylesheet" href="outfitter.css?v=283">
+<link rel="stylesheet" href="city-board.css?v=284">
+<link rel="stylesheet" href="ruler-style.css?v=284">
+<link rel="stylesheet" href="gameplay-polish.css?v=284">
+<link rel="stylesheet" href="storybook.css?v=284">
+<link rel="stylesheet" href="outfitter.css?v=284">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3980,7 +3980,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 283;
+const GAME_VERSION = 284;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6338,9 +6338,11 @@ function fullGuide(){
       <p>Keep an eye out for a <b>broken crown</b> symbol in every land. Tap it on the stage screen. Nobody agrees on what happened in the <b>Crownfall</b>.</p>`)}
     </div>
     <button class="btn" id="gok">Got it</button>
+    <button class="btn ghost savecodebtn" id="gtut">Replay the tutorial<small>The tips come back in your next fight</small></button>
     <div class="gver">Crownfall ${VERSION_LABEL()}</div>`, '#gok');
   m.classList.add('howto', 'guide');
   m.querySelector('#gx').onclick = () => m.remove();
+  m.querySelector('#gtut').onclick = e => { replayTutorial(); const b = e.currentTarget; b.disabled = true; b.innerHTML = 'Tutorial reset<small>The tips come back in your next fight</small>'; };   // v284
   const secs = [...m.querySelectorAll('.gsec')];
   secs.forEach(d => d.addEventListener('toggle', () => { if(d.open){ secs.forEach(o => { if(o !== d) o.open = false; }); d.scrollIntoView({block:'nearest'}); } fadeHint(m.querySelector('.gscroll')); }));
   fadeHint(m.querySelector('.gscroll'));
@@ -6350,6 +6352,12 @@ function fullGuide(){
 // Flags live in the existing 'crownfall-tips' object: intro, score, brilliance, damage, swap, card, crown, journey,
 // plus shop/promo/armor/trap/circuit (older contextual tips), skipped (Skip tutorial) and v2 (migration done).
 const COACH = {
+  // v284 first-fight guide: the basics, one card per move, each waiting for "Got it"
+  move:       {pri:12, target:'#board',             text:() => ['Make your move', `Tap one of <b>your pieces</b>, then tap a <b>dot</b> to move it there. A number on a dot shows how many points that capture would score.`]},
+  check:      {pri:11, target:'#hand',              text:() => ['Check!', `Your King is under attack. Move it, block the attack, or capture the attacker. If nothing works, a <b>Swap</b> may still save it.`]},
+  blitz:      {pri:11, target:'.blitzmv',           text:() => ['Move limit', `This fight gives you <b>${B && B.moves ? B.moves : 'a set number of'} moves</b>. Reach the target before the count hits 0. The board flashes as you run low.`]},
+  reply:      {pri:6,  target:'#mood',              text:() => ['The enemy replies', `After each of your moves, the enemy moves once. This tag shows its mood: <b>Enemy hunting</b> means one of your pieces is under attack.`]},
+  lives:      {pri:4,  target:'.pblind .hearts',    text:() => ['Lives', `The hearts are your lives. Losing a fight costs one, and you can try it again. Your army, ${UI.tiles.toLowerCase()} and money are safe. Lose them all and you go back to a checkpoint.`]},
   score:      {pri:10, target:'.pbar, .pscore .sc', text:() => ['Capture to score', `Capture enemy pieces to build your score. Reach the target of <b>${B ? B.target.toLocaleString() : ''}</b> or checkmate the enemy King. A capture that reaches the target must survive the reply. Tap the goal bar for details.`]},
   brilliance: {pri:9,  target:'#expC, #expM',      text:() => ['Material × Brilliance', `The piece you capture sets the base value. Stronger plays can multiply what you earn.`]},
   damage:     {pri:8,  target:'.pscore .sc',        text:() => ['Protect your score', `Enemy captures can take points away. Your score can fall, but never below 0.`]},
@@ -6367,7 +6375,8 @@ const COACH = {
   edicts:     {pri:3,  target:null,                 text:() => ['Edicts', `Your Edicts stay for every New Game+ cycle after this one, and each adds <b>+15%</b> to your campaign score. They are listed on the <b>Journey</b> screen.`]},   // v227
   circuit:    {pri:2,  target:null,                 text:() => ['Choosing a route', `Each land has <b>circuits</b> of 4 Stages. Every Stage is one battle against one opponent, and Stage 4 is the <b>circuit boss</b>. Conquer all four, in order, to open the <b>Ruler’s Road</b> and fight for that land’s crown.`]},
 };
-const ONBOARD_KEYS = ['intro','score','brilliance','damage','swap','card','crown','journey'];
+const ONBOARD_KEYS = ['intro','score','brilliance','damage','swap','card','crown','journey','move','reply','check','blitz','lives'];   // v284: + the first-fight guide
+const GUIDE_KEYS = ['move','reply','check','blitz','lives'];
 const coachSeen = () => { try{ return JSON.parse(localStorage.getItem('crownfall-tips') || '{}'); }catch(e){ return {}; } };
 const coachMark = (k, v = 1) => { try{ const sv = coachSeen(); sv[k] = v; localStorage.setItem('crownfall-tips', JSON.stringify(sv)); }catch(e){} };
 // Existing players with real progress skip the basic onboarding (once). Score Damage is new, so they still get that one card.
@@ -6379,6 +6388,17 @@ const coachMark = (k, v = 1) => { try{ const sv = coachSeen(); sv[k] = v; localS
   if(exp) ONBOARD_KEYS.filter(k => k !== 'damage').forEach(k => sv[k] = 1);
   sv.v2 = 1; try{ localStorage.setItem('crownfall-tips', JSON.stringify(sv)); }catch(e){}
 })();
+(function migrateGuide(){   // v284
+  const sv = coachSeen(); if(sv.g284) return;
+  let exp = !!(sv.score || sv.skipped);
+  try{ exp = exp || localStorage.getItem('crownfall-tut') === '1' || Object.keys(ACH).some(k => /^(crown_|clr_|conq_)/.test(k)) || (BEST.ante || 0) > 0; }catch(e){}
+  if(exp) GUIDE_KEYS.forEach(k => sv[k] = 1);
+  sv.g284 = 1; try{ localStorage.setItem('crownfall-tips', JSON.stringify(sv)); }catch(e){}
+})();
+function replayTutorial(){   // v284: How to play → the tutorial cards come back in the next fight (the opening scene doesn't replay)
+  const sv = coachSeen(); ONBOARD_KEYS.filter(k => k !== 'intro').forEach(k => delete sv[k]); delete sv.skipped; delete sv.cards;
+  try{ localStorage.setItem('crownfall-tips', JSON.stringify(sv)); }catch(e){} coachQ = [];
+}
 const firstRun = () => !coachSeen().intro;
 let coachQ = [], coachOn = false, coachCool = false;
 function coach(key){
@@ -6883,6 +6903,8 @@ function playBlind(resumed){
   if(isRuler && !resumed && !rulerIntroSeen.has(introKey)){ rulerIntroSeen.add(introKey); rulerIntro(land()); }
   if(resumed && B.enchPick) later(() => { if(B && B.enchPick) openEnchPick(); }, 600);   // v137: an enhancement choice was open
   if(!coachSeen().score) later(() => { if(B && app.classList.contains('play')) coach('score'); }, 1100);
+  later(() => { if(!B || B.done || !app.classList.contains('play') || MATCH) return; const sv = coachSeen();   // v284 first-fight guide
+    if(!sv.move) coach('move'); if(blitzOn() && !sv.blitz) coach('blitz'); if(!sv.lives && !(RUN && RUN.gauntlet) && $('.pblind .hearts')) coach('lives'); }, 1100);
   if(!resumed && !coachSeen().marks && boardMarks().some(m => ['light', 'crate', 'vantage', 'bounty'].includes(m.k))) later(() => { if(B && !B.done && app.classList.contains('play')) coach('marks'); }, 1600);   // v227: the first fight with board marks
   else {
     if(!resumed && curPersona()) later(() => { if(!(B && B.introSaid)) say('intro', true); }, boss && !boss.ruler ? 1750 : 1300);   // v132: after the name card (v154: the card already carries the line)
@@ -8823,6 +8845,7 @@ async function enemyPhaseRun(to){
   save();
   if(blitzOn() && B.moves <= 0){ busy = false; return gameOver(`Out of moves. Blitz rule: you scored ${B.score.toLocaleString()} of ${B.target.toLocaleString()}.`); }   // only an explicit move limit can end a round
   if(B.ckFinal && !B.ckStall && (B.ckMoves || 0) >= CK_STALL_MOVES && isCrownless()) await throneCrumbles();
+  { const sv = coachSeen(); if(!MATCH){ if(!sv.reply) coach('reply'); if(!sv.check && inCheck(B.board, 'me')) coach('check'); } }   // v284 first-fight guide
   busy = false; drawBoard(); coachReady();
 }
 /* v204: the enemy goes for the marks on the board. A move that lands on a green light, a vantage point or the Ruler's banner

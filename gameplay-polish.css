@@ -663,3 +663,6 @@ body[data-pack="street"] .relic-art { inset:9% }
 @keyframes thrallRise{0%{filter:brightness(2.2) saturate(.3)}100%{filter:none}}
 .ngask .ng-thrall{margin:0;padding:8px 10px;border-left:3px solid #7dffa0;background:rgba(125,255,160,.07);font-style:italic}
 @media (prefers-reduced-motion:reduce){#board .sq.thrall::after,#board .sq.thrall-rise{animation:none}}
+/* v284: the Daily Run's .gsec style (v172) leaked into How to play: keep the guide's reading text plain */
+.guide .gbody{font-family:var(--body,system-ui,sans-serif);letter-spacing:normal;text-transform:none;color:#e9e4d9}
+.guide #gtut{margin-top:8px}
