@@ -672,3 +672,12 @@ body[data-pack="street"] .relic-art { inset:9% }
 .bknudge h2{margin:0}.bknudge p{margin:0}
 .bknudge .sc-row{display:flex;gap:10px}.bknudge .sc-row .btn{flex:1}
 .bknudge .bkoff{align-self:center;background:none;border:0;padding:6px;color:#a9a397;font:13px var(--body);text-decoration:underline;cursor:pointer}
+/* v286 screen check fixes */
+.pblind i.sof,.pblind i.sofs{font-style:normal;display:inline}.pblind i.sofs{display:none}
+@media (max-width:360px){.pblind i.sof{display:none}.pblind i.sofs{display:inline}}
+.mdiffs .circ.mdiff{min-width:0;padding-left:8px;padding-right:8px}
+.mdiffs .circ.mdiff b{font-size:clamp(13px,4.3vw,17px);white-space:normal;overflow-wrap:normal;hyphens:manual;line-height:1.15}
+.jrecord b{white-space:nowrap;font-size:clamp(16px,5vw,20px)}.jrecord em{min-width:0}
+.fit-layout .fit-tabs button{flex:0 0 auto;padding-inline:12px}   /* the next tab peeks in at the edge: the row scrolls */
+.fit-layout .fit-tabs{-webkit-mask-image:linear-gradient(to right,#000 86%,rgba(0,0,0,.35));mask-image:linear-gradient(to right,#000 86%,rgba(0,0,0,.35))}
+.pinfo .lacar i.lahint{font-style:normal}@media (max-width:360px){.pinfo .lacar i.lahint{display:none}}

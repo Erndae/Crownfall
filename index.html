@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=285"></script>
-<script src="piece-designs.js?v=285"></script>
-<script src="character-style.js?v=285"></script>
-<script src="campaign-opponents.js?v=285"></script>
-<script src="campaign-dialogue.js?v=285"></script>
-<link rel="stylesheet" href="character-style.css?v=285">
+<script src="gameplay-polish.js?v=286"></script>
+<script src="piece-designs.js?v=286"></script>
+<script src="character-style.js?v=286"></script>
+<script src="campaign-opponents.js?v=286"></script>
+<script src="campaign-dialogue.js?v=286"></script>
+<link rel="stylesheet" href="character-style.css?v=286">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=285">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=285">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=285">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=286">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=286">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=286">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=285">
-<link rel="stylesheet" href="ruler-style.css?v=285">
-<link rel="stylesheet" href="gameplay-polish.css?v=285">
-<link rel="stylesheet" href="storybook.css?v=285">
-<link rel="stylesheet" href="outfitter.css?v=285">
+<link rel="stylesheet" href="city-board.css?v=286">
+<link rel="stylesheet" href="ruler-style.css?v=286">
+<link rel="stylesheet" href="gameplay-polish.css?v=286">
+<link rel="stylesheet" href="storybook.css?v=286">
+<link rel="stylesheet" href="outfitter.css?v=286">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3980,7 +3980,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 285;
+const GAME_VERSION = 286;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5757,7 +5757,7 @@ function matchSetup(){
       <p class="muted" style="margin:0">What if both players started with a full chess army, but played under Crownfall combat rules?</p>
       <div class="mrules"><span>Standard 16-piece armies on the standard squares</span><span>Score <b>${MATCH_TARGET.toLocaleString()}</b> or checkmate to win</span><span>Roll for Initiative · Tactic · Score Damage</span><span>No campaign upgrades. Nothing carries over.</span></div>
       <h3 class="mhd">Opponent</h3>
-      <div class="mdiffs">${Object.entries(MATCH_DIFF).map(([k, x]) => `<button class="circ mdiff ${k === dk ? 'on' : ''}" data-d="${k}" style="--cc:${k === 'casual' ? '#19e3c9' : k === 'challenger' ? '#ffe14d' : '#ff3d9a'}"><span class="ctag">AI ${x.rating}</span><b>${x.name}</b><span class="cab">${x.desc}</span></button>`).join('')}</div>
+      <div class="mdiffs">${Object.entries(MATCH_DIFF).map(([k, x]) => `<button class="circ mdiff ${k === dk ? 'on' : ''}" data-d="${k}" style="--cc:${k === 'casual' ? '#19e3c9' : k === 'challenger' ? '#ffe14d' : '#ff3d9a'}"><span class="ctag">AI ${x.rating}</span><b>${x.name.replace(/master$/, '&shy;master')}</b><span class="cab">${x.desc}</span></button>`).join('')}</div>
       <p class="msel">Selected: <b>${d.name}</b> · AI ${d.rating}</p>
       <button class="btn" id="mgo">Start match</button>
       ${open ? `<button class="btn ghost" id="mcont">Continue Crown Match · ${(MATCH_DIFF[saved.M.diff] || MATCH_DIFF.challenger).name}</button>` : ''}
@@ -6584,7 +6584,7 @@ const MSG_MS = 5000, MSG_INTRO_MS = 6000;
 const TAP_HOLD = 2147483000;   // the longest timer a browser allows (~24 days): in practice, never
 const msgT = ms => window.__msgScale ? Math.round(ms * window.__msgScale) : TAP_HOLD;
 const tapTimer = (fn, ms) => { const t = msgT(ms); return t >= TAP_HOLD ? 0 : setTimeout(fn, t); };   // no timer at all while waiting for a tap
-const tapCue = el => { if(el && !el.querySelector('.tapcue')) el.insertAdjacentHTML('beforeend', '<small class="tapcue">Tap to continue</small>'); };
+const tapCue = el => { if(el && !el.querySelector('.tapcue, .otap, .ri-tap, .lc-tap')) el.insertAdjacentHTML('beforeend', '<small class="tapcue">Tap to continue</small>'); };
 function blindSelect(){
   setTimeout(backupNudge, 900);   // v285
   if(app.classList.contains('play')) leaveBoard();
@@ -6907,7 +6907,7 @@ function playBlind(resumed){
   sceneMusic('battle');
   app.innerHTML = `
     <div class="phud">
-      <div class="pblind">${MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante} of ${nStages()}`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
+      <div class="pblind">${MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
       <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div><button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
     </div>
     <div class="pscore">
@@ -9489,7 +9489,7 @@ function pieceInfo(p){
     const lc = MATCH ? null : laOfRi(p.ri);
     el.innerHTML = `<span class="pi">${pieceSVG(p.t,'me',p.e)}</span><div class="pt"><b${lc ? ' class="laname"' : ''}>${lc ? `${lc.n} · ` : ''}${T0.name} <span class="lvtag">Lv.${lv}</span>${lc ? ` <span class="lvtag lap">${LA_P[lc.p]}</span>` : ''}</b>
       <span class="cs">${p.sh > 0 ? (p.side === 'me' && p.t !== 'K' && B && B.board.indexOf(p) >= 0 && checksKing(B.board, B.board.indexOf(p)) && !armorHolds(B.board, B.board.indexOf(p)) ? `<b class="fxx">Only way out of check · Armor can’t hold</b> · ` : `<b class="fxg">Armored · blocks ${p.sh}</b> · `) : ''}Captures score <b class="fxc">${ch}</b> × <b class="fxm">${mu}</b>${p.t === 'K' ? ' · can’t be captured' : ''}</span>
-      ${lc && !L.length ? `<span class="ab lacar">${lc.b} battles · ${lc.c} captures · ${lc.ko} KOs · tap name for profile</span>` : `<span class="ab ${L.length ? 'pws' : ''}">${ab}</span>`}</div>`;
+      ${lc && !L.length ? `<span class="ab lacar">${lc.b} battles · ${lc.c} captures · ${lc.ko} KOs<i class="lahint"> · tap name for profile</i></span>` : `<span class="ab ${L.length ? 'pws' : ''}">${ab}</span>`}</div>`;
     const lnm = el.querySelector('.laname'); if(lnm && lc) lnm.onclick = e => { e.stopPropagation(); laProfile(lc, p.t); };   // v150: the character's profile
     const pws = el.querySelector('.pws'); if(pws) pws.onclick = e => { e.stopPropagation(); showTip(`<b>${T0.name} · enhancements</b>` + L.map(x => `<br><span style="color:${ENCH[x].col}">${eGlyph(x)} <b>${ENCH[x].name}</b></span> ${ENCH[x].desc}`).join('')); };   // v137: tap for the full text
   } else {
