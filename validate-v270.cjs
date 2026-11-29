@@ -15,7 +15,7 @@ assert(!E('payForOutfit(OUTFIT.bag[3])'), 'insufficient funds');
 E("ACH.outfit_worn_bag='iron'; saveAch(); newCampaign()");
 assert.equal(E('wornOutfit().bag'),'iron');
 E("newRun('downtown'); RUN.money=40; save(); const disk=JSON.parse(localStorage.getItem('gambit-run'));disk.RUN.money=4;localStorage.setItem('gambit-run',JSON.stringify(disk))");
-assert(!E('payForOutfit(OUTFIT.pin[1])'), 'a stale wallet cannot overwrite a newer save');
+assert(!E('payForOutfit(OUTFIT.cloak[1])'), 'a stale wallet cannot overwrite a newer save');
 assert.equal(E('RUN.money'),40);
 E("ACH[landCrownId('greek')]=1");
 const figure=E('runnerFigure()');
@@ -28,3 +28,10 @@ for (const bag of E('OUTFIT.bag.map(item=>item.id)')) {
   const model = E(`runnerFigure({...wornOutfit(),bag:${JSON.stringify(bag)}})`);
   assert(model.includes('satchel-return.webp'), bag);
 }
+
+E("RUN.relics=['longshot','regicide'];RUN.land='street';ACH.outfit_worn_pin='oak'");
+assert(E('runnerFigure()').includes('data-pin="longshot"'));
+assert(!E('runnerFigure()').includes('oak.webp'));
+E("RUN.relics.shift()");
+assert(!E('runnerFigure()').includes('data-pin="longshot"'));
+assert(E('runnerFigure()').includes('data-pin="regicide"'));

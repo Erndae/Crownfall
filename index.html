@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=276"></script>
-<script src="piece-designs.js?v=276"></script>
-<script src="character-style.js?v=276"></script>
-<script src="campaign-opponents.js?v=276"></script>
-<script src="campaign-dialogue.js?v=276"></script>
-<link rel="stylesheet" href="character-style.css?v=276">
+<script src="gameplay-polish.js?v=277"></script>
+<script src="piece-designs.js?v=277"></script>
+<script src="character-style.js?v=277"></script>
+<script src="campaign-opponents.js?v=277"></script>
+<script src="campaign-dialogue.js?v=277"></script>
+<link rel="stylesheet" href="character-style.css?v=277">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=276">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=276">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=276">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=277">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=277">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=277">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -976,7 +976,7 @@ body[data-pack] .modal.journey > .box{background:#18171a}
   box-shadow:inset 3px 3px 0 rgba(255,255,255,.35),inset -3px -3px 0 rgba(0,0,0,.28),3px 3px 0 rgba(0,0,0,.6)!important;
   background-image:linear-gradient(135deg,rgba(255,255,255,.18),transparent 45%),radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px)!important;background-size:auto,5px 5px!important}
 .relics > .relic:nth-child(even){--tile-bg:var(--td,#8f8a82);--tile-ink:#fff}
-/* each Land's version of a tile: Crown City manhole covers, Iron Kingdom seals, Olympian medallions, rune stones, obsidian seals */
+/* each Land's version of a tile: Crown City pins, Iron Kingdom seals, Olympian medallions, rune stones, obsidian seals */
 body[data-pack="street"] .relic:not(.empty){--tile-bg:#a7adb5!important;--tile-ink:#15171a!important;border-radius:50%!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 1.5px,transparent 1.5px 5px),radial-gradient(circle,transparent 58%,rgba(0,0,0,.35) 60%,transparent 64%)!important;background-size:auto!important}
 body[data-pack="medieval"] .relic:not(.empty){--tile-bg:#b4aea3!important;--tile-ink:#1c1a18!important;border-radius:6px 6px 50% 50%/6px 6px 38% 38%!important;background-image:linear-gradient(90deg,transparent 46%,rgba(0,0,0,.18) 46% 54%,transparent 54%),linear-gradient(135deg,rgba(255,255,255,.25),transparent 50%)!important;background-size:auto!important}
 body[data-pack="greek"] .relic:not(.empty){--tile-bg:#e3d6b8!important;--tile-ink:#2a2014!important;border-radius:50%!important;border-color:#8a6a2a!important;background-image:radial-gradient(circle,transparent 60%,rgba(138,106,42,.55) 61% 67%,transparent 68%),conic-gradient(rgba(61,123,255,.14) 25%,transparent 0 50%,rgba(61,123,255,.14) 0 75%,transparent 0)!important;background-size:auto,8px 8px!important}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=276">
-<link rel="stylesheet" href="ruler-style.css?v=276">
-<link rel="stylesheet" href="gameplay-polish.css?v=276">
-<link rel="stylesheet" href="storybook.css?v=276">
-<link rel="stylesheet" href="outfitter.css?v=276">
+<link rel="stylesheet" href="city-board.css?v=277">
+<link rel="stylesheet" href="ruler-style.css?v=277">
+<link rel="stylesheet" href="gameplay-polish.css?v=277">
+<link rel="stylesheet" href="storybook.css?v=277">
+<link rel="stylesheet" href="outfitter.css?v=277">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2514,7 +2514,7 @@ ACHS.push(
   {id:'hb_horse', c:'harbor', name:'Horsepower', desc:'Win a round where every capture (at least 3) was made by a Knight.'},
   {id:'mm_stacks', c:'midnight', name:'Fat Stacks', desc:'Hold $40 at once.'},
   {id:'mm_spender', c:'midnight', name:'Big Spender', desc:'Spend $60 in the shop in one game.'},
-  {id:'mm_full', c:'midnight', name:'Full House', desc:'Own 5 tiles (Manhole Covers, Seals, Medallions, Rune Stones) at once.'},
+  {id:'mm_full', c:'midnight', name:'Full House', desc:'Own 5 tiles (Pins, Seals, Medallions, Rune Stones) at once.'},
 );
 let MATCH = null;   // v127 Crown Match in progress: {v, diff, prevPack, active, result} (see CROWN MATCH)
 let ACH = {}; try{ ACH = JSON.parse(localStorage.getItem('gambit-ach') || '{}') || {}; }catch(e){}
@@ -2856,13 +2856,9 @@ const OUTFIT = {
   bag: [
     {id:'russet',name:'Russet satchel',cost:0}, {id:'courier',name:'Winged courier',cost:18},
     {id:'iron',name:'Ironbound satchel',cost:36}, {id:'laurel',name:'Laurel satchel',cost:58}
-  ],
-  pin: [
-    {id:'plain',name:'No pin',cost:0}, {id:'raven',name:'Brass raven',cost:10},
-    {id:'oak',name:'Bronze oak',cost:22}, {id:'moon',name:'Moonstone crescent',cost:48}
   ]
 };
-const outfitSlots = {cloak:'Cloaks',bag:'Bags',pin:'Pins'};
+const outfitSlots = {cloak:'Cloaks',bag:'Bags'};
 const outfitArt = id => `assets/intro/outfit/${id}.webp`;
 const outfitOwned = item => !item.cost || !!ACH['outfit_owned_'+item.id];
 function wornOutfit(){
@@ -2872,6 +2868,16 @@ function wornOutfit(){
     worn[slot] = (items.find(i => i.id === saved && outfitOwned(i)) || items[0]).id;
   }
   return worn;
+}
+function satchelPins(){
+  const slots = [[151,1138],[213,1130],[275,1133],[177,1194],[243,1192]];
+  const theme = BASE_LANDS.includes(RUN?.land) || RUN?.land === 'throne' ? RUN.land : 'street';
+  return (RUN?.relics || []).slice(0,slots.length).map((id,i)=>{
+    const tile = RELIC_ART_ORDER.indexOf(id);
+    if(tile < 0) return '';
+    const [x,y] = slots[i];
+    return `<span aria-hidden="true" class="satchel-pin" data-pin="${id}" style="left:${x/780*100}%;top:${y/1548*100}%;background-image:url('assets/relics/${theme}.webp');background-position:${tile%5*25}% ${Math.floor(tile/5)*20}%"></span>`;
+  }).join('');
 }
 function runnerFigure(worn = wornOutfit()){
   const earned = BASE_LANDS.map(landWon);
@@ -2884,7 +2890,7 @@ function runnerFigure(worn = wornOutfit()){
   return `<span class="outfit-figure" role="img" aria-label="Your Crownrunner wearing ${OUTFIT.cloak.find(i=>i.id===worn.cloak).name} with ${OUTFIT.bag.find(i=>i.id===worn.bag).name} and ${count} World Crowns">
     <img alt="" src="${base}">${worn.bag==='russet'?'':layer(worn.bag,80,1080,344,312)}
     ${layer('satchel-return',77,1080,62,264)}
-    ${worn.pin==='plain'?'':layer(worn.pin,491,730,70,66)}
+    ${satchelPins()}
     ${paintedSet?'':BASE_LANDS.map((l,i)=>earned[i]?layer('charm-'+l,...charms[i]):'').join('')}</span>`;
 }
 // Receipts live in the same run record as the debit. Replaying a receipt
@@ -2918,7 +2924,7 @@ function outfitThumb(slot,item){
     const src=slot==='cloak' && item.cost ? outfitArt(item.id) : walkArt('fig-city');
     return `<span class="fit-thumb crop-${slot}" style="background-image:url('${src}')"></span>`;
   }
-  return item.id==='plain' ? '<span class="fit-thumb empty-pin">—</span>' : `<span class="fit-thumb"><img src="${outfitArt(item.id)}" alt=""></span>`;
+  return `<span class="fit-thumb"><img src="${outfitArt(item.id)}" alt=""></span>`;
 }
 function characterScreen(canShop=false,after){
   if(document.querySelector('.outfitter')) return;
@@ -3039,7 +3045,7 @@ document.body.dataset.pack = PACK;
 /* ---------- themed names for every land ---------- */
 const NAMES = {
   street: {
-    ui:{shop:'Corner Store', tile:'Manhole Cover', tiles:'Manhole Covers', card:'Playbook card', cardShort:'Playbook', recruit:'Join the Crew', special:'Special crew', training:'Training', drill:'training', forge:'The Custom Shop', forgeAct:'Customize a piece', restock:'Restock', powers:'mods'},
+    ui:{shop:'Corner Store', tile:'Pin', tiles:'Pins', card:'Playbook card', cardShort:'Playbook', recruit:'Join the Crew', special:'Special crew', training:'Training', drill:'training', forge:'The Custom Shop', forgeAct:'Customize a piece', restock:'Restock', powers:'mods'},
     ench:{gold:'Blinged', iron:'Chrome', fire:'Blazing', crystal:'Iced', thorn:'Spiked'},
     circ:{downtown:['Downtown Blitz','Rush Hour'], rooftop:['Rooftop Kings','Crown Jewel'], harbor:['Harbor Knights','Cavalry Yard'], midnight:['Midnight Market','Street Deals']},
     card:{blunder:'The Distraction', strategist:'The Coach', sacrificer:'The Enforcer', attacker:'The Heavy Hitter', fortress:'The Lockdown', shuffler:'The Scrambler', wizard:'The Glow-Up', alchemist:'The Customizer', mentor:'The OG', banker:'The Money Man',
@@ -3854,7 +3860,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 276;
+const GAME_VERSION = 277;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];

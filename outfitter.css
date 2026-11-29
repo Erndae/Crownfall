@@ -73,3 +73,4 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .stage-traveler + h2{align-self:end;min-width:0;margin:0;overflow-wrap:anywhere}
 .stage-traveler + h2 + span{align-self:start;text-align:left!important;margin:4px 0}
 @media(max-height:690px){.stage-traveler .fit-mini{height:108px}}
+.outfit-figure .satchel-pin{position:absolute;width:6.8%;aspect-ratio:1;border-radius:50%;background-color:#36291f;background-size:500% 600%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #b79a65,0 1px 2px #211710;transform:rotate(-4deg)}
