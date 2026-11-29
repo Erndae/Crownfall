@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=284"></script>
-<script src="piece-designs.js?v=284"></script>
-<script src="character-style.js?v=284"></script>
-<script src="campaign-opponents.js?v=284"></script>
-<script src="campaign-dialogue.js?v=284"></script>
-<link rel="stylesheet" href="character-style.css?v=284">
+<script src="gameplay-polish.js?v=285"></script>
+<script src="piece-designs.js?v=285"></script>
+<script src="character-style.js?v=285"></script>
+<script src="campaign-opponents.js?v=285"></script>
+<script src="campaign-dialogue.js?v=285"></script>
+<link rel="stylesheet" href="character-style.css?v=285">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=284">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=284">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=284">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=285">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=285">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=285">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=284">
-<link rel="stylesheet" href="ruler-style.css?v=284">
-<link rel="stylesheet" href="gameplay-polish.css?v=284">
-<link rel="stylesheet" href="storybook.css?v=284">
-<link rel="stylesheet" href="outfitter.css?v=284">
+<link rel="stylesheet" href="city-board.css?v=285">
+<link rel="stylesheet" href="ruler-style.css?v=285">
+<link rel="stylesheet" href="gameplay-polish.css?v=285">
+<link rel="stylesheet" href="storybook.css?v=285">
+<link rel="stylesheet" href="outfitter.css?v=285">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3980,7 +3980,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 284;
+const GAME_VERSION = 285;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6020,7 +6020,7 @@ function title(){
     ${inC ? `<div class="bests"><span>Best stage <b>${BEST.ante || '—'}</b></span><span>Best capture <b>${BEST.hand ? BEST.hand.toLocaleString() : '—'}</b></span>${bestCampaign() ? `<span>Best campaign <b>$${bestCampaign().toLocaleString('en-US')}</b></span>` : ''}</div>` : ''}
     <div class="setg three"><button class="btn ghost" id="mus">Music: ${musicOn?'On':'Off'}</button><button class="btn ghost" id="snd">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="spd">Speed: ${fast?'Fast':'Normal'}</button></div>
     ${musicControls('mvol')}
-    <button class="btn ghost savecodebtn" id="savecode">Save code<small>Back up or move to another phone</small></button>
+    <button class="btn ghost savecodebtn" id="savecode">Save code<small>Back up or move to another phone · ${backupAgo()}</small></button>
     <div class="gver" id="gver">Crownfall ${VERSION_LABEL()}</div>
   </section>`;
   { const c = $('#cont'); if(c) c.onclick = () => inC ? continueCampaign() : goMode('campaign', 'cont'); }
@@ -6032,6 +6032,7 @@ function title(){
   $('#grec').onclick = () => dailyRecords();   // v230
   $('#how').onclick = () => howTo(false);
   $('#savecode').onclick = () => saveCodeScreen();   // v262
+  setTimeout(backupNudge, 900);   // v285
   if(inC){
     if(kingTrainRefunded > 0){ const r = kingTrainRefunded; kingTrainRefunded = 0; setTimeout(() => showTip(`<b>King Training retired: +$${r} refunded</b><br>The King no longer trains. Your King grows through World Crowns.`), 600); }
     if(worldCrowns() > 0 && coachSeen().crown) coach('journey'); }
@@ -6095,6 +6096,33 @@ function scConfirm(x){
     <div class="sc-row"><button class="btn ghost" id="scNo">Cancel</button><button class="btn" id="scYes">Load save</button></div>`, '#scNo');
   m.querySelector('#scYes').onclick = () => { m.querySelector('#scYes').disabled = true; scApply(x.d, true); };
 }
+/* v285 BACKUP REMINDER: after a big moment (your first circuit conquered, a Ruler defeated, a campaign finished) the next
+   calm screen offers to copy a Save code, unless you've made one since. Kept per device in 'crownfall-backup'
+   ({at: last backup, due:{why, ts}, off}); never in the save code itself. "Don't remind me" turns it off. */
+const BK_KEY = 'crownfall-backup';
+const bkGet = () => { try{ const x = JSON.parse(localStorage.getItem(BK_KEY) || '{}'); return x && typeof x === 'object' ? x : {}; }catch(e){ return {}; } };
+const bkSet = x => { try{ localStorage.setItem(BK_KEY, JSON.stringify(x)); }catch(e){} };
+function backupMark(){ const b = bkGet(); b.at = Date.now(); delete b.due; bkSet(b); }
+function backupDue(why){ try{ if(MATCH || (RUN && RUN.gauntlet)) return; }catch(e){} const b = bkGet(); if(b.off) return; b.due = {why, ts:Date.now()}; bkSet(b); }
+function backupAgo(){ const at = +bkGet().at || 0; if(!at) return 'never backed up'; const d = Math.floor((Date.now() - at) / 864e5);
+  return d < 1 ? 'backed up today' : d === 1 ? 'backed up yesterday' : `backed up ${d} days ago`; }
+function backupNudge(){
+  const b = bkGet(); if(b.off || !b.due || (+b.at || 0) >= b.due.ts) return false;
+  if(document.querySelector('.modal, .vict, .ending, .coach, .landintro, .lachap, .carrive, .oppin, #splash, .lwalk, .passage') || app.classList.contains('play')) return false;
+  const m = modal(`<div class="bknudge"><small>Keep it safe</small><h2>Back up your journey</h2>
+    <p>${b.due.why}. Your progress lives only on this phone. A Save code brings it all back if you change or lose your phone.</p>
+    <button class="btn" id="bkCopy">Copy Save code</button><p class="sc-msg" id="bkOut" role="status"></p>
+    <div class="sc-row"><button class="btn ghost" id="bkLater">Not now</button><button class="btn ghost" id="bkMore">More options</button></div>
+    <button class="bkoff" id="bkOff">Don’t remind me again</button></div>`, '#bkLater', () => { const x = bkGet(); delete x.due; bkSet(x); });
+  const q = s2 => m.querySelector(s2), out = q('#bkOut');
+  q('#bkCopy').onclick = async () => { const code = await scEncode(scData());
+    try{ await navigator.clipboard.writeText(code); backupMark(); sfx.coin(); out.textContent = 'Copied. Paste it somewhere safe, like your notes or an email to yourself.';
+      const c = q('#bkCopy'); c.textContent = 'Done'; c.onclick = () => m.remove(); q('#bkLater').hidden = true; return; }catch(e){}
+    m.remove(); saveCodeScreen(); };   // copying blocked: the full Save code screen shows the code to copy by hand
+  q('#bkMore').onclick = () => { m.remove(); saveCodeScreen(); };
+  q('#bkOff').onclick = () => { const x = bkGet(); x.off = 1; delete x.due; bkSet(x); m.remove(); showTip('<b>Backup reminders off</b><br>You can still make a Save code any time from the title screen.'); };
+  return true;
+}
 function saveCodeScreen(){
   let undo = null; try{ undo = JSON.parse(rawGet(SC_UNDO) || 'null'); }catch(e){}
   const m = modal(`<h2>Save code</h2>
@@ -6113,15 +6141,15 @@ function saveCodeScreen(){
   const tryLoad = async text => { msg(err, ''); try{ const x = await scDecode(text); scConfirm(x); }catch(e){ msg(err, scErr(e)); } };
   q('#scCopy').onclick = async () => {
     const code = await scEncode(scData());
-    try{ await navigator.clipboard.writeText(code); msg(out, 'Save code copied. Paste it somewhere safe, like your notes or an email to yourself.'); sfx.coin(); return; }catch(e){}
-    const ta = q('#scIn'); ta.value = code; ta.focus(); ta.select(); msg(out, 'Copying was blocked. The code is in the box below: select it all and copy it.');
+    try{ await navigator.clipboard.writeText(code); backupMark(); msg(out, 'Save code copied. Paste it somewhere safe, like your notes or an email to yourself.'); sfx.coin(); return; }catch(e){}
+    const ta = q('#scIn'); ta.value = code; ta.focus(); ta.select(); backupMark(); msg(out, 'Copying was blocked. The code is in the box below: select it all and copy it.');
   };
   q('#scFile').onclick = async () => {
     const code = await scEncode(scData()), d = new Date(), name = `crownfall-save-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.txt`;
     const file = new Blob([code], {type:'text/plain'});
-    try{ const f = new File([file], name, {type:'text/plain'}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); msg(out, 'Save file ready.'); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+    try{ const f = new File([file], name, {type:'text/plain'}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); backupMark(); msg(out, 'Save file ready.'); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    msg(out, `Saved as ${name}.`);
+    backupMark(); msg(out, `Saved as ${name}.`);
   };
   q('#scLoad').onclick = () => { const v = q('#scIn').value.trim(); if(!v){ msg(err, 'Paste a save code in the box first.'); return; } tryLoad(v); };
   q('#scOpen').onclick = () => q('#scPick').click();
@@ -6157,6 +6185,7 @@ function leaveBoard(dialogs = false){
   window.scrollTo(0, 0);
 }
 function circuitSelect(startLand, startCircuit){
+  setTimeout(backupNudge, 900);   // v285
   sceneMusic('menu');
   leaveBoard();
   onTitle = false; setCircuitData('');
@@ -6557,6 +6586,7 @@ const msgT = ms => window.__msgScale ? Math.round(ms * window.__msgScale) : TAP_
 const tapTimer = (fn, ms) => { const t = msgT(ms); return t >= TAP_HOLD ? 0 : setTimeout(fn, t); };   // no timer at all while waiting for a tap
 const tapCue = el => { if(el && !el.querySelector('.tapcue')) el.insertAdjacentHTML('beforeend', '<small class="tapcue">Tap to continue</small>'); };
 function blindSelect(){
+  setTimeout(backupNudge, 900);   // v285
   if(app.classList.contains('play')) leaveBoard();
   sceneMusic('land');
   setLandBg(RUN && land());
@@ -10432,6 +10462,7 @@ function crownSay(n){
   }catch(e){ return null; }
 }
 async function landConquered(l){
+  backupDue(`You defeated ${RULERS[l].name}`);   // v285
   const pk = PACKS.find(x => x.id === l), n = worldCrowns(), all = n >= WORLD_TOTAL, art = crownArt(l, WORLD_TIER(l));
   sfx.win(); musicDip(0.55);
   const ov = vOverlay('land', l); const T = vTimeline(ov, 1000);
@@ -10834,6 +10865,7 @@ const CIRCUIT_STORY = {
 const circuitStory = (l, n, fresh, won, rebuilt) => (fresh && !won && !rebuilt && CIRCUIT_STORY[l] && CIRCUIT_STORY[l][n - 1]) || '';
 function circuitCleared(l, cid, fresh, rebuilt){
   const c = CIRCUITS.find(x => x.id === cid), n = conqCount(l), R = RULERS[l], boss = (MINIS[l] || MINIS.street)[cid], won = landWon(l), nx = nextStep(l);
+  if(fresh && !(+bkGet().at)) backupDue('You conquered a circuit');   // v285: until the first backup
   const pk = PACKS.find(x => x.id === l).name, nxName = nx === 'ruler' ? '' : CIRCUITS.find(x => x.id === nx).name;
   clearRun(); sfx.win();
   const pips = CIRCUITS.map(x => `<i class="${circuitDone(l, x.id) ? 'on' : ''}${x.id === cid ? ' new' : ''}" style="--pc:${x.col}" title="${x.name}"></i>`).join('') + `<i class="r${won ? ' on' : ''}" title="${R.name}">♛</i>`;
@@ -11271,7 +11303,7 @@ const crownArt = (l, d) => CROWN_ART[l + '|' + d] || null;
 function crownCeremony(l, fresh){
   if(typeof fresh === 'string') fresh = arguments[2];   // older call shape (land, tier, fresh)
   clearRun();
-  if(l === 'throne'){ const k = landCrownId('throne'); ACH[k] = ACH[k] || Date.now(); recFinish(); saveAch();
+  if(l === 'throne'){ const k = landCrownId('throne'); ACH[k] = ACH[k] || Date.now(); recFinish(); saveAch(); backupDue('You finished the campaign');   // v285
     return endingSave().seen.standard ? endingChoose({fresh, done:() => title()}) : playEnding('standard', {fresh, done:() => title()}); } // the final reward is the ending itself (v190: a Bearer who has seen it once is asked)
   if(fresh){ coach('crown'); return landConquered(l); }   // (the coach tip is queued: it shows after the presentation closes)
   sfx.win(); setTimeout(() => { try{ kit.horn(0, 0.6); }catch(e){} }, 500);

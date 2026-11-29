@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=261&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
-assert(src.includes('id="savecode">Save code<small>Back up or move to another phone</small>'),'title screen button');
+assert(src.includes('id="savecode">Save code<small>Back up or move to another phone'),'title screen button (v285 adds when you last backed up)');
 assert(src.includes("$('#savecode').onclick = () => saveCodeScreen();"));
 for(const t of ['Copy save code','Save as file','Load save code','Open a save file','Undo last load','Load this save?'])assert(src.includes(t),t);
 const i=src.indexOf('const SC_HEAD'),j=src.indexOf('function saveCodeScreen');assert(i>0&&j>i);
