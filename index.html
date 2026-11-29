@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=290"></script>
-<script src="piece-designs.js?v=290"></script>
-<script src="character-style.js?v=290"></script>
-<script src="campaign-opponents.js?v=290"></script>
-<script src="campaign-dialogue.js?v=290"></script>
-<link rel="stylesheet" href="character-style.css?v=290">
+<script src="gameplay-polish.js?v=291"></script>
+<script src="piece-designs.js?v=291"></script>
+<script src="character-style.js?v=291"></script>
+<script src="campaign-opponents.js?v=291"></script>
+<script src="campaign-dialogue.js?v=291"></script>
+<link rel="stylesheet" href="character-style.css?v=291">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=290">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=290">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=290">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=291">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=291">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=291">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=290">
-<link rel="stylesheet" href="ruler-style.css?v=290">
-<link rel="stylesheet" href="gameplay-polish.css?v=290">
-<link rel="stylesheet" href="storybook.css?v=290">
-<link rel="stylesheet" href="outfitter.css?v=290">
+<link rel="stylesheet" href="city-board.css?v=291">
+<link rel="stylesheet" href="ruler-style.css?v=291">
+<link rel="stylesheet" href="gameplay-polish.css?v=291">
+<link rel="stylesheet" href="storybook.css?v=291">
+<link rel="stylesheet" href="outfitter.css?v=291">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4005,7 +4005,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 290;
+const GAME_VERSION = 291;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -4197,7 +4197,7 @@ const SCORE_DAMAGE = {
 function scoreDamageFor(p){
   const floor = p && SCORE_DAMAGE.piece[p.t]; if(!floor) return 0;
   const raw = (B && B.target ? B.target : 0) * SCORE_DAMAGE.pct[p.t], r = raw < 200 ? 5 : 10;   // readable: steps of 5, or 10 once it is large
-  return Math.max(floor, Math.round(raw / r) * r);
+  return Math.max(floor, Math.round(raw / r) * r) * (twistOn('stakes') ? 2 : 1);   // v291 High Stakes
 }
 // Called once per confirmed enemy capture. Returns the Score Damage value (0 if a completed round).
 function applyScoreDamage(p){
@@ -5702,6 +5702,8 @@ function projectedMoveScore(from, to, promotion){
     res.mult *= 2;
     res.total *= 2;
   }
+  if(res && res.total > 0 && (twistOn('stakes') || (twistOn('knight') && B.board[from] && B.board[from].t === 'N' && (B.board[to] || epVictim(B.board, from, to))))){   // v291 Daily twist
+    res.steps.push({src:'twist', name:DAILY_TWISTS[dTwist()].name, x:2}); res.mult = +(res.mult * 2).toFixed(2); res.total *= 2; res.label = DAILY_TWISTS[dTwist()].name + '! ' + res.label; }
   { const tv = B.board[to] || epVictim(B.board, from, to);   // v283: a Thrall taken again is worth nothing
     if(res && tv && tv.side === 'en' && tv.thrall) Object.assign(res, {steps:[], chips:0, mult:0, total:0, label:'Thrall · no points', thrallNo:true}); }
   return res;
@@ -6118,6 +6120,7 @@ function title(){
     <div class="modecard mc-gaunt">
       ${(() => { const dr = dailyRec(), today = dr.days[dailyToday()], st = dailyStreak(dr);   // v230: the Daily Run replaces the Gauntlet
         return `<div class="mchead"><b>Daily Run</b><small>Ten waves, the same for everyone today. A new run every day.</small></div>
+      <p class="dtw-title"><small>Today’s twist</small> <b>${DAILY_TWISTS[twistFor(dailyToday())].name}</b> · ${DAILY_TWISTS[twistFor(dailyToday())].desc}</p>
       <div class="gstats"><span><small>Today</small><b>${today ? `${(+today.best || 0).toLocaleString()}` : 'Not played'}</b></span><span><small>Streak</small><b>${st} day${st === 1 ? '' : 's'}</b></span></div>`; })()}
       ${gs ? `<button class="btn gbtn" id="gcont">Continue Daily Run<small>${gs.date === dailyToday() ? 'Today' : dailyLabel(gs.date)} · Wave ${gs.wave} of ${DAILY_WAVES} · ${gs.lives} ${gs.lives === 1 ? 'life' : 'lives'}</small></button>` : ''}
       <div class="gbtns"><button class="btn ${gs ? 'ghost' : 'gbtn'}" id="gnew">${gs ? 'New run' : dailyRec().days[dailyToday()] ? 'Play again' : 'Play today’s run'}</button><button class="btn ghost" id="grec">Records</button></div>
@@ -6996,6 +6999,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
   initGuards();
   B.openDone = true;
   logPos('Start of the round', -1, -1, 'fx');
+  twistApply();   // v291 Daily twist
   if(RUN.gauntlet && !MATCH) gEntrySnap();   // v152: a stalemate replays exactly this start
   save(); playBlind(false);
 }
@@ -7318,7 +7322,7 @@ const G_RULE_TAG = {wall:'Iron Wall', march:'Double Movers', tax:'Toll Collector
 const gWave = () => (RUN && RUN.gWave) || 1;
 const gBossWave = w => w % 5 === 0;
 const gTier = w => RUN && RUN.daily ? {id:'daily', name:'Daily Run'} : w >= 26 ? G_TIERS[2] : w >= 11 ? G_TIERS[1] : G_TIERS[0];
-function gEnemyN(){ const w = gDiff(); return Math.min(16, 5 + Math.floor((w - 1) * 0.46) + (gBossWave(w) ? 1 : 0)); }
+function gEnemyN(){ const w = gDiff(); return Math.min(16, 5 + Math.floor((w - 1) * 0.46) + (gBossWave(w) ? 1 : 0) + (twistOn('horde') ? 1 : 0)); }   // (v291: The Horde)
 function gRating(){ const w = gDiff(); return Math.min(AI_MAX, Math.round(560 + 28 * (w - 1) + (gBossWave(w) ? 40 : 0))); }
 function gTarget(){
   const w = gDiff(), n = (RUN.roster || []).filter(Boolean).length, sizeF = Math.max(0.6, Math.min(1, n / 15)), ppm = capacityPPM();
@@ -7362,7 +7366,7 @@ function gEntrance(){
   const host = document.querySelector('.boardArea'); if(!host) return;
   const w = gWave(), boss = gBossWave(w), T = gTier(w);
   const el = document.createElement('div'); el.className = `oppin gwv${boss ? ' gboss' : ''}`; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<small class="oland">${T.name}</small><b>Wave ${w}${RUN.daily ? ` of ${DAILY_WAVES}` : ''}</b><span class="otags">${boss ? '<i class="otag gbt">Boss wave</i>' : ''}<small class="mchip gfoe">${gFoeTag()}</small>${gMarks() && G_MARK[RUN.circuit] ? `<small class="mchip gmark">${G_MARK[RUN.circuit]}</small>` : ''}</span>`;   // v229
+  el.innerHTML = `<small class="oland">${T.name}</small><b>Wave ${w}${RUN.daily ? ` of ${DAILY_WAVES}` : ''}</b><span class="otags">${boss ? '<i class="otag gbt">Boss wave</i>' : ''}<small class="mchip gfoe">${gFoeTag()}</small>${dTwist() ? `<small class="mchip dtw">${DAILY_TWISTS[dTwist()].name}</small>` : ''}${gMarks() && G_MARK[RUN.circuit] ? `<small class="mchip gmark">${G_MARK[RUN.circuit]}</small>` : ''}</span>`;   // v229
   host.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
   if(boss && !calm){ document.body.classList.add('gflare'); setTimeout(() => document.body.classList.remove('gflare'), 1300); }
   const gone = () => { if(!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 260); };
@@ -7461,6 +7465,34 @@ function dailyRng(tag){ let h = 2166136261; for(const ch of String(tag)){ h ^= c
   return () => { h = (h + 0x6D2B79F5) >>> 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function dailySeed(tag){ const keep = Math.random; Math.random = dailyRng((RUN && RUN.daily || dailyToday()) + '|' + tag); return () => { Math.random = keep; }; }
 const dailyOn = () => !!(RUN && RUN.gauntlet && RUN.daily && !MATCH);
+/* v291 DAILY TWIST: every day's run has one extra rule, the same for everyone on that date (drawn from the date, never
+   the same as the day before). A run keeps the twist it started with (RUN.dTwist), even past midnight. */
+const DAILY_TWISTS = {
+  hands:  {name:'Spare Hands',    desc:'You get 1 extra Swap in every wave.'},
+  iron:   {name:'Iron Day',       desc:'The enemy’s strongest piece starts every wave Armored.'},
+  stakes: {name:'High Stakes',    desc:'Your captures score double, and enemy captures take double off your score.'},
+  knight: {name:'Knight’s Day',   desc:'Captures made by your Knights score double.'},
+  gambit: {name:'Opening Gambit', desc:'You always move first. No dice.'},
+  horde:  {name:'The Horde',      desc:'Every wave brings 1 extra enemy piece.'},
+  payday: {name:'Payday',         desc:'Every capture you make pays $1 (each $ left at the end is worth 100 points).'}};
+const DT_IDS = Object.keys(DAILY_TWISTS);
+function twistFor(date){
+  const at = d => Math.floor(dailyRng(d + '|twist')() * DT_IDS.length);
+  let k = at(date);
+  try{ const [y, m, d] = date.split('-').map(Number), prev = new Date(y, m - 1, d - 1);
+    const pk = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}-${String(prev.getDate()).padStart(2, '0')}`;
+    if(at(pk) === k) k = (k + 1) % DT_IDS.length; }catch(e){}   // never the same twist two days running (yesterday's own pick is not adjusted: close enough)
+  return DT_IDS[k];
+}
+const dTwist = () => dailyOn() ? (DAILY_TWISTS[RUN.dTwist] ? RUN.dTwist : twistFor(RUN.daily)) : null;
+const twistOn = id => dTwist() === id;
+function twistHTML(id, cls = ''){ const t = DAILY_TWISTS[id]; return t ? `<div class="dtwist ${cls}"><small>Today’s twist</small><b>${t.name}</b><span>${t.desc}</span></div>` : ''; }
+function twistApply(){   // at the start of every Daily wave, before the wave's snapshot (so a replay keeps it)
+  if(!dailyOn() || !B) return;
+  if(twistOn('hands')) B.swaps = (B.swaps || 0) + 1;
+  if(twistOn('iron')){ const x = B.board.map((q, i) => ({q, i})).filter(o => o.q && o.q.side === 'en' && o.q.t !== 'K').sort((a, b) => TYPE[b.q.t].val - TYPE[a.q.t].val)[0]; if(x) x.q.sh = (x.q.sh || 0) + 1; }
+  if(twistOn('gambit') && B.roll && B.roll.state === 'pending'){ B.roll = {state:'done', first:'me', me:6, en:1, rounds:[], ties:[], twist:1}; B.light = 'me'; }
+}
 const gDiff = () => dailyOn() ? DAILY_DIFF[Math.max(0, Math.min(DAILY_WAVES, gWave()) - 1)] : Math.min(gWave(), 10000);
 function dailyRec(){ const r = jget('crownfall-daily', null); return r && r.days && typeof r.days === 'object' ? r : {days:{}}; }
 function dailyStreak(rec = dailyRec()){
@@ -7624,6 +7656,7 @@ function gNewRun(){
   Object.assign(RUN, {gauntlet:true, gv:153, gId:Date.now().toString(36) + Math.floor(Math.random() * 1e8).toString(36), gWave:1, gWaveSet:0, gStats:{wins:0, moves:0, caps:0, lifeLost:0, draws:0},
     roster:G_START.slice(), money:6, lives:3, livesBought:0, cards:[], relics:[], lv:{P:1, N:1, B:1, R:1, Q:1, K:1}, fallen:[], journeys:1, armyStages:0, gEntry:null,
     daily:dailyToday(), dScore:0});   // v230
+  RUN.dTwist = twistFor(RUN.daily);   // v291
   delete RUN.att; RUN.lifeLand = null;
   { const cp = cpGet(); cp.cur = null; cp.mid = null; setCheckpoint(cp); }    // (the Gauntlet never uses Circuit checkpoints)
   B = null; save(); gArenaSync(false);
@@ -7632,6 +7665,7 @@ function gNewRun(){
     <p><b>After every wave,</b> choose 1 of 3 rewards: a recruit, training, a relic, a card or a life.</p>
     <p><b>3 Lives.</b> Lose a fight and you fight that wave again. A stalemate replays the wave. Lose your last life and the run is over.</p>
     <p><b>Score:</b> your points from won waves, +1,000 per wave cleared, +3,000 for all ten, +100 per $ you finish with. Replay as often as you like: the day’s best counts.</p></div>
+    ${twistHTML(RUN.dTwist)}
     ${dailyRouteHTML(RUN.daily)}
     <button class="btn gbtn" id="gstart">Start Wave 1</button>`, null);
   m.querySelector('#gstart').onclick = () => { m.remove(); gNextWave(); };
@@ -8604,6 +8638,7 @@ async function doMove(from, to, pt){
   const counter = counterAfterMove(from,to,pt);
   if(victim && victim.side === 'en') B.recCap = (B.recCap || 0) + 1;   // v281 Campaign Record
   thrallMark(victim, to);   // v282 Hunger's Thralls
+  if(victim && victim.side === 'en' && twistOn('payday')){ RUN.money = (RUN.money || 0) + 1; setTimeout(() => { try{ pop(to, '+$1', 'fxg'); }catch(e){} }, 300); }   // v291 Payday
   if(victim && victim.side === 'en' && victim.thrall) thrallDown();   // v287
   if(window.__ptel){ const pt0 = B.ptel || (B.ptel = {mv:{}, cap:{}}); pt0.mv[mover.t] = (pt0.mv[mover.t] || 0) + 1; if(victim) pt0.cap[mover.t] = (pt0.cap[mover.t] || 0) + 1; }   // v134 test telemetry
 

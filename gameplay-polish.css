@@ -693,3 +693,9 @@ body[data-pack="gauntlet"] .modal.themed .wkick{color:#ff9a3d}
 .rematch .rm-diffs .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;min-width:0}
 .rematch .rm-diffs .btn small{font-size:11px;font-weight:400;opacity:.8;text-transform:none;letter-spacing:0}
 .rematch p{margin:0}.rematch .rm-rec{font-size:13px}
+/* v291 Daily twist */
+.dtwist{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:9px 11px;border:1px solid #ff9a3d;border-radius:8px;background:rgba(255,123,28,.12)}
+.dtwist small{font:11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#ffb15c}
+.dtwist b{font:400 19px/1.1 var(--display,Georgia,serif);color:#fff1de}.dtwist span{font:14px/1.35 var(--body);color:#f0e4cf}
+.dtw-title{margin:6px 0 2px;font:13px/1.35 var(--body);color:#f0e4cf}.dtw-title small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffb15c}.dtw-title b{color:#fff1de}
+.oppin .mchip.dtw{border-color:#ff9a3d;color:#ffcf9a}
