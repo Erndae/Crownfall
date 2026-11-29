@@ -185,3 +185,28 @@ body[data-pack="street"] .shopscr .armycap{color:#d9ccb4;border-color:#8d8170}
 .jworld b,.jworld b i{font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:700}
 /* the Material box went dark blue in v245 but kept black text */
 body[data-pack] #app.play .cbox.chips{color:#f6ead3}
+
+/* Inscription lettering shared with the painted Crownfall wordmark. */
+body[data-pack],body[data-pack] .jland[data-p]{
+  --display:"Cinzel",Georgia,serif;
+  --tag:var(--display);
+}
+body[data-pack] #app :is(.btn,h1,h2,h3,.pop,.brill,.mchead b,.titlemotto,.circ b,.oppin b,.pblind b,.packb){
+  font-family:var(--display)!important;
+  font-weight:700;
+}
+body[data-pack] #app :is(.mchead b,.titlemotto,.titlenav .btn,.contbtn,#new,#gnew,#grec){
+  font-variant:small-caps;
+  letter-spacing:.018em;
+}
+body[data-pack] #app .titlemotto{letter-spacing:.085em}
+body[data-pack] #app .btn small{font-family:var(--body);font-variant:normal}
+.logoimg[data-logo-land="medieval"] .brandimg{filter:saturate(.26) brightness(1.12)}
+.logoimg[data-logo-land="greek"] .brandimg{filter:hue-rotate(12deg) saturate(.8) brightness(1.14)}
+.logoimg[data-logo-land="fantasy"] .brandimg{filter:hue-rotate(218deg) saturate(.72) brightness(1.15)}
+.logoimg[data-logo-land="throne"] .brandimg{filter:hue-rotate(-19deg) saturate(.88)}
+.runner-portrait{
+  flex:0 0 29px;height:29px;border:1px solid #99805e;border-radius:50%;
+  background:#25232a url("assets/intro/fig-city.webp") 48% 33% / 220% auto no-repeat;
+}
+body[data-pack] #app .titlemotto{white-space:normal;text-wrap:balance;font-size:clamp(14px,4vw,19px)}
