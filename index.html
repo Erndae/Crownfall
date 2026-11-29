@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=282"></script>
-<script src="piece-designs.js?v=282"></script>
-<script src="character-style.js?v=282"></script>
-<script src="campaign-opponents.js?v=282"></script>
-<script src="campaign-dialogue.js?v=282"></script>
-<link rel="stylesheet" href="character-style.css?v=282">
+<script src="gameplay-polish.js?v=283"></script>
+<script src="piece-designs.js?v=283"></script>
+<script src="character-style.js?v=283"></script>
+<script src="campaign-opponents.js?v=283"></script>
+<script src="campaign-dialogue.js?v=283"></script>
+<link rel="stylesheet" href="character-style.css?v=283">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=282">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=282">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=282">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=283">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=283">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=283">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=282">
-<link rel="stylesheet" href="ruler-style.css?v=282">
-<link rel="stylesheet" href="gameplay-polish.css?v=282">
-<link rel="stylesheet" href="storybook.css?v=282">
-<link rel="stylesheet" href="outfitter.css?v=282">
+<link rel="stylesheet" href="city-board.css?v=283">
+<link rel="stylesheet" href="ruler-style.css?v=283">
+<link rel="stylesheet" href="gameplay-polish.css?v=283">
+<link rel="stylesheet" href="storybook.css?v=283">
+<link rel="stylesheet" href="outfitter.css?v=283">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3333,15 +3333,18 @@ const NG_WEIGHT_AI = 40;
 /* v282 HUNGER'S THRALLS (New Game+ 5 and on, campaign only): by the sixth turning the Hunger has learned to wake the
    fallen. In each fight the first enemy piece you capture (never a King) rises again for the enemy after its second
    reply, on the enemy's home rows as near its old file as possible, never giving check. A Thrall glows; take it again
-   and it stays down (it scores again too). B.thrall = {t, file, at, done}. */
-const THRALL_NG = 5, THRALL_DELAY = 2;
+   and it stays down. v283: your first TWO captures each rise, and a Thrall taken again scores nothing.
+   B.thralls = [{t, file, at, done, sq}] (a fight saved in v282 kept one as B.thrall). */
+const THRALL_NG = 5, THRALL_DELAY = 2, THRALL_MAX = 2;
+function thrallList(){ if(!B) return []; if(B.thrall && !B.thralls){ B.thralls = [B.thrall]; } delete B.thrall; return B.thralls || (B.thralls = []); }
 const thrallOn = () => !!(RUN && !RUN.gauntlet && !(typeof MATCH !== 'undefined' && MATCH) && ngLevel() >= THRALL_NG);
 function thrallMark(victim, to){   // your capture: the Hunger marks the first one
-  if(!thrallOn() || !B || B.thrall || !victim || victim.side !== 'en' || victim.t === 'K' || victim.thrall) return;
-  B.thrall = {t:victim.t, file:to % 8, at:(B.enTurns || 0) + THRALL_DELAY, done:false};
+  if(!thrallOn() || !B || !victim || victim.side !== 'en' || victim.t === 'K' || victim.thrall) return;
+  const L = thrallList(); if(L.length >= THRALL_MAX) return;
+  const th = {t:victim.t, file:to % 8, at:(B.enTurns || 0) + THRALL_DELAY, done:false}; L.push(th);
   const first = !coachSeen().thrall; if(first) coachMark('thrall');
-  setTimeout(() => { try{ if(B && B.thrall && !B.thrall.done){ pop(to, 'The Hunger marks it', 'fxm');
-    if(first) showTip(`<b>The Hunger keeps what you take</b><br>Five times the Wheel has turned, and now it wakes the fallen. That ${TYPE[victim.t].name} will rise again for the enemy in ${THRALL_DELAY} moves. Take it twice and it stays down.`); } }catch(e){} }, 450);
+  setTimeout(() => { try{ if(B && !th.done){ pop(to, L.length >= THRALL_MAX ? 'The Hunger marks it · last one' : 'The Hunger marks it', 'fxm');
+    if(first) showTip(`<b>The Hunger keeps what you take</b><br>Five times the Wheel has turned, and now it wakes the fallen. That ${TYPE[victim.t].name} will rise again for the enemy in ${THRALL_DELAY} moves, and so will the next piece you take. A Thrall is worth <b>no points</b>. Take it again and it stays down.`); } }catch(e){} }, 450);
 }
 function thrallSquare(b, t, file){
   const rows = t === 'P' ? [1, 2] : [0, 1, 2], opts = [];
@@ -3350,8 +3353,11 @@ function thrallSquare(b, t, file){
     opts.push({i, d:Math.abs(c - file) * 3 + rows.indexOf(r)}); }
   opts.sort((a, b2) => a.d - b2.d); return opts.length ? opts[0].i : -1;
 }
-async function thrallRise(){   // after the enemy's reply
-  const th = B && B.thrall; if(!th || th.done || B.won || B.done || (B.enTurns || 0) < th.at) return;
+async function thrallRise(){   // after the enemy's reply: every Thrall that is due
+  if(!B || B.won || B.done) return;
+  for(const th of thrallList()) if(!th.done && (B.enTurns || 0) >= th.at) await thrallRiseOne(th);
+}
+async function thrallRiseOne(th){
   th.done = true; const i = thrallSquare(B.board, th.t, th.file); if(i < 0){ save(); return; }
   B.board[i] = {t:th.t, side:'en', id:uid++, thrall:1}; th.sq = i;
   logPos(`The Hunger raises a Thrall: enemy ${TYPE[th.t].name}`, -1, i, 'fx'); save(); drawBoard();
@@ -3429,7 +3435,7 @@ function ngAsk(){
   const m = modal(`<div class="ngask"><small>${turningName(next)}</small><h2>${ngLabel(next)}</h2>
     <p>${wheelLine(st)}</p>${next === THRALL_NG ? `<p class="ng-thrall">${THRALL_STORY}</p>` : ''}
     <p>The Hunger is stronger every time the Wheel turns:</p>
-    <ul><li>Score targets <b>+${ngTargetPct(next)}%</b> (Blitz <b>+${ngTargetPct(next, true)}%</b>)</li><li>The crown’s iron spreads to the King’s guard: enemy ${next >= 5 ? 'Queen, both Rooks and a Bishop start' : next >= 3 ? 'Queen and both Rooks start' : next >= 2 ? 'Queen and one Rook start' : 'Queen starts'} <b>Armored</b></li><li>Blitz fights: <b>${Math.min(3, next)} fewer move${next > 1 ? 's' : ''}</b></li>${next >= THRALL_NG ? `<li><b>Hunger’s Thralls</b>: the Hunger no longer lets the fallen rest. The first piece you take in each fight <b>rises again</b> for the enemy two moves later</li>` : ''}${ngWeight(next) ? `<li>The Wheel’s weight: every enemy plays <b>sharper</b> (+${NG_WEIGHT_AI * ngWeight(next)} strength)${ngWeight(next) >= 5 ? ', its heaviest' : ''}</li>` : ''}<li>Every Land pays tithe to the crowns: store prices <b>+${10 * next}%</b></li></ul>
+    <ul><li>Score targets <b>+${ngTargetPct(next)}%</b> (Blitz <b>+${ngTargetPct(next, true)}%</b>)</li><li>The crown’s iron spreads to the King’s guard: enemy ${next >= 5 ? 'Queen, both Rooks and a Bishop start' : next >= 3 ? 'Queen and both Rooks start' : next >= 2 ? 'Queen and one Rook start' : 'Queen starts'} <b>Armored</b></li><li>Blitz fights: <b>${Math.min(3, next)} fewer move${next > 1 ? 's' : ''}</b></li>${next >= THRALL_NG ? `<li><b>Hunger’s Thralls</b>: the Hunger no longer lets the fallen rest. The first two pieces you take in each fight <b>rise again</b> for the enemy two moves later, and a Thrall is worth <b>no points</b></li>` : ''}${ngWeight(next) ? `<li>The Wheel’s weight: every enemy plays <b>sharper</b> (+${NG_WEIGHT_AI * ngWeight(next)} strength)${ngWeight(next) >= 5 ? ', its heaviest' : ''}</li>` : ''}<li>Every Land pays tithe to the crowns: store prices <b>+${10 * next}%</b></li></ul>
     ${edictList().length ? `<p class="ng-ed">Edicts in force: <b>${edictList().map(id => EDICTS[id].name).join(', ')}</b>. ${st.branch === 'broke' ? 'The Hunger sets one more term.' : 'The new King adds one more decree.'}</p>` : '<p class="ng-ed">You also choose an <b>Edict</b>: one extra rule, worth +15% campaign score.</p>'}
     <p class="muted">Your name, Royal Treasury, best campaign and achievements stay.</p>
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
@@ -3974,7 +3980,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 282;
+const GAME_VERSION = 283;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5666,6 +5672,8 @@ function projectedMoveScore(from, to, promotion){
     res.mult *= 2;
     res.total *= 2;
   }
+  { const tv = B.board[to] || epVictim(B.board, from, to);   // v283: a Thrall taken again is worth nothing
+    if(res && tv && tv.side === 'en' && tv.thrall) Object.assign(res, {steps:[], chips:0, mult:0, total:0, label:'Thrall · no points', thrallNo:true}); }
   return res;
 }
 
@@ -7811,7 +7819,7 @@ function drawBoard(){
       cls.push('chariot-lane');
       if(i === charge.to) inner += `<span class="chariot-wheel" aria-label="${signature.label} target" role="img">${signature.mark}</span>`;
     }
-    if(p?.thrall && p.side === 'en'){ cls.push('thrall'); inner += '<span class="thrall-mark" role="img" aria-label="Thrall: raised by the Hunger. Take it again and it stays down" title="Thrall"></span>'; }   // v282
+    if(p?.thrall && p.side === 'en'){ cls.push('thrall'); inner += '<span class="thrall-mark" role="img" aria-label="Thrall: raised by the Hunger. Worth no points. Take it again and it stays down" title="Thrall"></span>'; }   // v282
     if(p?.side === 'en' && B.guardIds?.includes(p.id)) inner += '<span class="guard-mark" role="img" aria-label="Marked defender: remove to unlock score victory" title="Marked defender">⛨</span>';
     if(p && p.sh > 0){ const off = p.t !== 'K' && checksKing(displayBoard, i) && !armorHolds(displayBoard, i); inner += `<span class="shd${off ? ' off' : ''}"${off ? ' title="Capturing this piece is the only way out of check, so its Armor can’t hold"' : ''}>${p.sh}</span>`; }   // beta 4
     if((B.banner || []).includes(i)) inner += '<span class="banner-mark" role="img" aria-label="Royal banner: your piece gains 1 Tactic and 1 Armor; enemy entry costs you 1 Tactic. Pawns cannot raise it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#2a2208" stroke="#0d0d0d" stroke-width="2"/><path d="M14 30V10" stroke="#f3e6c0" stroke-width="2.4" stroke-linecap="round"/><path d="M15 11H28L24.5 15.5L28 20H15Z" fill="#ffd23d" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/></svg></span>';
@@ -7929,7 +7937,7 @@ function boardMarks(){
   if(B.bounty && B.board.some(p => bountyOn(p))) out.push({k:'bounty', name:`Bounty · $${B.bounty.pay}`, text:`The enemy piece with the $ tag. Capturing it scores <b>double</b> and pays <b>+$${B.bounty.pay}</b>. Every time it captures one of your pieces, you <b>lose 1 swap</b>.`});
   if(g) out.push({k:'guard', name:`Marked defender${g > 1 ? 's' : ''} · ${g} left`, text:'Enemy pieces with a shield mark. <b>Capture them all</b>, then reach the score target to win. Checkmate still wins at once.'});
   if(n('trapSq')) out.push({k:'trap', name:`Your ${R('trap').name}`, text:'Hidden by you. The first enemy piece to land there (not the King) is either <b>destroyed</b> for 3× its value or <b>turns to your side</b> for the round.'});
-  if(B.board.some(p => p && p.thrall)) out.push({k:'thrall', name:'Thrall', text:'A green glow on an enemy piece. The Hunger <b>raised it from your first capture</b> of the fight. Take it again and it stays down.'});   // v282
+  if(B.board.some(p => p && p.thrall)) out.push({k:'thrall', name:'Thrall', text:'A green glow on an enemy piece. The Hunger <b>raised it from one of your first two captures</b> of the fight. It is worth no points. Take it again and it stays down.'});   // v282
   if(B.board.some(p => p && p.sh > 0)) out.push({k:'armor', name:'Armor', text:'A shield with a number on a piece. It <b>blocks that many captures</b> against the piece. A piece giving check keeps its Armor, unless capturing it is the only way out of check.'});
   return out;
 }
