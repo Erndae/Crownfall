@@ -28,6 +28,11 @@ const list=(k,d)=>arg(k,d).split(',').map(s=>s.trim()).filter(Boolean);
 const LANDS=list('lands','street,medieval'),DIFFS=list('diffs','easy,normal,hard'),MES=list('me','900,1400').map(Number);
 const BOSS=arg('boss',''),ROSTER=arg('roster','')?['K',...arg('roster','').toUpperCase().split('')]:null,BLINDS=list('blinds','0,2').map(Number),NGS=list('ng','0').map(Number),ARMOR=+arg('armor','0'),SEEDS=+arg('seeds','4'),LEVEL=arg('level','auto'),CIRCS=list('circuits','downtown,rooftop,harbor,midnight,ruler'),STAGES=list('stages','1,4').map(Number),OUT=arg('out','');
 const AUTO_LV={street:1,medieval:2,greek:3,fantasy:4,throne:4};
+// v288 --grown=1: a realistic army for where the fight is, instead of the fresh starting army: the Land's army size
+// (BETA_LAND_ARMY, low end at its first circuit, high end at the Ruler), filled the way recruits usually arrive
+// (Knight, Bishop, Rook, Queen, then Pawns, then the second minor pieces), within the type limits.
+const GROWN=arg('grown','0')==='1';
+const CIRC_I={downtown:0,rooftop:1,harbor:2,midnight:3,ruler:4};
 
 process.chdir(ROOT);
 const c=require(path.join(ROOT,'test-support/game-runtime.cjs')),E=c.testEval;
@@ -35,11 +40,11 @@ c.CrownfallCharacter={get:()=>({name:'Runner'}),art:()=>'',save:()=>true,palette
 c.fetch=()=>new Promise(()=>{});c.Image=function(){this.decode=()=>Promise.resolve();};
 E('musicOn=false;soundOn=false');
 E(`globalThis.__ptFight=(cfg)=>{window.__noRoll=true;MATCH=null;ACH.cdiff=cfg.d==='normal'?undefined:cfg.d;ACH.ngplus=cfg.ng||0;ACH.edicts=[];
-  setPack(cfg.land);newRun(cfg.c);if(cfg.boss)RUN.bosses[cfg.ante-1]=cfg.boss;if(cfg.roster)RUN.roster=cfg.roster.slice();RUN.ante=cfg.c==='ruler'?nStages():cfg.ante;RUN.blind=cfg.blind;RUN.introRuleFree=true;RUN.pactKey='x';RUN.fightTarget=null;
+  setPack(cfg.land);newRun(cfg.c);if(cfg.boss)RUN.bosses[cfg.ante-1]=cfg.boss;if(cfg.roster)RUN.roster=cfg.roster.slice();if(cfg.grown){const L=BETA_LAND_ARMY[cfg.land]||[8,9],ci=${'{'}downtown:0,rooftop:1,harbor:2,midnight:3,ruler:4${'}'}[cfg.c]||0,want=Math.round(L[0]+(L[1]-L[0])*ci/4);const order='NBRQPPPPNBRPPPP'.split('');const cnt=t=>RUN.roster.filter(x=>x&&x[0]===t).length;for(const t of order){if(RUN.roster.length>=want)break;if(cnt(t)<BETA_CAP[t])RUN.roster.push(t);}}RUN.ante=cfg.c==='ruler'?nStages():cfg.ante;RUN.blind=cfg.blind;RUN.introRuleFree=true;RUN.pactKey='x';RUN.fightTarget=null;
   for(const t of 'PNBRQ')RUN.lv[t]=cfg.lv;normLv(RUN);
   startBlind();
   if(cfg.armor)B.board.map((q,i)=>({q,i})).filter(x=>x.q&&x.q.side==='en'&&x.q.t!=='K').sort((a,b)=>TYPE[b.q.t].val-TYPE[a.q.t].val).slice(0,cfg.armor).forEach(x=>{x.q.sh=(x.q.sh||0)+1;});
-  const tgt=B.target,lim=B.moveLimit?B.moves:null,rating=B.ai&&B.ai.rating;let res='timeout',myMoves=0,armorHits=0,thralls=0;B.enTurns=0;B.thrall=null;B.thralls=null;
+  const tgt=B.target,lim=B.moveLimit?B.moves:null,rating=B.ai&&B.ai.rating,armyN=B.board.filter(q=>q&&q.side==='me').length,enN=B.board.filter(q=>q&&q.side==='en').length;let res='timeout',myMoves=0,armorHits=0,thralls=0;B.enTurns=0;B.thrall=null;B.thralls=null;
   for(let i=0;i<140;i++){
     const m=CFAI.choose(B.board,{side:'me',rating:cfg.me,ref:CFAI.material(B.board),rng:Math.random,budgetMs:60});
     if(!m){res=inCheck(B.board,'me')?'mated':'stalemate';break;}
@@ -55,10 +60,10 @@ E(`globalThis.__ptFight=(cfg)=>{window.__noRoll=true;MATCH=null;ACH.cdiff=cfg.d=
     B.board=applyMove(B.board,p.from,p.to,p.promo||p.pt);B.enTurns=(B.enTurns||0)+1;if(typeof thrallRise==='function'){thrallRise();thralls=(B.thralls||[]).filter(t=>t.done&&t.sq!=null).length;}
     if(!anyLegal(B.board,'me')){res=inCheck(B.board,'me')?'mated':'stalemate';break;}
   }
-  return JSON.stringify({res,myMoves,score:B.score,target:tgt,lim,rating,armorHits,thralls});}`);
+  return JSON.stringify({res,myMoves,score:B.score,target:tgt,lim,rating,armorHits,thralls,armyN,enN});}`);
 
 const rows=[];let n=0;
-const plan=[];for(const d of DIFFS)for(const land of LANDS)for(const ci of CIRCS)for(const ante of (ci==='ruler'?[1]:STAGES))for(const blind of (ci==='ruler'?[2]:BLINDS))for(const ng of NGS)for(const me of MES)for(let s=0;s<SEEDS;s++)plan.push({d,ng,land,c:ci,ante,blind,me,lv:LEVEL==='auto'?AUTO_LV[land]:+LEVEL,armor:ARMOR,boss:BOSS||null,roster:ROSTER});
+const plan=[];for(const d of DIFFS)for(const land of LANDS)for(const ci of CIRCS)for(const ante of (ci==='ruler'?[1]:STAGES))for(const blind of (ci==='ruler'?[2]:BLINDS))for(const ng of NGS)for(const me of MES)for(let s=0;s<SEEDS;s++)plan.push({d,ng,grown:GROWN,land,c:ci,ante,blind,me,lv:LEVEL==='auto'?AUTO_LV[land]:+LEVEL,armor:ARMOR,boss:BOSS||null,roster:ROSTER});
 for(const f of plan){let r;try{r=JSON.parse(E(`__ptFight(${JSON.stringify(f)})`));}catch(e){r={res:'error',err:String(e).slice(0,160)};}
   rows.push({...f,...r});if(++n%20===0)process.stderr.write(`\r${n}/${plan.length} fights`);}
 process.stderr.write(`\r${n}/${plan.length} fights\n`);
