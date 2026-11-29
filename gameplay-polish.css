@@ -681,3 +681,7 @@ body[data-pack="street"] .relic-art { inset:9% }
 .fit-layout .fit-tabs button{flex:0 0 auto;padding-inline:12px}   /* the next tab peeks in at the edge: the row scrolls */
 .fit-layout .fit-tabs{-webkit-mask-image:linear-gradient(to right,#000 86%,rgba(0,0,0,.35));mask-image:linear-gradient(to right,#000 86%,rgba(0,0,0,.35))}
 .pinfo .lacar i.lahint{font-style:normal}@media (max-width:360px){.pinfo .lacar i.lahint{display:none}}
+/* v287 lettering: the Menu, Save code and Daily Run records windows carry the Land's lettering like the rest */
+.modal.themed .box > h2{font-family:var(--display,Georgia,serif);letter-spacing:.01em;margin-top:0}
+.modal.themed .wkick{display:block;margin:0 0 2px;font:12px/1.3 var(--tag,var(--body));letter-spacing:.16em;text-transform:uppercase;color:var(--lt-accent,#ffe14d)}
+body[data-pack="gauntlet"] .modal.themed .wkick{color:#ff9a3d}

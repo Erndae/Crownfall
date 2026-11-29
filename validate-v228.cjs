@@ -4,7 +4,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 const S=JSON.parse(E('JSON.stringify(STORY_ACHS)'));assert(S.length>=9);
 for(const a of S){assert(E(`ACHS.some(x=>x.id==='${a.id}')`),a.id);assert.equal(E(`isCampaignKey('${a.id}')`),false,'kept across campaigns: '+a.id);assert(a.name&&a.desc.length>10);}
-assert.deepEqual(S.filter(a=>a.hidden).map(a=>a.id).sort(),['sa_again','sa_crowned','sa_mirror','sa_true'],'the spoilers stay hidden until earned');
+assert.deepEqual(S.filter(a=>a.hidden).map(a=>a.id).sort(),['sa_again','sa_crowned','sa_grave','sa_mirror','sa_rest','sa_true','sa_unbroken'],'the spoilers stay hidden until earned (v287: + the Thrall achievements, New Game+ 5 only)');
 for(const a of S)assert(!/was once|became him|every king/i.test(a.desc));
 const got=id=>!!E(`ACH['${id}']`),clear=()=>E("for(const a of STORY_ACHS) delete ACH[a.id];MATCH=null;0");
 // endings

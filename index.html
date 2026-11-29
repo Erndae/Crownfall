@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=286"></script>
-<script src="piece-designs.js?v=286"></script>
-<script src="character-style.js?v=286"></script>
-<script src="campaign-opponents.js?v=286"></script>
-<script src="campaign-dialogue.js?v=286"></script>
-<link rel="stylesheet" href="character-style.css?v=286">
+<script src="gameplay-polish.js?v=287"></script>
+<script src="piece-designs.js?v=287"></script>
+<script src="character-style.js?v=287"></script>
+<script src="campaign-opponents.js?v=287"></script>
+<script src="campaign-dialogue.js?v=287"></script>
+<link rel="stylesheet" href="character-style.css?v=287">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=286">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=286">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=286">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=287">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=287">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=287">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=286">
-<link rel="stylesheet" href="ruler-style.css?v=286">
-<link rel="stylesheet" href="gameplay-polish.css?v=286">
-<link rel="stylesheet" href="storybook.css?v=286">
-<link rel="stylesheet" href="outfitter.css?v=286">
+<link rel="stylesheet" href="city-board.css?v=287">
+<link rel="stylesheet" href="ruler-style.css?v=287">
+<link rel="stylesheet" href="gameplay-polish.css?v=287">
+<link rel="stylesheet" href="storybook.css?v=287">
+<link rel="stylesheet" href="outfitter.css?v=287">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2574,6 +2574,9 @@ const STORY_ACHS = [
   {id:'sa_d_easy', story:true, name:'The Long Road', desc:'Finish a campaign on any difficulty.'},
   {id:'sa_d_normal', story:true, name:'Rightful Claim', desc:'Finish a campaign on Normal or Hard.'},
   {id:'sa_d_hard', story:true, name:'Heavy Is the Head', desc:'Finish a campaign on Hard.'},
+  {id:'sa_rest', story:true, hidden:true, name:'Let Them Rest', desc:'Put down both Thralls in one fight.'},   // v287 Hunger's Thralls
+  {id:'sa_unbroken', story:true, hidden:true, name:'Unbroken', desc:'Win a fight in New Game+ 5 or later without a single Thrall rising.'},
+  {id:'sa_grave', story:true, hidden:true, name:'Gravekeeper', desc:'Put down 10 Thralls.'},
 ];
 ACHS.push(...STORY_ACHS);
 // v231: a campaign finished before difficulties existed was played on Normal (checked once)
@@ -3353,6 +3356,22 @@ function thrallSquare(b, t, file){
     opts.push({i, d:Math.abs(c - file) * 3 + rows.indexOf(r)}); }
   opts.sort((a, b2) => a.d - b2.d); return opts.length ? opts[0].i : -1;
 }
+// v287: Thralls put down, achievements and the Rulers' lines
+const RULER_THRALL = {
+  street:'Nobody stays down in my city. Not even yours.',
+  medieval:'The fallen still owe the crown their service.',
+  greek:'Even the dead come back when the crowd calls.',
+  fantasy:'I taught the Hunger that trick. Do you like it?',
+  throne:'Every piece you break, the throne builds back. It never runs short.'};
+function thrallDown(){
+  B.thrallDown = (B.thrallDown || 0) + 1;
+  try{ if(!(typeof MATCH !== 'undefined' && MATCH) && !(RUN && RUN.gauntlet)) recBump(st => recAdd(st, 'thr')); }catch(e){}
+  if(B.thrallDown >= THRALL_MAX) unlockAch('sa_rest', false);
+  if((+((ACH.stats || {}).thr) || 0) >= 10) unlockAch('sa_grave', false);
+}
+function thrallWin(){   // at a won fight
+  try{ if(!thrallOn() || !B) return; if(!thrallList().some(t => t.done && t.sq != null)) unlockAch('sa_unbroken', false); }catch(e){}
+}
 async function thrallRise(){   // after the enemy's reply: every Thrall that is due
   if(!B || B.won || B.done) return;
   for(const th of thrallList()) if(!th.done && (B.enTurns || 0) >= th.at) await thrallRiseOne(th);
@@ -3364,6 +3383,7 @@ async function thrallRiseOne(th){
   const e = document.querySelector(`#board .sq[data-i="${i}"]`); if(e){ e.classList.add('arrive', 'thrall-rise'); setTimeout(() => e.classList.remove('arrive', 'thrall-rise'), 900); }
   pop(i, 'A Thrall rises', 'fxm'); try{ tone({f:110, f2:70, type:'sine', dur:.5, vol:.07}); }catch(e2){}
   const h = $('#hand'); if(h) h.textContent = `A Thrall ${TYPE[th.t].name} rises`;
+  if(rulerFight() && !B.thrallSaid && RULER_THRALL[land()]){ B.thrallSaid = 1; setTimeout(() => { try{ if(B && !B.done) say('thrall', true, RULER_THRALL[land()]); }catch(e){} }, 700); }   // v287: once per fight
   await sleep(calm ? 300 : 650);
 }
 const ngTargetPct = (n = ngLevel(), blitz = false) => blitz ? Math.min(30, 10 * n) + 3 * ngWeight(n) : Math.min(60, 20 * n) + 5 * ngWeight(n);
@@ -3482,12 +3502,14 @@ function campaignRecord(after){
     <section class="rec-s"><h3>This campaign<span>${cyc} · ${diff}</span></h3>
       <div class="rec-g">${tile(num(C.w), 'Fights won', `${num(C.l)} lost · ${pct(C)} won`)}${tile(won.length, 'Rulers defeated', `${circ} / ${(REC_LANDS.length - 1) * CIRCUITS.length} circuits`)}
         ${tile(num(C.cap), 'Pieces captured', `${num(C.mate)} by checkmate win${+C.mate === 1 ? '' : 's'}`)}${tile(C.best ? num(C.best) : '—', 'Best fight score', C.bestAt ? name(C.bestAt) : '')}
-        ${tile(num(H.fed), 'Fed to the Hunger', H.refused ? `${num(H.refused)} refused` : '')}${tile(edictList().length, 'Edicts in force', edictList().length ? `+${15 * edictList().length}% score` : '')}</div>
+        ${tile(num(H.fed), 'Fed to the Hunger', H.refused ? `${num(H.refused)} refused` : '')}${tile(edictList().length, 'Edicts in force', edictList().length ? `+${15 * edictList().length}% score` : '')}
+        ${ngLevel() >= THRALL_NG || +C.thr ? tile(num(C.thr), 'Thralls put down', '') : ''}</div>
       ${lands.length ? `<div class="rec-lands">${lands.map(l => `<div class="rec-l" data-p="${l}"><b>${name(l)}</b><span>${num(C['w_' + l])} won · ${num(C['l_' + l])} lost</span>${won.includes(l) ? '<i>♛</i>' : ''}</div>`).join('')}</div>` : ''}</section>
     <section class="rec-s"><h3>Every campaign</h3>
       <div class="rec-g">${tile(num(A.w), 'Fights won', `${num(A.l)} lost · ${pct(A)} won`)}${tile(num(A.rul), 'Rulers defeated', '')}
         ${tile(num(A.cap), 'Pieces captured', `${num(A.mate)} by checkmate win${+A.mate === 1 ? '' : 's'}`)}${tile(A.best ? num(A.best) : '—', 'Best fight score', A.bestAt ? name(A.bestAt) : '')}
-        ${tile(Math.max(+A.fin || 0, ends), 'Campaigns finished', ends ? `${ends} ending${ends > 1 ? 's' : ''} seen` : '')}${tile((+ACH.ng_best || 0) ? '+' + num(ACH.ng_best) : '—', 'Furthest New Game+', (+ACH.ng_best || 0) ? turningName(+ACH.ng_best) : '')}</div></section>
+        ${tile(Math.max(+A.fin || 0, ends), 'Campaigns finished', ends ? `${ends} ending${ends > 1 ? 's' : ''} seen` : '')}${tile((+ACH.ng_best || 0) ? '+' + num(ACH.ng_best) : '—', 'Furthest New Game+', (+ACH.ng_best || 0) ? turningName(+ACH.ng_best) : '')}
+        ${+A.thr ? tile(num(A.thr), 'Thralls put down', '') : ''}</div></section>
     <p class="muted rec-note">Fights are counted from build 281 on.${C.since ? '' : ' This campaign’s count starts with your next fight.'}</p>`, '#recdone', after);
   m.classList.add('journey', 'record');
 }
@@ -3980,7 +4002,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 286;
+const GAME_VERSION = 287;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5545,10 +5567,10 @@ function portrait(pp){
   const of = oppFace(pp.name); if(of) return of;   // v191: every named opponent has a face
   const c = CIR(); return `<span class="spk-face${pp.simple ? ' simple' : ''}" style="--fc:${pp.simple ? '#3a393c' : c.col}">${pieceSVG(pp.simple ? 'Q' : 'K','en')}</span>`;
 }
-function say(kind, force){
+function say(kind, force, custom){   // v287: custom = a line of its own (a Ruler's Thrall line)
   const pp = curPersona(); if(!pp || (RUN && RUN.gauntlet)) return;   // (v152: Gauntlet challengers don't speak)
   if(!force){ const now = (B.movesStart || 0) - (B.moves || 0); if(B.lastTalk !== undefined && now - B.lastTalk < 2) return; B.lastTalk = now; }
-  let line = Array.isArray(pp[kind]) ? pick(pp[kind]) : pp[kind];
+  let line = custom || (Array.isArray(pp[kind]) ? pick(pp[kind]) : pp[kind]);
   if(kind === 'intro' && !line) line = repLine(pp);   // a boss's own intro always wins; the generic greeting is only the fallback, never both
   if(!line) return;
   const old = document.getElementById('speech'); if(old) old.remove();
@@ -6125,7 +6147,7 @@ function backupNudge(){
 }
 function saveCodeScreen(){
   let undo = null; try{ undo = JSON.parse(rawGet(SC_UNDO) || 'null'); }catch(e){}
-  const m = modal(`<h2>Save code</h2>
+  const m = modal(`<small class="wkick">Keep it safe</small><h2>Save code</h2>
     <p class="muted">Your progress is stored only in this browser. Copy a save code (or save it as a file) to back it up or move it to another phone.</p>
     <div class="sc-row"><button class="btn" id="scCopy">Copy save code</button><button class="btn ghost" id="scFile">Save as file</button></div>
     <p class="sc-msg" id="scOut" role="status"></p>
@@ -6136,6 +6158,7 @@ function saveCodeScreen(){
     ${undo && undo.d ? `<button class="btn ghost sc-undo" id="scUndo">Undo last load</button>` : ''}
     <input type="file" id="scPick" accept=".txt,text/plain" hidden>
     <button class="btn ghost" id="scClose">Close</button>`, '#scClose');
+  m.classList.add('themed');   // v287 lettering
   const q = s => m.querySelector(s), out = q('#scOut'), err = q('#scErr');
   const msg = (el, t) => { el.textContent = t; };
   const tryLoad = async text => { msg(err, ''); try{ const x = await scDecode(text); scConfirm(x); }catch(e){ msg(err, scErr(e)); } };
@@ -7478,11 +7501,12 @@ function dailyRecords(){
       cells.push(`<button class="dcd${r ? ' played ' + lv : ''}${k === today ? ' today' : ''}${k > today ? ' future' : ''}" data-k="${k}" aria-label="${dailyLabel(k)}${r ? ', ' + (+r.best || 0).toLocaleString() : ''}"><b>${d}</b>${r ? `<small>${short(+r.best || 0)}</small>` : ''}</button>`); }
     return `<div class="dcal-top"><button class="dcal-nav" id="dcp"${cur <= first ? ' disabled' : ''} aria-label="Previous month">‹</button><b>${start.toLocaleDateString(undefined, {month:'long', year:'numeric'})}</b><button class="dcal-nav" id="dcn"${cur >= ym(today) ? ' disabled' : ''} aria-label="Next month">›</button></div>
       <div class="dcal-wk">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<span>${x}</span>`).join('')}</div><div class="dcal">${cells.join('')}</div>`; };
-  const m = modal(`<p class="muted gk">Daily Run</p><h2>Records</h2>
+  const m = modal(`<small class="wkick">Daily Run</small><h2>Records</h2>
     <div class="cash"><div class="kv"><span>Streak</span><b>${dailyStreak(rec)} day${dailyStreak(rec) === 1 ? '' : 's'}</b></div><div class="kv"><span>Best ever</span><b>${dailyBestEver(rec).toLocaleString()}</b></div></div>
     <div class="dcalw"></div><p class="dcal-d"></p>
     <p class="muted" style="font-size:12.5px;margin:0">Records are kept on this device.</p>
     <button class="btn" id="grok">Close</button>`, '#grok');
+  m.classList.add('themed');   // v287 lettering
   const box = m.querySelector('.dcalw'), info = m.querySelector('.dcal-d');
   const draw = sel => { box.innerHTML = month(); info.innerHTML = detail(sel);
     box.querySelectorAll('.dcd[data-k]').forEach(b => { if(b.dataset.k === sel) b.classList.add('sel'); b.onclick = () => draw(b.dataset.k); });
@@ -8491,6 +8515,7 @@ async function doMove(from, to, pt){
   const counter = counterAfterMove(from,to,pt);
   if(victim && victim.side === 'en') B.recCap = (B.recCap || 0) + 1;   // v281 Campaign Record
   thrallMark(victim, to);   // v282 Hunger's Thralls
+  if(victim && victim.side === 'en' && victim.thrall) thrallDown();   // v287
   if(window.__ptel){ const pt0 = B.ptel || (B.ptel = {mv:{}, cap:{}}); pt0.mv[mover.t] = (pt0.mv[mover.t] || 0) + 1; if(victim) pt0.cap[mover.t] = (pt0.cap[mover.t] || 0) + 1; }   // v134 test telemetry
 
   if(mover.charge) delete mover.charge;
@@ -9782,7 +9807,7 @@ async function saveAndTitle(button){
 }
 function gameMenu(){
   if(MATCH) return matchMenu();
-  const m = modal(`<h2>Menu</h2>
+  const m = modal(`<small class="wkick">${RUN && !RUN.gauntlet ? `${(PACKS.find(x => x.id === land()) || {}).name || ''}${RUN.circuit && RUN.circuit !== 'ruler' && CIR() ? ' · ' + CIR().name : ''}` : 'Daily Run'}</small><h2>Menu</h2>
     <button class="btn ghost" id="army">Your army</button>
     <button class="btn" id="savenow">Save game now</button>
     <p class="savebadge" style="text-align:center;margin:-4px 0 0">${saveBadgeText()}</p>
@@ -9795,6 +9820,7 @@ function gameMenu(){
     <button class="btn" id="back">Back to the game</button>
     <button class="btn ghost" id="ttl" style="font-size:14px">Save and go to title screen</button>
     ${B && !B.done && !B.won ? `<button class="btn ghost concede" id="concede"><b>Concede round</b><small>Lose 1 life and restart the round.</small></button>` : ''}`, '#back');
+  m.classList.add('themed');   // v287 lettering
   const cq = m.querySelector('#concede'); if(cq) cq.onclick = () => { m.remove(); concedeAsk(); };
   m.querySelector('#army').onclick = () => { m.remove(); armyInfo(); };
   m.querySelector('#chat2').onclick = e => { const on = !laOn(); try{ localStorage.setItem('crownfall-chatter', on ? 'on' : 'off'); }catch(_){} e.target.textContent = 'Piece chatter: ' + (on ? 'On' : 'Off'); if(!on) document.querySelectorAll('.lachat').forEach(x => x.remove()); };
@@ -10513,6 +10539,7 @@ function winBlind(){
   laClear();
   ptelFlush('win');
   recFight(true);   // v281
+  thrallWin();   // v287
   B.won = true;
   const endingWin = RUN.blind === 2 && RUN.ante === nStages() && !RUN.won && RUN.circuit === 'ruler' && land() === 'throne';
   if(MM.want === 'crownless' && !endingWin) setMusicContext('silence');   // from here on nothing (including Score Damage) can undo the win
