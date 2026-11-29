@@ -105,10 +105,10 @@ body[data-pack] .shopscr .mycard.empty {background:#e6d9c1;color:#594d3d;opacity
 body[data-pack] .shopscr .mycard.empty small {color:inherit}
 body[data-pack] .shopscr .mycard[data-card-id="banker"] {background:var(--book-accent)}
 .story-card-art {
-  display:block;flex:none;width:40px;aspect-ratio:1;background:url("assets/card-illustrations.webp") no-repeat;
-  background-size:600% 400%;pointer-events:none;
+  display:block;flex:none;width:40px;aspect-ratio:1;background-repeat:no-repeat;border-radius:12%;
+  background-size:500% 500%;pointer-events:none;
 }
-.mycard .story-card-art {position:absolute;inset:3% 2% auto auto;width:37%;z-index:-1;opacity:.72;aspect-ratio:1}
+.mycard .story-card-art {position:absolute;inset:3% 2% auto auto;width:28%;z-index:-1;opacity:.95;aspect-ratio:1}
 body[data-pack] .mycard:not(.empty) :is(b,small,span) {text-shadow:0 1px 2px #121925}
 body[data-pack] .mycard:not(.empty) b {color:#fff0d8;font-weight:700}
 body[data-pack] .mycard:not(.empty) span {color:#f2e9d8}
@@ -137,7 +137,7 @@ body[data-pack] :is(.lw-fig img,.rface img,.ca-portrait,.en-scene,.ending video)
 body[data-pack] .shopscr .recnote {color:var(--paper-ink)}
 body[data-pack] #app:has(> .shopscr) {background:var(--paper)}
 body[data-pack] .shopscr .mycard:not(.empty) {box-shadow:0 2px 0 #a79477!important}
-body[data-pack] .shopscr .mycard b {max-width:84%;line-height:1.05}
+body[data-pack] .shopscr .mycard b {max-width:70%;line-height:1.05}
 body[data-pack] .shopscr .army {box-shadow:none}
 body[data-pack] .shopscr .ssec::after {background:#d2bea0;height:1px}
 body[data-pack] .shopscr .shopfoot .btn {box-shadow:0 2px 0 #111b2c;border-width:1px}

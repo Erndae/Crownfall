@@ -46,3 +46,8 @@
 .fit-mini .outfit-figure{position:absolute;width:54px;bottom:-9px}
 .fit-launch b{flex:1;text-align:left;font:600 17px Georgia,serif}
 @media(max-height:530px){.fit-scene{height:90px}.fit-layout header,.fit-tabs,.fit-layout footer{padding-block:0}.fit-list{min-height:60px}.fit-layout{overflow:auto}}
+.stage-traveler{flex:none;display:grid;justify-items:center;width:clamp(66px,19vw,86px);margin-right:8px;padding:0 2px 3px;cursor:pointer;border:1px solid #987b54;border-radius:6px;background:radial-gradient(ellipse at center,#6e594c,#241f24);color:#fff1d7}
+.stage-traveler .fit-mini{position:relative;width:100%;height:clamp(68px,11vh,92px);overflow:hidden}
+.stage-traveler .outfit-figure{position:absolute;height:137%;width:auto;bottom:0;left:50%;transform:translateX(-50%)}
+.stage-traveler b{font:600 12px Georgia,serif}
+.stage-traveler:focus-visible{outline:2px solid #ffe3a0}

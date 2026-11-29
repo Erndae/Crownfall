@@ -8,12 +8,17 @@ const worker = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
 const version = source.match(/const GAME_VERSION = (\d+);/)[1];
 assert(source.includes('storybook.css?v=' + version));
 assert(worker.includes('./storybook.css?v=' + version));
-assert(worker.includes('./assets/card-illustrations.webp'));
+
 const cardMarks = run('CARDS.map(c => cardIllustration(c.id))');
 assert(cardMarks.every(mark => mark.includes('aria-hidden="true"')));
 assert.equal(new Set(cardMarks).size, cardMarks.length);
 for (const land of ['street', 'medieval', 'greek', 'fantasy', 'throne']) {
   run(`setPack('${land}')`);
+  const cards = run('CARD_ART_ORDER.map(id=>cardIllustration(id))');
+  assert.equal(new Set(cards).size,25);
+  const cardAsset = 'assets/cards/' + land + '.webp';
+  assert(cards.every(mark=>mark.includes(cardAsset)));
+  assert(worker.includes(cardAsset) && fs.existsSync(path.join(__dirname,cardAsset)));
   const marks = run('RELICS.map(r => relicIcon(r))');
   assert.equal(new Set(marks).size, 26, land);
   assert(marks.every(mark => mark.includes('relic-art')));

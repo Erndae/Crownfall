@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=273"></script>
-<script src="piece-designs.js?v=273"></script>
-<script src="character-style.js?v=273"></script>
-<script src="campaign-opponents.js?v=273"></script>
-<script src="campaign-dialogue.js?v=273"></script>
-<link rel="stylesheet" href="character-style.css?v=273">
+<script src="gameplay-polish.js?v=274"></script>
+<script src="piece-designs.js?v=274"></script>
+<script src="character-style.js?v=274"></script>
+<script src="campaign-opponents.js?v=274"></script>
+<script src="campaign-dialogue.js?v=274"></script>
+<link rel="stylesheet" href="character-style.css?v=274">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=273">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=273">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=273">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=274">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=274">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=274">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=273">
-<link rel="stylesheet" href="ruler-style.css?v=273">
-<link rel="stylesheet" href="gameplay-polish.css?v=273">
-<link rel="stylesheet" href="storybook.css?v=273">
-<link rel="stylesheet" href="outfitter.css?v=273">
+<link rel="stylesheet" href="city-board.css?v=274">
+<link rel="stylesheet" href="ruler-style.css?v=274">
+<link rel="stylesheet" href="gameplay-polish.css?v=274">
+<link rel="stylesheet" href="storybook.css?v=274">
+<link rel="stylesheet" href="outfitter.css?v=274">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3854,7 +3854,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 273;
+const GAME_VERSION = 274;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6420,7 +6420,8 @@ function blindSelect(){
   const boss = bossObj(bossAt(RUN.ante));
   app.innerHTML = `<section class="screen">
     <div class="topbar"><button class="btn ghost backbtn" id="bback">‹ Back</button><span class="muted" style="display:flex;align-items:center;gap:8px">${PACKS.find(x => x.id === land()).name}<button class="loremark" id="loremark" aria-label="A strange symbol">${brokenCrownSVG()}</button></span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:24px">${rulerRoad() ? `The Ruler’s Road<small class="stname">Final battle</small>` : `Stage ${RUN.ante}<small class="stname">${stageName(RUN.ante)}</small>`}<small class="circname" style="--cc:${CIR().col}">${(csDef(land(), RUN.circuit) || {}).ic ? `<i class="cic">${csDef(land(), RUN.circuit).ic}&#xFE0E;</i>` : ''}${CIR().name}</small>${cpDef(land(), RUN.circuit) ? `<button class="cptrait" id="cptrait">${cpDef(land(), RUN.circuit).tr}</button>` : ''}</h2><span style="text-align:right"><span class="money" style="font-size:24px">$${RUN.money}</span><br>${hearts(lives())}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">${MODE==='campaign' && !MATCH && !RUN.gauntlet ? '<button class="stage-traveler" id="stageCharacter"><span class="fit-mini">'+runnerFigure()+'</span><b>Character</b></button>' : ''}
+      <h2 style="font-size:24px">${rulerRoad() ? `The Ruler’s Road<small class="stname">Final battle</small>` : `Stage ${RUN.ante}<small class="stname">${stageName(RUN.ante)}</small>`}<small class="circname" style="--cc:${CIR().col}">${(csDef(land(), RUN.circuit) || {}).ic ? `<i class="cic">${csDef(land(), RUN.circuit).ic}&#xFE0E;</i>` : ''}${CIR().name}</small>${cpDef(land(), RUN.circuit) ? `<button class="cptrait" id="cptrait">${cpDef(land(), RUN.circuit).tr}</button>` : ''}</h2><span style="text-align:right"><span class="money" style="font-size:24px">$${RUN.money}</span><br>${hearts(lives())}</span></div>
     ${csQuietLine()}
     ${relicRow()}
     ${stageProgress()}
@@ -6441,7 +6442,6 @@ function blindSelect(){
     <div class="levels">${Object.keys(TYPE).map(k => k === 'K' ? kingLvCell() : `<div class="lv">${pieceSVG(k,'me')}<div><b>${TYPE[k].name} ${lvLabel(k)}</b><br><span class="fxc">${TYPE[k].chips + TYPE[k].lc*(effLv(k)-1)}</span> × <span class="fxm">${TYPE[k].mult + TYPE[k].lm*(effLv(k)-1)}</span></div></div>`).join('')}</div>
     <p class="muted" style="font-size:13px;text-align:center">${UI.card}s: ${(RUN.cards||[]).map(id => `<b style="color:${C(id).col}">${C(id).name}</b>`).join(', ') || 'none'}</p>
     ${armyStrip()}
-    ${MODE==='campaign' && !MATCH && !RUN.gauntlet ? '<button class="fit-launch" id="stageCharacter"><span class="fit-mini">'+runnerFigure()+'</span><b>Character</b><span aria-hidden="true">›</span></button>' : ''}
     <p class="muted" style="font-size:13px;text-align:center"><button id="menu" style="text-decoration:underline">Title screen</button></p>
   </section>`;
   bindRelicTips(app); bindArmy(app);
@@ -11481,19 +11481,13 @@ const CARD_ART_ORDER = [
   'blunder','strategist','sacrificer','attacker','fortress','shuffler',
   'wizard','alchemist','mentor','banker','sprinter','hustler',
   'blitzer','bodyguard','defector','decree','stampede','forkcard',
-  'recruiter','pawnbroker','loanshark','appraiser'
+  'recruiter','pawnbroker','loanshark','appraiser','streak','kingcap','pawncap'
 ];
-const WAGER_CARD_MARKS = {
-  streak:'<path d="M7 23L24 6l3-1-1 4-17 17zm8 4L32 10l3-1-1 4-17 17z"/>',
-  kingcap:'<path d="M18 3h4v4h5v4h-5v4h-4v-4h-5V7h5zm-9 14 6 3 5-6 5 6 6-3-4 12H13zM11 31h18v4H11z"/>',
-  pawncap:'<circle cx="13" cy="13" r="4"/><circle cx="27" cy="13" r="4"/><path d="M7 28l4-10h4l4 10zm14 0 4-10h4l4 10zM6 30h14v3H6zm14 0h14v3H20z"/>'
-};
 function cardIllustration(id){
-  if(WAGER_CARD_MARKS[id]) return `<svg viewBox="0 0 40 40" class="story-card-art wager-art" aria-hidden="true">${WAGER_CARD_MARKS[id]}</svg>`;
   const slot = CARD_ART_ORDER.indexOf(id);
   if(slot < 0) return '';
-  const x = (slot % 6) * 20, y = Math.floor(slot / 6) * 100 / 3;
-  return `<i class="story-card-art" aria-hidden="true" style="background-position:${x}% ${y}%"></i>`;
+  const theme = Object.hasOwn(NAMES, PACK) ? PACK : 'street';
+  return `<i class="story-card-art" aria-hidden="true" style="background-image:url('assets/cards/${theme}.webp');background-position:${slot % 5 * 25}% ${Math.floor(slot / 5) * 25}%"></i>`;
 }
 function cardRow(){
   RUN.cards = RUN.cards || [];
