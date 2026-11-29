@@ -46,8 +46,30 @@
 .fit-mini .outfit-figure{position:absolute;width:54px;bottom:-9px}
 .fit-launch b{flex:1;text-align:left;font:600 17px Georgia,serif}
 @media(max-height:530px){.fit-scene{height:90px}.fit-layout header,.fit-tabs,.fit-layout footer{padding-block:0}.fit-list{min-height:60px}.fit-layout{overflow:auto}}
-.stage-traveler{flex:none;display:grid;justify-items:center;width:clamp(66px,19vw,86px);margin-right:8px;padding:0 2px 3px;cursor:pointer;border:1px solid #987b54;border-radius:6px;background:radial-gradient(ellipse at center,#6e594c,#241f24);color:#fff1d7}
-.stage-traveler .fit-mini{position:relative;width:100%;height:clamp(68px,11vh,92px);overflow:hidden}
-.stage-traveler .outfit-figure{position:absolute;height:137%;width:auto;bottom:0;left:50%;transform:translateX(-50%)}
-.stage-traveler b{font:600 12px Georgia,serif}
-.stage-traveler:focus-visible{outline:2px solid #ffe3a0}
+/* Campaign stage header: place the equipped traveler beside stage details. */
+.screen > div:has(> .stage-traveler){
+  display:grid!important;
+  grid-template-columns:40% minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  gap:0 clamp(8px,3vw,18px);
+  padding-right:8px;
+  border:1px solid #997b51;
+  border-radius:8px;
+  overflow:hidden;
+  background:linear-gradient(90deg,#1e1b21aa,#172029b8 48%,#151920de),var(--stage-scene,url('assets/intro/bg-street.webp')) center/cover;
+  color:#fff1d7;
+}
+body[data-pack="medieval"]{--stage-scene:url('assets/intro/bg-medieval.webp')}
+body[data-pack="greek"]{--stage-scene:url('assets/intro/bg-greek.webp')}
+body[data-pack="fantasy"]{--stage-scene:url('assets/intro/bg-fantasy.webp')}
+body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
+.stage-traveler{grid-row:1 / 3;display:grid;justify-items:center;align-self:stretch;padding:0;cursor:pointer;color:#fff1d7;border:0;border-right:1px solid #997b51;background:radial-gradient(ellipse at 38% 35%,#ab805f88,#222027d9)}
+.stage-traveler .fit-mini{position:relative;width:100%;height:clamp(108px,19dvh,174px);overflow:hidden}
+.stage-traveler .outfit-figure{position:absolute;height:137%;width:auto;bottom:0;left:50%;transform:translateX(-50%);filter:drop-shadow(0 0 1px #e4bf87)}
+.stage-traveler b{width:100%;padding:3px 0;background:#211d20cc;font:600 14px Georgia,serif}
+.stage-traveler b::after{content:" ›"}
+.stage-traveler:focus-visible{outline:2px solid #ffe3a0;outline-offset:-3px}
+.stage-traveler + h2{align-self:end;min-width:0;margin:0;overflow-wrap:anywhere}
+.stage-traveler + h2 + span{align-self:start;text-align:left!important;margin:4px 0}
+@media(max-height:690px){.stage-traveler .fit-mini{height:108px}}
