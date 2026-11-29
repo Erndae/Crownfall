@@ -636,3 +636,11 @@ From a 1,224-fight playtest of the Olympian Court, the Road and the Fallen Thron
 - **Dice:** "Who moves first?" is back to the v268 behaviour, closing by itself after the result (Ernesto's request).
 - Playtest tool: `--boss`, `--roster` and `--blinds` options.
 - Tests: `validate-v271.cjs`; v269 check updated for the dice.
+
+## v273 — fewer screens at the start of a Land
+- From beating a Ruler to your first move in the next Land went from 13 screens to 9 (Ernesto: "switching between too many screens").
+- **One arrival scene:** the road story ("The road to the Iron Kingdom…"), the walk and the Land's card are now one scene: the hooded walk plays while the story appears one line per tap, and it ends on the Land's description and Ruler hint with "Tap to begin". Skip intro still ends it at once.
+- **No choosing when there's no choice:** reaching a new Land from the last one goes straight into its first circuit (the only one open). The Land page is still there any other time you open it.
+- **No arrival card on a Land's first circuit** (you just saw the Land); its rule and clue show at the top of the stage map instead. Circuits 2-4 keep their arrival card.
+- Now: Ruler defeated → achievements → rewards → crown ceremony → the walk with the story → store → stage map → opponent card → dice.
+- Tests: `validate-v273.cjs`; v197 and v221 checks updated.

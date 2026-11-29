@@ -621,3 +621,18 @@ body[data-pack="street"] .relic-art { inset:9% }
 @media (prefers-reduced-motion:reduce){#bw .mvflash{animation:mvfade 1.45s linear forwards}.pstats .blitzmv b.tick{animation:none}@keyframes mvfade{0%,70%{opacity:1}100%{opacity:0}}}
 /* v267: the opponent's tag row stays on one line in the wider Land lettering (Olympus showed "Stage …") */
 .pblind :is(.otag,.rtag,.mchip,.shadowtag){font-family:var(--num,"Barlow Condensed",sans-serif)!important;letter-spacing:.06em}
+/* v273 one arrival scene: the road story and the Land's card told over the walk, one tap per line */
+.lwalk.story .lw-story{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 24px calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,transparent,rgba(8,7,10,.78) 22%,rgba(8,7,10,.9));padding-top:60px}
+.lwalk.story .lw-story > p,.lwalk.story .lw-card{margin:0;opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease;max-height:0;overflow:hidden}
+.lwalk.story .lw-story > p.on,.lwalk.story .lw-card.on{opacity:1;transform:none;max-height:400px}
+.lwalk.story .lw-story > p{font:italic 16px/1.45 var(--body);color:#f1ece2;text-shadow:0 1px 8px #000}
+.lwalk.story .lw-card p{margin:6px 0 0;font:500 16px/1.45 var(--body);color:#f6efe2}
+.lwalk.story .lw-card em{display:block;margin-top:8px;font:italic 15px/1.4 var(--body);color:#e8c37a}
+.lwalk.story .lw-card.on{border-top:1px solid rgba(232,195,122,.45);padding-top:8px}
+.lwalk.story .lw-tap{align-self:center;margin-top:4px;font:600 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#efe7da;opacity:.55;animation:tapcue 1.8s ease-in-out infinite}
+.lwalk.story.lastbeat .lw-tap{opacity:.8;color:#e8c37a}
+.lwalk.story.lastbeat .lw-story > p{opacity:.55}
+@media (prefers-reduced-motion:reduce){.lwalk.story .lw-story > p,.lwalk.story .lw-card{transition:none}.lwalk.story .lw-tap{animation:none}}
+.cstrait{margin:4px 0 10px;padding:10px 12px;border-left:3px solid var(--cc,#e8c37a);background:rgba(0,0,0,.18);border-radius:6px;font:14px/1.4 var(--body)}
+.cstrait b{display:block;font-weight:700;margin-bottom:2px}
+.cstrait em{display:block;margin-top:6px;opacity:.8}
