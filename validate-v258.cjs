@@ -10,14 +10,15 @@ assert.deepEqual(arm(0),[0,0,0,0,0,0,0,0,0,0,0]);
 assert.deepEqual(arm(1),[1,0,0,0,0,0,0,0,0,0,0],'cycle 1: the Queen');
 assert.deepEqual(arm(2),[1,1,0,0,0,0,0,0,0,0,0],'cycle 2: Queen and one Rook');
 assert.deepEqual(arm(3),[1,1,1,0,0,0,0,0,0,0,0],'cycle 3: Queen and both Rooks');
-assert.deepEqual(arm(6),[1,1,1,0,0,0,0,0,0,0,0],'never more than 3, never Bishops, Knights, Pawns, Kings or yours');
+assert.deepEqual(arm(4),[1,1,1,0,0,0,0,0,0,0,0],'cycle 4: still 3');
+assert.deepEqual(arm(6),[1,1,1,1,0,0,0,0,0,0,0],'v281: from cycle 5 a Bishop too, never more than 4, never Knights, Pawns, Kings or yours');
 // two Queens (Twin Queens armies): Queens first, still capped
 const twin="[{t:'Q',side:'en'},{t:'Q',side:'en'},{t:'R',side:'en'},{t:'R',side:'en'},{t:'K',side:'en'}]";
 E(`ACH.ngplus=1;globalThis.__b=${twin};ngArmor(globalThis.__b)`);assert.deepEqual(JSON.parse(E('JSON.stringify(__b.map(p=>p.sh||0))')),[1,0,0,0,0]);
 E(`ACH.ngplus=3;globalThis.__b=${twin};ngArmor(globalThis.__b)`);assert.deepEqual(JSON.parse(E('JSON.stringify(__b.map(p=>p.sh||0))')),[1,1,1,0,0]);
 // the New Game+ offer says so
-assert(src.includes("enemy ${next >= 3 ? 'Queen and both Rooks start' : next >= 2 ? 'Queen and one Rook start' : 'Queen starts'} <b>Armored</b>"));   // v259 wording
+assert(src.includes("enemy ${next >= 5 ? 'Queen, both Rooks and a Bishop start' : next >= 3 ? 'Queen and both Rooks start' : next >= 2 ? 'Queen and one Rook start' : 'Queen starts'} <b>Armored</b>"));   // v259 wording
 // the playtest tool understands Armor
 const tool=fs.readFileSync(__dirname+'/tools/playtest.cjs','utf8');assert(tool.includes('--armor=0')&&tool.includes('armorBlockSq(m.from,m.to)'));
 E('ACH.ngplus=0');
-console.log('PASS: New Game+ Armor: Queen, then Queen + Rook, then Queen + both Rooks (max 3, Queens first); offer text; playtest tool Armor-aware; version');
+console.log('PASS: New Game+ Armor: Queen, then Queen + Rook, then Queen + both Rooks, then a Bishop from cycle 5 (max 4, Queens first); offer text; playtest tool Armor-aware; version');

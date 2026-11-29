@@ -21,7 +21,7 @@ const n0=rico(null,true),n1=rico(null,false),e0=rico('easy',true),e1=rico('easy'
 assert.equal(n1.moves-n0.moves,2,'Normal: +2 moves until beaten');assert.equal(e1.moves-e0.moves,2,'Easy too');assert.equal(h1.moves,h0.moves,'Hard: no help');
 assert.equal(n1.target,n0.target,'the target is unchanged');
 assert(src.includes("bossRuleName(bossId()) === 'Speedy Rico' && !ACH.rico_beat){ ACH.rico_beat = 1; saveAch(); }"),'beating him once ends the help');
-assert(src.includes("k === 'cdraft' || k === 'rico_beat';"),'a new campaign gets it again');
+assert(src.includes("k === 'cdraft' || k === 'rico_beat'"),'a new campaign gets it again');
 // the dice result closes by itself, as in v268
 assert(src.includes("  await sleep(calm ? 1000 : T(850));   // (v271: back to the v268 timing"));
 assert(!src.includes("else { const fight = B; tapCue(m); await sleep(350);"));
