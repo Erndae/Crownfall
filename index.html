@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=288"></script>
-<script src="piece-designs.js?v=288"></script>
-<script src="character-style.js?v=288"></script>
-<script src="campaign-opponents.js?v=288"></script>
-<script src="campaign-dialogue.js?v=288"></script>
-<link rel="stylesheet" href="character-style.css?v=288">
+<script src="gameplay-polish.js?v=289"></script>
+<script src="piece-designs.js?v=289"></script>
+<script src="character-style.js?v=289"></script>
+<script src="campaign-opponents.js?v=289"></script>
+<script src="campaign-dialogue.js?v=289"></script>
+<link rel="stylesheet" href="character-style.css?v=289">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=288">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=288">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=288">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=289">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=289">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=289">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=288">
-<link rel="stylesheet" href="ruler-style.css?v=288">
-<link rel="stylesheet" href="gameplay-polish.css?v=288">
-<link rel="stylesheet" href="storybook.css?v=288">
-<link rel="stylesheet" href="outfitter.css?v=288">
+<link rel="stylesheet" href="city-board.css?v=289">
+<link rel="stylesheet" href="ruler-style.css?v=289">
+<link rel="stylesheet" href="gameplay-polish.css?v=289">
+<link rel="stylesheet" href="storybook.css?v=289">
+<link rel="stylesheet" href="outfitter.css?v=289">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3716,7 +3716,8 @@ function migrateIntroRule(r, battle){
   if(r.fightTarget?.key === key) delete r.fightTarget;
 }
 function introRuleFree(id){return !!(RUN && !RUN.gauntlet && !RUN.match && !MATCH && RUN.circuit !== 'ruler' && RUN.ante === 1 && RUN.introRuleFree && id === bossAt(1));}
-function enterLand(){ if(!RUN) return; if(RUN.match){ RUN.land = 'arena'; arenaOn(); return; } if(!RUN.land) RUN.land = PACK; if(RUN.bosses){ const n = nStages(); if(RUN.bosses.length > n) RUN.bosses = RUN.bosses.slice(0, n); while(RUN.bosses.length < n) RUN.bosses.push(pick(BOSSES).id); RUN.bosses[n-1] = RUN.circuit === 'ruler' ? 'ruler' : 'mini'; gmPlace(); if(!RUN.won && RUN.ante > n){ RUN.ante = n; RUN.blind = 2; } } migrateIntroRule(RUN, B); if(PACK !== RUN.land){ setPack(RUN.land); musicRestart(); } }
+function enterLand(){ if(!RUN) return; if(RUN.match && RUN.rematch){ document.body.dataset.pack = RUN.land; setCircuitData(''); applyLandTheme(); return; }   // v289: a rematch keeps its Land's look
+  if(RUN.match){ RUN.land = 'arena'; arenaOn(); return; } if(!RUN.land) RUN.land = PACK; if(RUN.bosses){ const n = nStages(); if(RUN.bosses.length > n) RUN.bosses = RUN.bosses.slice(0, n); while(RUN.bosses.length < n) RUN.bosses.push(pick(BOSSES).id); RUN.bosses[n-1] = RUN.circuit === 'ruler' ? 'ruler' : 'mini'; gmPlace(); if(!RUN.won && RUN.ante > n){ RUN.ante = n; RUN.blind = 2; } } migrateIntroRule(RUN, B); if(PACK !== RUN.land){ setPack(RUN.land); musicRestart(); } }
 function setPack(id){ PACK = id; document.body.dataset.pack = gArenaOn() ? 'gauntlet' : id; if(gArenaOn()) document.body.dataset.gtier = gTier(gWave()).id; applyLandTheme(); applyNames(id); try{ localStorage.setItem('crownfall-pack', id); }catch(e){} }
 function landsScreen(after){
   const musicBefore = MM.want; setMusicContext('menu');
@@ -3740,6 +3741,7 @@ function landsScreen(after){
     return `<section class="jland ${won ? 'done' : 'cur'} ${l === PACK ? 'on' : ''} ${l === 'throne' ? 'throne' : ''}" data-p="${l}" style="--lc:${R.gem}"><span class="jstate ${st}">${won ? 'Completed' : 'Current'}</span><i class="jstep">${LAND_NUM[l]}</i>
       <button class="jhero" data-p="${l}">${art ? `<img src="${art}" alt="" loading="${i ? 'lazy' : 'eager'}">` : ''}<span class="lh-shade"></span><b>${x.name}</b><i class="jnum">${l === 'throne' ? 'The end of the road' : `Land ${LAND_NUM[l]}`}</i></button>
       <div class="jrul">${rulerFace(l, 'talk') || landCrownImage(l, true)}<span><small>Ruler</small><b>${R.name}</b></span><span class="jcount">${won ? 'Conquered' : `${n} / ${CIRCUITS.length} circuits`}${pipsJ}</span></div>
+      ${won && REMATCH_LANDS.includes(l) ? `<button class="jrematch" data-rm="${l}">Rematch ${RULER_SHORT[l] || R.name}<small>Practice · no campaign effect${(rematchRec()[l] || {}).n ? ` · won ${rematchRec()[l].w} of ${rematchRec()[l].n}` : ''}</small></button>` : ''}
       ${landsFree() && FREED_SAID[l] ? `<p class="jfree"><small>The morning the crown broke</small>“${FREED_SAID[l]}”</p>` : ''}
       <div class="jone">${slot(l)}</div></section>`; };
   const m = modal(`<div class="jtop"><div><small>${runnerTitle()}${CDIFF[ACH.cdiff] ? ' · ' + CDIFF[ACH.cdiff].name : ''}</small><h2>Journey</h2>${hardMarkHTML('jhard')}</div><button class="btn ghost backbtn" id="pdone">Done</button></div>
@@ -3751,6 +3753,7 @@ function landsScreen(after){
       ${PACKS.map((x, i) => (i ? link(i - 1) : '') + chapter(x, i)).join('')}</div>`, '#pdone', after);
   m.classList.add('journey'); if(hardWon()) m.classList.add('hardwon');   // v241
   m.querySelector('#jrec').onclick = e => { e.stopPropagation(); campaignRecord(); };   // v281
+  m.querySelectorAll('[data-rm]').forEach(b2 => b2.onclick = e => { e.stopPropagation(); if(RUN && RUN.land && !onTitle){ showTip('<b>Finish this fight first</b><br>Rematches start from the Journey on the title screen.'); return; } m.remove(); rematchAsk(b2.dataset.rm, () => landsScreen(title)); });   // v289
   m.querySelectorAll('[data-crown]').forEach(c => c.onclick = e => { e.stopPropagation(); const l = c.dataset.crown;
     if(!landWon(l)){ showTip(l === 'throne' || !landOpen(l) ? '<b>Not yet earned</b>' : `<b>${landCrownName(l)}</b><br>Not yet earned · defeat ${RULERS[l].name} to claim it`); return; }
     const art = crownArt(l, WORLD_TIER(l));
@@ -4002,7 +4005,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 288;
+const GAME_VERSION = 289;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -4672,7 +4675,7 @@ function aiSlot(){
 /* v288 EASY RULERS: on Easy every Ruler plays a little softer (enemy strength −100) and the four Land Rulers bring one
    piece fewer (the Fallen Throne's last fight keeps its own scripted armies). Normal and Hard are unchanged. */
 const EASY_RULER_AI = -100;   // (and one Pawn fewer in the Ruler's formation: rulerArmy)
-const easyRuler = () => !!(RUN && !RUN.gauntlet && !MATCH && RUN.circuit === 'ruler' && cdiff() === 'easy');
+const easyRuler = () => !!(RUN && !RUN.gauntlet && RUN.circuit === 'ruler' && (MATCH ? !!(MATCH.ruler && MATCH.diff === 'easy') : cdiff() === 'easy'));   // (v289: and an Easy rematch)
 function aiRating(){
   if(!RUN) return 600;
   if(MATCH) return matchDiff().rating;
@@ -5725,7 +5728,8 @@ const matchDiff = () => MATCH_DIFF[MATCH && MATCH.diff] || MATCH_DIFF.challenger
 function arenaOn(){ document.body.dataset.pack = 'arena'; setCircuitData(''); document.body.dataset.opp = ''; document.body.dataset.otreat = ''; applyLandTheme(); }
 function arenaOff(){ if(document.body.dataset.pack !== PACK){ document.body.dataset.pack = PACK; applyLandTheme(); } }
 function matchStored(){ try{ const x = JSON.parse(localStorage.getItem(MATCH_KEY) || 'null'); return x && x.RUN && x.B && x.M && x.RUN.match ? x : null; }catch(e){ return null; } }
-function matchWrite(){ try{ const s = enSnap && B && !B.done ? JSON.parse(enSnap) : {RUN, B}; s.M = MATCH; localStorage.setItem(MATCH_KEY, JSON.stringify(s)); }catch(e){} }
+function matchWrite(){ if(MATCH && MATCH.ruler) return;   // v289: a Ruler rematch is never saved (and never touches the Crown Match save)
+  try{ const s = enSnap && B && !B.done ? JSON.parse(enSnap) : {RUN, B}; s.M = MATCH; localStorage.setItem(MATCH_KEY, JSON.stringify(s)); }catch(e){} }
 function matchStandardBoard(){
   const b = Array(64).fill(null);
   for(let c = 0; c < 8; c++){
@@ -5752,6 +5756,65 @@ function matchStart(dk){
   B.trapSq = []; B.trapsLeft = 0; B.openDone = true;
   logPos(`Crown Match · ${matchDiff().name}`, -1, -1, 'fx');
   save(); playBlind(false);
+}
+/* v289 RULER REMATCH: replay a Ruler you have beaten, from the Journey, as practice. It runs as a Crown Match (MATCH),
+   so the Campaign save, lives, money, crowns, achievements, the Hunger and New Game+ are never touched, and it is not
+   saved (a refresh ends it). The Ruler brings their own formation, rules, voice and Land; you bring a full army for that
+   Land at that Land's level. Easy / Normal / Hard set the Ruler's strength like the campaign does. The Fallen Throne's
+   last fight is not offered (its story runs on its own). Wins and tries per Ruler are kept on this device. */
+const REMATCH_KEY = 'crownfall-rematch-rec', REMATCH_LANDS = ['street', 'medieval', 'greek', 'fantasy'];
+const REMATCH_LV = {street:1, medieval:2, greek:3, fantasy:4};
+const RULER_SHORT = {street:'Vex', medieval:'Aldric', greek:'Athena', fantasy:'Morwen'};
+const REMATCH_ARMY = 'KRBNPPPPNBRQPPPPNBR';   // the fresh army, then recruits in the order they usually arrive (to the Land's size)
+const rematchRec = () => { try{ const x = JSON.parse(localStorage.getItem(REMATCH_KEY) || '{}'); return x && typeof x === 'object' ? x : {}; }catch(e){ return {}; } };
+function rematchNote(l, win){ const r = rematchRec(), x = r[l] || {w:0, n:0}; x.n++; if(win) x.w++; r[l] = x; try{ localStorage.setItem(REMATCH_KEY, JSON.stringify(r)); }catch(e){} }
+function rematchRating(l, d){ const base = (AI_LADDER[l] || AI_LADDER.street)[4];
+  return Math.max(400, Math.min(AI_MAX, base + (d === 'easy' ? (EASY_RATING[l] ?? CDIFF.easy.rating) + EASY_RULER_AI : d === 'hard' ? CDIFF.hard.rating : 0))); }
+function rematchBoard(l){
+  const n = Math.min(16, (BETA_LAND_ARMY[l] || [8, 9])[1]), roster = [], cap = {K:1, Q:1, R:2, B:2, N:2, P:8}, cnt = {};
+  for(const t of REMATCH_ARMY){ if(roster.length >= n) break; if((cnt[t] || 0) < cap[t]){ cnt[t] = (cnt[t] || 0) + 1; roster.push(t); } }
+  const b = Array(64).fill(null), home = {K:[60], Q:[59], R:[56, 63], B:[58, 61], N:[57, 62], P:[51, 52, 50, 53, 49, 54, 48, 55]}, used = {};
+  roster.forEach((t, ri) => { const k = used[t] || 0; used[t] = k + 1; const i = home[t][k]; b[i] = {t, side:'me', id:uid++, e:null, ri, rt:t}; });
+  return {b, roster};
+}
+function rematchStart(l, d){
+  if(!REMATCH_LANDS.includes(l)) return;
+  if(!['easy', 'normal', 'hard'].includes(d)) d = 'normal';
+  if(RUN && !MATCH) save();   // the campaign in memory is safe in storage before the rematch takes the board
+  const prevPack = MATCH && MATCH.prevPack ? MATCH.prevPack : PACK;
+  document.querySelectorAll('.modal,.peekbar').forEach(x => x.remove());
+  MATCH = {v:1, ruler:l, diff:d, prevPack, active:true, result:null};
+  const {b, roster} = rematchBoard(l), lv = REMATCH_LV[l] || 1;
+  RUN = {match:true, rematch:true, ante:4, blind:2, money:0, relics:[], cards:[], roster, lv:{P:lv, N:lv, B:lv, R:lv, Q:lv, K:1}, bosses:['x', 'x', 'x', 'ruler'],
+    restocks:0, best:0, won:false, circuit:'ruler', tier:'medium', stats:{kingCaps:0, knightCaps:0, spent:0}, land:l,
+    lives:1, livesBought:0, journeys:1, armyStages:0, bonusSwaps:0, introRuleFree:false};
+  enSnap = null; enCommitted = false;
+  const cnt = x => x.filter(q => q && q.side === 'en').length;
+  const opts = rulerArmy(b, l).filter(x => armyOK(x, cnt(x), true));
+  const board = opts.length ? pick(opts) : rulerArmy(b, l)[0];
+  const k = REMATCH_LANDS.indexOf(l), target = Math.round(1000 * (1 + 0.25 * k) * (RULER().rules.includes('crown') ? 1.4 : 1) / 10) * 10;
+  B = {board, score:0, moves:999, movesStart:999, par:999, moveLimit:null, moveCount:0, swaps:1, caps:0, lost:0, streak:0, target, wave:REINF_MAX + 1, capBy:[]};
+  B.ai = {rating:rematchRating(l, d), n:cnt(board), comp:'', style:l === 'greek' ? 'strategist' : null, prot:0, sig:null};
+  B.aiRef = CFAI.material(B.board); B.startVal = enemyValue(B.board);
+  B.seen = {}; B.seenEn = {}; B.checks = 0; B.log = []; B.tac = null; tacState(); B.shadow = null; crInit();
+  B.roll = window.__noRoll ? {state:'done', first:'me', me:6, en:1, ties:[]} : {state:'pending'};
+  B.trapSq = []; B.trapsLeft = 0; B.openDone = true;
+  if(PACK !== l) setPack(l);
+  logPos(`Rematch · ${RULER().name}`, -1, -1, 'fx');
+  playBlind(false);
+  setTimeout(() => { try{ if(MATCH && MATCH.ruler && B && !B.done) say('intro', true); }catch(e){} }, 1400);
+}
+function rematchAsk(l, after){
+  if(!REMATCH_LANDS.includes(l)) return;
+  const R = RULERS[l], rec = rematchRec()[l];
+  const m = modal(`<small class="wkick">${(PACKS.find(x => x.id === l) || {}).name}</small><h2>Rematch ${R.name}</h2>
+    <p>A practice fight with a full army for this Land. Nothing carries over: no lives, money, crowns or achievements are at stake.</p>
+    ${R.desc && !R.rules.every(x => x === 'tax') ? `<p class="muted rm-rule"><b>${RULER_SHORT[l]}’s rule:</b> ${R.desc}</p>` : ''}
+    ${rec && rec.n ? `<p class="muted rm-rec">Your rematches: ${rec.w} won of ${rec.n}</p>` : ''}
+    <div class="rm-diffs">${['easy', 'normal', 'hard'].map(d => `<button class="btn ${d === 'normal' ? '' : 'ghost'}" data-rd="${d}">${d === 'easy' ? 'Easy' : d === 'hard' ? 'Hard' : 'Normal'}<small>${d === 'easy' ? 'Softer, one Pawn fewer' : d === 'hard' ? 'Sharper' : 'As in the campaign'}</small></button>`).join('')}</div>
+    <button class="btn ghost" id="rmno">Not now</button>`, '#rmno', after);
+  m.classList.add('themed', 'rematch');
+  m.querySelectorAll('[data-rd]').forEach(b2 => b2.onclick = () => { m.remove(); rematchStart(l, b2.dataset.rd); });
 }
 // leave the match (title screen): its save stays (CONTINUE CROWN MATCH), the Campaign comes back from storage
 function matchLeave(){
@@ -5802,6 +5865,7 @@ function matchEnd(win, how){
   busy = false; sel = null; pending = null;
   B.done = true; if(win) B.won = true;
   MATCH.result = {win, how, score:B.score, target:B.target, moves:B.moveCount || 0, diff:MATCH.diff, at:Date.now()};
+  if(MATCH.ruler) rematchNote(MATCH.ruler, win);   // v289
   enSnap = null; enCommitted = false; save();
   if(win) sfx.win(); else sfx.lose();
   matchResultShow();
@@ -5809,6 +5873,7 @@ function matchEnd(win, how){
 const MATCH_HOW = {SCORE:'Score', CHECKMATE:'Checkmate', MATED:'Checkmated', STALEMATE:'Stalemate', LONEKING:'Lone King', CONCEDED:'Conceded'};
 function matchResultShow(){
   if(!MATCH || !MATCH.result || document.querySelector('.mresult')) return;
+  if(MATCH.ruler) return rematchResultShow();   // v289
   const r = MATCH.result, d = MATCH_DIFF[r.diff] || MATCH_DIFF.challenger, log = B && B.log;
   const m = modal(`<p class="muted" style="margin:0;text-align:center">Crown Match · ${d.name}</p>
     <h2 class="mres ${r.win ? 'w' : 'l'}">${r.win ? 'Victory' : 'Defeat'}</h2>
@@ -5825,16 +5890,35 @@ function matchResultShow(){
   m.querySelector('#mdif').onclick = () => { m.remove(); matchSetup(); };
   m.querySelector('#mhome').onclick = () => { m.remove(); title(); };
 }
+function rematchResultShow(){
+  const r = MATCH.result, l = MATCH.ruler, R = RULERS[l], log = B && B.log, rec = rematchRec()[l] || {w:0, n:0};
+  const dn = r.diff === 'easy' ? 'Easy' : r.diff === 'hard' ? 'Hard' : 'Normal';
+  const m = modal(`<p class="muted" style="margin:0;text-align:center">Rematch · ${R.name} · ${dn}</p>
+    <h2 class="mres ${r.win ? 'w' : 'l'}">${r.win ? 'Victory' : 'Defeat'}</h2>
+    <div class="kv"><span>${r.win ? 'Won by' : 'Result'}</span><b>${r.win ? (r.how === 'CHECKMATE' ? 'Checkmate' : 'Score') : (MATCH_HOW[r.how] || r.how)}</b></div>
+    <div class="kv"><span>Final score</span><b>${r.score.toLocaleString()} / ${r.target.toLocaleString()}</b></div>
+    <div class="kv"><span>Your moves</span><b>${r.moves}</b></div>
+    <div class="kv"><span>Your rematches with ${RULER_SHORT[l]}</span><b>${rec.w} won of ${rec.n}</b></div>
+    <p class="muted" style="margin:0;text-align:center;font-size:13px">Practice only: your campaign is unchanged.</p>
+    <button class="btn" id="rmagain">Fight again</button><button class="btn ghost" id="rmdiff">Change difficulty</button><button class="btn ghost" id="mpeek">View the board</button><button class="btn ghost" id="rmhome">Back to the Journey</button>`, null);
+  m.classList.add('mresult');
+  if(!r.win) m.dataset.lossReason = r.how;
+  addPeek(m, log);
+  m.querySelector('#rmagain').onclick = () => { m.remove(); rematchStart(l, r.diff); };
+  m.querySelector('#rmdiff').onclick = () => { m.remove(); title(); landsScreen(title); rematchAsk(l); };
+  m.querySelector('#rmhome').onclick = () => { m.remove(); title(); landsScreen(title); };
+}
 function matchMenu(){
-  const m = modal(`<h2>Crown Match</h2>
-    <p class="muted" style="margin:0">${matchDiff().name} · AI ${matchDiff().rating} · target ${B.target.toLocaleString()}</p>
+  const rm = MATCH && MATCH.ruler;   // v289
+  const m = modal(`<h2>${rm ? `Rematch · ${RULER().name}` : 'Crown Match'}</h2>
+    <p class="muted" style="margin:0">${rm ? `Practice · ${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · target ${B.target.toLocaleString()} · no campaign effect` : `${matchDiff().name} · AI ${matchDiff().rating} · target ${B.target.toLocaleString()}`}</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" id="snd2">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="mus2">Music: ${musicOn?'On':'Off'}</button></div>
     ${musicControls('mvol2')}
     ${confirmMoveControl()}
     <button class="btn ghost" id="expl">How scoring works</button>
-    <button class="btn" id="back">Back to the match</button>
-    <button class="btn ghost" id="ttl" style="font-size:14px">Save and go to main menu</button>
-    ${B && !B.done && !B.won ? `<button class="btn ghost concede" id="concede"><b>Concede match</b><small>Counts as a defeat. No Campaign effect.</small></button>` : ''}`, '#back');
+    <button class="btn" id="back">Back to the ${rm ? 'fight' : 'match'}</button>
+    <button class="btn ghost" id="ttl" style="font-size:14px">${rm ? 'Leave the rematch' : 'Save and go to main menu'}</button>
+    ${B && !B.done && !B.won ? `<button class="btn ghost concede" id="concede"><b>Concede ${rm ? 'rematch' : 'match'}</b><small>Counts as a defeat. No Campaign effect.</small></button>` : ''}`, '#back');
   m.querySelector('#mus2').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
   bindMusicControls(m, 'mvol2');
   bindConfirmMoves(m);
@@ -6935,7 +7019,7 @@ function playBlind(resumed){
   sceneMusic('battle');
   app.innerHTML = `
     <div class="phud">
-      <div class="pblind">${MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
+      <div class="pblind">${MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
       <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div><button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
     </div>
     <div class="pscore">
@@ -6967,7 +7051,7 @@ function playBlind(resumed){
   else {
     if(!resumed && curPersona()) later(() => { if(!(B && B.introSaid)) say('intro', true); }, boss && !boss.ruler ? 1750 : 1300);   // v132: after the name card (v154: the card already carries the line)
     if(resumed && B.promoPending) later(() => { if(B && B.promoPending && !busy) resumePromo(); }, 500);   // a promotion choice was open
-    if(!resumed && !(boss && !boss.ruler && !MATCH)) later(() => brilliant(MATCH ? 'Crown Match' : rulerRoad() ? 'The Ruler’s Road' : stageName(RUN.ante)), 250);   // (Rivals/Bosses get their name card instead)
+    if(!resumed && !(boss && !boss.ruler && !MATCH)) later(() => brilliant(MATCH ? (MATCH.ruler ? 'Rematch' : 'Crown Match') : rulerRoad() ? 'The Ruler’s Road' : stageName(RUN.ante)), 250);   // (Rivals/Bosses get their name card instead)
     if(resumed) later(() => { if(B && B.pendingWin && !B.done && !busy && !document.querySelector('.modal')){ busy = true; return enemyPhase(-1); } if(B && !B.done && !busy && !document.querySelector('.modal') && loneKing()) return loneKingDefeat(); if(B && !B.done && !busy && !document.querySelector('.modal') && !canPlay()) gameOver(inCheck(B.board, 'me') ? 'Checkmate. Your King is trapped.' : 'Stalemate. You have no legal moves left.'); }, 700);   // a saved dead position
   }
   $('#swapBtn').onclick = toggleSwap;
@@ -8576,7 +8660,7 @@ async function doMove(from, to, pt){
     try{ laMyMove(mover, victim, from, to, laCk, laThr, !!(res && res.check)); }catch(e){}
   } else {
     sfx.move(); B.streak = 0; showCombo(); try{ laMyMove(mover, null, from, to, laCk, laThr, false); }catch(e){}
-    if(RULE('tax')){ RUN.money = Math.max(0, RUN.money - 1); pop(to, '-$1', 'fxm'); }
+    if(RULE('tax') && !MATCH){ RUN.money = Math.max(0, RUN.money - 1); pop(to, '-$1', 'fxm'); }   // (v289: no money in a rematch)
     $('#hand').textContent = 'Quiet move';
   }
   springDockCrate(to); runGreenLight(to); runVantage(to); bountyClaim(victim, to); runBanner(to);
