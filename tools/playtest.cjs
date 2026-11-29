@@ -52,7 +52,7 @@ E(`globalThis.__ptFight=(cfg)=>{window.__noRoll=true;MATCH=null;ACH.cdiff=cfg.d=
     if(B.moveLimit&&B.moves<=0){res='outofmoves';break;}
     let p=null;try{p=enemyPlan(0)}catch(e){}
     if(!p){res=inCheck(B.board,'en')?'mate':'stalemate';break;}
-    B.board=applyMove(B.board,p.from,p.to,p.promo||p.pt);B.enTurns=(B.enTurns||0)+1;if(B.thrall&&typeof thrallRise==='function'){thrallRise();if(B.thrall.done&&B.thrall.sq!=null)thralls++;}
+    B.board=applyMove(B.board,p.from,p.to,p.promo||p.pt);B.enTurns=(B.enTurns||0)+1;if(B.thrall&&!B.thrall.done&&typeof thrallRise==='function'){thrallRise();if(B.thrall.done&&B.thrall.sq!=null)thralls++;}
     if(!anyLegal(B.board,'me')){res=inCheck(B.board,'me')?'mated':'stalemate';break;}
   }
   return JSON.stringify({res,myMoves,score:B.score,target:tgt,lim,rating,armorHits,thralls});}`);
