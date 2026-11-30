@@ -93,3 +93,14 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .fit-model[data-view="boot"]{--zoom:3.6;--x:-46%;--y:-88%}
 .fit-full{position:absolute;bottom:4px;left:10px;z-index:2;min-height:44px;padding:0 12px;border:1px solid #927546;border-radius:5px;background:#252021;color:#faebc9}
 .leather-sample{overflow:hidden;border-radius:4px;background:#292522}
+
+.outfit-figure .hung-crown{position:absolute;display:block;width:4.2%;height:7.2%;margin:0;padding:0;border:0;background:transparent;transform:translateX(-50%);filter:drop-shadow(1px 2px 1px #221a16a8)}
+.hung-crown::before{content:"";position:absolute;top:0;left:44%;height:38%;width:15%;background:radial-gradient(ellipse at center,#30231c 28%,#ccb384 36%,#69503a 64%,transparent 71%) center top / 100% 25% repeat-y}
+.outfit-figure .hung-crown img{top:30%;height:70%;object-fit:contain;transform:rotate(9deg);transform-origin:50% 0}
+.fit-model button.hung-crown{pointer-events:auto;cursor:zoom-in}
+.fit-model[data-view="bag"]:has(.hung-crown){--zoom:4.4;--x:-29%;--y:-56%}
+.crown-inspect{width:min(280px,80vw);padding:18px;text-align:center;border:1px solid #967946;border-radius:10px;background:#252021;color:#f6e9cc}
+.crown-inspect::backdrop{background:#09080ac9}
+.crown-inspect img{display:block;width:100%;height:min(28vh,180px);object-fit:contain;margin-bottom:8px}
+.crown-inspect h2{margin:4px 0 12px;font:600 22px Georgia,serif}
+.crown-inspect button{min-height:44px;padding:0 18px;background:#41352a;color:#ffdf9e;border:1px solid #907348;border-radius:5px}
