@@ -726,3 +726,15 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 .lc .lc-rule{grid-column:2 / 4;margin-top:8px;font:13.5px/1.4 var(--body);color:#e9dfc6}
 .lc.locked{opacity:.55}
 .lc:active{transform:translateY(1px)}
+/* v296 minimalist Store: no empty slots, one-line Barracks rows, tighter offers */
+.smin .relics:not(:has(.relic:not(.empty))){display:none}
+.smin .cards2:not(:has(.mycard:not(.empty))){display:none}
+.smin .cards2 .mycard.empty{display:none}
+.smin .tprow{padding-top:7px;padding-bottom:7px}
+.smin .tprow .tpn small{font-size:12px}
+.smin .offer{padding:9px 10px;gap:4px}
+.smin .offer h3{font-size:16px;line-height:1.2;margin:0}
+.smin .offer p{font-size:13px;line-height:1.35;margin:0}
+.smin .offer .tagline{font-size:10.5px}
+.smin .offer .btn{padding-top:8px;padding-bottom:8px;min-height:40px}
+.smin .ssec{margin-top:10px}
