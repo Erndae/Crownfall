@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=294"></script>
-<script src="piece-designs.js?v=294"></script>
-<script src="character-style.js?v=294"></script>
-<script src="campaign-opponents.js?v=294"></script>
-<script src="campaign-dialogue.js?v=294"></script>
-<link rel="stylesheet" href="character-style.css?v=294">
+<script src="gameplay-polish.js?v=295"></script>
+<script src="piece-designs.js?v=295"></script>
+<script src="character-style.js?v=295"></script>
+<script src="campaign-opponents.js?v=295"></script>
+<script src="campaign-dialogue.js?v=295"></script>
+<link rel="stylesheet" href="character-style.css?v=295">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=294">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=294">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=294">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=295">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=295">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=295">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=294">
-<link rel="stylesheet" href="ruler-style.css?v=294">
-<link rel="stylesheet" href="gameplay-polish.css?v=294">
-<link rel="stylesheet" href="storybook.css?v=294">
-<link rel="stylesheet" href="outfitter.css?v=294">
+<link rel="stylesheet" href="city-board.css?v=295">
+<link rel="stylesheet" href="ruler-style.css?v=295">
+<link rel="stylesheet" href="gameplay-polish.css?v=295">
+<link rel="stylesheet" href="storybook.css?v=295">
+<link rel="stylesheet" href="outfitter.css?v=295">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2957,8 +2957,12 @@ function payForOutfit(item){
   if(RUN.stats.spent>=60) unlockAch('mm_spender');
   return true;
 }
-function outfitThumb(slot,item){
-  if(item.color) return `<span class="fit-thumb" aria-hidden="true" style="background:${item.color}"></span>`;
+function outfitThumb(slot,item,cloak){
+  if(item.color){
+    const crop = slot==='glove' ? '678 735 94 109' : '361 1326 127 162';
+    const src = outfitArt('runner-'+cloak);
+    return `<svg aria-hidden="true" class="fit-thumb leather-sample" viewBox="${crop}"><image href="${src}" width="1024" height="1536"/><image href="${src}" width="1024" height="1536" class="dye-${slot}-${slot==='glove'?'right':'left'}" style="filter:${item.filter}"/></svg>`;
+  }
   if(item.id===slot+'-none') return '<span class="fit-thumb" aria-hidden="true">—</span>';
   if(slot==='cloak' || slot==='bag'){
     const src=outfitArt('runner-'+(item.id==='russet'?'ash':item.id));
@@ -2975,7 +2979,7 @@ function characterScreen(canShop=false,after){
   let slot='cloak', selected=wornOutfit()[slot], changed=false, applying=false;
   dialog.innerHTML=`<div class="fit-layout"><header><button type="button" class="fit-back" aria-label="Back">‹ Back</button><h2 id="fit-heading">${canShop?'Outfitter':'Character'}</h2><span class="fit-cash"></span></header>
     <div class="fit-scene" style="background-image:linear-gradient(90deg,#151619e8,transparent 80%),url('${LAND_ART[here]}')">
-      <div class="fit-caption"><small>${landName}</small><strong></strong><span>${worldCrowns()} / 4 World Crowns</span></div><div class="fit-model"></div>
+      <div class="fit-caption"><small>${landName}</small><strong></strong><span>${worldCrowns()} / 4 World Crowns</span></div><div class="fit-model" data-view="full"></div><button type="button" class="fit-full" hidden>Full view</button>
     </div><nav class="fit-tabs" aria-label="Equipment categories">${Object.entries(outfitSlots).map(([k,n])=>`<button type="button" data-slot="${k}">${n}</button>`).join('')}</nav>
     <div class="fit-list"></div><footer><span class="fit-notice" role="status"></span><button class="fit-action" type="button"></button><button class="fit-army" type="button">Edit name &amp; army pieces</button></footer></div>`;
   document.body.append(dialog);
@@ -2987,15 +2991,20 @@ function characterScreen(canShop=false,after){
     q('.fit-cash').textContent=canShop?`$${RUN.money}`:'';
     q('.fit-model').innerHTML=runnerFigure({...worn,[slot]:selected});
     dialog.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slot===slot)));
-    q('.fit-list').innerHTML=OUTFIT[slot].map(i=>`<button class="fit-item" data-item="${i.id}" aria-pressed="${selected===i.id}">${outfitThumb(slot,i)}<span><b>${i.name}</b><small>${worn[slot]===i.id?'Equipped':outfitOwned(i)?'Owned':'$'+i.cost}</small></span></button>`).join('');
+    q('.fit-list').innerHTML=OUTFIT[slot].map(i=>`<button class="fit-item" data-item="${i.id}" aria-pressed="${selected===i.id}">${outfitThumb(slot,i,worn.cloak)}<span><b>${i.name}</b><small>${worn[slot]===i.id?'Equipped':outfitOwned(i)?'Owned':'$'+i.cost}</small></span></button>`).join('');
     const action=q('.fit-action');
     action.textContent=equipped?'Equipped':owned?'Equip '+item.name:canShop?RUN.money>=item.cost?'Buy & equip · $'+item.cost:'Need $'+(item.cost-RUN.money)+' more':'Available in the Outfitter · $'+item.cost;
     action.disabled=equipped || (!owned && (!canShop || RUN.money<item.cost));
     q('.fit-notice').textContent=message || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
   }
+  function frame(view){
+    q('.fit-model').dataset.view=view;
+    q('.fit-full').hidden=view==='full';
+  }
+  q('.fit-full').onclick=()=>{frame('full');q('[data-slot="'+slot+'"]').focus({preventScroll:true});};
   q('.fit-tabs').onclick=e=>{
     const b=e.target.closest('[data-slot]');if(!b || applying)return;
-    slot=b.dataset.slot;selected=wornOutfit()[slot] || OUTFIT[slot][0].id;draw();q('.fit-list').scrollTop=0;
+    slot=b.dataset.slot;frame(slot==='cloak'?'full':slot);selected=wornOutfit()[slot] || OUTFIT[slot][0].id;draw();q('.fit-list').scrollTop=0;
   };
   q('.fit-list').onclick=e=>{
     const b=e.target.closest('[data-item]');if(!b || applying)return;
@@ -4006,7 +4015,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 294;
+const GAME_VERSION = 295;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];

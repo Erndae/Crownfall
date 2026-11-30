@@ -82,3 +82,14 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .dye-glove-right{clip-path:polygon(65.23% 44.14%,67.97% 44.66%,71.09% 44.27%,73.24% 43.49%,76.17% 59.11%,66.60% 59.24%,66.60% 48.83%)}
 .dye-boot-left{clip-path:polygon(36.52% 87.24%,39.65% 86.46%,43.36% 86.20%,46.29% 87.11%,46.29% 95.05%,45.70% 99.61%,44.92% 100.00%,34.96% 100.00%,35.16% 91.28%)}
 .dye-boot-right{clip-path:polygon(46.29% 87.24%,49.22% 87.37%,53.32% 87.11%,54.69% 86.33%,53.71% 91.28%,57.42% 93.10%,57.62% 97.66%,46.09% 97.66%)}
+
+.fit-model{overflow:hidden}
+.fit-model .outfit-figure{position:absolute;left:50%;top:50%;height:94%;transform-origin:0 0;transform:scale(var(--zoom,1)) translate(var(--x,-50%),var(--y,-50%))}
+.fit-model[data-view="bag"]{--zoom:2.6;--x:-35%;--y:-48%}
+.fit-model[data-view="belt"]{--zoom:3.1;--x:-50%;--y:-44%}
+.fit-model[data-view="lantern"]{--zoom:3.4;--x:-65%;--y:-55%}
+.fit-model[data-view="bracer"]{--zoom:4.3;--x:-69%;--y:-47%}
+.fit-model[data-view="glove"]{--zoom:4.6;--x:-70%;--y:-50%}
+.fit-model[data-view="boot"]{--zoom:3.6;--x:-46%;--y:-88%}
+.fit-full{position:absolute;bottom:4px;left:10px;z-index:2;min-height:44px;padding:0 12px;border:1px solid #927546;border-radius:5px;background:#252021;color:#faebc9}
+.leather-sample{overflow:hidden;border-radius:4px;background:#292522}
