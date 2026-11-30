@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=293"></script>
-<script src="piece-designs.js?v=293"></script>
-<script src="character-style.js?v=293"></script>
-<script src="campaign-opponents.js?v=293"></script>
-<script src="campaign-dialogue.js?v=293"></script>
-<link rel="stylesheet" href="character-style.css?v=293">
+<script src="gameplay-polish.js?v=294"></script>
+<script src="piece-designs.js?v=294"></script>
+<script src="character-style.js?v=294"></script>
+<script src="campaign-opponents.js?v=294"></script>
+<script src="campaign-dialogue.js?v=294"></script>
+<link rel="stylesheet" href="character-style.css?v=294">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=293">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=293">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=293">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=294">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=294">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=294">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=293">
-<link rel="stylesheet" href="ruler-style.css?v=293">
-<link rel="stylesheet" href="gameplay-polish.css?v=293">
-<link rel="stylesheet" href="storybook.css?v=293">
-<link rel="stylesheet" href="outfitter.css?v=293">
+<link rel="stylesheet" href="city-board.css?v=294">
+<link rel="stylesheet" href="ruler-style.css?v=294">
+<link rel="stylesheet" href="gameplay-polish.css?v=294">
+<link rel="stylesheet" href="storybook.css?v=294">
+<link rel="stylesheet" href="outfitter.css?v=294">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2850,6 +2850,15 @@ const WALK = {street:['bg-street','fig-city'], medieval:['bg-medieval','fig-c1']
 const walkArt = n => `assets/intro/${n}.webp`;
 /* Outfits are campaign purchases. Ownership survives a new campaign, and each
    earned World Crown hangs from the same fitting on every bag. */
+// Colors use the cloth portrait's original leather highlights and shadows.
+const leatherDyes = [
+  {id:'brown', cost:12, name:'Weathered brown', color:'#534135', filter:'sepia(.8) saturate(1.65) brightness(1.3)'},
+  {id:'black', cost:18, name:'Raven black', color:'#343235', filter:'grayscale(1) brightness(.78)'},
+  {id:'oxblood', cost:24, name:'Oxblood', color:'#873e42', filter:'sepia(1) saturate(3) hue-rotate(313deg) brightness(1.22)'},
+  {id:'blue', cost:30, name:'Iron blue', color:'#526d86', filter:'sepia(1) saturate(2.4) hue-rotate(160deg) brightness(1.45)'},
+  {id:'green', cost:36, name:'Forest green', color:'#536b43', filter:'sepia(1) saturate(2) hue-rotate(62deg) brightness(1.28)'}
+];
+const leatherOptions = slot => leatherDyes.map(dye=>({...dye,id:slot+'-'+dye.id}));
 const OUTFIT = {
   cloak: [
     {id:'ash',name:'Ash traveller',cost:0}, {id:'burgundy',name:'City burgundy',cost:12},
@@ -2862,24 +2871,8 @@ const OUTFIT = {
     {id:'iron',name:'Ironbound satchel',cost:36}, {id:'laurel',name:'Laurel satchel',cost:58},
     {id:'nightwatch',name:'Nightwatch satchel',cost:66}
   ],
-  scarf: [
-    {"id":"scarf-none","name":"None","cost":0},
-    {"id":"scarf-city","name":"City burgundy kerchief","cost":14},
-    {"id":"scarf-harbor","name":"Harbor teal wrap","cost":22},
-    {"id":"scarf-ochre","name":"Ochre fringe scarf","cost":28}
-  ],
-  mantle: [
-    {"id":"mantle-none","name":"None","cost":0},
-    {"id":"mantle-raven","name":"Raven feather mantle","cost":38},
-    {"id":"mantle-midnight","name":"Midnight blue mantle","cost":48},
-    {"id":"mantle-copperwing","name":"Copperwing mantle","cost":60}
-  ],
-  stitch: [
-    {"id":"stitch-none","name":"None","cost":0},
-    {"id":"stitch-golden","name":"Golden laurel","cost":16},
-    {"id":"stitch-moonlit","name":"Moonlit silver olive","cost":26},
-    {"id":"stitch-jade","name":"Jade fern","cost":34}
-  ],
+  glove: leatherOptions('glove'),
+  boot: leatherOptions('boot'),
   belt: [
     {id:'belt-courier',name:'Courier leather belt',cost:0},
     {id:'belt-iron',name:'Ironbound belt',cost:22},
@@ -2898,20 +2891,14 @@ const OUTFIT = {
     {"id":"bracer-oxblood","name":"Oxblood studded bracers","cost":40}
   ]
 };
-const outfitSlots = {"cloak": "Cloaks", "bag": "Bags", "scarf": "Scarves", "mantle": "Mantles", "stitch": "Embroidery", "belt": "Belts", "lantern": "Lanterns", "bracer": "Bracers"};
-// Placement on the 780 × 1548 travel figure, including the shared belt ring.
-const accessoryFit = {
-  scarf: [323,158,343,221], mantle: [552,205,168,253],
-  stitch: [387,68,320,297], bracer: [150,634,630,156],
-  belt: [450,607,215,158]
-};
+const outfitSlots = {cloak:'Cloaks',bag:'Bags',belt:'Belts',lantern:'Lanterns',bracer:'Bracers',glove:'Gloves',boot:'Boots'};
 const outfitArt = id => `assets/intro/outfit/${id}.webp`;
 const outfitOwned = item => !item.cost || !!ACH['outfit_owned_'+item.id];
 function wornOutfit(){
   const worn = {};
   for(const [slot, items] of Object.entries(OUTFIT)){
     const saved = ACH['outfit_worn_'+slot];
-    worn[slot] = (items.find(i => i.id === saved && outfitOwned(i)) || items[0]).id;
+    worn[slot] = (items.find(i => i.id === saved && outfitOwned(i)) || items.find(i => !i.cost))?.id;
   }
   return worn;
 }
@@ -2929,22 +2916,19 @@ function runnerFigure(worn = wornOutfit()){
   const earned = BASE_LANDS.map(landWon);
   const count = earned.filter(Boolean).length;
   const base = outfitArt('runner-'+worn.cloak);
-  const layer = (id,x,y,w,h) => `<img alt="" src="${outfitArt(id)}" style="left:${x/1024*100}%;top:${y/1536*100}%;width:${w/1024*100}%;height:${h/1536*100}%">`;
-  const accessory = slot => {
-    const id = worn[slot] || (slot === 'belt' && 'belt-courier');
-    if(!id || id === slot+'-none') return '';
-    if(slot === 'lantern'){
-      return layer(id.replace('lantern-','hung-'),594,746,120,213);
-    }
-    if(slot === 'belt' && id === 'belt-courier') return '';
-    if(slot === 'belt' || slot === 'bracer') return layer('runner-'+id,...accessoryFit[slot]);
-    return layer('worn-'+id,...accessoryFit[slot]);
+  const layer = (id,x,y,w,h,cls='') => `<img class="${cls}" alt="" src="${outfitArt(id)}" style="left:${x/1024*100}%;top:${y/1536*100}%;width:${w/1024*100}%;height:${h/1536*100}%">`;
+  const dyedLeather = slot => {
+    const dye = OUTFIT[slot].find(item=>item.id===worn[slot]);
+    if(!dye?.filter) return '';
+    return ['left','right'].map(side=>`<img alt="" src="${base}" class="dye-${slot}-${side}" style="filter:${dye.filter}">`).join('');
   };
+  const bracers = worn.bracer && worn.bracer!=='bracer-none' ?
+    layer('runner-'+worn.bracer,145,625,704,140,'guard-left')+
+    layer('runner-'+worn.bracer,66,640,700,138,'guard-right') : '';
   const charms = [[217,893,47,80],[257,888,47,80],[298,884,47,76],[347,879,50,78]];
   return `<span class="outfit-figure" role="img" aria-label="Your Crownrunner wearing ${OUTFIT.cloak.find(i=>i.id===worn.cloak).name} with ${OUTFIT.bag.find(i=>i.id===worn.bag).name} and ${count} World Crowns">
-    <img alt="" src="${base}">${accessory('bracer')}${accessory('lantern')}${accessory('belt')}${worn.bag==='russet'?'':layer('runner-'+worn.bag,205,190,427,736)}
+    <img alt="" src="${base}">${dyedLeather('boot')}${dyedLeather('glove')}${bracers}${worn.lantern && worn.lantern!=='lantern-none'?layer(worn.lantern.replace('lantern-','hung-'),594,746,120,213):''}${worn.belt && worn.belt!=='belt-courier'?layer('runner-'+worn.belt,450,607,215,158):''}${worn.bag==='russet'?'':layer('runner-'+worn.bag,205,190,427,736)}
     ${satchelPins()}
-    ${accessory('stitch')}${accessory('mantle')}${accessory('scarf')}
     ${BASE_LANDS.map((l,i)=>earned[i]?layer('charm-'+l,...charms[i]):'').join('')}</span>`;
 }
 // Receipts live in the same run record as the debit. Replaying a receipt
@@ -2974,6 +2958,7 @@ function payForOutfit(item){
   return true;
 }
 function outfitThumb(slot,item){
+  if(item.color) return `<span class="fit-thumb" aria-hidden="true" style="background:${item.color}"></span>`;
   if(item.id===slot+'-none') return '<span class="fit-thumb" aria-hidden="true">—</span>';
   if(slot==='cloak' || slot==='bag'){
     const src=outfitArt('runner-'+(item.id==='russet'?'ash':item.id));
@@ -3010,7 +2995,7 @@ function characterScreen(canShop=false,after){
   }
   q('.fit-tabs').onclick=e=>{
     const b=e.target.closest('[data-slot]');if(!b || applying)return;
-    slot=b.dataset.slot;selected=wornOutfit()[slot];draw();q('.fit-list').scrollTop=0;
+    slot=b.dataset.slot;selected=wornOutfit()[slot] || OUTFIT[slot][0].id;draw();q('.fit-list').scrollTop=0;
   };
   q('.fit-list').onclick=e=>{
     const b=e.target.closest('[data-item]');if(!b || applying)return;
@@ -4021,7 +4006,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 293;
+const GAME_VERSION = 294;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];

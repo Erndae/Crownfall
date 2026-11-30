@@ -1,6 +1,6 @@
 // Crownfall offline cache. Bump VERSION when you upload a new index.html.
 // Music in soundtrack/ is cached on demand.
-const VERSION = 'crownfall-v293';
+const VERSION = 'crownfall-v294';
 // v229: the first visit downloads only what the first session needs (the page once, scripts, icons, land and crown art,
 // portraits, Crown City's walk-in). Later art (the other Lands' walk-ins, the ending paintings) is cached the first time
 // it is shown, and topped up quietly a little after launch on a good connection, so the game still works offline.
@@ -20,17 +20,17 @@ const FILES = [
   './assets/intro/outfit/raven.webp',
   './assets/intro/outfit/slate.webp',
   './assets/intro/outfit/violet.webp',
-  './outfitter.css?v=293', './storybook.css?v=293', './assets/cards/street.webp',
+  './outfitter.css?v=294', './storybook.css?v=294', './assets/cards/street.webp',
   './assets/relics/street.webp', './assets/relics/medieval.webp', './assets/relics/greek.webp',
   './assets/relics/fantasy.webp', './assets/relics/throne.webp',
   './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/road-opponents.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp', './assets/intro/bg-street.webp',
   './assets/intro/fig-city.webp', './assets/splash/crown-city-night.webp', './assets/splash/royal-courtyard.webp', './assets/splash/road-to-the-crown.webp',
-  './gameplay-polish.js?v=293', './gameplay-polish.css?v=293', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
-  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=293',
-  './character-style.js?v=293', './character-style.css?v=293', './campaign-opponents.js?v=293', './campaign-dialogue.js?v=293',
-  './city-board.css?v=293', './ruler-style.css?v=293', './downtown-journey.webp', './index.html',
-  './manifest.webmanifest?v=5', './cf-icon-192.png?v=293', './cf-icon-512.png?v=293', './cf-touch-180.png?v=293',
-  './cf-favicon-32.png?v=293', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
+  './gameplay-polish.js?v=294', './gameplay-polish.css?v=294', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
+  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=294',
+  './character-style.js?v=294', './character-style.css?v=294', './campaign-opponents.js?v=294', './campaign-dialogue.js?v=294',
+  './city-board.css?v=294', './ruler-style.css?v=294', './downtown-journey.webp', './index.html',
+  './manifest.webmanifest?v=5', './cf-icon-192.png?v=294', './cf-icon-512.png?v=294', './cf-touch-180.png?v=294',
+  './cf-favicon-32.png?v=294', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
   './olympian-court.webp', './shattered-realm.webp', './fallen-throne.webp', './spray-paint-crown.webp',
   './iron-circlet.webp', './olive-wreath.webp', './moonstone-tiara.webp'
 ];
@@ -68,25 +68,7 @@ const LATER = [
   './assets/intro/outfit/worn-bracer-olympian.webp',
   './assets/intro/outfit/worn-bracer-oxblood.webp',
   './assets/intro/outfit/worn-bracer-silver.webp',
-  './assets/intro/outfit/worn-mantle-copperwing.webp',
-  './assets/intro/outfit/worn-mantle-midnight.webp',
-  './assets/intro/outfit/worn-mantle-raven.webp',
-  './assets/intro/outfit/worn-scarf-city.webp',
-  './assets/intro/outfit/worn-scarf-harbor.webp',
-  './assets/intro/outfit/worn-scarf-ochre.webp',
-  './assets/intro/outfit/worn-stitch-golden.webp',
-  './assets/intro/outfit/worn-stitch-jade.webp',
-  './assets/intro/outfit/worn-stitch-moonlit.webp',
 
-  './assets/intro/outfit/scarf-city.webp',
-  './assets/intro/outfit/scarf-harbor.webp',
-  './assets/intro/outfit/scarf-ochre.webp',
-  './assets/intro/outfit/mantle-raven.webp',
-  './assets/intro/outfit/mantle-midnight.webp',
-  './assets/intro/outfit/mantle-copperwing.webp',
-  './assets/intro/outfit/stitch-golden.webp',
-  './assets/intro/outfit/stitch-moonlit.webp',
-  './assets/intro/outfit/stitch-jade.webp',
   './assets/intro/outfit/lantern-amber.webp',
   './assets/intro/outfit/lantern-blue.webp',
   './assets/intro/outfit/lantern-verdigris.webp',
