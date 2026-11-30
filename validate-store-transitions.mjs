@@ -29,7 +29,7 @@ $('#next').click();assert($('#stageShop'),'Stage offers store access');
 $('#stageShop').click();assert.equal(api.state(),bought,'Reopening preserves purchases, stock, money and stage');
 api.resume();assert.equal(api.state(),bought,'Reload preserves store');
 $('#next').click();api.resume();assert($('#stageShop'),'Stage reload keeps store available');
-api.carry();assert($('#cshop'),'Between circuits offers store');$('#cshop').click();
+api.carry();assert($('#cgo'),'Between circuits: Enter opens the store first (v292: one button)');$('#cgo').click();
 assert($('.shopscr'),'Selected circuit opens store');assert(api.run().carried);
 const money=api.run().money;
 api.carry('medieval');$('#cgo').click();
