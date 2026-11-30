@@ -20,13 +20,13 @@ assert.equal(E('RUN.money'),40);
 E("ACH[landCrownId('greek')]=1");
 const figure=E('runnerFigure()');
 assert(figure.includes('charm-greek.webp') && !figure.includes('charm-street.webp'));
-assert(figure.includes('outfit/iron.webp'));
+assert(figure.includes('outfit/runner-iron.webp'), 'v293+: the worn satchel is a fitted layer on the painting');
 E("ACH.outfit_worn_cloak='ivory'");
 assert.equal(E('wornOutfit().cloak'),'ash','unowned outfits fall back to the starter gear');
 console.log('PASS: outfit price, duplicate charge, insufficient funds, receipt recovery, stale wallet, persistent gear and earned crown identities.');
 for (const bag of E('OUTFIT.bag.map(item=>item.id)')) {
   const model = E(`runnerFigure({...wornOutfit(),bag:${JSON.stringify(bag)}})`);
-  assert(model.includes('satchel-return.webp'), bag);
+  assert(bag === 'russet' ? !/outfit\/runner-russet/.test(model) : model.includes(`outfit/runner-${bag}.webp`), bag);   // v293+: russet is part of the base painting, other satchels are fitted layers
 }
 
 E("RUN.relics=['longshot','regicide'];RUN.land='street';ACH.outfit_worn_pin='oak'");
