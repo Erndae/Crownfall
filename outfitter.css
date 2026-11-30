@@ -75,9 +75,10 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 @media(max-height:690px){.stage-traveler .fit-mini{height:108px}}
 .outfit-figure .satchel-pin{position:absolute;width:2.7%;aspect-ratio:1;border-radius:50%;background-color:#36291f;background-size:500% 600%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #b79a65,0 1px 2px #211710;transform:translate(-50%,-50%) rotate(22deg)}
 
-/* Crop the paired guards independently to follow each forearm. */
-.guard-left{clip-path:inset(0 50% 0 0)}
-.guard-right{clip-path:inset(0 0 0 50%)}
+.worn-gauntlet{position:absolute;display:block;overflow:hidden}
+.gauntlet-cuff.left{filter:brightness(.97) saturate(.88) drop-shadow(1px 2px 1px #20160eb3)}
+.gauntlet-cuff.right{filter:brightness(.82) saturate(.82) drop-shadow(1px 2px 1px #1a1512bf)}
+.worn-gauntlet image,.fit-thumb image{transform-box:fill-box}
 .dye-glove-left{clip-path:polygon(17.58% 40.36%,20.90% 41.93%,24.41% 42.45%,21.29% 47.53%,20.90% 57.55%,13.28% 57.42%,12.89% 47.92%)}
 .dye-glove-right{clip-path:polygon(65.23% 44.14%,67.97% 44.66%,71.09% 44.27%,73.24% 43.49%,76.17% 59.11%,66.60% 59.24%,66.60% 48.83%)}
 .dye-boot-left{clip-path:polygon(36.52% 87.24%,39.65% 86.46%,43.36% 86.20%,46.29% 87.11%,46.29% 95.05%,45.70% 99.61%,44.92% 100.00%,34.96% 100.00%,35.16% 91.28%)}
