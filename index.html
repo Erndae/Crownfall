@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=302"></script>
-<script src="piece-designs.js?v=302"></script>
-<script src="character-style.js?v=302"></script>
-<script src="campaign-opponents.js?v=302"></script>
-<script src="campaign-dialogue.js?v=302"></script>
-<link rel="stylesheet" href="character-style.css?v=302">
+<script src="gameplay-polish.js?v=303"></script>
+<script src="piece-designs.js?v=303"></script>
+<script src="character-style.js?v=303"></script>
+<script src="campaign-opponents.js?v=303"></script>
+<script src="campaign-dialogue.js?v=303"></script>
+<link rel="stylesheet" href="character-style.css?v=303">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=302">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=302">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=302">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=303">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=303">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=303">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=302">
-<link rel="stylesheet" href="ruler-style.css?v=302">
-<link rel="stylesheet" href="gameplay-polish.css?v=302">
-<link rel="stylesheet" href="storybook.css?v=302">
-<link rel="stylesheet" href="outfitter.css?v=302">
+<link rel="stylesheet" href="city-board.css?v=303">
+<link rel="stylesheet" href="ruler-style.css?v=303">
+<link rel="stylesheet" href="gameplay-polish.css?v=303">
+<link rel="stylesheet" href="storybook.css?v=303">
+<link rel="stylesheet" href="outfitter.css?v=303">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3800,7 +3800,7 @@ function landsScreen(after){
     ${hungerRecordHTML()}${edictsHTML()}
     <div class="jpath"><svg class="jcracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${cracks}</svg>
       ${PACKS.map((x, i) => (i ? link(i - 1) : '') + chapter(x, i)).join('')}</div>`, '#pdone', after);
-  m.classList.add('journey'); if(hardWon()) m.classList.add('hardwon');   // v241
+  m.classList.add('journey', 'jmin'); if(hardWon()) m.classList.add('hardwon');   // v241 · v303 minimalist
   m.querySelector('#jrec').onclick = e => { e.stopPropagation(); campaignRecord(); };   // v281
   m.querySelectorAll('[data-rm]').forEach(b2 => b2.onclick = e => { e.stopPropagation(); if(RUN && RUN.land && !onTitle){ showTip('<b>Finish this fight first</b><br>Rematches start from the Journey on the title screen.'); return; } m.remove(); rematchAsk(b2.dataset.rm, () => landsScreen(title)); });   // v289
   m.querySelectorAll('[data-crown]').forEach(c => c.onclick = e => { e.stopPropagation(); const l = c.dataset.crown;
@@ -4054,7 +4054,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 302;
+const GAME_VERSION = 303;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6756,7 +6756,7 @@ function blindSelect(){
   RUN.inShop = false; B = null; roadStart(); save();
   const t = targetFor;
   const boss = bossObj(bossAt(RUN.ante));
-  app.innerHTML = `<section class="screen">
+  app.innerHTML = `<section class="screen smap">
     <div class="topbar"><button class="btn ghost backbtn" id="bback">‹ Back</button><span class="muted" style="display:flex;align-items:center;gap:8px">${PACKS.find(x => x.id === land()).name}<button class="loremark" id="loremark" aria-label="A strange symbol">${brokenCrownSVG()}</button></span></div>
     <div style="display:flex;justify-content:space-between;align-items:center">${MODE==='campaign' && !MATCH && !RUN.gauntlet ? '<button class="stage-traveler" id="stageCharacter"><span class="fit-mini">'+runnerFigure()+'</span><b>Character</b></button>' : ''}
       <h2 style="font-size:24px">${rulerRoad() ? `The Ruler’s Road<small class="stname">Final battle</small>` : `Stage ${RUN.ante}<small class="stname">${stageName(RUN.ante)}</small>`}<small class="circname" style="--cc:${CIR().col}">${(csDef(land(), RUN.circuit) || {}).ic ? `<i class="cic">${csDef(land(), RUN.circuit).ic}&#xFE0E;</i>` : ''}${CIR().name}</small>${cpDef(land(), RUN.circuit) ? `<button class="cptrait" id="cptrait">${cpDef(land(), RUN.circuit).tr}</button>` : ''}</h2><span style="text-align:right"><span class="money" style="font-size:24px">$${RUN.money}</span><br>${hearts(lives())}</span></div>
@@ -6777,8 +6777,8 @@ function blindSelect(){
     <button class="btn" id="play">${RUN.blind===2 ? `Face ${bossName(boss.id)}` : `Play the ${roundName(RUN.blind)}`}</button>
     <div class="stagerow"><button class="btn ghost" id="stageShop" aria-label="Store: buy and upgrade">Store</button>
     <button class="btn ghost" id="trainbtn" aria-label="${UI.training}: you have $${RUN.money}">${UI.training}</button></div>
-    <div class="levels">${Object.keys(TYPE).map(k => k === 'K' ? kingLvCell() : `<div class="lv">${pieceSVG(k,'me')}<div><b>${TYPE[k].name} ${lvLabel(k)}</b><br><span class="fxc">${TYPE[k].chips + TYPE[k].lc*(effLv(k)-1)}</span> × <span class="fxm">${TYPE[k].mult + TYPE[k].lm*(effLv(k)-1)}</span></div></div>`).join('')}</div>
-    <p class="muted" style="font-size:13px;text-align:center">${UI.card}s: ${(RUN.cards||[]).map(id => `<b style="color:${C(id).col}">${C(id).name}</b>`).join(', ') || 'none'}</p>
+    <!-- v303: piece levels live in the Barracks -->
+    ${(RUN.cards||[]).length ? `<p class="muted" style="font-size:13px;text-align:center">${UI.card}s: ${(RUN.cards||[]).map(id => `<b style="color:${C(id).col}">${C(id).name}</b>`).join(', ')}</p>` : ''}
     ${armyStrip()}
     <p class="muted" style="font-size:13px;text-align:center"><button id="menu" style="text-decoration:underline">Title screen</button></p>
   </section>`;
