@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=303"></script>
-<script src="piece-designs.js?v=303"></script>
-<script src="character-style.js?v=303"></script>
-<script src="campaign-opponents.js?v=303"></script>
-<script src="campaign-dialogue.js?v=303"></script>
-<link rel="stylesheet" href="character-style.css?v=303">
+<script src="gameplay-polish.js?v=304"></script>
+<script src="piece-designs.js?v=304"></script>
+<script src="character-style.js?v=304"></script>
+<script src="campaign-opponents.js?v=304"></script>
+<script src="campaign-dialogue.js?v=304"></script>
+<link rel="stylesheet" href="character-style.css?v=304">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=303">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=303">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=303">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=304">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=304">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=304">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=303">
-<link rel="stylesheet" href="ruler-style.css?v=303">
-<link rel="stylesheet" href="gameplay-polish.css?v=303">
-<link rel="stylesheet" href="storybook.css?v=303">
-<link rel="stylesheet" href="outfitter.css?v=303">
+<link rel="stylesheet" href="city-board.css?v=304">
+<link rel="stylesheet" href="ruler-style.css?v=304">
+<link rel="stylesheet" href="gameplay-polish.css?v=304">
+<link rel="stylesheet" href="storybook.css?v=304">
+<link rel="stylesheet" href="outfitter.css?v=304">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4054,7 +4054,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 303;
+const GAME_VERSION = 304;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6180,10 +6180,8 @@ function title(){
     <button class="btn ghost" id="achb">${inC ? `Achievements ${Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length}/${ACHS.length}` : 'Achievements'}</button><button class="btn ghost" id="how">How to play</button>
     <button class="btn ghost character-menu" id="customCharacter"><span class="runner-portrait" aria-hidden="true"></span> ${inC?'Character':'Customize'}</button></div>
     <p class="savebadge">${saveBadgeText()}</p>
-    ${inC ? `<div class="bests"><span>Best stage <b>${BEST.ante || '—'}</b></span><span>Best capture <b>${BEST.hand ? BEST.hand.toLocaleString() : '—'}</b></span>${bestCampaign() ? `<span>Best campaign <b>$${bestCampaign().toLocaleString('en-US')}</b></span>` : ''}</div>` : ''}
-    <div class="setg three"><button class="btn ghost" id="mus">Music: ${musicOn?'On':'Off'}</button><button class="btn ghost" id="snd">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="spd">Speed: ${fast?'Fast':'Normal'}</button></div>
-    ${musicControls('mvol')}
-    <button class="btn ghost savecodebtn" id="savecode">Save code<small>Back up or move to another phone · ${backupAgo()}</small></button>
+    ${inC && (BEST.ante || BEST.hand || bestCampaign()) ? `<div class="bests"><span>Best stage <b>${BEST.ante || '—'}</b></span><span>Best capture <b>${BEST.hand ? BEST.hand.toLocaleString() : '—'}</b></span>${bestCampaign() ? `<span>Best campaign <b>$${bestCampaign().toLocaleString('en-US')}</b></span>` : ''}</div>` : ''}
+    <button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button>
     <div class="gver" id="gver">Crownfall ${VERSION_LABEL()}</div>
   </section>`;
   { const c = $('#cont'); if(c) c.onclick = () => inC ? continueCampaign() : goMode('campaign', 'cont'); }
@@ -6194,7 +6192,7 @@ function title(){
   $('#gnew').onclick = () => gs ? gNewAsk(gs) : (MODE === 'gauntlet' ? gNewRun() : goMode('gauntlet', 'new'));
   $('#grec').onclick = () => dailyRecords();   // v230
   $('#how').onclick = () => howTo(false);
-  $('#savecode').onclick = () => saveCodeScreen();   // v262
+  $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
   setTimeout(backupNudge, 900);   // v285
   if(inC){
     if(kingTrainRefunded > 0){ const r = kingTrainRefunded; kingTrainRefunded = 0; setTimeout(() => showTip(`<b>King Training retired: +$${r} refunded</b><br>The King no longer trains. Your King grows through World Crowns.`), 600); }
@@ -6202,10 +6200,7 @@ function title(){
   $('#achb').onclick = () => inC ? achScreen() : goMode('campaign', 'ach');
   $('#lands').onclick = () => inC ? landsScreen(title) : goMode('campaign', 'journey');
   updateNotice(); treasuryNotice();
-  $('#mus').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
-  bindMusicControls(app, 'mvol');
-  $('#snd').onclick = e => { soundOn = !soundOn; try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
-  $('#spd').onclick = e => { fast = !fast; try{ localStorage.setItem('gambit-fast', fast?'on':'off'); }catch(_){} e.target.textContent = 'Speed: ' + (fast?'Fast':'Normal'); };
+  // (v304: the settings buttons moved into titleSettings())
 }
 /* v262 SAVE CODE: everything Crownfall keeps in this browser (Campaign, Daily Run, records, achievements, your Crownrunner
    and settings) packed into one code or file, to back it up or carry it to another phone. Loading a code replaces this
@@ -6285,6 +6280,22 @@ function backupNudge(){
   q('#bkMore').onclick = () => { m.remove(); saveCodeScreen(); };
   q('#bkOff').onclick = () => { const x = bkGet(); x.off = 1; delete x.due; bkSet(x); m.remove(); showTip('<b>Backup reminders off</b><br>You can still make a Save code any time from the title screen.'); };
   return true;
+}
+/* v304 SETTINGS (title screen): the music, sound and speed switches, the music volume and the Save code, in one window,
+   so the title keeps only the ways into the game. */
+function titleSettings(){
+  const m = modal(`<small class="wkick">Crownfall ${VERSION_LABEL()}</small><h2>Settings</h2>
+    <div class="setg three"><button class="btn ghost" id="mus">Music: ${musicOn?'On':'Off'}</button><button class="btn ghost" id="snd">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="spd">Speed: ${fast?'Fast':'Normal'}</button></div>
+    ${musicControls('mvol')}
+    <button class="btn ghost savecodebtn" id="savecode">Save code<small>Back up or move to another phone · ${backupAgo()}</small></button>
+    <button class="btn" id="tsdone">Done</button>`, '#tsdone', () => { const b = $('#tsettings small'); if(b) b.textContent = `Music, sound, speed · Save code · ${backupAgo()}`; });
+  m.classList.add('themed', 'tsettings');
+  const q = x => m.querySelector(x);
+  q('#mus').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
+  bindMusicControls(m, 'mvol');
+  q('#snd').onclick = e => { soundOn = !soundOn; try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
+  q('#spd').onclick = e => { fast = !fast; try{ localStorage.setItem('gambit-fast', fast?'on':'off'); }catch(_){} e.target.textContent = 'Speed: ' + (fast?'Fast':'Normal'); };
+  q('#savecode').onclick = () => { m.remove(); saveCodeScreen(); };   // v262
 }
 function saveCodeScreen(){
   let undo = null; try{ undo = JSON.parse(rawGet(SC_UNDO) || 'null'); }catch(e){}
