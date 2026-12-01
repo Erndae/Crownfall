@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 768">
+  <!-- Reveal the replacement hands below the two painted sleeve hems. -->
+  <path fill="white" fill-rule="evenodd" d="M0 0H512V768H0Z
+    M58 290L87 309Q101 321 123 327L128 327L113 354L108 375L104 414L104 441L64 443Z
+    M328 339Q341 339 352 333Q365 327 377 332L390 328L394 452L345 455L339 429L339 395L335 361Z"/>
+</svg>
