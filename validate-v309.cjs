@@ -17,6 +17,6 @@ assert(foe>0&&foe<board&&board<me&&me<pinfo,'opponent band > board > your band >
 assert(pb.slice(foe,board).includes('<span class="mood" id="mood">'),'the mood tag moved into their band');
 assert(pb.slice(me,pinfo).includes('${runnerFigure()}')&&pb.slice(me,pinfo).includes('<span class="hand" id="hand">')&&pb.slice(me,pinfo).includes('${relicRow()}'),'your Crownrunner, hint line and tiles');
 assert(pb.includes(': `<div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">'),'the old rows when not face to face');
-assert(css.includes('@media (max-height:759px){\n  .duelfoe,.duelme{border:0'),'short phones get slim strips');
+assert(css.includes('#app.duelslim .duelfoe,#app.duelslim .duelme{border:0'),'slim strips when space is short (v310: decided by the board, not the screen height)');
 E('RUN=null;B=null');
 console.log('PASS: v309 face to face (opponent band above the board, your Crownrunner, hint and tiles below; campaign only)');

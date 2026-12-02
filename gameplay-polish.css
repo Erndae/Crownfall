@@ -780,16 +780,15 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 .duelme .dmo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
 .duelme .handrow .hand{color:#fff1b0}
 .play .duelme .relics{justify-content:start;gap:8px}
-@media (max-height:759px){
-  .duelfoe,.duelme{border:0;box-shadow:none;background:transparent;border-radius:0}
-  .duelfoe{padding:0;gap:7px}
-  .duelfoe .spk-face{width:26px;height:26px;border-radius:5px;border-width:1.5px}
-  .duelfoe .dfo small{display:none}
-  .duelfoe .dfo b{font-size:15px}
-  .duelfoe .mood{align-self:center}
-  .duelme{gap:6px;padding:0}
-  .duelme .dme-fig{width:34px;min-height:0;border-radius:5px;border:1.5px solid #e8c25a;background:rgba(24,21,30,.9)}
-  .duelme .dme-fig .outfit-figure{width:60px;left:-14px;top:-2px}
-  .duelme .dmo{gap:1px}
-}
+/* v310: slim rows whenever the framed bands would shrink the board (see duelFit) */
+#app.duelslim .duelfoe,#app.duelslim .duelme{border:0;box-shadow:none;background:transparent;border-radius:0;padding:0}
+#app.duelslim .duelfoe{gap:7px}
+#app.duelslim .duelfoe .spk-face{width:24px;height:24px;border-radius:5px;border-width:1.5px}
+#app.duelslim .duelfoe .dfo{display:none}
+#app.duelslim .duelfoe .handrow{flex:1 1 auto;min-width:0}
+#app.duelslim .duelfoe .mood{align-self:center}
+#app.duelslim .duelme{gap:6px}
+#app.duelslim .duelme .dme-fig{width:34px;min-height:0;border-radius:5px;border:1.5px solid #e8c25a;background:rgba(24,21,30,.9)}
+#app.duelslim .duelme .dme-fig .outfit-figure{width:60px;left:-14px;top:-2px}
+#app.duelslim .duelme .dmo{gap:0}
 @media (max-width:340px){ .play .duelme .relics{gap:5px} .duelfoe .mood{max-width:40%} }
