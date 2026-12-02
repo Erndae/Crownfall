@@ -73,7 +73,7 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .stage-traveler + h2{align-self:end;min-width:0;margin:0;overflow-wrap:anywhere}
 .stage-traveler + h2 + span{align-self:start;text-align:left!important;margin:4px 0}
 @media(max-height:690px){.stage-traveler .fit-mini{height:108px}}
-.outfit-figure .satchel-pin{position:absolute;width:2.7%;aspect-ratio:1;border-radius:50%;background-color:#36291f;background-size:500% 600%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #b79a65,0 1px 2px #211710;transform:translate(-50%,-50%) rotate(22deg)}
+.outfit-figure .satchel-pin{position:absolute;width:2.25%;aspect-ratio:1;border-radius:50%;background-color:#36291f;background-size:500% 600%;background-repeat:no-repeat;box-shadow:0 .3px .6px #211710;filter:saturate(.78) brightness(.9);transform:translate(-50%,-50%) rotate(22deg)}
 
 .worn-gauntlet{position:absolute;display:block;overflow:hidden}
 .gauntlet-fit{mask:url("assets/intro/outfit/gauntlet-fit.svg") center / 100% 100% no-repeat}
@@ -106,6 +106,8 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 
 .fit-turn{position:absolute;top:4px;left:10px;z-index:2;min-height:44px;padding:0 12px;border:1px solid #927546;border-radius:5px;background:#252021;color:#faebc9}
 .front-figure{aspect-ratio:1024/1536}
+.outfit-figure .satchel-pin::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,transparent 62%,#84673e 65%,#b19666 70%,#47392e 73%)}
+.front-figure .satchel-pin{transform:translate(-50%,-50%) rotate(-18deg)}
 .front-satchel{transform:scaleX(-1)}
 .front-figure[data-cloak=ash]>img:first-child{filter:saturate(.32)}
 .front-figure[data-cloak=burgundy]>img:first-child{filter:sepia(.7) saturate(2.7) hue-rotate(309deg) brightness(.87)}
@@ -116,8 +118,8 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .front-figure[data-cloak=ember]>img:first-child{filter:saturate(1.35) hue-rotate(-7deg) brightness(.87)}
 .front-dye-glove-left{clip-path:polygon(19% 49.4%,22.5% 49%,26% 49.9%,26.8% 57%,25% 58%,17% 58%)}
 .front-dye-glove-right{clip-path:polygon(73% 49.9%,76% 49.2%,80% 48.8%,83% 58%,73% 58%)}
-.front-dye-boot-left{clip-path:polygon(29% 84.5%,34% 83%,40% 82.9%,39% 100%,27% 100%)}
-.front-dye-boot-right{clip-path:polygon(56.7% 83%,62% 82%,66.2% 84%,70% 100%,56% 100%)}
+.front-dye-boot-left{clip-path:polygon(29.614% 83.649%,31.545% 83.175%,33.047% 82.938%,34.120% 83.057%,34.979% 82.583%,36.695% 82.464%,37.554% 82.109%,39.700% 81.872%,40.129% 81.872%,40.129% 86.137%,39.056% 99.882%,25.751% 99.882%,28.541% 94.668%,29.828% 92.417%,30.258% 88.863%,30.472% 86.967%,30.258% 85.308%)}
+.front-dye-boot-right{clip-path:polygon(55.794% 84.360%,56.867% 84.005%,58.369% 83.886%,59.871% 83.412%,61.373% 83.412%,62.232% 83.057%,65.021% 82.938%,66.094% 82.820%,67.167% 83.175%,67.597% 86.374%,71.459% 100.000%,54.721% 100.000%,56.652% 94.787%,56.867% 90.284%,56.867% 87.204%,56.223% 85.782%)}
 .fit-model[data-view=mask]{--zoom:4.8;--x:-50%;--y:-10%}
 .fit-model[data-facing=front][data-view=bag],.fit-model[data-facing=front][data-view=bag]:has(.hung-crown){--zoom:3.6;--x:-62%;--y:-52%}
 .fit-model[data-facing=front][data-view=belt]{--x:-50%;--y:-43%}
