@@ -10,7 +10,7 @@ for(const n of ['fig-city','fig-c1','fig-c2','fig-c3','fig-c4']){const b=fs.read
 const ch=src.slice(src.indexOf('function landChapter(l, lines){'),src.indexOf('function landIntro(l)'));
 assert(ch.includes('const show = () => {')&&ch.includes('landWalk(l, show, {lines:lines || [], d:C.d,'))   // v273: the card is told inside the walk;
 const lw=src.slice(src.indexOf('function landWalk(l, then, story){'),src.indexOf('function landChapter(l, lines){'));
-assert(lw.includes('<button class="lw-skip" type="button">Skip intro</button>')&&lw.includes("e.target.closest('.lw-skip')"),'Skip intro, or tap anywhere');
+assert(lw.includes('<button class="lw-skip" type="button">')&&lw.includes("fromShop ? 'Back to shop' : 'Skip intro'")&&lw.includes("el.querySelector('.lw-skip').onclick = e => { e.stopPropagation(); finish(); }")&&lw.includes("e.target.closest('.lw-skip')"),'Skip intro, or tap anywhere');
 assert(lw.includes('setInterval(() => { if(!done) footstep(l, steps++); }, 550)')&&lw.includes('if(!calm)'),'footsteps in time with the 1.1s two-step cycle, none under reduced motion');
 assert(lw.includes('clearInterval(stepT)'),'footsteps stop when it ends');assert(lw.includes('calm ? 3500 : 6200'));
 assert(/\.lwalk\.in \.lw-fig img\{animation:lwstep 1\.1s ease-in-out infinite\}/.test(css)&&css.includes('@keyframes lwnear')&&css.includes('@keyframes lwaway'));
