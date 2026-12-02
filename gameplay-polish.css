@@ -758,3 +758,8 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 .jmin .jland.locked .jlock{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:0 10px 10px;padding:4px 10px}
 .jmin .jland.locked .jlock > span:first-child{font-size:15px}
 .jmin .jland.locked .jlock > small,.jmin .jland.locked .jlock > .jmini{flex-basis:100%;text-align:center}
+/* v308 tiles wear out: fights left on each tile */
+.relic{position:relative}
+.relic .tleft{position:absolute;top:auto;bottom:22px;right:4px;z-index:2;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff6dc;font:600 11px/16px var(--num,var(--body));font-style:normal;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.relic.tlast .tleft{background:#c8242f;box-shadow:0 0 0 1px #ff9aa1}
+.tlife{display:inline-block;margin-top:4px;font-size:13px;color:#ffd66b}

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8'),css=fs.readFileSync(__dirname+'/gameplay-polish.css','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=273&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 assert(src.includes("function landWalk(l, then, story){")&&src.includes("if(story && story.fold) then = () => {};"),'the walk can tell the story and the card');
-assert(src.includes("if(!reveal()) finish();"),'each line waits for a tap, the last tap begins');
+assert(src.includes("if(!reveal()) finish();")||src.includes("if(!reveal()) conversation();"),'each line waits for a tap; the last tap begins (v307: by opening the arrival conversation)');
 assert(src.includes("landWalk(l, show, {lines:lines || [], d:C.d, hint:"),'the Land card is told in the walk');
 assert(src.includes("if(pc && pc !== 'ruler' && canEnter(PACK, pc) && conqCount(PACK) === 0){ const carried = !!getCarry(); newRun(pc); landChapter(PACK, lines) || landIntro(PACK);"),'straight into the only open circuit');
 assert(src.includes("return landPassage(PACK, () => circuitSelect(PACK, startCircuit));"),'the old road page remains only as a fallback');

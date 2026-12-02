@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=307"></script>
-<script src="piece-designs.js?v=307"></script>
-<script src="character-style.js?v=307"></script>
-<script src="campaign-opponents.js?v=307"></script>
-<script src="campaign-dialogue.js?v=307"></script>
-<link rel="stylesheet" href="character-style.css?v=307">
+<script src="gameplay-polish.js?v=308"></script>
+<script src="piece-designs.js?v=308"></script>
+<script src="character-style.js?v=308"></script>
+<script src="campaign-opponents.js?v=308"></script>
+<script src="campaign-dialogue.js?v=308"></script>
+<link rel="stylesheet" href="character-style.css?v=308">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=307">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=307">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=307">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=308">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=308">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=308">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=307">
-<link rel="stylesheet" href="ruler-style.css?v=307">
-<link rel="stylesheet" href="gameplay-polish.css?v=307">
-<link rel="stylesheet" href="storybook.css?v=307">
-<link rel="stylesheet" href="outfitter.css?v=307">
+<link rel="stylesheet" href="city-board.css?v=308">
+<link rel="stylesheet" href="ruler-style.css?v=308">
+<link rel="stylesheet" href="gameplay-polish.css?v=308">
+<link rel="stylesheet" href="storybook.css?v=308">
+<link rel="stylesheet" href="outfitter.css?v=308">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2618,6 +2618,28 @@ const RELICS = [
   {id:'chain', name:'Chain Reaction', r:'rare', cost:8, fx:'×1.5', fc:'x', desc:'Consecutive captures (no quiet move between) give <b class="fxx">×1.5 Brilliance</b>.', on:c => c.streak ? {x:1.5} : null},
 ];
 const R = id => RELICS.find(r => r.id === id);
+/* v308 TILES WEAR OUT (every Land's tiles, campaign only): a tile lasts a number of fights set by its rarity (common 6,
+   uncommon 8, rare 10). Every campaign fight you play with it, won or lost, uses one; at 0 it crumbles and frees its slot.
+   Tiles cost 30% less, selling refunds by what is left, and the store can recharge one to full. The Daily Run, Crown
+   Matches and rematches are untouched. RUN.rch = {id: fights left} (missing = full: older saves and new tiles). */
+const TILE_LIFE = {common:6, uncommon:8, rare:10}, TILE_PRICE = 0.7;
+const tileMax = id => TILE_LIFE[(R(id) || {}).r] || 8;
+const tileWears = () => !!(RUN && !RUN.gauntlet && !RUN.match && !(typeof MATCH !== 'undefined' && MATCH));
+function tileLeft(id){ if(!RUN) return 0; const v = RUN.rch && RUN.rch[id]; return v == null ? tileMax(id) : Math.max(0, Math.min(tileMax(id), +v)); }
+const tileCost = id => Math.max(2, Math.round(R(id).cost * TILE_PRICE));
+const tileSellFor = id => Math.max(tileWears() ? 0 : 1, Math.floor(R(id).cost / 2 * (tileWears() ? tileLeft(id) / tileMax(id) : 1)));
+const tileRechargeFor = id => { const miss = tileMax(id) - tileLeft(id); return miss > 0 ? Math.max(1, Math.ceil(price(tileCost(id)) * miss / tileMax(id))) : 0; };
+function tileWear(){   // once per campaign fight (from recFight)
+  if(!tileWears() || !(RUN.relics || []).length) return;
+  RUN.rch = RUN.rch || {}; const gone = [];
+  for(const id of RUN.relics.slice()){ const n = tileLeft(id) - 1;
+    if(n <= 0){ RUN.relics.splice(RUN.relics.indexOf(id), 1); delete RUN.rch[id]; gone.push(R(id).name); } else RUN.rch[id] = n; }
+  if(gone.length) RUN.crumbled = (RUN.crumbled || []).concat(gone);
+}
+function tileNews(){   // the next calm screen says which tiles wore out
+  if(!RUN || !(RUN.crumbled || []).length) return; const g = RUN.crumbled; RUN.crumbled = []; save();
+  setTimeout(() => showTip(`<b>${g.length > 1 ? `${g.length} ${UI.tiles} wore out` : `${UI.tile} worn out`}</b><br>${g.join(', ')} ${g.length > 1 ? 'have' : 'has'} crumbled after ${g.length > 1 ? 'their' : 'its'} last fight. The slot is free again.`), 700);
+}
 const RGLYPH = {
   fork:'<path d="M12 21V9M6 4v5a6 6 0 0 0 12 0V4M12 4v5"/>',
   longshot:'<path d="M4 20L19 5M12 5h7v7"/>',
@@ -3769,7 +3791,7 @@ function draftBegin(){
 const draftResume = () => { const d = draftGet(); if(d && !d.seen) return teamIntro(); if(firstRun()) return firstGame(); circuitSelect('street', 'downtown'); };
 // Old saves: Rebuild Protection records become the checkpoint model, and a game already in progress gets a checkpoint
 // from its current army (the exact pre-circuit army can't be rebuilt; this never loses or adds anything).
-const carryOfRun = r => ({roster:r.roster.filter(Boolean), lv:r.lv, relics:r.relics, cards:r.cards || [], money:r.money, lives:r.lives != null ? r.lives : 3, livesBought:r.livesBought || 0, bonusSwaps:r.bonusSwaps || 0, lifeLand:r.lifeLand || null, qBought:r.qBought || 0, journeys:r.journeys || 1, armyStages:r.armyStages || 0, evHist:r.evHist || [], fallen:r.fallen || [], laLast:r.laLast || {}});
+const carryOfRun = r => ({roster:r.roster.filter(Boolean), lv:r.lv, relics:r.relics, rch:r.rch || {}, cards:r.cards || [], money:r.money, lives:r.lives != null ? r.lives : 3, livesBought:r.livesBought || 0, bonusSwaps:r.bonusSwaps || 0, lifeLand:r.lifeLand || null, qBought:r.qBought || 0, journeys:r.journeys || 1, armyStages:r.armyStages || 0, evHist:r.evHist || [], fallen:r.fallen || [], laLast:r.laLast || {}});
 function migrateCheckpoint(){
   const rb = getRebuild(), cp = cpGet(); let ch = false;
   if(rb){ if(rb.rulerRebuild && !landWon(rb.land)){ cp.replay = rb.land; ch = true;
@@ -4013,7 +4035,7 @@ function normLv(r){ if(r && r.lv) for(const k in r.lv) r.lv[k] = Math.max(1, Mat
 const KING_SCORE_LV = 3;   // v142: King XP / King Level retired. The King's captures score at a fixed level (the campaign average of the old Lv.1-4 curve was ~2.7)
 const scoreLv = t => t === 'K' ? (MATCH ? 1 : KING_SCORE_LV) : effLv(t);
 const lvLabel = t => `Lv.${effLv(t)}${effLv(t) >= LV_MAX ? ' · MAX' : ''}`;
-function storeCarry(){ if(!RUN) return; setCarry({roster:RUN.roster.filter(Boolean), lv:RUN.lv, relics:RUN.relics, cards:RUN.cards || [], money:RUN.money, lives:lives(), livesBought:RUN.livesBought || 0, bonusSwaps:RUN.bonusSwaps || 0, lifeLand:RUN.lifeLand || null, qBought:RUN.qBought || 0, journeys:(RUN.journeys || 1) + 1, armyStages:RUN.armyStages || 0, evHist:RUN.evHist || [], fallen:RUN.fallen || [], laLast:RUN.laLast || {}, bestCapture:RUN.bestCapture || 0}); }
+function storeCarry(){ if(!RUN) return; setCarry({roster:RUN.roster.filter(Boolean), lv:RUN.lv, relics:RUN.relics, rch:RUN.rch || {}, cards:RUN.cards || [], money:RUN.money, lives:lives(), livesBought:RUN.livesBought || 0, bonusSwaps:RUN.bonusSwaps || 0, lifeLand:RUN.lifeLand || null, qBought:RUN.qBought || 0, journeys:(RUN.journeys || 1) + 1, armyStages:RUN.armyStages || 0, evHist:RUN.evHist || [], fallen:RUN.fallen || [], laLast:RUN.laLast || {}, bestCapture:RUN.bestCapture || 0}); }
 function newRun(circuit){
   const bosses = []; for(let a=1;a<=nStages(circuit || 'downtown');a++) bosses.push(pick(BOSSES).id);
   RUN = {ante:1, blind:(circuit || 'downtown') === 'ruler' ? 0 : 2, money:4, relics:[], roster:draftRoster() || ['K','R','B','N','P','P','P','P'], lv:{P:1,N:1,B:1,R:1,Q:1,K:1}, bosses, restocks:0, best:0, won:false,
@@ -4033,7 +4055,7 @@ function newRun(circuit){
   const carry = getCarry();
   if(carry){
     if(carry.lv && (carry.lv.K | 0) > 1) kingTrainRefunded += dropKingTraining(carry);   // a carried army that missed the v105 migration
-    RUN.roster = carry.roster.slice(); RUN.lv = Object.assign({P:1,N:1,B:1,R:1,Q:1,K:1}, carry.lv); normLv(RUN); RUN.relics = carry.relics.slice(0, 5); RUN.cards = (carry.cards || []).slice(0, 2);
+    RUN.roster = carry.roster.slice(); RUN.lv = Object.assign({P:1,N:1,B:1,R:1,Q:1,K:1}, carry.lv); normLv(RUN); RUN.relics = carry.relics.slice(0, 5); RUN.rch = Object.assign({}, carry.rch || {}); RUN.cards = (carry.cards || []).slice(0, 2);
     RUN.money = carry.money + (isC('midnight') ? 4 : 0); RUN.lives = carry.lives || 3; RUN.livesBought = carry.livesBought || 0; RUN.lifeLand = carry.lifeLand || null; RUN.bonusSwaps = carry.bonusSwaps || 0; RUN.qBought = carry.qBought || 0; RUN.journeys = carry.journeys || 1; RUN.evHist = (carry.evHist || []).slice(-6); RUN.fallen = (carry.fallen || []).slice(-40); RUN.laLast = carry.laLast || {}; RUN.armyStages = carry.armyStages != null ? carry.armyStages : Math.max(0, (RUN.journeys - 1) * 4); RUN.bestCapture = carry.bestCapture || 0; RUN.carried = true;
     setCarry(null); // it now lives inside this game
   }
@@ -4109,7 +4131,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 307;
+const GAME_VERSION = 308;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6689,7 +6711,8 @@ function relicRow(){
   let h = '';
   for(let i=0;i<5;i++){ const id = RUN.relics[i];
     if(!id){ h += `<div class="relic empty"></div>`; continue; }
-    const r = R(id); h += `<button class="relic ${r.r}" data-rk="${i}" aria-label="${r.name}">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span><span class="rn">${r.name}</span></button>`; }
+    const r = R(id), lw = tileWears(), left = lw ? tileLeft(id) : 0;
+    h += `<button class="relic ${r.r}${lw && left <= 1 ? ' tlast' : ''}" data-rk="${i}" aria-label="${r.name}${lw ? `, ${left} ${left === 1 ? 'fight' : 'fights'} left` : ''}">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span><span class="rn">${r.name}</span>${lw ? `<i class="tleft">${left}</i>` : ''}</button>`; }   // v308: fights left
   return `<div class="relics" id="relics">${h}</div>`;
 }
 function bindRelicTips(root, onSell){
@@ -6702,8 +6725,11 @@ function bindRelicTips(root, onSell){
       const st = $('#settrap'); if(st) st.onclick = e => { e.stopPropagation(); hideTip(); toggleTrap(); };
       return;
     }
-    showTip(`<b>${r.name}</b> <span class="muted" style="font-size:12px;text-transform:capitalize">${r.r} ${UI.tile}</span><br>${r.desc}${onSell ? `<br><button class="btn ghost" id="sell" style="margin-top:8px;font-size:14px;padding:8px">Sell for $${Math.floor(r.cost/2)}</button>` : ''}`);
-    if(onSell){ const s = $('#sell'); if(s) s.onclick = () => { onSell(+el.dataset.rk); hideTip(); }; }
+    const id0 = r.id, lw = tileWears(), left = tileLeft(id0), mx = tileMax(id0), rc = lw && onSell ? tileRechargeFor(id0) : 0;   // v308
+    showTip(`<b>${r.name}</b> <span class="muted" style="font-size:12px;text-transform:capitalize">${r.r} ${UI.tile}</span><br>${r.desc}${lw ? `<br><span class="tlife">${left} of ${mx} fights left</span>` : ''}${onSell && rc ? `<br><button class="btn" id="tcharge" style="margin-top:8px;font-size:14px;padding:8px" ${RUN.money >= rc ? '' : 'disabled'}>Recharge to ${mx} fights · $${rc}</button>` : ''}${onSell ? `<br><button class="btn ghost" id="sell" style="margin-top:8px;font-size:14px;padding:8px">Sell for $${tileSellFor(id0)}</button>` : ''}`);
+    if(onSell){ const s = $('#sell'); if(s) s.onclick = () => { onSell(+el.dataset.rk); hideTip(); };
+      const ch = $('#tcharge'); if(ch) ch.onclick = e => { e.stopPropagation(); const cost = tileRechargeFor(id0); if(!cost || RUN.money < cost) return; RUN.money -= cost; RUN.rch = RUN.rch || {}; RUN.rch[id0] = tileMax(id0); sfx.coin(); hideTip(); save(); shop(); };   // v308 recharge
+    }
   });
 }
 let tipT = null;
@@ -6809,6 +6835,7 @@ const tapTimer = (fn, ms) => { const t = msgT(ms); return t >= TAP_HOLD ? 0 : se
 const tapCue = el => { if(el && !el.querySelector('.tapcue, .otap, .ri-tap, .lc-tap')) el.insertAdjacentHTML('beforeend', '<small class="tapcue">Tap to continue</small>'); };
 function blindSelect(){
   setTimeout(backupNudge, 900);   // v285
+  tileNews();   // v308
   if(app.classList.contains('play')) leaveBoard();
   sceneMusic('land');
   setLandBg(RUN && land());
@@ -10771,6 +10798,7 @@ function winBlind(){
   ptelFlush('win');
   recFight(true);   // v281
   thrallWin();   // v287
+  tileWear();   // v308
   B.won = true;
   const endingWin = RUN.blind === 2 && RUN.ante === nStages() && !RUN.won && RUN.circuit === 'ruler' && land() === 'throne';
   if(MM.want === 'crownless' && !endingWin) setMusicContext('silence');   // from here on nothing (including Score Damage) can undo the win
@@ -11693,7 +11721,7 @@ function gameOver(why){ try{ laClear(); }catch(e){}
   if(RUN && RUN.gauntlet && !MATCH && /^Stalemate/.test(why || '')) return gDraw('enemy', why);   // v152: you have no legal move and aren't in check: a draw
   enSnap = null; enCommitted = false;
   if(defeatLock) return; defeatLock = true;
-  ptelFlush('loss'); recFight(false);   // v281
+  ptelFlush('loss'); recFight(false); tileWear();   // v281 · v308
   if(RUN && RUN.gauntlet){ gFight(false); if(lives() > 1) return loseLife(why); return gEnd(why); }   // v151
   if(MATCH) return matchEnd(false, why === 'CONCEDED' ? 'CONCEDED' : /^Checkmate/.test(why) ? 'MATED' : /^Stalemate/.test(why) ? 'STALEMATE' : /army is gone/.test(why) ? 'LONEKING' : why);
   if(RUN && lives() > 1) return loseLife(why);
@@ -11986,7 +12014,7 @@ function forgeTargets(){ return RUN.roster.map((s, ri) => s ? {...parseR(s), ri}
 function forgeFrom(){ const ok = forgeTargets(); return ok.length ? Math.min(...ok.map(x => forgeCostFor(x.e))) : null; }   // v138: a full piece's action is Reforge (the 3rd price tier)
 const forgeFull = e => eList(e).length >= MAX_POWERS;
 const lifeBoughtHere = () => !!(RUN && RUN.lifeLand && RUN.lifeLand === land());
-function offerCost(o){ if(o.kind === 'relic') return price(R(o.id).cost); if(o.kind === 'piece') return Math.max(1, price(TYPE[o.t].cost + (o.e ? 3 : 0)) - (betaBelow() ? 2 : 0));   /* beta: catch-up discount */ if(o.kind === 'card') return price(C(o.id).cost); if(o.kind === 'forge') return forgeFrom() ?? price(STORE_PRICES.forge[0]); return trainCost(o.t); }
+function offerCost(o){ if(o.kind === 'relic') return price(tileWears() ? tileCost(o.id) : R(o.id).cost);   /* v308 */ if(o.kind === 'piece') return Math.max(1, price(TYPE[o.t].cost + (o.e ? 3 : 0)) - (betaBelow() ? 2 : 0));   /* beta: catch-up discount */ if(o.kind === 'card') return price(C(o.id).cost); if(o.kind === 'forge') return forgeFrom() ?? price(STORE_PRICES.forge[0]); return trainCost(o.t); }
 /* Training: always available between fights (shop and stage screen). One source of truth: RUN.lv + trainCost(). */
 const TRAIN_TYPES = ['P','N','B','R','Q'];   // the King does not train (v142: King XP retired; the King grows through World Crowns → Crown Command)
 // the army being trained: the game in progress (between fights), or the carried army between circuits
@@ -12044,6 +12072,7 @@ function renderShop(html){
 }
 function shop(){ purseSpill();   // v209
   if(RUN && RUN.gauntlet) return gNextWave();   // v232: the Daily Run has no store (rewards come from the 1-of-3 pick)
+  tileNews();   // v308
   if(app.classList.contains('play')) leaveBoard();
   const shopPosition = shopScrollPosition();
   if(RUN && RUN.land && PACK !== RUN.land) setPack(RUN.land);   // tile names always follow the Land you are in
@@ -12062,7 +12091,7 @@ function shop(){ purseSpill();   // v209
   const offerHTML = (o, k, wide) => {
     const W = wide ? ' wide' : '';
     if(o.sold){const name=o.kind==='piece'?TYPE[o.t].name:o.kind==='relic'?R(o.id).name:o.kind==='card'?C(o.id).name:UI.forge;return `<div class="offer sold${W}"><h3>${name}</h3><small>Purchased ✓</small></div>`;}
-    if(o.kind === 'relic'){ const r = R(o.id); return `<div class="offer tileo ${r.r}${W}"><span class="tagline">${r.r} ${UI.tile}</span><h3>${r.name}<span class="tileprev"><span class="relics" style="display:block"><span class="relic ${r.r}" style="display:flex;align-items:center;justify-content:center;position:relative">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span></span></span></span></h3><p>${r.desc}</p><button class="btn" data-buy="${k}" ${cash(offerCost(o)) || RUN.relics.length >= 5 ? 'disabled' : ''}>$${offerCost(o)}</button></div>`; }
+    if(o.kind === 'relic'){ const r = R(o.id); return `<div class="offer tileo ${r.r}${W}"><span class="tagline">${r.r} ${UI.tile}${tileWears() ? ` · lasts ${tileMax(o.id)} fights` : ''}</span><h3>${r.name}<span class="tileprev"><span class="relics" style="display:block"><span class="relic ${r.r}" style="display:flex;align-items:center;justify-content:center;position:relative">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span></span></span></span></h3><p>${r.desc}</p><button class="btn" data-buy="${k}" ${cash(offerCost(o)) || RUN.relics.length >= 5 ? 'disabled' : ''}>$${offerCost(o)}</button></div>`; }
     if(o.kind === 'piece'){ const pc = offerCost(o); return `<div class="offer piece${W}" ${o.e ? `style="border-color:${ENCH[o.e].col}"` : o.premium ? 'style="border-color:#ffd23d"' : ''}><span class="tagline">${o.premium ? 'Rare · Queen for hire' : o.e ? UI.special : UI.recruit}</span><h3>${o.e ? `<span style="color:${ENCH[o.e].col}">${ENCH[o.e].name}</span> ` : ''}${TYPE[o.t].name}${pieceSVG(o.t,'me',o.e)}</h3><p>${o.e ? ENCH[o.e].desc : `Add a ${TYPE[o.t].name} to your army.`}</p><button class="btn" data-buy="${k}" ${cash(pc) || !betaCan(o.t) ? 'disabled' : ''}>${betaCan(o.t) ? `$${pc}` : betaTotal() >= Math.min(16, betaLand()[1]) ? 'Army full' : !paceOK() ? 'Used' : 'Type limit'}</button></div>`; }
     if(o.kind === 'forge') return `<div class="offer forge wide"><span class="tagline">${UI.forge} · shop upgrade</span><h3><span>${UI.forgeAct}</span><span class="kind perm">Permanent</span></h3><p>Pick a piece (not the King), then choose 1 of 3 enhancements. Up to ${MAX_POWERS} per piece; a full piece can <b>Reforge</b>: swap one for a new one ($${price(STORE_PRICES.forge[2])}).</p>${forgeFrom() == null ? '<button class="btn" disabled>No pieces to enhance</button>' : `<button class="btn" data-buy="${k}" ${cash(offerCost(o)) ? 'disabled' : ''}>from $${offerCost(o)} · pick a piece</button>`}</div>`;
     if(o.kind === 'card'){ const c = C(o.id); return `<div class="offer cardo wide">${cardIllustration(c.id)}<span class="tagline">${c.circuit ? `<b style="color:${c.col}">${CIR().name} exclusive</b> · ` : ''}${UI.card} · play it during a round · ${(RUN.cards||[]).length}/2 held</span><h3><span style="color:${c.col}">${c.name}</span><span class="kind once">One use</span></h3><p>${c.desc}</p><button class="btn" data-buy="${k}" ${cash(offerCost(o)) ? 'disabled' : ''}>$${offerCost(o)}${(RUN.cards||[]).length >= 2 ? ' · swap one out' : ''}</button></div>`; }
@@ -12113,14 +12142,14 @@ function shop(){ purseSpill();   // v209
   </section>`);
   const outfitter=$('#openOutfitter');
   if(outfitter)outfitter.onclick=()=>characterScreen(true,shop);
-  bindRelicTips(app, k => { const r = R(RUN.relics[k]); RUN.money += Math.floor(r.cost/2); RUN.relics.splice(k,1); sfx.coin(); save(); shop(); });
+  bindRelicTips(app, k => { const id = RUN.relics[k]; RUN.money += tileSellFor(id); RUN.relics.splice(k,1); if(RUN.rch) delete RUN.rch[id]; sfx.coin(); save(); shop(); });   // v308: refund by what is left
   if(RUN.ev && RUN.ev.pend) setTimeout(evShow, 0);   // v139: a pending event comes first
   else setTimeout(forgeResume, 0);   // v138: reopen a Forge step that was open before a refresh
   app.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
     const o = RUN.shop[+b.dataset.buy];
     if(!o||o.sold)return;
     const cost = offerCost(o);if(!Number.isFinite(cost)||RUN.money<cost)return;
-    if(o.kind === 'relic'){ spend(cost); RUN.relics.push(o.id); }
+    if(o.kind === 'relic'){ spend(cost); RUN.relics.push(o.id); if(RUN.rch) delete RUN.rch[o.id]; }   // v308: a new tile is full
     else if(o.kind === 'piece'){ if(!betaCan(o.t)) return; spend(cost); recruitAdd(o.e ? `${o.t}:${o.e}` : o.t); if(o.t === 'Q'){ RUN.qBought = (RUN.qBought || 0) + 1; qlog('shop'); } checkSpell(); }
     else if(o.kind === 'forge'){ forgePick(o); return; }
     else if(o.kind === 'card'){ RUN.cards = RUN.cards || [];
