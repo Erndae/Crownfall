@@ -137,3 +137,11 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .lw-story>strong{font:600 16px Georgia,serif;color:#f1cc89}
 .lw-replies{display:grid;gap:5px}
 .lw-replies button{min-height:44px;padding:6px 12px;text-align:left;border:1px solid #92764c;border-radius:5px;background:#382e28;color:#f8edd8;font:inherit}
+
+.lwalk.talking .lw-fig img.arrival-portrait{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;animation:none}
+.lwalk.talking .lw-fig img.arrival-portrait[src$="/thalia.webp"]{object-position:80% 25%}
+.arrival-note{padding:0 12px;border:1px solid #846c4b;border-radius:6px;background:#292224;color:#f1e3c9}
+.arrival-note summary{cursor:pointer;line-height:1.35;padding:13px 0;color:#eed19b}
+.arrival-note img{width:70px;height:85px;object-fit:cover;float:left;margin:0 12px 10px 0}
+.arrival-note p{margin:0 0 12px;line-height:1.45}
+.arrival-note::after{content:"";display:block;clear:both}
