@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=306"></script>
-<script src="piece-designs.js?v=306"></script>
-<script src="character-style.js?v=306"></script>
-<script src="campaign-opponents.js?v=306"></script>
-<script src="campaign-dialogue.js?v=306"></script>
-<link rel="stylesheet" href="character-style.css?v=306">
+<script src="gameplay-polish.js?v=307"></script>
+<script src="piece-designs.js?v=307"></script>
+<script src="character-style.js?v=307"></script>
+<script src="campaign-opponents.js?v=307"></script>
+<script src="campaign-dialogue.js?v=307"></script>
+<link rel="stylesheet" href="character-style.css?v=307">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=306">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=306">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=306">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=307">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=307">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=307">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=306">
-<link rel="stylesheet" href="ruler-style.css?v=306">
-<link rel="stylesheet" href="gameplay-polish.css?v=306">
-<link rel="stylesheet" href="storybook.css?v=306">
-<link rel="stylesheet" href="outfitter.css?v=306">
+<link rel="stylesheet" href="city-board.css?v=307">
+<link rel="stylesheet" href="ruler-style.css?v=307">
+<link rel="stylesheet" href="gameplay-polish.css?v=307">
+<link rel="stylesheet" href="storybook.css?v=307">
+<link rel="stylesheet" href="outfitter.css?v=307">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3070,6 +3070,48 @@ function footstep(l, k){   // a soft step: a low thud and a little grit (wet cob
 /* v273 ONE ARRIVAL SCENE: the road story (once, coming from the last Land) is told line by line over the walk, and the
    walk ends on the Land's card (its description and the Ruler hint) with "Tap to begin". This replaces three screens
    (the road page, the walk, the Land card). Each line waits for a tap; Skip intro still ends it at once. */
+const ARRIVAL_TALK = {
+  street: {
+    speaker:'Gate clerk', line:'The clerk wets her pen. “Everyone gives me a name. What should I put down for you?”',
+    replies:[
+      ['Write “Crownrunner.”','“Occupation will do.” She stamps the page and waves you through.'],
+      ['Leave me a little space. I’ll fill it on the way back.','She skips a line. “You’d be the first to come back and ask.”'],
+      ['What did you put for yourself?','She turns the ledger around. In small letters at the top it says, “Ada, who opens up.”']
+    ]
+  },
+  medieval: {
+    speaker:'Bridge keeper', line:'The keeper strikes the bridge rail with his cane. One plank answers with a hollow knock. “Hear that?”',
+    replies:[
+      ['Give me a hand with the plank.','Together you roll it over. Someone has chalked a tiny crown on the underside.'],
+      ['Which side do the carts take?','“Left.” He points to two pale wheel tracks. “Feet ought to follow wheels here.”'],
+      ['How long have you been listening to this bridge?','“Since it was trees.” He taps the sound plank once for luck.']
+    ]
+  },
+  greek: {
+    speaker:'Laurel seller', line:'A girl holds a crooked wreath against your hood. “Everyone buys the round ones. What’s wrong with this one?”',
+    replies:[
+      ['It leaves room for the hood.','She tries it over her own hood. It settles neatly. “I’ve been selling it to the wrong people.”'],
+      ['Who bent it?','“Me.” She straightens her shoulders and leaves the wreath just as it is.'],
+      ['Let me see it in the sun.','You hold it up. Its shadow makes a perfect circle on the paving stones. She laughs.']
+    ]
+  },
+  fantasy: {
+    speaker:'Wayfinder', line:'Across the gap, a wayfinder cups a lamp in both hands. “Tell me what color you see. The crossing looks different from each side.”',
+    replies:[
+      ['Amber at the edges.','“Good. That’s the flame.” She lifts it until the broken steps cast shadows.'],
+      ['Violet, even when I shut my eyes.','“That’s the sky playing tricks.” She covers the lamp and waits until you see her hand.'],
+      ['I can see you. Is that enough?','She lowers the lamp. “Keep your eyes on my boots. Step when I step.”']
+    ]
+  },
+  throne: {
+    speaker:'Hall attendant', line:'An attendant stands beside the tall doors with a small brass bell. “How would you like to be announced?”',
+    replies:[
+      ['One ring will do.','The note travels the length of the hall. She lets it fade before opening the doors.'],
+      ['Walk in with me.','She sets the bell on the floor and takes the other door. For once, both doors open together.'],
+      ['Let them hear my footsteps.','She wraps her palm around the clapper. The first sound inside is the leather of your boot.']
+    ]
+  }
+};
 function landWalk(l, then, story){
   const W = WALK[l]; if(!W){ then(); return; }
   if(story && story.fold) then = () => {};   // v273: the Land's card was part of the walk
@@ -3083,12 +3125,34 @@ function landWalk(l, then, story){
   let done = false, steps = 0, stepT = null, endT = null;
   const finish = () => { if(done) return; done = true; clearInterval(stepT); clearTimeout(endT); el.classList.add('out'); setTimeout(() => { el.remove(); then(); }, calm ? 30 : 450); };
   el.querySelector('.lw-skip').onclick = e => { e.stopPropagation(); finish(); };
+  function conversation(){
+    clearInterval(stepT);
+    const scene = ARRIVAL_TALK[l];
+    el.classList.add('talking');
+    el.querySelector('.lw-fig').innerHTML=runnerFigure(wornOutfit(),false,true);
+    const panel=el.querySelector('.lw-story');
+    panel.innerHTML=`<strong>${scene.speaker}</strong><p aria-live="polite"></p><div class="lw-replies"></div>`;
+    const line=panel.querySelector('p'), choices=panel.querySelector('.lw-replies');
+    line.textContent=scene.line;
+    for(const [reply,answer] of scene.replies){
+      const button=document.createElement('button');
+      button.type='button'; button.textContent=reply;
+      button.onclick=()=>{
+        line.textContent=answer;
+        const next=document.createElement('button');
+        next.type='button'; next.textContent='Enter '+P.name; next.onclick=finish;
+        choices.replaceChildren(next); next.focus();
+      };
+      choices.append(button);
+    }
+    choices.firstElementChild.focus({preventScroll:true});
+  }
   const beats = story ? [...el.querySelectorAll('.lw-story > p, .lw-card')] : [];
   let shown = 0, readyAt = 0;
   const reveal = () => { if(shown >= beats.length) return false; beats[shown++].classList.add('on'); readyAt = performance.now() + 350; const last = shown === beats.length;
-    el.classList.toggle('lastbeat', last); const tp = el.querySelector('.lw-tap'); if(tp) tp.textContent = last ? 'Tap to begin' : 'Tap to continue'; return true; };
-  el.addEventListener('pointerdown', e => { if(e.target.closest('.lw-skip')) return; if(!story) return finish();
-    if(performance.now() < readyAt) return; if(!reveal()) finish(); });
+    el.classList.toggle('lastbeat', last); const tp = el.querySelector('.lw-tap'); if(tp) tp.textContent = last ? 'Tap to speak' : 'Tap to continue'; return true; };
+  el.addEventListener('pointerdown', e => { if(done || el.classList.contains('talking') || e.target.closest('.lw-skip')) return; if(!story) return finish();
+    if(performance.now() < readyAt) return; if(!reveal()) conversation(); });
   const imgs = [...el.querySelectorAll('img')], go = () => { if(done || el.classList.contains('in')) return;
     el.classList.add('in');
     if(!calm){ footstep(l, steps++); stepT = setInterval(() => { if(!done) footstep(l, steps++); }, 550); }   // in step with the figure (two steps per 1.1s)
@@ -4045,7 +4109,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 306;
+const GAME_VERSION = 307;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];

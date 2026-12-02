@@ -1,10 +1,12 @@
 .outfit-figure{position:relative;display:block;aspect-ratio:1024/1536;pointer-events:none}
 .outfit-figure img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;display:block}
-.lw-fig{display:flex;justify-content:center;align-items:flex-end}
-.lw-fig .outfit-figure{width:min(100vw,66.666vh);width:min(100vw,66.666dvh);transform-origin:50% 100%}
+.lw-fig{display:flex;justify-content:center;align-items:flex-start;padding-top:13vh;padding-top:13dvh}
+.lw-fig .outfit-figure{flex:none;width:84vh;width:84dvh;transform-origin:50% 100%}
 .lw-fig .outfit-figure img{inset:auto;left:0;top:0;object-fit:fill}
 .lwalk.in .lw-fig .outfit-figure img{animation:none}
-.lwalk.in .lw-fig .outfit-figure{animation:lwstep 1.1s ease-in-out infinite}
+.lwalk.in .lw-fig{animation:none}
+@keyframes runner-stride{0%,100%{transform:translate(-.38%,0) rotate(-.16deg)}25%,75%{transform:translateY(.38%)}50%{transform:translate(.38%,0) rotate(.16deg)}}
+.lwalk.in .lw-fig .outfit-figure{animation:runner-stride 1.1s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.lwalk.in .lw-fig .outfit-figure{animation:none}}
 .outfitter{box-sizing:border-box;padding:0;width:min(100% - 18px,450px);max-width:none;max-height:none;inset:0;margin:auto;border:1px solid #927546;border-radius:12px;background:#211f20;color:#f2e9d6;overflow:hidden;box-shadow:0 10px 54px #070604b8}
 .outfitter::backdrop{background:#09090cdb}
@@ -77,10 +79,10 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 
 .worn-gauntlet{position:absolute;display:block;overflow:hidden}
 .gauntlet-fit{mask:url("assets/intro/outfit/gauntlet-fit.svg") center / 100% 100% no-repeat}
-.dye-glove-left{clip-path:polygon(17.58% 40.36%,20.90% 41.93%,24.41% 42.45%,21.29% 47.53%,20.90% 57.55%,13.28% 57.42%,12.89% 47.92%)}
-.dye-glove-right{clip-path:polygon(65.23% 44.14%,67.97% 44.66%,71.09% 44.27%,73.24% 43.49%,76.17% 59.11%,66.60% 59.24%,66.60% 48.83%)}
-.dye-boot-left{clip-path:polygon(36.52% 87.24%,39.65% 86.46%,43.36% 86.20%,46.29% 87.11%,46.29% 95.05%,45.70% 99.61%,44.92% 100.00%,34.96% 100.00%,35.16% 91.28%)}
-.dye-boot-right{clip-path:polygon(46.29% 87.24%,49.22% 87.37%,53.32% 87.11%,54.69% 86.33%,53.71% 91.28%,57.42% 93.10%,57.62% 97.66%,46.09% 97.66%)}
+.dye-glove-left{mask:url("assets/intro/outfit/rear-glove-left.png") center / 100% 100% no-repeat}
+.dye-glove-right{mask:url("assets/intro/outfit/rear-glove-right.png") center / 100% 100% no-repeat}
+.dye-boot-left{mask:url("assets/intro/outfit/rear-boot-left.png") center / 100% 100% no-repeat}
+.dye-boot-right{mask:url("assets/intro/outfit/rear-boot-right.png") center / 100% 100% no-repeat}
 
 .fit-model{overflow:hidden}
 .fit-model .outfit-figure{position:absolute;left:50%;top:50%;height:94%;transform-origin:0 0;transform:scale(var(--zoom,1)) translate(var(--x,-50%),var(--y,-50%))}
@@ -126,3 +128,12 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .fit-model[data-facing=front][data-view=lantern]{--x:-36%;--y:-43%}
 .fit-model[data-facing=front][data-view=glove]{--x:-77%;--y:-52%}
 .fit-model[data-facing=front][data-view=boot]{--x:-37%;--y:-91%}
+
+.lwalk.talking .lw-bg img,.lwalk.talking .lw-fig .outfit-figure{animation:none}
+.lwalk.talking .lw-fig{padding-top:9dvh}
+.lwalk.talking .lw-fig .outfit-figure{width:62dvh}
+.lwalk.story.talking .lw-story{gap:7px;max-height:56dvh;overflow-y:auto;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:#211e20f5;border-top:1px solid #9c8050}
+.lwalk.story.talking .lw-story>p{opacity:1;transform:none;max-height:none;line-height:1.35}
+.lw-story>strong{font:600 16px Georgia,serif;color:#f1cc89}
+.lw-replies{display:grid;gap:5px}
+.lw-replies button{min-height:44px;padding:6px 12px;text-align:left;border:1px solid #92764c;border-radius:5px;background:#382e28;color:#f8edd8;font:inherit}
