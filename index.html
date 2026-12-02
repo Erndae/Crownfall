@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=308"></script>
-<script src="piece-designs.js?v=308"></script>
-<script src="character-style.js?v=308"></script>
-<script src="campaign-opponents.js?v=308"></script>
-<script src="campaign-dialogue.js?v=308"></script>
-<link rel="stylesheet" href="character-style.css?v=308">
+<script src="gameplay-polish.js?v=309"></script>
+<script src="piece-designs.js?v=309"></script>
+<script src="character-style.js?v=309"></script>
+<script src="campaign-opponents.js?v=309"></script>
+<script src="campaign-dialogue.js?v=309"></script>
+<link rel="stylesheet" href="character-style.css?v=309">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=308">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=308">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=308">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=309">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=309">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=309">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=308">
-<link rel="stylesheet" href="ruler-style.css?v=308">
-<link rel="stylesheet" href="gameplay-polish.css?v=308">
-<link rel="stylesheet" href="storybook.css?v=308">
-<link rel="stylesheet" href="outfitter.css?v=308">
+<link rel="stylesheet" href="city-board.css?v=309">
+<link rel="stylesheet" href="ruler-style.css?v=309">
+<link rel="stylesheet" href="gameplay-polish.css?v=309">
+<link rel="stylesheet" href="storybook.css?v=309">
+<link rel="stylesheet" href="outfitter.css?v=309">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4131,7 +4131,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 308;
+const GAME_VERSION = 309;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6935,6 +6935,10 @@ const OPP_TREAT_SIG = {knightRush:'speed', nightRaid:'speed', knightPack:'speed'
   twinQueens:'power', promotionHorde:'power', pawnWave:'power', bishopCourt:'court', bishopGuard:'court', classic:'court', mirror:'court'};
 const OPP_TREAT_RULE = {clock:'speed', wall:'fortress', shadow:'shadow', march:'shadow', crown:'power', tax:'court', thief:'court'};
 const OPP_TREAT_NAME = {'Heracles':'power'};
+// v309 Face to face: in a campaign fight against a named opponent, their face sits above the board and your Crownrunner
+// (as dressed in the Outfitter) below it, with your hint line and tiles. Crown Matches, rematches and the Daily Run keep the old rows.
+function duelOn(){ return !!(RUN && !MATCH && !RUN.gauntlet && MODE === 'campaign' && curPersona()); }
+function duelStyle(pp){ const t = pp && STYLE_TXT[pp.style]; return t ? t.split(':')[0] : pp && pp.ruler ? 'Ruler' : ''; }
 function opponentRole(boss, stage=RUN?.ante){return boss?.ruler ? 'Ruler' : boss?.mini ? 'Circuit Boss' : ['Intro','Rival','Elite'][stage-1] || 'Boss';}
 function oppTier(boss){ if(MATCH || !RUN) return ''; if(!boss) return 'normal'; if(boss.ruler) return land() === 'throne' ? 'crownless' : 'ruler'; return boss.mini ? 'rival' : 'boss'; }
 function oppTreat(boss){
@@ -7154,6 +7158,7 @@ function playBlind(resumed){
   if(B.trapsLeft === undefined){ B.trapsLeft = RUN.relics.includes('trap') ? 1 : 0; B.trapSq = B.trapSq || []; }
   const boss = bossId() ? bossObj(bossId()) : null;
   app.classList.add('play');
+  const duel = duelOn() ? curPersona() : null;   // v309: face to face (the opponent above the board, your Crownrunner below)
   sceneMusic('battle');
   app.innerHTML = `
     <div class="phud">
@@ -7165,9 +7170,10 @@ function playBlind(resumed){
       <button class="cbox chips" id="expC"><small>Material</small><span id="cc">0</span></button><span class="x">×</span><button class="cbox mult" id="expM"><small>Brilliance</small><span id="cm">×0</span><em class="combo" id="combo"></em></button>
     </div>
     <button type="button" class="pbar goal-button" id="goalInfo" aria-label="Win conditions and move preview settings"><i id="pbar" style="width:${Math.min(100,B.score/B.target*100)}%"></i><span class="ptgt" id="goalLabel">${goalText()}</span></button>
-    <div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">Tap a piece, then a target</span><span class="mood" id="mood"><i></i><span id="moodTxt">Enemy waiting</span></span></div>
-    ${MATCH ? '' : relicRow()}
+    ${duel ? `<div class="duelfoe" id="duelFoe">${portrait(duel)}<div class="dfo"><b>${duel.name}</b>${duelStyle(duel) ? `<small>${duelStyle(duel)}</small>` : ''}</div><span class="mood" id="mood"><i></i><span id="moodTxt">Enemy waiting</span></span></div>` : `<div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">Tap a piece, then a target</span><span class="mood" id="mood"><i></i><span id="moodTxt">Enemy waiting</span></span></div>
+    ${MATCH ? '' : relicRow()}`}
     <div class="boardArea"><div class="boardWrap" id="bw"><div class="bdecor" id="bdecor"></div><div class="board" id="board"></div><div class="fxl" id="fxl"></div></div></div>
+    ${duel ? `<div class="duelme" id="duelMe"><span class="fit-mini dme-fig" aria-hidden="true">${runnerFigure()}</span><div class="dmo"><div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">Tap a piece, then a target</span></div>${relicRow()}</div></div>` : ''}
     <div class="pinfo" id="pinfo"></div>
     <div class="actions ${MATCH ? 'mact' : 'four'} ${RUN.relics.includes('trap') ? 'five' : ''}"><button class="btn blue" id="swapBtn">Swap (${B.swaps})</button>${RUN.relics.includes('trap') ? `<button class="btn trapbtn" id="trapBtn">Trap (${B.trapsLeft || 0})</button>` : ''}<span id="cardSlots" style="display:contents"></span><button class="btn ghost" id="quit">Menu</button></div>`;
   bindRelicTips(app);

@@ -763,3 +763,33 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 .relic .tleft{position:absolute;top:auto;bottom:22px;right:4px;z-index:2;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff6dc;font:600 11px/16px var(--num,var(--body));font-style:normal;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .relic.tlast .tleft{background:#c8242f;box-shadow:0 0 0 1px #ff9aa1}
 .tlife{display:inline-block;margin-top:4px;font-size:13px;color:#ffd66b}
+
+/* v309 Face to face: the opponent's band above the board, your Crownrunner's band (hint line + tiles) below it.
+   Tall phones get the full bands; shorter ones get slim strips so the board keeps its size. */
+.duelfoe,.duelme{display:flex;align-items:center;gap:10px;min-width:0;position:relative;z-index:6;border:3px solid #c8242f;border-radius:8px;background:rgba(22,15,19,.9);box-shadow:4px 4px 0 rgba(0,0,0,.6)}
+.duelfoe{padding:5px 9px 5px 5px}
+.duelme{border-color:#e8c25a;background:rgba(24,21,30,.9);padding:3px 8px 3px 0}
+.duelme .dme-fig{border-radius:5px 0 0 5px}
+.duelfoe .spk-face{width:58px;height:58px;border-radius:6px;border-width:2px}
+.duelfoe .dfo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.duelfoe .dfo b{font-family:var(--display);font-size:18px;line-height:1.15;color:#ff5a6a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duelfoe .dfo small{font-size:12.5px;line-height:1.2;color:#e3d7c0}
+.duelfoe .mood{flex:none;align-self:flex-start;font-size:11.5px;padding:2px 9px;max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duelme .dme-fig{flex:none;align-self:stretch;width:62px;min-height:78px;position:relative;overflow:hidden}
+.duelme .dme-fig .outfit-figure{position:absolute;width:104px;left:-21px;top:-1px}
+.duelme .dmo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.duelme .handrow .hand{color:#fff1b0}
+.play .duelme .relics{justify-content:start;gap:8px}
+@media (max-height:759px){
+  .duelfoe,.duelme{border:0;box-shadow:none;background:transparent;border-radius:0}
+  .duelfoe{padding:0;gap:7px}
+  .duelfoe .spk-face{width:26px;height:26px;border-radius:5px;border-width:1.5px}
+  .duelfoe .dfo small{display:none}
+  .duelfoe .dfo b{font-size:15px}
+  .duelfoe .mood{align-self:center}
+  .duelme{gap:6px;padding:0}
+  .duelme .dme-fig{width:34px;min-height:0;border-radius:5px;border:1.5px solid #e8c25a;background:rgba(24,21,30,.9)}
+  .duelme .dme-fig .outfit-figure{width:60px;left:-14px;top:-2px}
+  .duelme .dmo{gap:1px}
+}
+@media (max-width:340px){ .play .duelme .relics{gap:5px} .duelfoe .mood{max-width:40%} }
