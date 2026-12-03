@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=319"></script>
-<script src="piece-designs.js?v=319"></script>
-<script src="character-style.js?v=319"></script>
-<script src="campaign-opponents.js?v=319"></script>
-<script src="campaign-dialogue.js?v=319"></script>
-<link rel="stylesheet" href="character-style.css?v=319">
+<script src="gameplay-polish.js?v=320"></script>
+<script src="piece-designs.js?v=320"></script>
+<script src="character-style.js?v=320"></script>
+<script src="campaign-opponents.js?v=320"></script>
+<script src="campaign-dialogue.js?v=320"></script>
+<link rel="stylesheet" href="character-style.css?v=320">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=319">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=319">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=319">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=320">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=320">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=320">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=319">
-<link rel="stylesheet" href="ruler-style.css?v=319">
-<link rel="stylesheet" href="gameplay-polish.css?v=319">
-<link rel="stylesheet" href="storybook.css?v=319">
-<link rel="stylesheet" href="outfitter.css?v=319">
+<link rel="stylesheet" href="city-board.css?v=320">
+<link rel="stylesheet" href="ruler-style.css?v=320">
+<link rel="stylesheet" href="gameplay-polish.css?v=320">
+<link rel="stylesheet" href="storybook.css?v=320">
+<link rel="stylesheet" href="outfitter.css?v=320">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2843,6 +2843,17 @@ function landPassageDue(l){
   }catch(e){ return false; }
 }
 // v273: the road story's lines (also told during the walk into the Land)
+const ROAD_PICTURES = {
+  medieval:['sleep','horizon',null,'rail','rail'],
+  greek:['gates','watch','village',null,'marble'],
+  fantasy:['marble','marble','cellar','rift','shadows'],
+  throne:['shadows',null,'ash','kneel','march']
+};
+function roadPicture(l,i){
+  if(i===1 && crownsReforged()) return LAND_ART[LAND_PASSAGE[l].from];
+  const plate=ROAD_PICTURES[l]?.[i];
+  return plate ? 'assets/story/'+plate+'.webp' : null;
+}
 function passageLines(l){ const P = LAND_PASSAGE[l]; if(!P) return []; return P.lines.map((x, k) => (k === 1 && crownsReforged() && FREED_PASSAGE[l] ? FREED_PASSAGE[l] : x).replace('{C}', landCrownName(P.from)).replace('{N}', nameOr('yours'))); }
 function passageMark(l){ const st = passageSeen(); if(!st.seen.includes(l)){ st.seen.push(l); try{ localStorage.setItem(PASSAGE_KEY, JSON.stringify(st)); }catch(e){} } }
 function landPassage(l, then){
@@ -2858,7 +2869,10 @@ function landPassage(l, then){
     const ps = [...el.querySelectorAll('.pa-txt p')]; let i = 0, t = null, left = false;
     const leave = () => { if(left) return; left = true; clearTimeout(t); el.classList.add('out'); setTimeout(() => { el.remove(); go(); }, calm ? 0 : 450); };
     const step = () => { clearTimeout(t);
-      if(i < ps.length){ ps[i].classList.add('on'); i++; if(i === Math.ceil(ps.length / 2)) el.classList.add('turn');   // the picture crosses over halfway
+      if(i < ps.length){
+        const picture=roadPicture(l,i) || LAND_ART[l];
+        el.querySelectorAll('.pa-from,.pa-to').forEach(img=>{img.src=picture;});
+        ps.forEach(p=>p.classList.remove('on')); ps[i].classList.add('on'); i++; if(i === Math.ceil(ps.length / 2)) el.classList.add('turn');   // the picture crosses over halfway
         if(i < ps.length) t = setTimeout(step, 1300 + ps[i - 1].textContent.length * 45); else { el.classList.add('done'); } } };
     if(calm){ ps.forEach(x => x.classList.add('on')); i = ps.length; el.classList.add('turn', 'done'); } else setTimeout(step, 500);
     el.addEventListener('pointerdown', e => { if(e.target.closest('#paGo')) return; if(i < ps.length) step(); });
@@ -3189,7 +3203,7 @@ function keepsakeScene(story){
   const clue=ACH['arrival_clue_'+story.item];
   if(!clue) return `<p>${story.prompt}</p>${story.leads.map((label,i)=>`<button class="btn ghost" data-clue="${i}">${label}</button>`).join(' ')}`;
   if(clue.visit===keepsakeVisit()) return '<p>Come back after another fight.</p>';
-  return `<p>${story.endings[clue.choice]}</p><button class="btn ghost" data-claim-pin>Accept ${OUTFIT.pin.find(i=>i.id===story.item).name}</button>`;
+  return `<img class="story-gift" src="${outfitArt(story.item)}" alt=""><p>${story.endings[clue.choice]}</p><button class="btn ghost" data-claim-pin>Accept ${OUTFIT.pin.find(i=>i.id===story.item).name}</button>`;
 }
 const ARRIVAL_FILMS = {
   'chalk-crown':{title:'The loose plank',poster:'bram', beats:['Bram taps the timber. One plank answers with a hollow knock.', 'Together you turn the loose board over.', 'On the underside, someone has chalked a crown.']},
@@ -3239,6 +3253,7 @@ function landWalk(l, then, story){
   const finish = () => { if(done) return; done = true; clearInterval(stepT); clearTimeout(endT); el.classList.add('out'); setTimeout(() => { el.remove(); then(); }, calm ? 30 : 450); };
   el.querySelector('.lw-skip').onclick = e => { e.stopPropagation(); finish(); };
   function conversation(choosing=false){
+    el.classList.remove('road-plate');
     clearInterval(stepT);
     const scene = ARRIVAL_TALK[l];
     el.classList.add('talking');
@@ -3260,7 +3275,7 @@ function landWalk(l, then, story){
       const button=document.createElement('button');
       button.type='button'; button.textContent=reply.text;
       button.onclick=()=>{
-        showSpeaker();
+        figure.innerHTML=`<img class="reply-plate" src="assets/story/${reply.id}.webp" alt="">`;
         ACH[scene.saveKey]=reply.id;
         saveAch();
         if(l==='street' && reply.id==='name') panel.querySelector('strong').textContent='Ada';
@@ -3280,6 +3295,10 @@ function landWalk(l, then, story){
   const beats = story ? [...el.querySelectorAll('.lw-story > p, .lw-card')] : [];
   let shown = 0, readyAt = 0;
   const reveal = () => { if(shown >= beats.length) return false; beats[shown++].classList.add('on'); readyAt = performance.now() + 350; const last = shown === beats.length;
+    const picture=shown <= (story.lines || []).length && roadPicture(l,shown-1);
+    el.classList.toggle('road-plate',!!picture);
+    el.querySelector('.lw-bg img').src=picture || walkArt(W[0]);
+    beats.slice(0,shown-1).forEach(beat=>beat.classList.remove('on'));
     el.classList.toggle('lastbeat', last); const tp = el.querySelector('.lw-tap'); if(tp) tp.textContent = last ? 'Tap to speak' : 'Tap to continue'; return true; };
   el.addEventListener('pointerdown', e => { if(done || el.classList.contains('talking') || e.target.closest('.lw-skip')) return; if(!story) return finish();
     if(performance.now() < readyAt) return; if(!reveal()) conversation(); });
@@ -4240,7 +4259,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 319;
+const GAME_VERSION = 320;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6634,6 +6653,7 @@ function firstGame(){
   if(!(RUN && RUN.circuit === 'downtown' && RUN.ante === 1 && !B)) newRun('downtown');
   const ov = vOverlay('intro', 'street'); const T = vTimeline(ov, 600);
   ov.innerHTML = `<div class="vland"><b class="vk i1">Everybody wants a crown.</b><b class="vk i2">Yours starts here.</b><b class="vk i3">Your move.</b></div>`;
+  ov.classList.add('illustrated-opening');
   coachMark('intro');
   (async () => {
     requestAnimationFrame(() => ov.classList.add('b1')); await T.wait(1000);
@@ -10623,7 +10643,7 @@ function ckRiseHTML(){
   const crowns = BASE_LANDS.map((l, i) => { const a = crownArt(l, WORLD_TIER(l)); return a ? `<img class="ckr-c c${i}" src="${a}" alt="">` : ''; }).join('');
   return `<div class="en-scene ckr-throne" data-s="throne"><div class="ckr-bg"></div><div class="ckr-crowns">${crowns}</div>
       <div class="ckr-king"><img src="${RULERS.throne.art}" alt="The Crownless King"></div></div>
-    <div class="en-scene ckr-dim" data-s="dim"></div>
+    <div class="en-scene" data-s="picture"></div><div class="en-scene ckr-dim" data-s="dim"></div>
     <div class="en-scene ckr-card" data-s="card"></div>
     <div class="en-txt"></div>
     <div class="en-panel" hidden><p></p><button type="button" class="en-cont"><span aria-hidden="true">✦</span>Continue<span aria-hidden="true">✦</span></button></div>
@@ -10637,7 +10657,9 @@ async function ckRiseScript(E, o){
   E.scene('throne'); await E.wait(o.short ? 700 : 1500);
   if(!o.short){
     await king('Checkmate.', 1700);
+    E.picture('whisper');
     await king('I know that word. I have heard it on these steps before.', 3100);
+    E.scene('throne');
     ov.classList.add('stir'); snd.resonance(.3); await E.wait(500);                                  // beat 3: the four crowns
     await king(`Do you feel them pulling, ${nm}? They have pulled you all the way here.`, 3400);
     if(o.ng) await king(`Again, ${nm}? The throne remembers you.`, 2400);
@@ -11447,6 +11469,11 @@ function endingKit(ov){
   });
   E.scene = name => ov.querySelectorAll('.en-scene').forEach(x => x.classList.toggle('on', x.dataset.s === name));
   // Only attach media when its story beat is reached. The painting remains available if playback fails.
+  E.picture = name => {
+    const plate=ov.querySelector('[data-s="picture"]');
+    plate.style.backgroundImage=`url("assets/story/${name}.webp")`;
+    E.scene('picture');
+  };
   E.film = name => {
     const scene = ov.querySelector('[data-s="film"]');
     const base = 'assets/ending/' + name;
@@ -11500,6 +11527,7 @@ async function endingTrue(E, o){
     await E.say('THE CROWN IS WHOLE.', 2400, 'lower', 'caps');
     await E.wait(400);
     q('.en-crownbox').classList.add('waiting'); snd.rumble();
+    E.picture('throne');
     await E.say('THE THRONE HAS BEEN WAITING.', 2600, 'lower', 'caps red');
     await E.black(1400);
     // 2) the approach, remembered
@@ -11511,8 +11539,10 @@ async function endingTrue(E, o){
     await E.wait(250);
     await E.say(freshRunner ? 'You remember how it ended.' : 'You know what the throne is claiming.', 2600, 'top', 'story');
     await E.wait(250);
+    E.picture('pedestal');
     await E.say('The crown was never waiting for a king.', 2500, 'top', 'story');
     await E.wait(250);
+    E.scene('refuse');
     await E.say('This time, you let it wait.', 2800, 'top', 'story red');
     await E.black(1400);
     // v215: you hold it at your side, and do not put it on (painted scene, held until Continue)
@@ -11532,6 +11562,7 @@ async function endingTrue(E, o){
     { const H = hungerTally(); if(H.refused) await E.say(`You refused it ${H.refused} time${H.refused > 1 ? 's' : ''}. It never owned you.`, 2800, 'lower', 'story'); }   // v223
     { const T = hungerTaken(); if(T.length) await E.say(`${namesList(T)} ${T.length > 1 ? 'are' : 'is'} still gone. Some prices stay paid.`, 3000, 'lower', 'story'); }   // v240
     await E.wait(400);
+    E.picture('throne');
     await E.say('THE THRONE IS EMPTY.', 3000, 'lower', 'caps big red');
     await E.wait(400);
     await E.say('In four Lands at once, the Rulers’ crowns go dark.', 2800, 'lower', 'story');   // v216: the Lands go free
@@ -11548,10 +11579,12 @@ async function endingTrue(E, o){
     await E.wait(250);
     await E.say('He remembers the rest of it now.', 2500, 'top', 'story');
     await E.wait(250);
+    E.picture('arms');
     await E.say(was && was.army.length >= 2 ? `${was.army[0]} and ${was.army[1]} lay down their arms. So does every army that ever climbed here.` : 'His army lays down its arms. So does every army that ever climbed here.', 3600, 'top', 'story');
     endingPending('true', 'city');                                    // the story has been told: a refresh from here resumes at the city
     try{ localStorage.removeItem(FALLEN_KEY); }catch(e){}             // the cycle is broken: no one is kept
     await E.wait(400);
+    E.scene('refuse');
     await E.say(bearerName() ? `The throne never takes your face. You walk down the steps as you came: ${bearerName()}.` : 'The throne never takes your face. You walk down the steps as you came.', 3600, 'top', 'story');   // v214: you stay yourself
     await E.black(1600);
     await E.wait(1000);
@@ -11561,6 +11594,7 @@ async function endingTrue(E, o){
   await E.wait(1900);
   await E.say('EVERYBODY WANTED A CROWN.', 1900, 'lower', 'caps echo');
   await E.say('SOMEWHERE IN CROWN CITY…', 2300, 'lower', 'caps small');
+  E.picture('chess');
   await E.say('SOMEONE SETS UP A BOARD, JUST TO PLAY.', 3800, 'lower', 'caps final');
 }
 // fetch + decode the ending's images off-screen (never inserted into the page) so the transformation needs no network
@@ -11609,7 +11643,7 @@ function endingHTML(){
         <div class="en-king"></div><div class="en-crowned"></div>
         <div class="en-crownfx">${frags}</div><div class="en-crackfx"><svg class="en-crack" viewBox="0 0 100 100" preserveAspectRatio="none">${crack}</svg></div>
       </div></div></div>
-    <div class="en-scene" data-s="film"></div>
+    <div class="en-scene" data-s="picture"></div><div class="en-scene" data-s="film"></div>
     <div class="en-scene" data-s="city"><div class="en-city"></div></div>
     <div class="en-scene en-paint" data-s="lift"><div class="en-art" role="img" aria-label="Your Crownrunner, face hidden by a black mask, lifts the Crown of Crowns"></div></div>
     <div class="en-scene en-paint" data-s="refuse"><div class="en-art" role="img" aria-label="Your masked Crownrunner stands before the empty throne, the Crown of Crowns held low at their side"></div></div>
@@ -11654,25 +11688,32 @@ async function endingStandard(E, o){
     await E.say('THE CROWN IS WHOLE.', 2400, 'lower', 'caps');
     await E.wait(500);
     q('.en-crownbox').classList.add('waiting'); snd.rumble();
+    E.picture('throne');
     await E.say('THE THRONE HAS BEEN WAITING.', 2600, 'lower', 'caps red');
     await E.black(1500);
     // 2) the approach
     await Promise.all([ready.approach, ready.walker]); endingFrame(ov); E.scene('approach'); snd.wind(10); snd.stone(.6);
     await E.wait(300); ov.classList.add('walk');
     await E.wait(1600);
+    E.picture('fallen');
     await E.say('The Crownless King falls, and this time he does not rise.', 3000, 'top', 'story');   // v214: he already rose once (v212)
     await E.wait(250);
+    E.picture('whisper');
     await E.say('“Take it,” he whispers. “I climbed these steps too. So did every king before me.”', 3600, 'top', 'story');
     await E.wait(250);
+    E.picture('pedestal');
     await E.say('Then he is gone. Only the crown remains.', 2600, 'top', 'story');
     await E.wait(250);
+    E.scene('approach');
     await E.say('Every Crownrunner believed they were coming to claim the throne.', 2900, 'top', 'story');
     await E.wait(250);
+    E.picture('throne');
     await E.say('None understood that the throne was claiming them.', 2600, 'top', 'story');
     snd.stone(0);
     await E.wait(250);
     await E.say('The throne was never waiting for a king.', 2500, 'top', 'story');
     await E.wait(250);
+    E.scene('approach');
     await E.say('It was waiting for you.', 2800, 'top', 'story red');
     await E.black(1400);
     // 3) the transformation: the Crownrunner with the whole crown becomes what they defeated
@@ -11700,10 +11741,14 @@ async function endingStandard(E, o){
     ov.classList.add('t4'); snd.shatter();                            // it falls away into shadow: crownless
     await E.wait(2000);
     E.scene('become');
+    E.picture('fracture');
     await E.say('The Crown of Crowns breaks apart.', 2400, 'bottom', 'story');
+    E.picture('scatter');
     await E.say('Its four crowns scatter back to the four Lands, and their Rulers rise to guard them again.', 3800, 'bottom', 'story');
+    E.picture('kneel');
     await E.say('Four Lands kneel to the throne again. Now they kneel to you.', 3200, 'bottom', 'story');   // v216: the Lands stay bound
     if(landsFree()) await E.say('The Lands were free once. You have chained them again.', 3200, 'bottom', 'story red');   // v218: after the true ending
+    E.scene('become');
     await E.say('The throne can be held. The crown can never be kept.', 3200, 'bottom', 'story red');
     await E.wait(400);
     // 4) the reveal
