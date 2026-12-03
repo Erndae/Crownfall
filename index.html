@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=315"></script>
-<script src="piece-designs.js?v=315"></script>
-<script src="character-style.js?v=315"></script>
-<script src="campaign-opponents.js?v=315"></script>
-<script src="campaign-dialogue.js?v=315"></script>
-<link rel="stylesheet" href="character-style.css?v=315">
+<script src="gameplay-polish.js?v=316"></script>
+<script src="piece-designs.js?v=316"></script>
+<script src="character-style.js?v=316"></script>
+<script src="campaign-opponents.js?v=316"></script>
+<script src="campaign-dialogue.js?v=316"></script>
+<link rel="stylesheet" href="character-style.css?v=316">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=315">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=315">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=315">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=316">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=316">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=316">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=315">
-<link rel="stylesheet" href="ruler-style.css?v=315">
-<link rel="stylesheet" href="gameplay-polish.css?v=315">
-<link rel="stylesheet" href="storybook.css?v=315">
-<link rel="stylesheet" href="outfitter.css?v=315">
+<link rel="stylesheet" href="city-board.css?v=316">
+<link rel="stylesheet" href="ruler-style.css?v=316">
+<link rel="stylesheet" href="gameplay-polish.css?v=316">
+<link rel="stylesheet" href="storybook.css?v=316">
+<link rel="stylesheet" href="outfitter.css?v=316">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3143,13 +3143,13 @@ const ARRIVAL_TALK = {
     ]
   },
   throne: {
-    speaker:'Linnet, gate attendant', target:'Linnet', art:'linnet', alt:'A blackbird holds a brass bell by the throne gate.', saveKey:'arrival_throne',
-    line:'At the foot of the steps, an attendant waits by the gate with a small brass bell. “How would you like to be announced?”',
+    speaker:'Linnet, door attendant', target:'Linnet', art:'linnet', alt:'A blackbird holds a brass bell by a pair of tall doors.', saveKey:'arrival_throne',
+    line:'At the foot of the steps, an attendant waits by a pair of tall doors with a small brass bell. “How would you like to be announced?”',
     replies:[
-      {id:'ring', text:'One ring will do.', answer:'The note climbs the steps ahead of you. She lets it fade before opening the gate.',
+      {id:'ring', text:'One ring will do.', answer:'The note climbs the steps beyond the doors. She lets it fade before opening them.',
         memory:'Linnet touches the bell with one feather. From far up the steps comes a single answering chime. “The old porter heard you arrive.”'},
-      {id:'together', text:'Walk through with me.', answer:'She sets the bell on the ground and takes the other side. For once, both halves of the gate open together.',
-        memory:'Linnet has propped both halves of the gate open. Two kitchen hands carry a wide tray straight through. “We used to turn those sideways,” she says.'},
+      {id:'together', text:'Walk through with me.', answer:'She sets the bell on the ground and takes the other door. For once, both doors open together.',
+        memory:'Linnet has propped both doors open. Two kitchen hands carry a wide tray straight through. “We used to turn those sideways,” she says.'},
       {id:'footsteps', text:'Let them hear my footsteps.', answer:'She tucks a fold of her coat inside the bell. The first sound on the steps is the leather of your boot.',
         memory:'The bell sits on a folded cloth. Linnet cocks her head. “Listen. The cook drags one heel. The porter walks on his toes. Since you passed through, the place has started to wake up.”'},
     ]
@@ -3911,7 +3911,7 @@ function landsScreen(after){
     const st = won ? 'done' : 'cur', pipsJ = l === 'throne' ? '' : `<span class="jpips">${CIRCUITS.map(c => `<i class="${circuitDone(l, c.id) ? 'on' : ''}" style="--pc:${(csDef(l, c.id) || {}).c2 || 'var(--lc)'}"></i>`).join('')}<i class="r${won ? ' on' : ''}">♛</i></span>`;
     return `<section class="jland ${won ? 'done' : 'cur'} ${l === PACK ? 'on' : ''} ${l === 'throne' ? 'throne' : ''}" data-p="${l}" style="--lc:${R.gem}"><span class="jstate ${st}">${won ? 'Completed' : 'Current'}</span><i class="jstep">${LAND_NUM[l]}</i>
       <button class="jhero" data-p="${l}">${art ? `<img src="${art}" alt="" loading="${i ? 'lazy' : 'eager'}">` : ''}<span class="lh-shade"></span><b>${x.name}</b><i class="jnum">${l === 'throne' ? 'The end of the road' : `Land ${LAND_NUM[l]}`}</i></button>
-      <div class="jrul">${rulerFace(l, 'talk') || landCrownImage(l, true)}<span><small>Ruler</small><b>${R.name}</b></span><span class="jcount">${won ? 'Conquered' : `${n} / ${CIRCUITS.length} circuits`}${pipsJ}</span></div>
+      <div class="jrul">${rulerFace(l, 'talk') || landCrownImage(l, true)}<span><small>Ruler</small><b>${R.name}</b></span><span class="jcount">${won ? 'Conquered' : n >= CIRCUITS.length ? 'Ruler’s Road open' : `${n} / ${CIRCUITS.length} circuits`}${pipsJ}</span></div>
       ${won && REMATCH_LANDS.includes(l) ? `<button class="jrematch" data-rm="${l}">Rematch ${RULER_SHORT[l] || R.name}<small>Practice · no campaign effect${(rematchRec()[l] || {}).n ? ` · won ${rematchRec()[l].w} of ${rematchRec()[l].n}` : ''}</small></button>` : ''}
       ${landsFree() && FREED_SAID[l] ? `<p class="jfree"><small>The morning the crown broke</small>“${FREED_SAID[l]}”</p>` : ''}
       <div class="jone">${slot(l)}</div></section>`; };
@@ -4176,7 +4176,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 315;
+const GAME_VERSION = 316;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6507,7 +6507,7 @@ function circuitSelect(startLand, startCircuit){
       <div class="landpick">${PACKS.map(x => `<button class="lp ${x.id === PACK ? 'on' : ''} ${landOpen(x.id) ? '' : 'locked'}" data-l="${x.id}" style="--lc:${RULERS[x.id].gem}"><b>${x.name.replace(/^The /, '')}</b>${landOpen(x.id) ? crownRow(x.id) : '<span class="lk">🔒</span>'}</button>`).join('')}</div>
       ${landHero(PACK)}
       <button class="lrow lruler" id="lruler" style="--lc:${R.gem}">${rulerFace(PACK, 'card') || landCrownImage(PACK, true)}<span class="lr-t"><small>Ruler</small><b>${R.short || R.name}</b></span>
-        <span class="lr-side"><span class="conqpips">${CIRCUITS.map(c => `<i class="${circuitDone(PACK, c.id) ? 'on' : ''}${c.id === cur && !won ? ' cur' : ''}"></i>`).join('')}<i class="r ${won ? 'on' : rOpen ? 'cur' : ''}">♛</i></span><small>${won ? 'Conquered' : `${n} / ${CIRCUITS.length} circuits`}</small></span></button>
+        <span class="lr-side"><span class="conqpips">${CIRCUITS.map(c => `<i class="${circuitDone(PACK, c.id) ? 'on' : ''}${c.id === cur && !won ? ' cur' : ''}"></i>`).join('')}<i class="r ${won ? 'on' : rOpen ? 'cur' : ''}">♛</i></span><small>${won ? 'Conquered' : n >= CIRCUITS.length ? 'Ruler’s Road open' : `${n} / ${CIRCUITS.length} circuits`}</small></span></button>
       ${(() => { const c = getCarry(); if(!c) return `<div class="lrow lcarry fresh"><span class="lr-t"><small>${draftGet() ? 'Your starting army' : 'Fresh army'}</small><b>${draftGet() ? draftNames(draftGet().r.map(x => parseR(x).t)) : 'King, Rook, Bishop, Knight, 4 Pawns'}</b></span></div>`;
         return `<div class="lrow lcarry"><span class="lr-t"><small>Your army ${hearts(c.lives)}</small><b>${c.roster.length} pieces · <span class="money">$${c.money}</span></b></span><button class="btn ghost lr-btn" id="trainc">${UI.training}</button></div>
           <button class="linkbtn lfresh" id="fresh">Start over with a fresh army</button>`; })()}
