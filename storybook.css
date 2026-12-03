@@ -171,7 +171,7 @@ body[data-pack] #goalLabel{letter-spacing:.06em}
 body[data-pack="street"] :is(.otag,.sigchip,#app.play small,#moodTxt,.jstate,.setg .btn,.tagline,.kind,.gmc.empty,.savecodebtn small){font-family:var(--num);font-weight:700;letter-spacing:.06em}
 body[data-pack="street"] #hand{font-family:var(--body);font-weight:500}
 /* color */
-body[data-pack] :is(.pblind b,.oppin b,.encounter-brief b,#tip b:first-child){color:var(--name-col,var(--lt-accent,#ffe14d))}
+body[data-pack] :is(.pblind b,.oppin > b,.encounter-brief b,#tip b:first-child){color:var(--name-col,var(--lt-accent,#ffe14d))}
 body[data-pack="throne"]{--name-col:#ff6b7d}   /* the throne's red is too dark for names on its dark panels */
 .jland .jrul b{color:var(--lt-cream)}
 body[data-pack] :is(#score,#goalLabel,.bests b){color:var(--lt-gold)}
@@ -191,7 +191,7 @@ body[data-pack],body[data-pack] .jland[data-p]{
   --display:"Cinzel",Georgia,serif;
   --tag:var(--display);
 }
-body[data-pack] #app :is(.btn,h1,h2,h3,.pop,.brill,.mchead b,.titlemotto,.circ b,.oppin b,.pblind b,.packb){
+body[data-pack] #app :is(.btn,h1,h2,h3,.pop,.brill,.mchead b,.titlemotto,.circ b,.oppin > b,.pblind b,.packb){
   font-family:var(--display)!important;
   font-weight:700;
 }

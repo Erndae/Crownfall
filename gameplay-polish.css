@@ -792,3 +792,9 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 #app.duelslim .duelme .dme-fig .outfit-figure{width:60px;left:-14px;top:-2px}
 #app.duelslim .duelme .dmo{gap:0}
 @media (max-width:340px){ .play .duelme .relics{gap:5px} .duelfoe .mood{max-width:40%} }
+
+/* v315 Win card footer: hand full, next stage, knocked out and the army line read as one set of short, quiet notes */
+#vict :is(.handfull,.stnext,.lako,.laline),.modal :is(.handfull,.stnext,.lako,.laline){margin:2px 0 0;font-size:13px;line-height:1.4;letter-spacing:0;text-align:center;color:#cfc8d8}
+.modal :is(.lako,.laline) b{font-family:inherit;font-size:inherit;letter-spacing:0;text-transform:none;font-weight:700;color:#e9e4d9;margin-right:2px}
+.modal .laline b{color:var(--lt-accent,#ffe14d)}
+.modal .lako em{font-style:normal;color:#cfc8d8}

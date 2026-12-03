@@ -108,7 +108,7 @@ api.shop();assert.match($('[data-shop-anchor="training-P"]').textContent,/captur
 console.log('PASS: store shows real before/after gains, purchases train for $8 and compact sold receipts retain item identities.');
 for(const land of ['street','medieval','greek','fantasy','throne'])for(const circuit of ['downtown','rooftop','harbor','midnight'])for(let ante=1;ante<=4;ante++){const e=api.encounter(circuit,ante,land);assert.equal(e.profile.sig,e.plan.signature);assert.equal(e.profile.style,e.plan.style);}
 console.log('PASS: all 80 campaign circuit profiles match their tactical plans.');
-for(const land of ['street','medieval','greek','fantasy','throne'])for(const circuit of ['rooftop','harbor']){const e=api.actual(circuit,2,land);assert.equal(e.enemyKings,1);assert.equal(e.playerKings,1);assert(e.brief.includes(window.CrownfallPolish.formation(e.sig).title));}
+for(const land of ['street','medieval','greek','fantasy','throne'])for(const circuit of ['rooftop','harbor']){const e=api.actual(circuit,2,land);assert.equal(e.enemyKings,1);assert.equal(e.playerKings,1);assert(/<b>[^<]+<\/b> · /.test(e.brief));/* v315: the heading uses the formation's badge name (checked in validate-v315) */}
 console.log('PASS: 10 actual cross-land battle openings keep both Kings and brief the accepted formation.');
 api.setup();
 assert.equal(api.record(200),false,'First capture establishes a benchmark');
