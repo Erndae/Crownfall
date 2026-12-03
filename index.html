@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=313"></script>
-<script src="piece-designs.js?v=313"></script>
-<script src="character-style.js?v=313"></script>
-<script src="campaign-opponents.js?v=313"></script>
-<script src="campaign-dialogue.js?v=313"></script>
-<link rel="stylesheet" href="character-style.css?v=313">
+<script src="gameplay-polish.js?v=314"></script>
+<script src="piece-designs.js?v=314"></script>
+<script src="character-style.js?v=314"></script>
+<script src="campaign-opponents.js?v=314"></script>
+<script src="campaign-dialogue.js?v=314"></script>
+<link rel="stylesheet" href="character-style.css?v=314">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=313">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=313">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=313">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=314">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=314">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=314">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=313">
-<link rel="stylesheet" href="ruler-style.css?v=313">
-<link rel="stylesheet" href="gameplay-polish.css?v=313">
-<link rel="stylesheet" href="storybook.css?v=313">
-<link rel="stylesheet" href="outfitter.css?v=313">
+<link rel="stylesheet" href="city-board.css?v=314">
+<link rel="stylesheet" href="ruler-style.css?v=314">
+<link rel="stylesheet" href="gameplay-polish.css?v=314">
+<link rel="stylesheet" href="storybook.css?v=314">
+<link rel="stylesheet" href="outfitter.css?v=314">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3132,7 +3132,7 @@ const ARRIVAL_TALK = {
   },
   fantasy: {
     speaker:'Vesper, wayfinder', target:'Vesper', art:'vesper', alt:'A barn owl lifts an amber lamp beside a broken crossing.', saveKey:'arrival_fantasy',
-    line:'Across the gap, a barn owl holds up an amber lamp. “Tell me what color you see. The crossing looks different from each side.”',
+    line:'Across the gap, a barn owl holds up an amber lamp. “Before you ask: no relation to the owl in Olympus. Tell me what color you see. The crossing looks different from each side.”',   // v314
     replies:[
       {id:'amber', text:'Amber at the edges.', answer:'“Good. That’s the flame.” She lifts it until the broken steps cast shadows.',
         memory:'Vesper sets a chip of amber beside her lamp. “Same color?” Outside, a second light winks across the gap. Someone on the far bank is answering.'},
@@ -3151,7 +3151,7 @@ const ARRIVAL_TALK = {
       {id:'together', text:'Walk through with me.', answer:'She sets the bell on the ground and takes the other side. For once, both halves of the gate open together.',
         memory:'Linnet has propped both halves of the gate open. Two kitchen hands carry a wide tray straight through. “We used to turn those sideways,” she says.'},
       {id:'footsteps', text:'Let them hear my footsteps.', answer:'She tucks a fold of her coat inside the bell. The first sound on the steps is the leather of your boot.',
-        memory:'The bell sits on a folded cloth. Linnet cocks her head. “Listen. The cook drags one heel. The porter walks on his toes. I used to miss all that.”'},
+        memory:'The bell sits on a folded cloth. Linnet cocks her head. “Listen. The cook drags one heel. The porter walks on his toes. Since you passed through, the place has started to wake up.”'},
     ]
   },
 };
@@ -4176,7 +4176,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 313;
+const GAME_VERSION = 314;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5677,7 +5677,7 @@ function storyLines(o){
   // v210: the first opponent of a campaign asks the Bearer's name; the Rulers already know it
   const nm = bearerName();
   if(nm && fresh && !o.ruler && land() === 'street' && worldCrowns() === 0 && RUN.ante === 1 && !CS_CIRC.some(c => circuitDone('street', c))){
-    o.intro = `New face. What do they call you?… ${nm}? Never heard of it. Let’s change that.`; o.lose = `${nm}. All right. I’ll remember that name.`; }
+    o.intro = `So you’re ${nm}. Never heard of you. Let’s change that.`;   /* v314: you just gave your name at the gate */ o.lose = `${nm}. All right. I’ll remember that name.`; }
   if(nm && o.ruler && fresh){
     if(o.name === 'Kingpin Vex') o.intro = `So you’re ${nm}. My corners won’t stop saying it.`;
     if(o.name === 'King Aldric the Iron-Handed') o.intro = `${nm}. The bells rang your name before you reached my gate.`;
@@ -11437,9 +11437,10 @@ async function endingTrue(E, o){
     await Promise.all([ready.approach, ready.walker]); endingFrame(ov); E.scene('approach'); snd.wind(10); snd.stone(.6);
     await E.wait(300); ov.classList.add('walk');
     await E.wait(1600);
-    await E.say('You have climbed these steps before.', 2600, 'top', 'story');
+    const freshRunner = (() => { const W = ngStory(); return !!(W && W.branch === 'wore'); })();   // v314: a new Crownrunner this turn of the Wheel
+    await E.say(freshRunner ? 'Someone else climbed these steps before you.' : 'You have climbed these steps before.', 2600, 'top', 'story');
     await E.wait(250);
-    await E.say('You know what the throne is claiming.', 2600, 'top', 'story');
+    await E.say(freshRunner ? 'You remember how it ended.' : 'You know what the throne is claiming.', 2600, 'top', 'story');
     await E.wait(250);
     await E.say('The crown was never waiting for a king.', 2500, 'top', 'story');
     await E.wait(250);

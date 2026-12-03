@@ -22,7 +22,7 @@ E('newCampaign()');assert.equal(E('ACH.ngplus'),0,'A plain New Campaign is cycle
 assert.equal(E("isCampaignKey('ngplus')"),false);
 // the first opponent asks the name; Rulers know it; nothing changes without a name
 as('Ernesto');E("ACH.ngplus=0;for(const k of Object.keys(ACH)) if(/^(crown_|conq_)/.test(k)) delete ACH[k];RUN={land:'street',circuit:'downtown',ante:1,blind:2,money:5,relics:[],roster:['K']};PACK='street'");
-let o=JSON.parse(E("JSON.stringify(storyLines({name:'Speedy Rico',intro:'x',lose:'y'}))"));assert(o.intro.includes('What do they call you?')&&o.intro.includes('Ernesto'));assert(o.lose.includes('Ernesto'));
+let o=JSON.parse(E("JSON.stringify(storyLines({name:'Speedy Rico',intro:'x',lose:'y'}))"));assert(o.intro.includes('So you’re Ernesto'));   // v314: they already heard the name at the gateassert(o.lose.includes('Ernesto'));
 E('RUN.ante=2');o=JSON.parse(E("JSON.stringify(storyLines({name:'Speedy Rico',intro:'x',lose:'y'}))"));assert.equal(o.intro,'x','Only the first fight of a campaign asks');
 E("RUN.circuit='ruler';RUN.ante=1");assert(E("storyLines({name:'Kingpin Vex',ruler:true,intro:'x'}).intro").includes('Ernesto'),'Vex knows the name');
 as('');assert.equal(E("storyLines({name:'Kingpin Vex',ruler:true,intro:'x'}).intro"),'x');
