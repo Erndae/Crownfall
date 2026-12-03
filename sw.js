@@ -1,6 +1,6 @@
 // Crownfall offline cache. Bump VERSION when you upload a new index.html.
 // Music in soundtrack/ is cached on demand.
-const VERSION = 'crownfall-v316';
+const VERSION = 'crownfall-v319';
 // v229: the first visit downloads only what the first session needs (the page once, scripts, icons, land and crown art,
 // portraits, Crown City's walk-in). Later art (the other Lands' walk-ins, the ending paintings) is cached the first time
 // it is shown, and topped up quietly a little after launch on a good connection, so the game still works offline.
@@ -20,21 +20,22 @@ const FILES = [
   './assets/intro/outfit/raven.webp',
   './assets/intro/outfit/slate.webp',
   './assets/intro/outfit/violet.webp',
-  './outfitter.css?v=316', './storybook.css?v=316', './assets/cards/street.webp',
+  './outfitter.css?v=319', './storybook.css?v=319', './assets/cards/street.webp',
   './assets/relics/street.webp', './assets/relics/medieval.webp', './assets/relics/greek.webp',
   './assets/relics/fantasy.webp', './assets/relics/throne.webp',
   './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/road-opponents.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp', './assets/intro/bg-street.webp',
   './assets/intro/fig-city.webp', './assets/splash/crown-city-night.webp', './assets/splash/royal-courtyard.webp', './assets/splash/road-to-the-crown.webp',
-  './gameplay-polish.js?v=316', './gameplay-polish.css?v=316', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
-  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=316',
-  './character-style.js?v=316', './character-style.css?v=316', './campaign-opponents.js?v=316', './campaign-dialogue.js?v=316',
-  './city-board.css?v=316', './ruler-style.css?v=316', './downtown-journey.webp', './index.html',
-  './manifest.webmanifest?v=5', './cf-icon-192.png?v=316', './cf-icon-512.png?v=316', './cf-touch-180.png?v=316',
-  './cf-favicon-32.png?v=316', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
+  './gameplay-polish.js?v=319', './gameplay-polish.css?v=319', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
+  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=319',
+  './character-style.js?v=319', './character-style.css?v=319', './campaign-opponents.js?v=319', './campaign-dialogue.js?v=319',
+  './city-board.css?v=319', './ruler-style.css?v=319', './downtown-journey.webp', './index.html',
+  './manifest.webmanifest?v=5', './cf-icon-192.png?v=319', './cf-icon-512.png?v=319', './cf-touch-180.png?v=319',
+  './cf-favicon-32.png?v=319', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
   './olympian-court.webp', './shattered-realm.webp', './fallen-throne.webp', './spray-paint-crown.webp',
   './iron-circlet.webp', './olive-wreath.webp', './moonstone-tiara.webp'
 ];
 const LATER = [
+  './assets/intro/outfit/ledgerquill.webp','./assets/intro/outfit/oakmark.webp','./assets/intro/outfit/sprig.webp','./assets/intro/outfit/emberglass.webp',
   './assets/intro/bram.webp', './assets/intro/thalia.webp', './assets/intro/vesper.webp', './assets/intro/linnet.webp',
   './assets/intro/ada-ledger.webp', './assets/intro/outfit/runner-ash.webp',
   './assets/intro/outfit/rear-glove-left.png',

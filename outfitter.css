@@ -145,3 +145,8 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .arrival-note img{width:70px;height:85px;object-fit:cover;float:left;margin:0 12px 10px 0}
 .arrival-note p{margin:0 0 12px;line-height:1.45}
 .arrival-note::after{content:"";display:block;clear:both}
+
+.arrival-film[open]{position:fixed;inset:0;margin:auto;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#100e10;color:#fff5db;overflow:hidden}
+.arrival-film video{width:100%;height:100%;display:block;object-fit:contain}
+.arrival-film button{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;background:#241d19}
+.arrival-film p{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(88%,510px);box-sizing:border-box;margin:0;padding:10px 14px;text-align:center;background:#171310e8;border-radius:5px;line-height:1.35}

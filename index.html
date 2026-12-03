@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=316"></script>
-<script src="piece-designs.js?v=316"></script>
-<script src="character-style.js?v=316"></script>
-<script src="campaign-opponents.js?v=316"></script>
-<script src="campaign-dialogue.js?v=316"></script>
-<link rel="stylesheet" href="character-style.css?v=316">
+<script src="gameplay-polish.js?v=319"></script>
+<script src="piece-designs.js?v=319"></script>
+<script src="character-style.js?v=319"></script>
+<script src="campaign-opponents.js?v=319"></script>
+<script src="campaign-dialogue.js?v=319"></script>
+<link rel="stylesheet" href="character-style.css?v=319">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=316">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=316">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=316">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=319">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=319">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=319">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=316">
-<link rel="stylesheet" href="ruler-style.css?v=316">
-<link rel="stylesheet" href="gameplay-polish.css?v=316">
-<link rel="stylesheet" href="storybook.css?v=316">
-<link rel="stylesheet" href="outfitter.css?v=316">
+<link rel="stylesheet" href="city-board.css?v=319">
+<link rel="stylesheet" href="ruler-style.css?v=319">
+<link rel="stylesheet" href="gameplay-polish.css?v=319">
+<link rel="stylesheet" href="storybook.css?v=319">
+<link rel="stylesheet" href="outfitter.css?v=319">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2628,7 +2628,7 @@ const tileWears = () => !!(RUN && !RUN.gauntlet && !RUN.match && !(typeof MATCH 
 function tileLeft(id){ if(!RUN) return 0; const v = RUN.rch && RUN.rch[id]; return v == null ? tileMax(id) : Math.max(0, Math.min(tileMax(id), +v)); }
 const tileCost = id => Math.max(2, Math.round(R(id).cost * TILE_PRICE));
 const tileSellFor = id => Math.max(tileWears() ? 0 : 1, Math.floor(R(id).cost / 2 * (tileWears() ? tileLeft(id) / tileMax(id) : 1)));
-const tileRechargeFor = id => { const miss = tileMax(id) - tileLeft(id); return miss > 0 ? Math.max(1, Math.ceil(price(tileCost(id)) * miss / tileMax(id))) : 0; };
+const tileRechargeFor = id => { const miss = tileMax(id) - tileLeft(id); return miss > 0 ? Math.max(1, Math.ceil(price(tileCost(id)) * miss / tileMax(id)) - (activePin('sprig') ? 1 : 0)) : 0; };
 function tileWear(){   // once per campaign fight (from recFight)
   if(!tileWears() || !(RUN.relics || []).length) return;
   RUN.rch = RUN.rch || {}; const gone = [];
@@ -2893,6 +2893,11 @@ const OUTFIT = {
     {id:'iron',name:'Ironbound satchel',cost:36}, {id:'laurel',name:'Laurel satchel',cost:58},
     {id:'nightwatch',name:'Nightwatch satchel',cost:66}
   ],
+  pin: [{id:'pin-none',name:'None',cost:0},
+    {id:'ledgerquill',name:'Ada’s ledger quill',gift:true,ability:'Save $2 on each shop restock, down to $1.'},
+    {id:'oakmark',name:'Bridgekeeper’s mark',gift:true,ability:'Begin each campaign fight with one extra swap.'},
+    {id:'sprig',name:'Thalia’s laurel pin',gift:true,ability:'Save $1 on each tile recharge, down to $1.'},
+    {id:'emberglass',name:'Wayfinder’s amber',gift:true,ability:'Begin each campaign fight with one extra Tactic.'}],
   glove: leatherOptions('glove'),
   boot: leatherOptions('boot'),
   belt: [
@@ -2912,9 +2917,12 @@ const OUTFIT = {
     {id:'mask-laurel',name:'Gilt Laurel',cost:45}
   ]
 };
-const outfitSlots = {cloak:'Cloaks',bag:'Bags',belt:'Belts',lantern:'Lanterns',mask:'Masks',glove:'Gloves',boot:'Boots'};
+const outfitSlots = {cloak:'Cloaks',bag:'Bags',belt:'Belts',lantern:'Lanterns',mask:'Masks',glove:'Gloves',boot:'Boots',pin:'Keepsakes'};
 const outfitArt = id => `assets/intro/outfit/${id}.webp`;
-const outfitOwned = item => !item.cost || !!ACH['outfit_owned_'+item.id];
+const outfitOwned = item => (!item.gift && !item.cost) || !!ACH['outfit_owned_'+item.id];
+function activePin(id){
+  return MODE==='campaign' && RUN && !RUN.gauntlet && !RUN.match && !MATCH && ACH.outfit_worn_pin===id && !!ACH['outfit_owned_'+id];
+}
 function wornOutfit(){
   const worn = {};
   for(const [slot, items] of Object.entries(OUTFIT)){
@@ -2960,6 +2968,7 @@ function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false){
   return `<span class="outfit-figure${front?' front-figure':''}" data-cloak="${worn.cloak}" role="${inspectCrowns?'group':'img'}" aria-label="Your Crownrunner wearing ${OUTFIT.cloak.find(i=>i.id===worn.cloak).name} with ${OUTFIT.bag.find(i=>i.id===worn.bag).name} and ${count} World Crowns">
     <img alt="" src="${base}">${dyedLeather('boot')}${dyedLeather('glove')}${frontGear}${!front && worn.lantern && worn.lantern!=='lantern-none'?layer(worn.lantern.replace('lantern-','hung-'),594,746,120,213):''}${!front && worn.belt && worn.belt!=='belt-courier'?layer('runner-'+worn.belt,450,607,215,158):''}${front || worn.bag==='russet'?'':layer('runner-'+worn.bag,205,190,427,736)}
     ${satchelPins(front)}
+    ${worn.pin && worn.pin!=='pin-none'?layer(worn.pin,front?532:446,537,53,53):''}
     ${charms}</span>`;
 }
 // Receipts live in the same run record as the debit. Replaying a receipt
@@ -3011,7 +3020,7 @@ function characterScreen(canShop=false,after){
   dialog.innerHTML=`<div class="fit-layout"><header><button type="button" class="fit-back" aria-label="Back">‹ Back</button><h2 id="fit-heading">${canShop?'Outfitter':'Character'}</h2><span class="fit-cash"></span></header>
     <div class="fit-scene" style="background-image:linear-gradient(90deg,#151619e8,transparent 80%),url('${LAND_ART[here]}')">
       <div class="fit-caption"><small>${landName}</small><strong></strong><span>${worldCrowns()} / 4 World Crowns</span></div><div class="fit-model" data-facing="front" data-view="full"></div><button type="button" class="fit-turn">Show back</button><button type="button" class="fit-full" hidden>Full view</button>
-    </div><nav class="fit-tabs" aria-label="Equipment categories">${Object.entries(outfitSlots).map(([k,n])=>`<button type="button" data-slot="${k}">${n}</button>`).join('')}</nav>
+    </div><nav class="fit-tabs" aria-label="Equipment categories">${Object.entries(outfitSlots).filter(([k])=>k!=='pin' || OUTFIT.pin.some(i=>i.gift && outfitOwned(i))).map(([k,n])=>`<button type="button" data-slot="${k}">${n}</button>`).join('')}</nav>
     <div class="fit-list"></div><footer><span class="fit-notice" role="status"></span><button class="fit-action" type="button"></button><button class="fit-army" type="button">Edit name &amp; army pieces</button></footer></div>`;
   document.body.append(dialog);
   const q=s=>dialog.querySelector(s);
@@ -3022,11 +3031,11 @@ function characterScreen(canShop=false,after){
     q('.fit-cash').textContent=canShop?`$${RUN.money}`:'';
     q('.fit-model').innerHTML=runnerFigure({...worn,[slot]:selected},q('.fit-model').dataset.view==='bag',q('.fit-model').dataset.facing==='front');
     dialog.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slot===slot)));
-    q('.fit-list').innerHTML=OUTFIT[slot].map(i=>`<button class="fit-item" data-item="${i.id}" aria-pressed="${selected===i.id}">${outfitThumb(slot,i,worn.cloak,worn.glove)}<span><b>${i.name}</b><small>${worn[slot]===i.id?'Equipped':outfitOwned(i)?'Owned':'$'+i.cost}</small></span></button>`).join('');
+    q('.fit-list').innerHTML=OUTFIT[slot].filter(i=>!i.gift || outfitOwned(i)).map(i=>`<button class="fit-item" data-item="${i.id}" aria-pressed="${selected===i.id}">${outfitThumb(slot,i,worn.cloak,worn.glove)}<span><b>${i.name}</b><small>${worn[slot]===i.id?'Equipped':outfitOwned(i)?'Owned':'$'+i.cost}</small></span></button>`).join('');
     const action=q('.fit-action');
     action.textContent=equipped?'Equipped':owned?'Equip '+item.name:canShop?RUN.money>=item.cost?'Buy & equip · $'+item.cost:'Need $'+(item.cost-RUN.money)+' more':'Available in the Outfitter · $'+item.cost;
     action.disabled=equipped || (!owned && (!canShop || RUN.money<item.cost));
-    q('.fit-notice').textContent=message || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
+    q('.fit-notice').textContent=message || item.ability || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
   }
   function frame(view){
     q('.fit-model').dataset.view=view;
@@ -3155,6 +3164,57 @@ const ARRIVAL_TALK = {
     ]
   },
 };
+const KEEPSAKE_STORIES = {
+  street:{item:'ledgerquill',prompt:'A feather has left a blue print between two blank pages. Ada holds them to the light. “Can you make out the writing?”',
+    leads:['Read the print backwards','Look for a signature'],endings:[
+      'Ada has copied the reversed letters onto the gate register. They spell the name of the clerk who taught her. She unpins the little brass quill from the cover. “Here. You read it first.”',
+      'Ada lays a faded signature beside the feather print. The loops match. “My first teacher.” She fastens the brass quill to a scrap of velvet and slides it across the desk.']},
+
+  medieval:{item:'oakmark', prompt:'Bram turns over a second board. “Same chalk crown. Who do you reckon put it there?”',
+    leads:['Ask the night watch','Compare the two marks'], endings:[
+      'The watchman brings his father’s stamp. “He marked the planks he trusted to hold a cart.” Bram has cut one sound piece down to pin size for you.',
+      'Both crowns have the same short middle point. Bram finds the chipped stamp in his father’s toolbox. He presses it into a scrap of oak and fits a pin to the back.']},
+  greek:{item:'sprig',prompt:'Thalia has a bent bronze sprig on her bench. “Which way would you fasten it?”',
+    leads:['Point the leaves toward the light','Follow the bend in the twig'],endings:[
+      'Thalia holds the finished pin to the sun. Light catches each leaf. “You saw that before I did. Here.”',
+      'Thalia follows the curve with a wire clasp. The sprig sits flat on your strap. “Found its wearer.”']},
+  fantasy:{item:'emberglass',prompt:'Vesper finds a fleck of amber beneath her lantern. “Hold it up for me?”',
+    leads:['Hold it against the flame','Turn it toward the violet sky'],endings:[
+      'Vesper has set the amber in pewter. Against your cloak it glows like the lamp that brought you across. She closes the pin in your hand.',
+      'Even in the violet light the stone keeps its gold. Vesper has mounted it on a pin. “For when you need to remember which light was ours.”']}
+};
+function keepsakeVisit(){return [RUN.att,RUN.circuit,RUN.ante,RUN.blind].join('/');}
+function keepsakeScene(story){
+  if(!RUN || !story || ACH['outfit_owned_'+story.item]) return '';
+  const clue=ACH['arrival_clue_'+story.item];
+  if(!clue) return `<p>${story.prompt}</p>${story.leads.map((label,i)=>`<button class="btn ghost" data-clue="${i}">${label}</button>`).join(' ')}`;
+  if(clue.visit===keepsakeVisit()) return '<p>Come back after another fight.</p>';
+  return `<p>${story.endings[clue.choice]}</p><button class="btn ghost" data-claim-pin>Accept ${OUTFIT.pin.find(i=>i.id===story.item).name}</button>`;
+}
+const ARRIVAL_FILMS = {
+  'chalk-crown':{title:'The loose plank',poster:'bram', beats:['Bram taps the timber. One plank answers with a hollow knock.', 'Together you turn the loose board over.', 'On the underside, someone has chalked a crown.']},
+  'four-bells':{title:'The answering bells',poster:'linnet', beats:['Linnet rings four notes beside the hall doors.', 'Inside the rim: a quill, an oak crown, a sprig and a flame.', 'Four bells answer. “That is how we knew the road was open.”']}
+};
+function arrivalFilm(id){
+  if(document.querySelector('.arrival-film')) return;
+  const film=ARRIVAL_FILMS[id], dialog=document.createElement('dialog');
+  dialog.className='arrival-film'; dialog.setAttribute('aria-label',film.title);
+  dialog.innerHTML=`<video playsinline preload="metadata" poster="assets/intro/${film.poster}.webp"></video><button type="button" class="btn ghost">Skip scene</button><p></p>`;
+  const video=dialog.querySelector('video'), caption=dialog.querySelector('p'), button=dialog.querySelector('button');
+  const close=()=>dialog.close();
+  const fallback=()=>{
+    video.pause(); caption.textContent=film.beats.join(' '); button.textContent='Continue';
+  };
+  button.onclick=close;
+  dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();dialog.remove();},{once:true});
+  document.body.append(dialog); dialog.showModal();
+  if(calm || matchMedia('(prefers-reduced-motion: reduce)').matches){fallback();return;}
+  caption.textContent=film.beats[0]; video.muted=!soundOn;
+  video.ontimeupdate=()=>{if(button.textContent==='Skip scene') caption.textContent=film.beats[video.currentTime<2.55?0:video.currentTime<5.9?1:2];};
+  video.onended=close;video.onerror=fallback;
+  video.src='assets/intro/'+id+'.mp4';
+  video.play().catch(()=>{if(dialog.open) fallback();});
+}
 function arrivalShopNote(){
   if(MODE !== 'campaign' || MATCH || (RUN && RUN.gauntlet)) return '';
   const scene = ARRIVAL_TALK[land()];
@@ -3162,7 +3222,7 @@ function arrivalShopNote(){
   const reply = scene.replies.find(r => r.id === ACH[scene.saveKey]);
   if(!reply) return `<button type="button" id="meetArrival" class="btn ghost" data-shop-anchor="arrival">Meet ${scene.target}</button>`;
   const name = scene.saveKey === 'ada_reply' && reply.id === 'name' ? 'Ada' : scene.target;
-  return `<details class="arrival-note" data-shop-anchor="arrival"><summary>Speak to ${name}</summary><img src="assets/intro/${scene.art}.webp" alt="${scene.alt}"><p>${reply.memory}</p></details>`;
+  return `<details class="arrival-note" data-shop-anchor="arrival"><summary>Speak to ${name}</summary><img src="assets/intro/${scene.art}.webp" alt="${scene.alt}"><p>${reply.memory}</p>${keepsakeScene(KEEPSAKE_STORIES[land()])}${land()==='throne' && OUTFIT.pin.filter(i=>i.gift).every(outfitOwned) ? '<button type="button" class="btn ghost" data-bell-film>Ask about the four marks on the bell</button>' : ''}</details>`;
 }
 function landWalk(l, then, story){
   const W = WALK[l]; if(!W){ then(); return; }
@@ -3208,6 +3268,10 @@ function landWalk(l, then, story){
         const next=document.createElement('button');
         next.type='button'; next.textContent=fromShop ? 'Back to shop' : 'Enter '+P.name; next.onclick=finish;
         choices.replaceChildren(next); next.focus();
+        if(l==='medieval' && reply.id==='plank'){
+          line.textContent='Bram sets the marked board aside for safekeeping.';
+          arrivalFilm('chalk-crown');
+        }
       };
       choices.append(button);
     }
@@ -4176,7 +4240,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 316;
+const GAME_VERSION = 319;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7174,6 +7238,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
   RUN.stats = RUN.stats || {kingCaps:0, knightCaps:0, spent:0};
   const par = parFor(), lim = moveLimitFor(par), mv = lim || par;
   B = {board: deploy(RUN.roster), score:0, moves:mv, movesStart:mv, par, moveLimit:lim, moveCount:0, swaps:1 + (RUN.bonusSwaps || 0) + (isC('rooftop') ? 1 : 0) + RUN.relics.reduce((s,id)=>s+(R(id).swaps||0),0), caps:0, lost:0, streak:0, target:target(), wave:1, capBy:[]};
+  if(activePin('oakmark')) B.swaps++;
   RUN.bonusSwaps = 0;
   openGate.rejects = 0; openGate.fallback = 0; openGate.failed = 0;
   const dSeed = RUN.gauntlet && RUN.daily && !MATCH ? dailySeed('army' + RUN.gWave) : null;   // v230: the same enemy army for everyone today
@@ -7190,6 +7255,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
   B.startVal = enemyValue(B.board);
   B.seen = {}; B.seenEn = {}; B.checks = 0; B.log = []; B.tac = null; tacState(); B.shadow = null; crInit();   // castling rights for this fight's own King/Rook pairs
   B.tac.n = crownTactics();   // v196: World Crowns start the fight with Tactics ready (not counted as earned)
+  if(activePin('emberglass')) B.tac.n++;
   cpChallenge();   // v134: some Circuits open with a free existing Challenge
   evStartFight();   // v139: next-fight event effects (once)
   B.roll = window.__noRoll ? {state:'done', first:'me', me:6, en:1, ties:[]} : {state:'pending'};   // Initiative Roll: who moves first (once per fight)   // Crown Command: full every fight
@@ -12093,7 +12159,7 @@ const STORE_PRICES = {
   life:[25, 35, 50],        // by lives bought with this army; at most one purchase per Land visit
 };
 const tierPrice = (list, n) => list[Math.min(Math.max(0, n | 0), list.length - 1)];
-function restockCost(){ return price(tierPrice(STORE_PRICES.restock, RUN.restocks || 0)); }
+function restockCost(){ const cost=price(tierPrice(STORE_PRICES.restock, RUN.restocks || 0)); return activePin('ledgerquill') ? Math.min(cost,Math.max(1,cost-2)) : cost; }
 function trainCost(t){ const b = price(tierPrice(STORE_PRICES.train, effLv(t) - 1)), off = (RUN && RUN.evFx && RUN.evFx.trainOff) || 0; return off ? Math.max(1, b - off) : b; }   // (v139: an event's Training deal, once)
 function forgeCostFor(e){ const b = price(tierPrice(STORE_PRICES.forge, eList(e).length)), off = (RUN && RUN.evFx && RUN.evFx.forgeOff) || 0; return off ? Math.max(1, b - off) : b; }   // (v139: an event's Forge deal, once)
 const evUseForgeDeal = () => { if(RUN && RUN.evFx && RUN.evFx.forgeOff){ delete RUN.evFx.forgeOff; if(window.__eLog) window.__eLog.push({k:'evdisc', kind:'forge'}); } };
@@ -12228,6 +12294,22 @@ function shop(){ purseSpill();   // v209
     <div class="offer lifeo wide"><span class="tagline">Extra life · max ${maxLives()}</span><h3><span>Buy a life</span>${hearts(1, true)}</h3><p>Lose a round and retry instead of ending your run. <span class="muted">One per Land · you have ${L}.</span></p><button class="btn red" id="buylife" ${cash(lifeCost()) || full || bought ? 'disabled' : ''}>${full ? 'Lives full' : bought ? 'Life purchased this Land' : `$${lifeCost()}`}</button></div>
     <div class="shopfoot"><button class="btn ghost" id="reroll" ${cash(restockCost()) ? 'disabled' : ''}>${UI.restock === 'Restock' ? 'Restock shop' : UI.restock} · $${restockCost()}</button><button class="btn" id="next">${RUN.gauntlet ? `Wave ${RUN.gWave}` : 'Next round'}</button></div>
   </section>`);
+  const note=app.querySelector('.arrival-note'), story=KEEPSAKE_STORIES[land()];
+  const bellFilm=note?.querySelector('[data-bell-film]');
+  if(bellFilm) bellFilm.onclick=()=>arrivalFilm('four-bells');
+  if(note && story) note.onclick=e=>{
+    const b=e.target.closest('[data-clue],[data-claim-pin]');
+    if(!b || ACH['outfit_owned_'+story.item]) return;
+    const key='arrival_clue_'+story.item;
+    if(b.hasAttribute('data-clue') && !ACH[key]){
+      ACH[key]={visit:keepsakeVisit(),choice:Number(b.dataset.clue)};
+    }else if(b.hasAttribute('data-claim-pin') && ACH[key] && ACH[key].visit!==keepsakeVisit()){
+      ACH['outfit_owned_'+story.item]=1;
+    }else return;
+    saveAch(); shop();
+    const updated=app.querySelector('.arrival-note');
+    if(updated){updated.open=true;if(b.hasAttribute('data-claim-pin')) updated.insertAdjacentHTML('beforeend','<p>Added to your Outfitter. Equip it under Keepsakes.</p>');}
+  };
   const meetArrival=app.querySelector('#meetArrival');
   if(meetArrival) meetArrival.onclick=()=>landWalk(land(),shop,{fromShop:true});
   const outfitter=$('#openOutfitter');
