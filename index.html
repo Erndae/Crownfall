@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=321"></script>
-<script src="piece-designs.js?v=321"></script>
-<script src="character-style.js?v=321"></script>
-<script src="campaign-opponents.js?v=321"></script>
-<script src="campaign-dialogue.js?v=321"></script>
-<link rel="stylesheet" href="character-style.css?v=321">
+<script src="gameplay-polish.js?v=322"></script>
+<script src="piece-designs.js?v=322"></script>
+<script src="character-style.js?v=322"></script>
+<script src="campaign-opponents.js?v=322"></script>
+<script src="campaign-dialogue.js?v=322"></script>
+<link rel="stylesheet" href="character-style.css?v=322">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=321">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=321">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=321">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=322">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=322">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=322">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=321">
-<link rel="stylesheet" href="ruler-style.css?v=321">
-<link rel="stylesheet" href="gameplay-polish.css?v=321">
-<link rel="stylesheet" href="storybook.css?v=321">
-<link rel="stylesheet" href="outfitter.css?v=321">
+<link rel="stylesheet" href="city-board.css?v=322">
+<link rel="stylesheet" href="ruler-style.css?v=322">
+<link rel="stylesheet" href="gameplay-polish.css?v=322">
+<link rel="stylesheet" href="storybook.css?v=322">
+<link rel="stylesheet" href="outfitter.css?v=322">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3179,20 +3179,20 @@ const ARRIVAL_TALK = {
   },
 };
 const KEEPSAKE_STORIES = {
-  street:{item:'ledgerquill',prompt:'A feather has left a blue print between two blank pages. Ada holds them to the light. “Can you make out the writing?”',
+  street:{item:'ledgerquill', discovery:'Ada gave you her brass quill for helping her recognize her teacher’s handwriting.',prompt:'A feather has left a blue print between two blank pages. Ada holds them to the light. “Can you make out the writing?”',
     leads:['Read the print backwards','Look for a signature'],endings:[
       'Ada has copied the reversed letters onto the gate register. They spell the name of the clerk who taught her. She unpins the little brass quill from the cover. “Here. You read it first.”',
       'Ada lays a faded signature beside the feather print. The loops match. “My first teacher.” She fastens the brass quill to a scrap of velvet and slides it across the desk.']},
 
-  medieval:{item:'oakmark', prompt:'Bram turns over a second board. “Same chalk crown. Who do you reckon put it there?”',
+  medieval:{item:'oakmark', discovery:'Bram made this pin after you helped trace the chalk crowns on the bridge to his father’s stamp.', prompt:'Bram turns over a second board. “Same chalk crown. Who do you reckon put it there?”',
     leads:['Ask the night watch','Compare the two marks'], endings:[
       'The watchman brings his father’s stamp. “He marked the planks he trusted to hold a cart.” Bram has cut one sound piece down to pin size for you.',
       'Both crowns have the same short middle point. Bram finds the chipped stamp in his father’s toolbox. He presses it into a scrap of oak and fits a pin to the back.']},
-  greek:{item:'sprig',prompt:'Thalia has a bent bronze sprig on her bench. “Which way would you fasten it?”',
+  greek:{item:'sprig', discovery:'Thalia gave you the finished laurel sprig after you helped her find the right way to fasten it.',prompt:'Thalia has a bent bronze sprig on her bench. “Which way would you fasten it?”',
     leads:['Point the leaves toward the light','Follow the bend in the twig'],endings:[
       'Thalia holds the finished pin to the sun. Light catches each leaf. “You saw that before I did. Here.”',
       'Thalia follows the curve with a wire clasp. The sprig sits flat on your strap. “Found its wearer.”']},
-  fantasy:{item:'emberglass',prompt:'Vesper finds a fleck of amber beneath her lantern. “Hold it up for me?”',
+  fantasy:{item:'emberglass', discovery:'Vesper set this amber in pewter after you helped her examine it in the light.',prompt:'Vesper finds a fleck of amber beneath her lantern. “Hold it up for me?”',
     leads:['Hold it against the flame','Turn it toward the violet sky'],endings:[
       'Vesper has set the amber in pewter. Against your cloak it glows like the lamp that brought you across. She closes the pin in your hand.',
       'Even in the violet light the stone keeps its gold. Vesper has mounted it on a pin. “For when you need to remember which light was ours.”']}
@@ -4262,7 +4262,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 321;
+const GAME_VERSION = 322;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -12389,7 +12389,17 @@ function shop(){ purseSpill();   // v209
     }else return;
     saveAch(); shop();
     const updated=app.querySelector('.arrival-note');
-    if(updated){updated.open=true;if(b.hasAttribute('data-claim-pin')) updated.insertAdjacentHTML('beforeend','<p>Added to your Outfitter. Equip it under Keepsakes.</p>');}
+    if(updated) updated.open=true;
+    if(b.hasAttribute('data-claim-pin')){
+      const pin=OUTFIT.pin.find(item=>item.id===story.item);
+      const reward=modal(`<small>Hidden keepsake discovered</small>
+        <img src="${outfitArt(pin.id)}" width="88" height="88" style="object-fit:contain;align-self:center" alt="">
+        <h2>${pin.name}</h2><p>${story.discovery}</p>
+        <p><b>While equipped</b><br>${pin.ability}</p>
+        <p class="muted">Equip this pin in the Crownrunner Outfitter under Keepsakes. You can wear one pin at a time.</p>
+        <button class="btn" data-pin-done>Continue</button>`, '[data-pin-done]');
+      reward.querySelector('button').focus();
+    }
   };
   const meetArrival=app.querySelector('#meetArrival');
   if(meetArrival) meetArrival.onclick=()=>landWalk(land(),shop,{fromShop:true});
