@@ -162,3 +162,18 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .illustrated-opening.b3::before{background-image:linear-gradient(#100c1270,#100c1299),url('assets/story/chess.webp')}
 .illustrated-opening .vland{position:relative}
 .arrival-note img.story-gift{float:none;display:block;margin:8px auto;width:85px;height:85px;object-fit:contain}
+
+.city-handoff[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;width:min(100vw,640px);height:100dvh;max-width:100%;max-height:100%;padding:0;border:0;background:#191518;color:#f6eddf;overflow:auto}
+.city-handoff::backdrop{background:#100e10}
+.handoff-stage{position:relative;flex:1 1 0;min-height:120px;overflow:hidden;isolation:isolate;background:center/cover url('crown-city.webp')}
+.handoff-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#191518,transparent 22%);pointer-events:none}
+.handoff-vex{position:absolute;bottom:-4%;width:100%;height:96%;object-fit:contain;object-position:center bottom}
+[data-shot=crown] .handoff-stage{display:grid;place-items:center;background:radial-gradient(ellipse,#65513d,#211a1a 70%)}
+.handoff-crown{width:82%;height:80%;object-fit:contain}
+[data-shot=road] .handoff-stage{background-image:url('assets/story/rail.webp')}
+.handoff-stage .outfit-figure{position:absolute;height:310%;width:auto;top:-133%;left:42%;transform:translateX(-23%);filter:drop-shadow(2px 4px 3px #18131b80)}
+.handoff-stage .hung-crown:only-of-type{width:7%;height:10%}
+.city-handoff footer{padding:12px 7% max(18px,env(safe-area-inset-bottom));text-align:left}
+.city-handoff small{color:#dfbf83;letter-spacing:.08em;text-transform:uppercase;font-weight:bold}
+.city-handoff p{font:clamp(19px,4vw,26px)/1.32 Georgia,serif;margin:.55em 0 .9em}
+.city-handoff .btn{width:100%}
