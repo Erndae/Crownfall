@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=311"></script>
-<script src="piece-designs.js?v=311"></script>
-<script src="character-style.js?v=311"></script>
-<script src="campaign-opponents.js?v=311"></script>
-<script src="campaign-dialogue.js?v=311"></script>
-<link rel="stylesheet" href="character-style.css?v=311">
+<script src="gameplay-polish.js?v=312"></script>
+<script src="piece-designs.js?v=312"></script>
+<script src="character-style.js?v=312"></script>
+<script src="campaign-opponents.js?v=312"></script>
+<script src="campaign-dialogue.js?v=312"></script>
+<link rel="stylesheet" href="character-style.css?v=312">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=311">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=311">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=311">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=312">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=312">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=312">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=311">
-<link rel="stylesheet" href="ruler-style.css?v=311">
-<link rel="stylesheet" href="gameplay-polish.css?v=311">
-<link rel="stylesheet" href="storybook.css?v=311">
-<link rel="stylesheet" href="outfitter.css?v=311">
+<link rel="stylesheet" href="city-board.css?v=312">
+<link rel="stylesheet" href="ruler-style.css?v=312">
+<link rel="stylesheet" href="gameplay-polish.css?v=312">
+<link rel="stylesheet" href="storybook.css?v=312">
+<link rel="stylesheet" href="outfitter.css?v=312">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4175,7 +4175,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 311;
+const GAME_VERSION = 312;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6992,6 +6992,24 @@ function duelFit(){
   if(r.height < r.width - 2) slim(true);
 }
 addEventListener('resize', () => { clearTimeout(duelFit.t); duelFit.t = setTimeout(duelFit, 120); });
+// v312 Faces react: your capture shakes the opponent's face with a red flash (harder for a big piece), your check makes it
+// pulse red; when the enemy takes one of your pieces your Crownrunner flinches, and when it checks you it glows red.
+// Phones set to reduce motion get the flash only. Works in both the framed bands and the slim rows.
+function duelReact(who, kind, big){ try{
+  const el = who === 'foe' ? document.querySelector('#duelFoe .spk-face') : document.querySelector('#duelMe .dme-fig'); if(!el || !el.animate) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, red = '#ff3d5a';
+  const ring = (a, b) => [{boxShadow:'0 0 0 0 transparent'}, {boxShadow:`0 0 0 ${a}px ${red}, 0 0 ${b}px ${red}`}, {boxShadow:'0 0 0 0 transparent'}];
+  let k, ms;
+  if(who === 'foe' && kind === 'hit'){ const m = big ? 1.6 : 1; ms = big ? 520 : 380;
+    k = still ? ring(3, 14) : [{transform:'none', boxShadow:'0 0 0 0 transparent'},
+      {transform:`translateX(${-5*m}px) rotate(${-4*m}deg)`, filter:'brightness(1.5) saturate(.7)', boxShadow:`0 0 0 3px ${red}, 0 0 16px ${red}`},
+      {transform:`translateX(${4*m}px) rotate(${3*m}deg)`}, {transform:`translateX(${-2*m}px)`}, {transform:'none', boxShadow:'0 0 0 0 transparent'}]; }
+  else if(who === 'foe'){ ms = 460; k = still ? ring(3, 14) : [{transform:'scale(1)', boxShadow:'0 0 0 0 transparent'}, {transform:'scale(1.12)', boxShadow:`0 0 0 3px ${red}, 0 0 18px ${red}`}, {transform:'scale(1)', boxShadow:'0 0 0 0 transparent'}]; }
+  else if(kind === 'hit'){ ms = big ? 520 : 420; k = still ? ring(2, 10) : [{transform:'none', filter:'none'}, {transform:`translateY(${big ? 5 : 3}px) rotate(-3deg)`, filter:'brightness(.5)'}, {transform:'translateY(-1px)', filter:'brightness(.85)'}, {transform:'none', filter:'none'}]; }
+  else { const fig = el.querySelector('.outfit-figure') || el, t = [{filter:'none'}, {filter:'sepia(1) saturate(5) hue-rotate(-50deg) brightness(.95)'}, {filter:'none'}];
+    fig.animate([...t, ...t.slice(1)], {duration:820, easing:'ease-in-out'}); ms = 820; k = [{outline:'0 solid transparent'}, {outline:`3px solid ${red}`, outlineOffset:'-3px'}, {outline:'0 solid transparent'}, {outline:`3px solid ${red}`, outlineOffset:'-3px'}, {outline:'0 solid transparent'}]; }
+  el.animate(k, {duration:ms, easing:'ease-out'});
+}catch(e){} }
 function duelStyle(pp){ const t = pp && STYLE_TXT[pp.style]; return t ? t.split(':')[0] : pp && pp.ruler ? 'Ruler' : ''; }
 function opponentRole(boss, stage=RUN?.ante){return boss?.ruler ? 'Ruler' : boss?.mini ? 'Circuit Boss' : ['Intro','Rival','Elite'][stage-1] || 'Boss';}
 function oppTier(boss){ if(MATCH || !RUN) return ''; if(!boss) return 'normal'; if(boss.ruler) return land() === 'throne' ? 'crownless' : 'ruler'; return boss.mini ? 'rival' : 'boss'; }
@@ -8860,6 +8878,7 @@ async function doMove(from, to, pt){
   logPos(`You: ${castle ? `castle ${to > from ? 'kingside' : 'queenside'}` : `${TYPE[mover.t].name} ${victim ? 'takes ' + TYPE[victim.t].name + ' on ' + sqName(to) : 'to ' + sqName(to)}`}${res && res.check ? ', check' : ''}${res ? ` (+${res.total.toLocaleString()})` : ''}`, from, to, 'me');
   drawBoard();
   if(res && res.check){ pop(kingIdx(B.board,'en'), 'Check!', 'fxx'); sfx.check(); }
+  if(victim || (res && res.check)) duelReact('foe', victim ? 'hit' : 'check', !!victim && TYPE[victim.t].val >= 30);   // v312
   if(res){
     if(victim){ sfx.cap(); B.caps++; }
     await playScore(res, to, !!victim);
@@ -9690,7 +9709,7 @@ async function enemyExec(plan, sub){
       sfx.bad(); pop(to, `Lost ${TYPE[lost.t].name}${dmg ? ` · −${dmg}` : ''}`, 'fxm'); });
     await enSafe('capture msg', async () => {
       document.getElementById('board')?.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}], {duration:220});
-      const now = B.board[to];
+      const now = B.board[to]; duelReact('me', 'hit', TYPE[lost.t].val >= 30);   // v312
       if(!trapped && now && Math.random() < 0.6) say('capture');
       $('#hand').textContent = trapped ? `It took your ${TYPE[lost.t].name}, but landed on your trap!` : now ? `Enemy ${TYPE[now.t].name} took your ${TYPE[lost.t].name}` : `Your ${ENCH.thorn.name} ${TYPE[lost.t].name} took its attacker down too`;
       await sleep(T(350)); });
@@ -9699,7 +9718,7 @@ async function enemyExec(plan, sub){
       const kingHit = inCheck(B.board, 'me');
       $('#hand').textContent = promoted ? 'Enemy pawn promoted!' : kingHit ? 'Check! Your King is under attack' : 'Your move';
       if(kingHit && !B.board.some((q, i) => q && q.side === 'me' && legalMoves(i).length) && canPlay()){ $('#hand').textContent = 'Check! Only a Swap can save your King'; const sb = $('#swapBtn'); if(sb) sb.classList.add('red'); }
-      if(kingHit){ sfx.check(); if(Math.random() < 0.7) say('check'); } });
+      if(kingHit){ sfx.check(); duelReact('me', 'check'); if(Math.random() < 0.7) say('check'); } });   // v312: duelReact
   }
   await enSafe('check msg', () => { if(lost && inCheck(B.board, 'me')) $('#hand').textContent += ' · Check!'; });
   if(armorCheck) await enSafe('armor check msg', () => { $('#hand').textContent = `${inCheck(B.board, 'me') ? 'Check! · ' : ''}Capturing it was the only way out of check · your ${TYPE[lost.t].name} was taken`; pop(to, 'Only way out · Armor can’t hold', 'fxx'); });   // beta 4
