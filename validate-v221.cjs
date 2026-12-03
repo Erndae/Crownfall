@@ -7,9 +7,9 @@ for(const l in W)for(const n of W[l]){const f=__dirname+'/assets/intro/'+n+'.web
 assert(sw.includes(`'./assets/intro/${n}.webp'`),n+' cached');}
 for(const n of ['fig-city','fig-c1','fig-c2','fig-c3','fig-c4']){const b=fs.readFileSync(__dirname+'/assets/intro/'+n+'.webp');assert(b.includes(Buffer.from('ALPH'))||(b[20]&0x10),n+' has transparency');}
 // wiring: the walk plays first, then the existing chapter card; returns true at once so the short Land card does not also show
-const ch=src.slice(src.indexOf('function landChapter(l, lines){'),src.indexOf('function landIntro(l)'));
+const ch=src.slice(src.indexOf('function landChapter(l, lines'),src.indexOf('function landIntro(l)'));
 assert(ch.includes('const show = () => {')&&ch.includes('landWalk(l, show, {lines:lines || [], d:C.d,'))   // v273: the card is told inside the walk;
-const lw=src.slice(src.indexOf('function landWalk(l, then, story){'),src.indexOf('function landChapter(l, lines){'));
+const lw=src.slice(src.indexOf('function landWalk(l, then, story){'),src.indexOf('function landChapter(l, lines'));
 assert(lw.includes('<button class="lw-skip" type="button">')&&lw.includes("fromShop ? 'Back to shop' : 'Skip intro'")&&lw.includes("el.querySelector('.lw-skip').onclick = e => { e.stopPropagation(); finish(); }")&&lw.includes("e.target.closest('.lw-skip')"),'Skip intro, or tap anywhere');
 assert(lw.includes('setInterval(() => { if(!done) footstep(l, steps++); }, 550)')&&lw.includes('if(!calm)'),'footsteps in time with the 1.1s two-step cycle, none under reduced motion');
 assert(lw.includes('clearInterval(stepT)'),'footsteps stop when it ends');assert(lw.includes('calm ? 3500 : 6200'));
