@@ -19,7 +19,7 @@ assert(E('wheelLine(wheelStory())').includes('<b>Ernesto</b> sat on the Fallen T
 // broke: the same runner, the hungriest Ruler was crowned
 seen(5000,9000);E("ACH.hunger={ep:77,fed:3,refused:0,byLand:{greek:3}}");
 const b=JSON.parse(E('JSON.stringify(wheelStory())'));assert.equal(b.branch,'broke');assert.equal(b.ruler,'Athena');
-assert(E('wheelLine(wheelStory())').includes('The throne crowned the one who fed the Hunger most: <b>Athena</b>. You broke it once. It grew back.'));
+assert(E('wheelLine(wheelStory())').includes('The throne took the face of the one who fed the Hunger most: <b>Athena</b>. You broke it once. It grew back.'));
 // the story is carried into the New Game+ campaign and only there
 E("ACH.ng_next=1;ACH.ng_story_next={branch:'wore',king:'Ernesto'};newCampaign()");
 assert.equal(E('ACH.ngplus'),1);assert.deepEqual(JSON.parse(E('JSON.stringify(ngStory())')),{branch:'wore',king:'Ernesto'});assert.equal(E("'ng_story_next' in ACH"),false);

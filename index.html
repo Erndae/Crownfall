@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=312"></script>
-<script src="piece-designs.js?v=312"></script>
-<script src="character-style.js?v=312"></script>
-<script src="campaign-opponents.js?v=312"></script>
-<script src="campaign-dialogue.js?v=312"></script>
-<link rel="stylesheet" href="character-style.css?v=312">
+<script src="gameplay-polish.js?v=313"></script>
+<script src="piece-designs.js?v=313"></script>
+<script src="character-style.js?v=313"></script>
+<script src="campaign-opponents.js?v=313"></script>
+<script src="campaign-dialogue.js?v=313"></script>
+<link rel="stylesheet" href="character-style.css?v=313">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=312">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=312">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=312">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=313">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=313">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=313">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=312">
-<link rel="stylesheet" href="ruler-style.css?v=312">
-<link rel="stylesheet" href="gameplay-polish.css?v=312">
-<link rel="stylesheet" href="storybook.css?v=312">
-<link rel="stylesheet" href="outfitter.css?v=312">
+<link rel="stylesheet" href="city-board.css?v=313">
+<link rel="stylesheet" href="ruler-style.css?v=313">
+<link rel="stylesheet" href="gameplay-polish.css?v=313">
+<link rel="stylesheet" href="storybook.css?v=313">
+<link rel="stylesheet" href="outfitter.css?v=313">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2817,7 +2817,7 @@ const LAND_CHAPTER = {
 const LAND_PASSAGE = {
   medieval:{from:'street', lines:['Crown City sleeps for the first time in years. On every wall, a new name: {N}.', 'At dusk, the whole city turns to face the same horizon. Nobody can tell you why.', 'In your hands, the {C} will not sit still.', 'It leans, like a compass needle, toward the old rail line out of the city.', 'At the end of the line stand walls of black iron, and a king who has never lost.']},
   greek:   {from:'medieval', lines:['The gates of the Iron Kingdom stand open behind you.', 'Aldric’s soldiers do not follow. They only watch you go.', 'In the iron villages, people kneel toward the mountains at dusk. Nobody remembers who taught them.', 'Two Crowns now, and both lean the same way: up the mountain road, into the clouds.', 'They say the queen at the top has already seen how this ends.']},
-  fantasy: {from:'greek', lines:['Athena does not see you off.', 'Her last words follow you down the marble steps: you are not the only one playing.', 'Under the temples, children play chess in cellars, quietly, as if it were forbidden.', 'Past the last column the road cracks. The sky does too.', 'Three Crowns pull you on, into a land where nothing moves the way it should.']},
+  fantasy: {from:'greek', lines:['Athena does not see you off.', 'Her last words follow you down the marble steps: ask who has been carrying all of us.', 'Under the temples, children play chess in cellars, quietly, as if it were forbidden.', 'Past the last column the road cracks. The sky does too.', 'Three Crowns pull you on, into a land where nothing moves the way it should.']},
   throne:  {from:'fantasy', lines:['The shadows let you pass.', 'Four Crowns, and you no longer choose the road. You only walk it.', 'It climbs through ash toward a ruined throne.', 'Behind you, four Lands are still kneeling toward it.', 'Your army is quiet. Nobody asks to turn back.']},
 };
 /* v216 step 2: after the true ending the Lands were free. That stays true on this device: the title says so, each Ruler's
@@ -3096,6 +3096,7 @@ const ARRIVAL_TALK = {
   street: {
     speaker:'Gate clerk', target:'the clerk', art:'ada-ledger', alt:'Ada opens the gate ledger.', saveKey:'ada_reply',
     line:'The clerk wets her pen. “Everyone gives me a name. What should I put down for you?”',
+    named:'The clerk wets her pen and writes your name: {N}. “Everyone gives me a name. What do I put next to it?”',   // v313: you just gave it
     replies:[
       {id:'title', text:'Write “Crownrunner.”', answer:'“Occupation will do.” She stamps the page and waves you through.',
         memory:'The clerk taps the entry with her pen. “Crownrunner. Got it right this time?” She turns the ledger so you can see your title in fresh ink.'},
@@ -3109,7 +3110,7 @@ const ARRIVAL_TALK = {
     speaker:'Bram, bridge keeper', target:'Bram', art:'bram', alt:'A badger tests a timber bridge with his cane.', saveKey:'arrival_medieval',
     line:'The keeper strikes the bridge rail with his cane. One plank answers with a hollow knock. “Hear that?”',
     replies:[
-      {id:'plank', text:'Give me a hand with the plank.', answer:'Together you roll it over. Someone has chalked a tiny crown on the underside.',
+      {id:'plank', text:'Let me give you a hand with that plank.', answer:'Together you roll it over. Someone has chalked a tiny crown on the underside.',
         memory:'Bram lays a scrap of the old plank on the counter. There’s a chalk crown on this side too. “Found another one when we pulled the next board.”'},
       {id:'carts', text:'Which side do the carts take?', answer:'“Left.” He points to two pale wheel tracks. “Feet ought to follow wheels here.”',
         memory:'“Left wheel split this morning,” Bram says. He draws two tracks in the sawdust and crosses one out. “Take the middle on your way back.”'},
@@ -3142,14 +3143,14 @@ const ARRIVAL_TALK = {
     ]
   },
   throne: {
-    speaker:'Linnet, hall attendant', target:'Linnet', art:'linnet', alt:'A blackbird holds a brass bell by the hall doors.', saveKey:'arrival_throne',
-    line:'An attendant stands beside the tall doors with a small brass bell. “How would you like to be announced?”',
+    speaker:'Linnet, gate attendant', target:'Linnet', art:'linnet', alt:'A blackbird holds a brass bell by the throne gate.', saveKey:'arrival_throne',
+    line:'At the foot of the steps, an attendant waits by the gate with a small brass bell. “How would you like to be announced?”',
     replies:[
-      {id:'ring', text:'One ring will do.', answer:'The note travels the length of the hall. She lets it fade before opening the doors.',
-        memory:'Linnet touches the bell with one feather. From far down the corridor comes a single answering chime. “The old porter heard you arrive.”'},
-      {id:'together', text:'Walk in with me.', answer:'She sets the bell on the floor and takes the other door. For once, both doors open together.',
-        memory:'Linnet has propped both doors open. Two kitchen hands carry a wide tray straight through. “We used to turn those sideways,” she says.'},
-      {id:'footsteps', text:'Let them hear my footsteps.', answer:'She tucks a fold of her coat inside the bell. The first sound inside is the leather of your boot.',
+      {id:'ring', text:'One ring will do.', answer:'The note climbs the steps ahead of you. She lets it fade before opening the gate.',
+        memory:'Linnet touches the bell with one feather. From far up the steps comes a single answering chime. “The old porter heard you arrive.”'},
+      {id:'together', text:'Walk through with me.', answer:'She sets the bell on the ground and takes the other side. For once, both halves of the gate open together.',
+        memory:'Linnet has propped both halves of the gate open. Two kitchen hands carry a wide tray straight through. “We used to turn those sideways,” she says.'},
+      {id:'footsteps', text:'Let them hear my footsteps.', answer:'She tucks a fold of her coat inside the bell. The first sound on the steps is the leather of your boot.',
         memory:'The bell sits on a folded cloth. Linnet cocks her head. “Listen. The cook drags one heel. The porter walks on his toes. I used to miss all that.”'},
     ]
   },
@@ -3186,7 +3187,7 @@ function landWalk(l, then, story){
     const panel=el.querySelector('.lw-story');
     panel.innerHTML=`<strong>${scene.speaker}</strong><p aria-live="polite"></p><div class="lw-replies"></div>`;
     const line=panel.querySelector('p'), choices=panel.querySelector('.lw-replies');
-    line.textContent=scene.line;
+    line.textContent=scene.named && bearerName() ? scene.named.replace('{N}', bearerName()) : scene.line;   // v313
     if(!choosing){
       showSpeaker();
       const respond=document.createElement('button');
@@ -3615,7 +3616,7 @@ function wheelStory(){   // worked out at the end of a campaign, for the next tu
 const ngStory = () => (ngLevel() > 0 && ACH.ng_story && ACH.ng_story.branch) ? ACH.ng_story : null;
 function wheelLine(st){
   return st.branch === 'broke'
-    ? `The Lands were free, but the shards went home with the four Rulers, and greed pulled them back together. The throne crowned the one who fed the Hunger most: <b>${st.ruler}</b>. You broke it once. It grew back.`
+    ? `The Lands were free, but the shards went home with the four Rulers, and greed pulled them back together. The throne took the face of the one who fed the Hunger most: <b>${st.ruler}</b>. You broke it once. It grew back.`
     : `${st.king ? `<b>${st.king}</b> sat` : 'You sat'} on the Fallen Throne and became the Crownless King. A new Crownrunner sets out from Crown City. On the Fallen Throne waits the king you became.`;
 }
 const THRALL_STORY = 'Five times the crown has been won, and five times the Hunger has fed on every piece that fell on the way. Now it is strong enough to wake them. What you knock down will stand back up, and it will not stand with you.';
@@ -4175,7 +4176,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 312;
+const GAME_VERSION = 313;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5687,9 +5688,11 @@ function storyLines(o){
     if(o.name === 'The Crownless King' && W){
       if(W.branch === 'wore' && W.king) o.intro = `Once I was ${W.king}. I said the same thing you're about to say.`;
       if(W.branch === 'broke' && W.ruler) o.intro = `Once I was ${W.ruler}. I fed it more than anyone, and it remembered. You broke my crown, ${nm || 'Bearer'}. It grew back.`; }
-    if(W && W.branch === 'wore' && o.ruler && fresh && WHEEL_RULER[o.name]) o.intro = WHEEL_RULER[o.name]; }
+    if(W && W.branch === 'wore' && o.ruler && fresh && WHEEL_RULER[o.name]) o.intro = WHEEL_RULER[o.name];
+    if(W && W.branch === 'broke' && o.ruler && o.name !== 'The Crownless King' && W.rulerLand === land()) o.intro = 'The throne wears my face now. It took the part of me that fed it and left the rest of me here, to stop you.'; }   // v313
+  let rk = null;   // v313: which way this Ruler's own Land went, so the campaign-wide line below never contradicts it
   { const r = o.ruler && RULER_HUNGER[o.name] && !MATCH ? rulerHunger(land()) : null;   // v263: fed or starved by you in this Land
-    if(r && !(o.name === 'Morwen the Shadow Queen' && n === WORLD_TOTAL - 1)) o.intro = RULER_HUNGER[o.name][r.k]; }
+    if(r && !(o.name === 'Morwen the Shadow Queen' && n === WORLD_TOTAL - 1)){ o.intro = RULER_HUNGER[o.name][r.k]; rk = r.k; } }
   if(nm && o.name === 'The Crownless King' && !fallenRecord() && !ngStory()) o.intro = throneCrowns() ? `Again, ${nm}? The throne remembers you.` : crownsReforged() ? `You broke my crown, ${nm}. They gathered the pieces. Somebody always does.` : `Welcome home, ${nm}. Every crown you carry was once mine. I have come to take them back.`;   // v218
   // v216: the throne's hold on the Lands. After the first World Crown, about one ordinary opponent in three sounds released
   // when they lose (the same line for the same opponent). Hints only: nobody names the throne or says what it does.
@@ -5708,7 +5711,7 @@ function storyLines(o){
     if(o.name === 'Morwen the Shadow Queen') o.lose = 'Four. And he knows. The Hunger hollows you out from the inside. When you reach him, remember that every Land is still kneeling.';
   }
   if(o.name === 'The Hollow Crown'){ o.lose = 'The Hunger took my will... then he took my name. Don’t let him take yours.'; }   // v219: what the Hunger leaves
-  { const r = fresh && hungerReact(o.name); if(r) o.intro = (o.intro ? o.intro + ' ' : '') + r; }   // v224: they can tell how you have answered the Hunger
+  { const r = fresh && hungerReact(o.name), agree = !rk || (rk === 'fed') === (hungerLean() === 'fed'); if(r && agree) o.intro = (o.intro ? o.intro + ' ' : '') + r; }   // v224: they can tell how you have answered the Hunger
   if(o.name === 'The Fallen Grandmaster'){ o.intro = 'I was the greatest player in all the lands. I carried four Crowns to this hall once. Turn back while you still can.'; o.lose = 'I wasn’t guarding him. I was guarding you... from him.'; o.win = 'Better you fall here than reach him.'; }
   return o;
 }
