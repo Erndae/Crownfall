@@ -178,12 +178,12 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .city-handoff p{font:clamp(19px,4vw,26px)/1.32 Georgia,serif;margin:.55em 0 .9em}
 .city-handoff .btn{width:100%}
 
-.city-handoff[data-shot^=iron-] .handoff-stage{background:#201c19}
+.city-handoff[data-shot^=iron-] .handoff-stage{background:center/cover url('iron-kingdom.webp')}
 .iron-handoff-panel{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .city-handoff[data-shot^=athena-] .handoff-stage{background:center/cover url('olympian-court.webp')}
 .temple-athena{position:absolute;left:0;bottom:3%;width:63%;height:86%;object-fit:contain;object-position:left bottom}
-:is([data-shot=morwen-offer],[data-shot=athena-offer]) .handoff-stage .outfit-figure{height:88%;top:auto;bottom:-13%;left:78%;transform:translateX(-50%) rotate(-4deg)}
-[data-shot=athena-hooks] .handoff-stage .outfit-figure{left:48%;transform:translateX(-27%)}
+:is([data-shot=iron-offer],[data-shot=morwen-offer],[data-shot=athena-offer]) .handoff-stage .outfit-figure{height:88%;top:auto;bottom:-13%;left:78%;transform:translateX(-50%) rotate(-4deg)}
+:is([data-shot=iron-hooks],[data-shot=athena-hooks]) .handoff-stage .outfit-figure{left:48%;transform:translateX(-27%)}
 .wreath-insert{position:absolute;inset:0;background:#282522}
 .wreath-insert img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
