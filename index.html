@@ -5836,10 +5836,28 @@ function portrait(pp){
   const of = oppFace(pp.name); if(of) return of;   // v191: every named opponent has a face
   const c = CIR(); return `<span class="spk-face${pp.simple ? ' simple' : ''}" style="--fc:${pp.simple ? '#3a393c' : c.col}">${pieceSVG(pp.simple ? 'Q' : 'K','en')}</span>`;
 }
+// v331 Fight lines: a line is not said twice in one fight, and the last two said in a Land are skipped next fight too.
+// A line that says your King is alone is only said when you are down to 3 pieces or fewer; then the Land's own
+// "alone" line may come first on a check.
+const SAID_RECENT = {};
+function sayPick(pp, kind){
+  const all = [].concat(pp[kind] || []).filter(Boolean); if(!all.length) return '';
+  const mine = B && B.board ? B.board.filter(p => p && p.side === 'me' && p.t !== 'K').length : 99, few = mine <= 3;
+  if(kind === 'check' && few && pp.alone && !(B.saidSet && B.saidSet.has(pp.alone)) && Math.random() < 0.6) return sayMark(pp, kind, pp.alone);
+  const fits = all.filter(l => few || !/\balone\b/i.test(l)); if(!fits.length) return '';
+  const used = B && B.saidSet ? B.saidSet : new Set(), recent = SAID_RECENT[(RUN && RUN.land) + kind] || [];
+  const fresh = fits.filter(l => !used.has(l) && !recent.includes(l)), pool = fresh.length ? fresh : fits.filter(l => !used.has(l));
+  return pool.length ? sayMark(pp, kind, pick(pool)) : '';
+}
+function sayMark(pp, kind, line){
+  if(B){ B.saidSet = B.saidSet || new Set(); B.saidSet.add(line); }
+  const k = (RUN && RUN.land) + kind, r = SAID_RECENT[k] = (SAID_RECENT[k] || []).filter(x => x !== line); r.unshift(line); r.length = Math.min(r.length, 2);
+  return line;
+}
 function say(kind, force, custom){   // v287: custom = a line of its own (a Ruler's Thrall line)
   const pp = curPersona(); if(!pp || (RUN && RUN.gauntlet)) return;   // (v152: Gauntlet challengers don't speak)
   if(!force){ const now = (B.movesStart || 0) - (B.moves || 0); if(B.lastTalk !== undefined && now - B.lastTalk < 2) return; B.lastTalk = now; }
-  let line = custom || (Array.isArray(pp[kind]) ? pick(pp[kind]) : pp[kind]);
+  let line = custom || sayPick(pp, kind);   // v331: no repeats, and lines that fit the moment
   if(kind === 'intro' && !line) line = repLine(pp);   // a boss's own intro always wins; the generic greeting is only the fallback, never both
   if(!line) return;
   const old = document.getElementById('speech'); if(old) old.remove();
@@ -7277,7 +7295,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
     B.fallenArmy = !!(P && P.fallenArmy);   // v228: for 'Know Thyself'
     B.ai = {rating: aiRating(), n: en.length, comp, style: P && P.style, prot: aiSlot().prot, sig: P && P.sig ? sigBase(P.sig) : null};
     B.cp = (P && P.cp) || null;   // v134
-    if(P && P.sig && ARCHE[sigBase(P.sig)].tag && !coachSeen().sig){ coachMark('sig'); { const ftip = (() => { try{ return CrownfallPolish.formation(P.sig).tip; }catch(e){ return ''; } })(), tip = `<b>${ARCHE[sigBase(P.sig)].tag}</b><br>Some bosses build their army differently. ${ftip || 'Read the badge before you move.'}`;   // v315: say what this one does let tries = 0;   // v184: one message at a time, after the opponent card and any tutorial card
+    if(P && P.sig && ARCHE[sigBase(P.sig)].tag && !coachSeen().sig){ coachMark('sig'); { const ftip = (() => { try{ return CrownfallPolish.formation(P.sig).tip; }catch(e){ return ''; } })(), tip = `<b>${ARCHE[sigBase(P.sig)].tag}</b><br>Some bosses build their army differently. ${ftip || 'Read the badge before you move.'}`; let tries = 0;   // v315: say what this one does. v184: one message at a time, after the opponent card and any tutorial card (v331: the v315 comment had swallowed `let tries`)
       const later = () => { if(!app.classList.contains('play') || !B || B.done) return; if((document.querySelector('.oppin, .coach, .modal') || coachOn || (coachQ.length && !coachCool)) && tries++ < 150) return setTimeout(later, 400); showTip(tip); };
       setTimeout(later, 1600); } }
     B.aiRef = CFAI.material(B.board); if(!RUN.gauntlet || MATCH || gOpeningOK()) break; (window.__gOpen = window.__gOpen || []).push(RUN.gWave); }
@@ -10416,10 +10434,11 @@ function laSay(ri, ev, a3, a4){
   if(!line){ const L = LA_LINES[ch.p] || {}; let pool = L[ev] || [];
     if(ch.b >= 50 && (ev === 'capture' || ev === 'win') && L['x' + ev] && laRnd() < 0.35) pool = L['x' + ev];
     if(!pool.length) return false;
-    const used = F.used[ch.id] || [], last = (RUN.laLast || {})[ch.id];
-    let opts2 = pool.filter(x => !used.includes(x) && x !== last); if(!opts2.length) opts2 = pool.filter(x => !used.includes(x)); if(!opts2.length) opts2 = pool;
+    const used = F.used[ch.id] || [], last = (RUN.laLast || {})[ch.id], recent = LA_RECENT;   // v331: + lines any soldier said recently
+    let opts2 = pool.filter(x => !used.includes(x) && x !== last && !recent.includes(x)); if(!opts2.length) opts2 = pool.filter(x => !used.includes(x) && x !== last); if(!opts2.length) opts2 = pool.filter(x => !used.includes(x)); if(!opts2.length) opts2 = pool;
     line = laPick(opts2); }
   F.used[ch.id] = [...(F.used[ch.id] || []), line].slice(-6);
+  LA_RECENT = [line, ...LA_RECENT.filter(x => x !== line)].slice(0, 6);   // v331 (kept for the session, across circuits)
   RUN.laLast = RUN.laLast || {}; RUN.laLast[ch.id] = line; const ids = Object.keys(RUN.laLast); if(ids.length > 24) delete RUN.laLast[ids[0]];
   if(big) F.big++; else F.said++; F.at = mv;
   const ok = laBubble(ch, line, ri, pri);
@@ -10445,11 +10464,15 @@ function laBubble(ch, line, ri, pri){
   const q = el.getBoundingClientRect(); return q.height > 0 && q.bottom <= innerHeight + 1 && q.top >= -1;
 }
 // your move resolved (after its capture effects): the mover is the speaker
+let LA_RECENT = [];
+function laMileFresh(p, k){   // v331: a personality's milestone line is said once per campaign (later soldiers of that personality get a regular line)
+  const ep = ACH.campaign_epoch || 0, m = ACH.laMile && ACH.laMile.ep === ep ? ACH.laMile : {ep, said:{}}; const key = p + ':' + k;
+  if(m.said[key]) return false; m.said[key] = 1; ACH.laMile = m; saveAch(); return true; }
 function laMyMove(mover, victim, from, to, ckBefore, thrBefore, check){
   if(MATCH || !mover || mover.ri === undefined || mover.t === 'K') return; const F = laFight(); if(!F) return;
   const now = B.board[to], ch = laOfRi(mover.ri);
   if(victim){ const had = (ch ? ch.c : 0) + (F.cap[mover.ri] || 0); F.cap[mover.ri] = (F.cap[mover.ri] || 0) + 1; F.last = mover.ri;
-    if(ch && had === 0) return void laSay(mover.ri, 'mile', {line:LA_MILE[ch.p].cap1});
+    if(ch && had === 0 && laMileFresh(ch.p, 'cap1')) return void laSay(mover.ri, 'mile', {line:LA_MILE[ch.p].cap1});   // v331: each personality's first-capture line once per campaign
     if(ch && had + 1 === 100) return void laSay(mover.ri, 'mile', {line:LA_MILE[ch.p].c100});
     if(check && laRnd() < 0.4) return void laSay(mover.ri, 'check');
     if(victim.t === 'Q' && laRnd() < 0.9) return void laSay(mover.ri, 'queen');
