@@ -95,9 +95,9 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .fit-full{position:absolute;bottom:4px;left:10px;z-index:2;min-height:44px;padding:0 12px;border:1px solid #927546;border-radius:5px;background:#252021;color:#faebc9}
 .leather-sample{overflow:hidden;border-radius:4px;background:#292522}
 
-.outfit-figure .hung-crown{position:absolute;display:block;width:4.2%;height:7.2%;margin:0;padding:0;border:0;background:transparent;transform:translateX(-50%);filter:drop-shadow(1px 2px 1px #221a16a8)}
-.hung-crown::before{content:"";position:absolute;top:0;left:44%;height:38%;width:15%;background:radial-gradient(ellipse at center,#30231c 28%,#ccb384 36%,#69503a 64%,transparent 71%) center top / 100% 25% repeat-y}
-.outfit-figure .hung-crown img{top:30%;height:70%;object-fit:contain;transform:rotate(9deg);transform-origin:50% 0}
+.outfit-figure .hung-crown{position:absolute;display:block;width:9%;height:12%;margin:0;padding:0;border:0;background:transparent;transform-origin:50% 0;transform:translateX(-50%) rotate(var(--hang-angle,0deg));filter:drop-shadow(1px 2px 1px #221a16a8)}
+.hung-crown::before{content:"";position:absolute;top:0;left:46%;height:30%;width:8%;background:radial-gradient(ellipse at center,#30231c 28%,#ccb384 36%,#69503a 64%,transparent 71%) center top / 100% 25% repeat-y}
+.outfit-figure .hung-crown img{top:24%;height:76%;object-fit:contain;object-position:50% 0;transform:rotate(2deg);transform-origin:50% 0}
 .fit-model button.hung-crown{pointer-events:auto;cursor:zoom-in}
 .fit-model[data-view="bag"]:has(.hung-crown){--zoom:4.4;--x:-29%;--y:-56%}
 .crown-inspect{width:min(280px,80vw);padding:18px;text-align:center;border:1px solid #967946;border-radius:10px;background:#252021;color:#f6e9cc}
@@ -172,7 +172,6 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .handoff-crown{width:82%;height:80%;object-fit:contain}
 [data-shot=road] .handoff-stage{background-image:url('assets/story/rail.webp')}
 .handoff-stage .outfit-figure{position:absolute;height:310%;width:auto;top:-133%;left:42%;transform:translateX(-23%);filter:drop-shadow(2px 4px 3px #18131b80)}
-.handoff-stage .hung-crown:only-of-type{width:7%;height:10%}
 .city-handoff footer{padding:12px 7% max(18px,env(safe-area-inset-bottom));text-align:left}
 .city-handoff small{color:#dfbf83;letter-spacing:.08em;text-transform:uppercase;font-weight:bold}
 .city-handoff p{font:clamp(19px,4vw,26px)/1.32 Georgia,serif;margin:.55em 0 .9em}
