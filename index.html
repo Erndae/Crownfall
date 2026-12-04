@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=325"></script>
-<script src="piece-designs.js?v=325"></script>
-<script src="character-style.js?v=325"></script>
-<script src="campaign-opponents.js?v=325"></script>
-<script src="campaign-dialogue.js?v=325"></script>
-<link rel="stylesheet" href="character-style.css?v=325">
+<script src="gameplay-polish.js?v=326"></script>
+<script src="piece-designs.js?v=326"></script>
+<script src="character-style.js?v=326"></script>
+<script src="campaign-opponents.js?v=326"></script>
+<script src="campaign-dialogue.js?v=326"></script>
+<link rel="stylesheet" href="character-style.css?v=326">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=325">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=325">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=325">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=326">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=326">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=326">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=325">
-<link rel="stylesheet" href="ruler-style.css?v=325">
-<link rel="stylesheet" href="gameplay-polish.css?v=325">
-<link rel="stylesheet" href="storybook.css?v=325">
-<link rel="stylesheet" href="outfitter.css?v=325">
+<link rel="stylesheet" href="city-board.css?v=326">
+<link rel="stylesheet" href="ruler-style.css?v=326">
+<link rel="stylesheet" href="gameplay-polish.css?v=326">
+<link rel="stylesheet" href="storybook.css?v=326">
+<link rel="stylesheet" href="outfitter.css?v=326">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4262,7 +4262,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 325;
+const GAME_VERSION = 326;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6616,7 +6616,7 @@ function circuitSelect(startLand, startCircuit){
     $('#lruler').onclick = () => showTip(`<b>${R.name}</b><br>${R.desc} ${won ? `You hold the <b>${landCrownName(PACK)}</b>.` : `Conquer all ${CIRCUITS.length} circuits, then defeat ${rulerShort(PACK)} to claim the <b>${landCrownName(PACK)}</b>.`}`);   // v292: the Ruler's rule, on tap
     const tc = $('#trainc'); if(tc) tc.onclick = () => trainingModal(draw);
     const fb = $('#fresh'); if(fb) fb.onclick = () => { if(!fb.dataset.sure){ fb.dataset.sure = 1; fb.textContent = 'Tap again: your carried army, tiles and money will be lost'; return; } setCarry(null); draw(); };
-    const enterCircuit = () => { const carried = !!getCarry(); newRun(pickC); landChapter(PACK) || landIntro(PACK); if(carried) shop(); else blindSelect(); };
+    const enterCircuit = () => { const carried = !!getCarry(); newRun(pickC); landChapter(PACK); if(carried) shop(); else blindSelect(); };   // v326: the Land card only on arrival, not every circuit
     $('#cgo').onclick = enterCircuit;
     // (v292: the separate "Visit store" button is gone: Enter already opens the store first when your army carries over)
   };
@@ -7166,7 +7166,7 @@ function hungerNote(k){ const h = hungerTally(); h[k] = (h[k] || 0) + 1; if(k ==
   if(k === 'refused' && RUN && RUN.land){ h.refByLand = h.refByLand || {}; h.refByLand[RUN.land] = (+h.refByLand[RUN.land] || 0) + 1; }   // v263: a starved Ruler
   ACH.hunger = h; saveAch(); if(k === 'fed' && h.fed >= HUNGER_FED_ACH) unlockAch('sa_fed', false); }
 const hungerKey = () => RUN ? [RUN.land, RUN.circuit, RUN.ante].join('|') : '';
-function hungerDue(){ return !!(RUN && !MATCH && !RUN.gauntlet && RUN.blind === 2 && (baseCrowns() >= 1 || edictOn('hungry')) && RUN.pactKey !== hungerKey()); }
+function hungerDue(){ return !!(RUN && !MATCH && !RUN.gauntlet && RUN.blind === 2 && RUN.ante >= 2 && RUN.circuit !== 'ruler' && (baseCrowns() >= 1 || edictOn('hungry')) && RUN.pactKey !== hungerKey()); }   // v326: never right as a circuit begins, never before a Ruler
 function hungerBloodType(){   // the strongest piece type in your army that can still level up
   if(!RUN || !RUN.roster) return null;
   const own = [...new Set(RUN.roster.map(x => parseR(x).t))].filter(t => t !== 'K' && t !== 'P' && effLv(t) < LV_MAX);
@@ -10522,7 +10522,7 @@ const laJoinLine = ch => { const L = LA_JOIN[ch.p] || LA_JOIN.V; let h = 0; for(
 function laIntroShow(){
   try{
     if(onTitle || !RUN || MATCH || !Array.isArray(RUN.laNewPend) || !RUN.laNewPend.length) return;
-    if(app.classList.contains('play') || document.querySelector('.modal, .recintro, .lachap, .landintro, .vict, .coach, #tip')) return setTimeout(laIntroShow, 600);
+    if(app.classList.contains('play') || document.querySelector('.modal, .recintro, .lachap, .landintro, .vict, .coach, #tip, .carrive, .lwalk')) return setTimeout(laIntroShow, 600);   // v326: + after the circuit card and the arrival walk
     const id = RUN.laNewPend.shift(), ri = RUN.roster.findIndex(s => s && laParse(s) && laParse(s).id === id); save();
     if(ri < 0) return laIntroShow();
     const ch = laParse(RUN.roster[ri]), x = parseR(RUN.roster[ri]);
@@ -11994,7 +11994,7 @@ function gameOver(why){ try{ laClear(); }catch(e){}
     <button class="btn" id="again">Restart circuit${rulerFall ? ' ' + cName : ''}</button><button class="btn ghost" id="peek">View the board</button><button class="btn ghost" id="home">Title screen</button>`, null);
   gm.dataset.lossReason=why;
   addPeek(gm, log);
-  gm.querySelector('#again').onclick = () => { gm.remove(); setPack(gl); newRun(restartC); landIntro(PACK); blindSelect(); };
+  gm.querySelector('#again').onclick = () => { gm.remove(); setPack(gl); newRun(restartC); blindSelect(); };   // v326: no Land card on a restart
   gm.querySelector('#home').onclick = () => { gm.remove(); title(); };
 }
 

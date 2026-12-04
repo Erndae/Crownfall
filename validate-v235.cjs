@@ -6,7 +6,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=235&&sw.includes("'c
 // walk whole campaigns (Lands 2-5 have a crown: 4 Circuits x 4 Stage Battles each) for many epochs
 const walk=ep=>JSON.parse(E(`(()=>{MATCH=null;ACH.campaign_epoch=${ep};ACH.ngplus=0;ACH.edicts=['hungry'];ACH.hunger=null;
   RUN={land:'street',circuit:'downtown',ante:1,blind:2,money:30,relics:[],roster:['K']};const seq=[];
-  for(const land of ['medieval','greek','fantasy','throne'])for(const circuit of ['downtown','rooftop','harbor','midnight'])for(let ante=1;ante<=4;ante++){
+  for(const land of ['medieval','greek','fantasy','throne'])for(const circuit of ['downtown','rooftop','harbor','midnight'])for(let ante=2;ante<=4;ante++){   /* v326: never at Stage 1 */
     Object.assign(RUN,{land,circuit,ante,blind:2});if(!hungerDue())throw new Error('not due');RUN.pactKey=hungerKey();seq.push(hungerComes()?1:0);}
   return JSON.stringify(seq)})()`));
 let total=0,n=0,worstQuiet=0;
