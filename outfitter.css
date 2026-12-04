@@ -177,3 +177,6 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .city-handoff small{color:#dfbf83;letter-spacing:.08em;text-transform:uppercase;font-weight:bold}
 .city-handoff p{font:clamp(19px,4vw,26px)/1.32 Georgia,serif;margin:.55em 0 .9em}
 .city-handoff .btn{width:100%}
+
+.city-handoff[data-shot^=iron-] .handoff-stage{background:#201c19}
+.iron-handoff-panel{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}

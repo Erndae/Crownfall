@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=326"></script>
-<script src="piece-designs.js?v=326"></script>
-<script src="character-style.js?v=326"></script>
-<script src="campaign-opponents.js?v=326"></script>
-<script src="campaign-dialogue.js?v=326"></script>
-<link rel="stylesheet" href="character-style.css?v=326">
+<script src="gameplay-polish.js?v=327"></script>
+<script src="piece-designs.js?v=327"></script>
+<script src="character-style.js?v=327"></script>
+<script src="campaign-opponents.js?v=327"></script>
+<script src="campaign-dialogue.js?v=327"></script>
+<link rel="stylesheet" href="character-style.css?v=327">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=326">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=326">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=326">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=327">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=327">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=327">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=326">
-<link rel="stylesheet" href="ruler-style.css?v=326">
-<link rel="stylesheet" href="gameplay-polish.css?v=326">
-<link rel="stylesheet" href="storybook.css?v=326">
-<link rel="stylesheet" href="outfitter.css?v=326">
+<link rel="stylesheet" href="city-board.css?v=327">
+<link rel="stylesheet" href="ruler-style.css?v=327">
+<link rel="stylesheet" href="gameplay-polish.css?v=327">
+<link rel="stylesheet" href="storybook.css?v=327">
+<link rel="stylesheet" href="outfitter.css?v=327">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4014,9 +4014,9 @@ function landsScreen(after){
     const trophy = modal(`<div class="trophy${l === 'throne' ? ' throne' : ''}" style="animation:none">${art ? `<img src="${art}" alt="" style="animation:none">` : landCrownImage(l, true)}</div>
       <h2 class="tr-name" style="animation:none">${landCrownName(l)}</h2><p class="muted" style="text-align:center;margin:-4px 0 0">${PACKS.find(x => x.id === l).name} · ${l === 'throne' ? 'The final crown' : 'World Crown'}</p>
       <p class="crownlore">${CROWN_LORE[l][WORLD_TIER(l)]}</p>${crownWhisperHTML(l)}
-      ${l === 'street' ? '<button class="btn ghost" id="handoff-replay">Replay handoff</button>' : ''}
+      ${hasHandoff(l) ? '<button class="btn ghost" id="handoff-replay">Replay handoff</button>' : ''}
       <button class="btn" id="cclose">Close</button>`, '#cclose');
-    if(l === 'street') trophy.querySelector('#handoff-replay').onclick = crownCityHandoff;
+    if(hasHandoff(l)) trophy.querySelector('#handoff-replay').onclick = () => crownHandoff(l);
   });
   m.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
     if(!landOpen(b.dataset.p)){ sfx.bad(); return; }
@@ -4262,7 +4262,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 326;
+const GAME_VERSION = 327;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -10926,12 +10926,17 @@ function crownSay(n){
     return {who:`${fallenClean(ch.n, 14)} · ${TYPE[ch.t].name}`, line:L[CROWN_TONE[ch.p] || 'wary']};
   }catch(e){ return null; }
 }
-function crownCityHandoff(){
+function hasHandoff(land){ return land === 'street' || land === 'medieval'; }
+function crownHandoff(land){
   const scene = document.createElement('dialog');
   scene.className = 'city-handoff';
-  scene.setAttribute('aria-label','The Crown City handoff');
+  scene.setAttribute('aria-label',land === 'medieval' ? 'The Iron Kingdom handoff' : 'The Crown City handoff');
   const worn = wornOutfit();
-  const beats = [
+  const beats = land === 'medieval' ? [
+    {shot:'iron-offer', speaker:'The drawbridge', line:'The soldiers step aside. Aldric lifts the Iron Circlet into your waiting hands.'},
+    {shot:'iron-seam', speaker:'King Aldric', line:'My father wore it with that crack. His father did too.'},
+    {shot:'iron-hooks', speaker:'The Crownrunner', line:'The second hook clicks shut. As you cross the bridge, the two crowns knock softly together.'}
+  ] : [
     {shot:'vex', speaker:'Kingpin Vex', line:'You won. Take it. I’d like to see who collects on those corners tomorrow.'},
     {shot:'crown', speaker:landCrownName('street'), line:'Gold paint has worn away along the rim, right where Vex used to grip it.'},
     {shot:'road', speaker:'The Crownrunner', line:'One empty hook clicks shut. Beyond the market, the old rail line leads out of the city.'}
@@ -10943,7 +10948,7 @@ function crownCityHandoff(){
   function draw(){
     const beat = beats[index];
     scene.dataset.shot = beat.shot;
-    stage.innerHTML = beat.shot === 'vex' ? `<img class="handoff-vex" src="${RULERS.street.art}" alt="Kingpin Vex in the market">` :
+    stage.innerHTML = land === 'medieval' ? `<img class="iron-handoff-panel" src="assets/story/${beat.shot}.webp" alt="${['Aldric offers the circlet at the drawbridge','Sunlight catches the crack in the iron','Two crowns hang sideways on separate satchel hooks'][index]}">` : beat.shot === 'vex'  ? `<img class="handoff-vex" src="${RULERS.street.art}" alt="Kingpin Vex in the market">` :
       beat.shot === 'crown' ? `<img class="handoff-crown" src="${crownArt('street',WORLD_TIER('street'))}" alt="${landCrownName('street')}">` :
       runnerFigure(worn);
     scene.querySelector('small').textContent = beat.speaker;
@@ -10962,7 +10967,7 @@ async function landConquered(l){
   backupDue(`You defeated ${RULERS[l].name}`);   // v285
   const pk = PACKS.find(x => x.id === l), n = worldCrowns(), all = n >= WORLD_TOTAL, art = crownArt(l, WORLD_TIER(l));
   sfx.win(); musicDip(0.55);
-  if(l === 'street') await crownCityHandoff();
+  if(hasHandoff(l)) await crownHandoff(l);
   const ov = vOverlay('land', l); const T = vTimeline(ov, 1000);
   const slots = BASE_LANDS.map((x, k) => { const a = crownArt(x, WORLD_TIER(x)); return `<span class="vslot${x === l ? ' new' : ''}${landWon(x) ? '' : ' off'}${a ? ' art' : ''}" style="--k:${k}">${a ? `<img src="${a}" alt="">` : landCrownImage(x, landWon(x))}</span>`; }).join('');
   ov.innerHTML = `${LAND_ART[l] ? `<div class="vbg" style="background-image:url('${LAND_ART[l]}')"></div>` : ''}
