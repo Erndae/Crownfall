@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=332"></script>
-<script src="piece-designs.js?v=332"></script>
-<script src="character-style.js?v=332"></script>
-<script src="campaign-opponents.js?v=332"></script>
-<script src="campaign-dialogue.js?v=332"></script>
-<link rel="stylesheet" href="character-style.css?v=332">
+<script src="gameplay-polish.js?v=333"></script>
+<script src="piece-designs.js?v=333"></script>
+<script src="character-style.js?v=333"></script>
+<script src="campaign-opponents.js?v=333"></script>
+<script src="campaign-dialogue.js?v=333"></script>
+<link rel="stylesheet" href="character-style.css?v=333">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=332">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=332">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=332">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=333">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=333">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=333">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=332">
-<link rel="stylesheet" href="ruler-style.css?v=332">
-<link rel="stylesheet" href="gameplay-polish.css?v=332">
-<link rel="stylesheet" href="storybook.css?v=332">
-<link rel="stylesheet" href="outfitter.css?v=332">
+<link rel="stylesheet" href="city-board.css?v=333">
+<link rel="stylesheet" href="ruler-style.css?v=333">
+<link rel="stylesheet" href="gameplay-polish.css?v=333">
+<link rel="stylesheet" href="storybook.css?v=333">
+<link rel="stylesheet" href="outfitter.css?v=333">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2900,7 +2900,8 @@ const OUTFIT = {
     {id:'ash',name:'Ash traveller',cost:0}, {id:'burgundy',name:'City burgundy',cost:12},
     {id:'slate',name:'Iron blue',cost:24}, {id:'ivory',name:'Olympian ivory',cost:38},
     {id:'violet',name:'Twilight violet',cost:54},
-    {id:'pine',name:'Pinewood cloak',cost:30}, {id:'ember',name:'Ember cloak',cost:44}
+    {id:'pine',name:'Pinewood cloak',cost:30}, {id:'ember',name:'Ember cloak',cost:44},
+    {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true}
   ],
   bag: [
     {id:'russet',name:'Russet satchel',cost:0}, {id:'courier',name:'Winged courier',cost:18},
@@ -2958,7 +2959,7 @@ function satchelPins(front=false){
 function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, crownLimit=BASE_LANDS.length){
   const earned = BASE_LANDS.map((land,i)=>i<crownLimit && landWon(land));
   const count = earned.filter(Boolean).length;
-  const base = outfitArt(front?'front-runner':'runner-'+worn.cloak);
+  const base = outfitArt(front ? (worn.cloak==='regalia' ? 'front-regalia' : 'front-runner') : 'runner-'+worn.cloak);
   const layer = (id,x,y,w,h,cls='') => `<img class="${cls}" alt="" src="${outfitArt(id)}" style="left:${x/1024*100}%;top:${y/1536*100}%;width:${w/1024*100}%;height:${h/1536*100}%">`;
   const dyedLeather = slot => {
     const dye = OUTFIT[slot].find(item=>item.id===worn[slot]);
@@ -3000,7 +3001,7 @@ function restoreOutfitReceipts(){
   if(changed) saveAch();
 }
 function payForOutfit(item){
-  if(!RUN || RUN.gauntlet || MATCH || MODE!=='campaign' || !item.cost || outfitOwned(item) || RUN.money<item.cost) return false;
+  if((item.requiresEnding && !lastEnding()) || !RUN || RUN.gauntlet || MATCH || MODE!=='campaign' || !item.cost || outfitOwned(item) || RUN.money<item.cost) return false;
   try{
     const disk=JSON.parse(localStorage.getItem('gambit-run') || 'null');
     if(!disk?.RUN || JSON.stringify(disk.RUN)!==JSON.stringify(RUN)) return false;
@@ -3047,11 +3048,13 @@ function characterScreen(canShop=false,after){
     q('.fit-cash').textContent=canShop?`$${RUN.money}`:'';
     q('.fit-model').innerHTML=runnerFigure({...worn,[slot]:selected},q('.fit-model').dataset.view==='bag',q('.fit-model').dataset.facing==='front');
     dialog.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slot===slot)));
-    q('.fit-list').innerHTML=OUTFIT[slot].filter(i=>!i.gift || outfitOwned(i)).map(i=>`<button class="fit-item" data-item="${i.id}" aria-pressed="${selected===i.id}">${outfitThumb(slot,i,worn.cloak,worn.glove)}<span><b>${i.name}</b><small>${worn[slot]===i.id?'Equipped':outfitOwned(i)?'Owned':'$'+i.cost}</small></span></button>`).join('');
+    q('.fit-list').innerHTML=OUTFIT[slot].filter(i=>!i.gift || outfitOwned(i)).map(i=>`<button class="fit-item" data-item="${i.id}" aria-pressed="${selected===i.id}">${outfitThumb(slot,i,worn.cloak,worn.glove)}<span><b>${i.name}</b><small>${worn[slot]===i.id?'Equipped':outfitOwned(i)?'Owned':i.requiresEnding && !lastEnding()?'Finish a campaign ending':'$'+i.cost}</small></span></button>`).join('');
     const action=q('.fit-action');
     action.textContent=equipped?'Equipped':owned?'Equip '+item.name:canShop?RUN.money>=item.cost?'Buy & equip · $'+item.cost:'Need $'+(item.cost-RUN.money)+' more':'Available in the Outfitter · $'+item.cost;
-    action.disabled=equipped || (!owned && (!canShop || RUN.money<item.cost));
-    q('.fit-notice').textContent=message || item.ability || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
+    const locked=item.requiresEnding && !owned && !lastEnding();
+    if(locked) action.textContent='Finish a campaign ending to unlock';
+    action.disabled=locked || equipped || (!owned && (!canShop || RUN.money<item.cost));
+    q('.fit-notice').textContent=message || (locked?'After either ending, buy the complete armor and cloak here for $80.':'') || item.ability || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
   }
   function frame(view){
     q('.fit-model').dataset.view=view;
@@ -4291,7 +4294,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 332;
+const GAME_VERSION = 333;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -11743,7 +11746,7 @@ function playEnding(type, opts){
 }
 function endingHTML(){
   // v213: painted rear-view walk cycle; no face is exposed.
-  const walker = '<div class="en-walksprite" role="img" aria-label="Your hooded Crownrunner walks up the stone steps toward the throne"></div>';
+  const walker = runnerFigure(wornOutfit());
   // the crown breaks along these lines (image space, in % of the portrait): 8 pieces that tile the crown
   const P = {A:[50,0],B:[58,0],C:[66,0],D:[72,0],E:[77,0],F:[50,9],G:[56,11],H:[62,8],I:[68,12],J:[73,9],K:[77,10],L:[50,21],M:[57,21],N:[64,21],O:[71,21],Q:[77,21]};
   const pieces = ['ABHGF','BCIH','CDJI','DEKJ','FGML','GHINM','IJON','JKQO'];

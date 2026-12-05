@@ -191,3 +191,6 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 
 .lwalk.in.carrying:not(.talking) .lw-fig{padding:0;display:block}
 .lwalk.in.carrying:not(.talking) .lw-fig .outfit-figure{position:absolute;width:min(124dvh,195vw);left:50%;top:43%;translate:-40% -43%;transform-origin:50% 66%;animation:none}
+
+.ending .en-walker>.outfit-figure{height:100%;width:auto;margin:auto}
+@media(prefers-reduced-motion:no-preference){.ending.walk:not(.calm) .en-scene.on .en-walker>.outfit-figure{animation:ensway 1.2s ease-in-out 18}}
