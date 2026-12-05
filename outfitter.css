@@ -188,3 +188,6 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 
 .city-handoff[data-shot^=morwen-] .handoff-stage{background:center/cover url('shattered-realm.webp')}
 [data-shot=morwen-hooks] .handoff-stage .outfit-figure{left:50%;transform:translateX(-29%);height:min(290%,440vw);top:48%;translate:0 -60%}
+
+.lwalk.in.carrying:not(.talking) .lw-fig{padding:0;display:block}
+.lwalk.in.carrying:not(.talking) .lw-fig .outfit-figure{position:absolute;width:min(124dvh,195vw);left:50%;top:43%;translate:-40% -43%;transform-origin:50% 66%;animation:none}
