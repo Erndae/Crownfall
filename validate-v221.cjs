@@ -11,7 +11,16 @@ const ch=src.slice(src.indexOf('function landChapter(l, lines'),src.indexOf('fun
 assert(ch.includes('const show = () => {')&&ch.includes('landWalk(l, show, {lines:lines || [], d:C.d,'))   // v273: the card is told inside the walk;
 const lw=src.slice(src.indexOf('function landWalk(l, then, story){'),src.indexOf('function landChapter(l, lines'));
 assert(lw.includes('<button class="lw-skip" type="button">')&&lw.includes("fromShop ? 'Back to shop' : 'Skip intro'")&&lw.includes("el.querySelector('.lw-skip').onclick = e => { e.stopPropagation(); finish(); }")&&lw.includes("e.target.closest('.lw-skip')"),'Skip intro, or tap anywhere');
-assert(lw.includes('setInterval(() => { if(!done) footstep(l, steps++); }, 550)')&&lw.includes('if(!calm)'),'footsteps in time with the 1.1s two-step cycle, none under reduced motion');
+const audio = lw.match(/if\(!calm\)\{ footstep\(l, steps\+\+\); stepT = setInterval\(\(\) => \{([^}]+)\}, (\d+)\); \}/);
+assert(audio,'walking audio starts only when motion is enabled');
+assert.equal(Number(audio[2]),550,'two footsteps per 1.1 second stride');
+for(const count of [0,1,4]){
+  let calls=1, stopped=false;
+  const tick=new Function('crowns','footstep','clearInterval','let l=0, steps=1, done=false, stepT=1;return ()=>{'+audio[1]+'}')(Array(count),()=>calls++,()=>{stopped=true});
+  for(let i=0;i<12 && !stopped;i++) tick();
+  assert.equal(calls,count ? 10 : 13);
+  assert.equal(stopped,Boolean(count),'footsteps stop when the loaded satchel settles');
+}
 assert(lw.includes('clearInterval(stepT)'),'footsteps stop when it ends');assert(lw.includes('calm ? 3500 : 6200'));
 assert(/\.lwalk\.in \.lw-fig img\{animation:lwstep 1\.1s ease-in-out infinite\}/.test(css)&&css.includes('@keyframes lwnear')&&css.includes('@keyframes lwaway'));
 assert(css.includes('.lwalk.in .lw-bg img,.lwalk.in .lw-fig,.lwalk.in .lw-fig img{animation:none}'),'still under reduced motion');
