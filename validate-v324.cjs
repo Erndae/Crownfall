@@ -7,7 +7,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=324&&sw.includes("'c
 const fg=src.slice(src.indexOf('function firstGame(){'),src.indexOf('function firstGameOpen(){'));
 assert(fg.includes("if(landChapter('street', null, firstGameOpen)) return;"),'arrive first');
 assert(fg.indexOf("document.querySelector('.lwalk:not(.out), .lachap:not(.out), .vland')")>0,'no double start');
-assert(src.includes('function landChapter(l, lines, after){')&&src.includes('if(after) setTimeout(after, 350);'),'the fight opens once the Land card is tapped away');
+assert(src.includes('function landChapter(l, lines, after){')&&src.includes('landWalk(l,after || (()=>{}),'),'the fight opens once the Land card is tapped away');
 const op=src.slice(src.indexOf('function firstGameOpen(){'),src.indexOf('function howTo(){'));
 assert(op.includes('Everybody wants a crown.')&&op.includes('startBlind();'));
 console.log('PASS: v324 the first campaign arrives in Crown City before its first fight');

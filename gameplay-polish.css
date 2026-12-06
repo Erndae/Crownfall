@@ -265,10 +265,7 @@ body[data-art="1"]:not([data-pack="street"])::after{background:linear-gradient(1
   /* once the buttons arrive on a shorter phone, the crown art makes room so both buttons stay on screen */
   .vict.land.b6 .vsig,.vict.land[data-land="street"].b6 .vsig{width:0;min-width:0;border-width:0;margin:0;padding:0;opacity:0!important;overflow:hidden}
 }
-@media (max-height:620px){
-  /* on the smallest phones the Crowns' lines (already read) and the kicker step back too */
-  .vict.land.b6 .vmyst > span:not(.vsay):not(.vperk),.vict.land.b6 .vkick{display:none}
-}
+.vict.land.b6{touch-action:pan-y;overflow-y:auto;align-items:safe center}
 /* v197: the road between Lands */
 .passage{position:fixed;inset:0;z-index:95;background:#0b0a0d;display:flex;align-items:flex-end;justify-content:center;opacity:1;transition:opacity .45s;animation:pain .5s ease-out}
 @keyframes pain{from{opacity:0}}

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=336"></script>
-<script src="piece-designs.js?v=336"></script>
-<script src="character-style.js?v=336"></script>
-<script src="campaign-opponents.js?v=336"></script>
-<script src="campaign-dialogue.js?v=336"></script>
-<link rel="stylesheet" href="character-style.css?v=336">
+<script src="gameplay-polish.js?v=337"></script>
+<script src="piece-designs.js?v=337"></script>
+<script src="character-style.js?v=337"></script>
+<script src="campaign-opponents.js?v=337"></script>
+<script src="campaign-dialogue.js?v=337"></script>
+<link rel="stylesheet" href="character-style.css?v=337">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=336">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=336">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=336">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=337">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=337">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=337">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=336">
-<link rel="stylesheet" href="ruler-style.css?v=336">
-<link rel="stylesheet" href="gameplay-polish.css?v=336">
-<link rel="stylesheet" href="storybook.css?v=336">
-<link rel="stylesheet" href="outfitter.css?v=336">
+<link rel="stylesheet" href="city-board.css?v=337">
+<link rel="stylesheet" href="ruler-style.css?v=337">
+<link rel="stylesheet" href="gameplay-polish.css?v=337">
+<link rel="stylesheet" href="storybook.css?v=337">
+<link rel="stylesheet" href="outfitter.css?v=337">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2864,19 +2864,22 @@ function landPassage(l, then){
     const el = document.createElement('div'); el.className = 'passage' + (calm ? ' calm' : ''); el.dataset.land = l; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'The road to ' + name);
     const img = (land, cls) => LAND_ART[land] ? `<img class="${cls}" src="${LAND_ART[land]}" alt=""${LAND_FOCUS[land] ? ` style="object-position:${LAND_FOCUS[land]}"` : ''}>` : '';
     el.innerHTML = `${img(P.from, 'pa-from')}${img(l, 'pa-to')}<span class="pa-shade"></span>
-      <div class="pa-txt"><small>The road to ${name}</small>${lines.map(x => `<p>${x}</p>`).join('')}<button class="btn" id="paGo">Enter ${name}</button><span class="pa-tap">Tap to continue</span></div>`;
+      <div class="pa-txt"><small>The road to ${name}</small>${lines.map(x => `<p>${x}</p>`).join('')}<button class="btn" id="paGo" type="button">Continue</button></div>`;
     document.body.appendChild(el);
-    const ps = [...el.querySelectorAll('.pa-txt p')]; let i = 0, t = null, left = false;
-    const leave = () => { if(left) return; left = true; clearTimeout(t); el.classList.add('out'); setTimeout(() => { el.remove(); go(); }, calm ? 0 : 450); };
-    const step = () => { clearTimeout(t);
-      if(i < ps.length){
-        const picture=roadPicture(l,i) || LAND_ART[l];
-        el.querySelectorAll('.pa-from,.pa-to').forEach(img=>{img.src=picture;});
-        ps.forEach(p=>p.classList.remove('on')); ps[i].classList.add('on'); i++; if(i === Math.ceil(ps.length / 2)) el.classList.add('turn');   // the picture crosses over halfway
-        if(i < ps.length) t = setTimeout(step, 1300 + ps[i - 1].textContent.length * 45); else { el.classList.add('done'); } } };
-    if(calm){ ps.forEach(x => x.classList.add('on')); i = ps.length; el.classList.add('turn', 'done'); } else setTimeout(step, 500);
-    el.addEventListener('pointerdown', e => { if(e.target.closest('#paGo')) return; if(i < ps.length) step(); });
-    el.querySelector('#paGo').onclick = leave;
+    const pages = [...el.querySelectorAll('.pa-txt p')], button = el.querySelector('#paGo');
+    let page = 0, leaving = false;
+    function showPage(){
+      const picture=roadPicture(l,page) || LAND_ART[l];
+      el.querySelectorAll('.pa-from,.pa-to').forEach(img=>{img.src=picture;});
+      pages.forEach((p,i)=>{p.hidden=i!==page;p.classList.toggle('on',i===page);});
+      button.textContent=page===pages.length-1 ? 'Enter '+name : 'Continue';
+    }
+    el.addEventListener('click',()=>{
+      if(leaving) return;
+      if(page+1<pages.length){page++;showPage();return;}
+      leaving=true;el.classList.add('out');setTimeout(()=>{el.remove();go();},calm?0:450);
+    });
+    el.classList.add('done');showPage();button.focus({preventScroll:true});
   }catch(e){ go(); }
 }
 /* v221: the walk into each Land. The first time a Land is entered in a campaign, the hooded Crownrunner walks toward it
@@ -2957,6 +2960,11 @@ function wornOutfit(){
     const saved = ACH['outfit_worn_'+slot] ?? (slot==='suit' ? ACH.outfit_worn_cloak : undefined);
     worn[slot] = (items.find(i => i.id === saved && outfitOwned(i)) || items.find(i => !i.cost))?.id;
   }
+  // Older saves could equip a hip lantern and a complete outfit together.
+  if(worn.suit!=='suit-none' && worn.lantern!=='lantern-none'){
+    ACH.outfit_worn_lantern=worn.lantern='lantern-none';
+    saveAch();
+  }
   return worn;
 }
 function satchelPins(front=false){
@@ -2980,6 +2988,7 @@ function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, cro
   const count = earned.filter(Boolean).length;
   const suit = OUTFIT.suit.find(item => item.id===worn.suit && item.frontArt);
   const integral = suit && suit.id!=='regalia';
+  const lantern = !suit && worn.lantern && worn.lantern!=='lantern-none' ? worn.lantern.replace('lantern-','hung-') : null;
   const cloak = suit || OUTFIT.cloak.find(item => item.id===worn.cloak);
   const base = outfitArt(front ? cloak.frontArt || 'front-runner' : 'runner-'+cloak.id);
   const layer = (id,x,y,w,h,cls='') => `<img class="${cls}" alt="" src="${outfitArt(id)}" style="left:${x/1024*100}%;top:${y/1536*100}%;width:${w/1024*100}%;height:${h/1536*100}%">`;
@@ -2998,16 +3007,24 @@ function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, cro
     return inspectCrowns ? `<button type="button" class="hung-crown" data-crown="${l}" aria-label="Inspect ${landCrownName(l)}" style="${style}">${art}</button>` :
       `<span class="hung-crown" style="${style}">${art}</span>`;
   }).join('');
+  const pins = satchelPins(front) + (worn.pin && worn.pin!=='pin-none' ? layer(worn.pin,front?532:446,537,53,53) : '');
+  const frontBag = () => {
+    const bag = layer(worn.bag==='russet'?'front-russet':'runner-'+worn.bag,372,197,427,736,'front-satchel');
+    // Fit the leather above the hip ring to each painted shoulder. Pins travel with the strap.
+    const [x,y] = {dockhand:[366,287],copperwing:[362,271],ironwatch:[348,240],regalia:[365,243]}[cloak.id] || [368,246];
+    const join=612, sourceX=444, sourceY=235;
+    const shear=(x-sourceX)/(sourceY-join), scale=(y-join)/(sourceY-join);
+    return `<span class="front-bag-body">${bag}</span><span class="front-bag-strap" style="transform:matrix(1,0,${shear},${scale},0,0)">${bag}${pins}</span>`;
+  };
   const frontGear = front ? [
     integral ? '' : layer(worn.mask || 'mask-linen',437,64,146,145),
     integral ? '' : layer(worn.belt,365,615,294,84),
-    worn.lantern && worn.lantern!=='lantern-none' ? layer(worn.lantern.replace('lantern-','hung-'),319,675,120,213) : '',
-    layer(worn.bag==='russet'?'front-russet':'runner-'+worn.bag,372,197,427,736,'front-satchel')
+    lantern ? layer(lantern,319,675,120,213) : '',
+    frontBag()
   ].join('') : '';
   return `<span class="outfit-figure${front?' front-figure':''}" data-cloak="${cloak.id}" role="${inspectCrowns?'group':'img'}" aria-label="Your Crownrunner wearing ${cloak.name} with ${OUTFIT.bag.find(i=>i.id===worn.bag).name} and ${count} World Crowns">
-    <img alt="" src="${base}">${dyedLeather('boot')}${dyedLeather('glove')}${frontGear}${!front && worn.lantern && worn.lantern!=='lantern-none'?layer(worn.lantern.replace('lantern-','hung-'),594,746,120,213):''}${!front && !integral && worn.belt && worn.belt!=='belt-courier'?layer('runner-'+worn.belt,450,607,215,158):''}${front || (!integral && worn.bag==='russet')?'':layer(worn.bag==='russet'?'front-russet':'runner-'+worn.bag,205,190,427,736)}
-    ${satchelPins(front)}
-    ${worn.pin && worn.pin!=='pin-none'?layer(worn.pin,front?532:446,537,53,53):''}
+    <img alt="" src="${base}">${dyedLeather('boot')}${dyedLeather('glove')}${frontGear}${!front && lantern?layer(lantern,594,746,120,213):''}${!front && !integral && worn.belt && worn.belt!=='belt-courier'?layer('runner-'+worn.belt,450,607,215,158):''}${front || (!integral && worn.bag==='russet')?'':layer(worn.bag==='russet'?'front-russet':'runner-'+worn.bag,205,190,427,736)}
+    ${front?'':pins}
     ${charms}</span>`;
 }
 // Receipts live in the same run record as the debit. Replaying a receipt
@@ -3077,7 +3094,9 @@ function characterScreen(canShop=false,after){
     action.textContent=equipped?'Equipped':owned?'Equip '+item.name:canShop?RUN.money>=item.cost?'Buy & equip · $'+item.cost:'Need $'+(item.cost-RUN.money)+' more':'Available in the Outfitter · $'+item.cost;
     const locked=item.requiresEnding && !owned && !lastEnding();
     if(locked) action.textContent='Finish a campaign ending to unlock';
-    action.disabled=locked || equipped || (!owned && (!canShop || RUN.money<item.cost));
+    const blockedLantern=slot==='lantern' && selected!=='lantern-none' && worn.suit!=='suit-none';
+    if(blockedLantern) action.textContent='Wear a cloak to equip a lantern';
+    action.disabled=blockedLantern || locked || equipped || (!owned && (!canShop || RUN.money<item.cost));
     q('.fit-notice').textContent=[message, locked?'After either ending, buy it here for $'+item.cost+'.':'', item.ability].filter(Boolean).join(' ') || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
   }
   function frame(view){
@@ -3125,6 +3144,7 @@ function characterScreen(canShop=false,after){
         if(!dialog.open)return;
         if(!outfitOwned(item) && (!canShop || !payForOutfit(item))){draw('Purchase could not be saved. Reopen the shop to try again.');return;}
         if(slot==='cloak') ACH.outfit_worn_suit='suit-none';
+        if(slot==='suit' && item.frontArt) ACH.outfit_worn_lantern='lantern-none';
         ACH['outfit_worn_'+slot]=item.id;saveAch();changed=true;draw(item.name+' equipped.');
       };
       if(navigator.locks?.request) await navigator.locks.request('crownfall-outfitter',apply);else apply();
@@ -3244,21 +3264,25 @@ function arrivalFilm(id){
   if(document.querySelector('.arrival-film')) return;
   const film=ARRIVAL_FILMS[id], dialog=document.createElement('dialog');
   dialog.className='arrival-film'; dialog.setAttribute('aria-label',film.title);
-  dialog.innerHTML=`<video playsinline preload="metadata" poster="assets/intro/${film.poster}.webp"></video><button type="button" class="btn ghost">Skip scene</button><p></p>`;
-  const video=dialog.querySelector('video'), caption=dialog.querySelector('p'), button=dialog.querySelector('button');
-  const close=()=>dialog.close();
-  const fallback=()=>{
-    video.pause(); caption.textContent=film.beats.join(' '); button.textContent='Continue';
-  };
-  button.onclick=close;
-  dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();dialog.remove();},{once:true});
+  dialog.innerHTML=`<video playsinline preload="metadata" poster="assets/intro/${film.poster}.webp"></video><button type="button" class="btn ghost skip-film">Skip scene</button><footer><p aria-live="polite"></p><button type="button" class="btn next-film">Continue</button></footer>`;
+  const video=dialog.querySelector('video'), caption=dialog.querySelector('p');
+  const starts=[0,2.55,5.9];
+  let beat=0, motion=!calm && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fallback=()=>{motion=false;video.pause();};
+  function show(){
+    caption.textContent=film.beats[beat];
+    if(!motion) return;
+    video.currentTime=starts[beat];
+    video.play().catch(err=>{if(err.name!=='AbortError') fallback();});
+  }
+  video.ontimeupdate=()=>{if(video.currentTime>=starts[beat+1]) video.pause();};
+  video.onerror=fallback;
+  dialog.querySelector('.next-film').onclick=()=>{if(beat===film.beats.length-1) dialog.close();else {beat++;show();}};
+  dialog.querySelector('.skip-film').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{video.onerror=null;video.pause();video.removeAttribute('src');video.load();dialog.remove();},{once:true});
   document.body.append(dialog); dialog.showModal();
-  if(calm || matchMedia('(prefers-reduced-motion: reduce)').matches){fallback();return;}
-  caption.textContent=film.beats[0]; video.muted=!soundOn;
-  video.ontimeupdate=()=>{if(button.textContent==='Skip scene') caption.textContent=film.beats[video.currentTime<2.55?0:video.currentTime<5.9?1:2];};
-  video.onended=close;video.onerror=fallback;
-  video.src='assets/intro/'+id+'.mp4';
-  video.play().catch(()=>{if(dialog.open) fallback();});
+  if(motion) video.src='assets/intro/'+id+'.mp4';
+  show();
 }
 function arrivalShopNote(){
   if(MODE !== 'campaign' || MATCH || (RUN && RUN.gauntlet)) return '';
@@ -3294,16 +3318,15 @@ function crownWalkMotion(figure, crowns){
 function landWalk(l, then, story){
   const W = WALK[l]; if(!W){ then(); return; }
   const fromShop = Boolean(story && story.fromShop);
-  if(story && story.fold) then = () => {};   // v273: the Land's card was part of the walk
   const P = PACKS.find(x => x.id === l), el = document.createElement('div');
   el.className = 'lwalk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Land ${LAND_NUM[l] || ''}: ${P.name}`);
   el.innerHTML = `<div class="lw-bg"><img src="${walkArt(W[0])}" alt=""></div><div class="lw-fig">${runnerFigure()}</div>
     <span class="lw-shade"></span><div class="lw-head"><small>Land ${LAND_NUM[l] || ''}</small><b>${P.name}</b></div><button class="lw-skip" type="button">${fromShop ? 'Back to shop' : 'Skip intro'}</button>
-    ${story ? `<div class="lw-story">${(story.lines || []).map(x => `<p>${x}</p>`).join('')}${story.d ? `<div class="lw-card"><p>${story.d}</p>${story.hint ? `<em>${story.hint}</em>` : ''}</div>` : ''}<span class="lw-tap">Tap to continue</span></div>` : ''}`;
-  if(story) el.classList.add('story');
+    ${story ? `<div class="lw-story">${(story.lines || []).map(x => `<p>${x}</p>`).join('')}${story.d ? `<div class="lw-card"><p>${story.d}</p>${story.hint ? `<em>${story.hint}</em>` : ''}</div>` : ''}<button type="button" class="lw-tap">Tap to continue</button></div>` : '<div class="lw-story"><button type="button" class="btn lw-continue">Continue</button></div>'}`;
+  el.classList.add('story');
   document.body.appendChild(el);
-  let done = false, steps = 0, stepT = null, endT = null;
-  const finish = () => { if(done) return; done = true; clearInterval(stepT); clearTimeout(endT); el.classList.add('out'); setTimeout(() => { el.remove(); then(); }, calm ? 30 : 450); };
+  let done = false, steps = 0, stepT = null;
+  const finish = () => { if(done) return; done = true; clearInterval(stepT); el.classList.add('out'); setTimeout(() => { el.remove(); then(); }, calm ? 30 : 450); };
   el.querySelector('.lw-skip').onclick = e => { e.stopPropagation(); finish(); };
   function conversation(choosing=false){
     el.classList.remove('road-plate');
@@ -3353,7 +3376,7 @@ function landWalk(l, then, story){
     el.querySelector('.lw-bg img').src=picture || walkArt(W[0]);
     beats.slice(0,shown-1).forEach(beat=>beat.classList.remove('on'));
     el.classList.toggle('lastbeat', last); const tp = el.querySelector('.lw-tap'); if(tp) tp.textContent = last ? 'Tap to speak' : 'Tap to continue'; return true; };
-  el.addEventListener('pointerdown', e => { if(done || el.classList.contains('talking') || e.target.closest('.lw-skip')) return; if(!story) return finish();
+  el.addEventListener('click', e => { if(done || el.classList.contains('talking') || e.target.closest('.lw-skip')) return; if(!story) return finish();
     if(performance.now() < readyAt) return; if(!reveal()) conversation(); });
   const imgs = [...el.querySelectorAll('img')], go = () => { if(done || el.classList.contains('in')) return;
     el.classList.add('in');
@@ -3363,8 +3386,8 @@ function landWalk(l, then, story){
       el.classList.add('carrying');
       if(!calm) crownWalkMotion(el.querySelector('.outfit-figure'), crowns);
     }
-    if(!calm){ footstep(l, steps++); stepT = setInterval(() => { if(crowns.length && steps >= 10) clearInterval(stepT); else if(!done) footstep(l, steps++); }, 550); }   // in step with the figure (two steps per 1.1s)
-    if(story) setTimeout(() => { if(!done && !shown) reveal(); }, calm ? 200 : 1200); else endT = setTimeout(finish, calm ? 3500 : 6200); };   // v273: a story waits for your taps
+    if(!calm){ footstep(l, steps++); stepT = setInterval(() => { if(steps >= 10) clearInterval(stepT); else if(!done) footstep(l, steps++); }, 550); }   // in step with the figure (two steps per 1.1s)
+    if(story && !shown) reveal(); };   // v273: a story waits for your taps
   Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(go); setTimeout(go, 1500);
 }
 function landChapter(l, lines, after){   // v323: after = what happens once the Land card is tapped away (the very first game)
@@ -3373,16 +3396,8 @@ function landChapter(l, lines, after){   // v323: after = what happens once the 
     const k = 'crownfall-chapters', ep = ACH.campaign_epoch || 0; let st = {}; try{ st = JSON.parse(localStorage.getItem(k) || '{}'); }catch(e){}
     if(st.ep !== ep) st = {ep, seen:[]}; if(st.seen.includes(l)) return false;
     st.seen.push(l); try{ localStorage.setItem(k, JSON.stringify(st)); }catch(e){}
-    const show = () => {   // v221: after the walk
-    const a = landArt(l), R0 = RULERS[l], hint = C.h.replace('{R}', R0 && l !== 'throne' ? R0.name : 'its Ruler');
-    const el = document.createElement('div'); el.className = 'lachap'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Land ${LAND_NUM[l]}: ${PACKS.find(x => x.id === l).name}`);
-    el.innerHTML = `${a ? `<img src="${a}" alt=""${LAND_FOCUS[l] ? ` style="object-position:${LAND_FOCUS[l]}"` : ''}>` : ''}<span class="lc-shade"></span>
-      <div class="lc-txt"><small>Land ${LAND_NUM[l] || ''}</small><b>${PACKS.find(x => x.id === l).name}</b><p>${C.d}</p><em>${hint}</em><span class="lc-tap">Tap to begin</span></div>`;
-    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
-    let done = false; const gone = () => { if(done) return; done = true; el.classList.add('out'); setTimeout(() => el.remove(), 500); if(after) setTimeout(after, 350); };
-    el._gone = gone; el.addEventListener('pointerdown', gone); tapTimer(gone, 9000);
-    };
-    { const R0 = RULERS[l]; landWalk(l, show, {lines:lines || [], d:C.d, hint:C.h.replace('{R}', R0 && l !== 'throne' ? R0.name : 'its Ruler'), fold:true}); }
+    const ruler=RULERS[l], hint=C.h.replace('{R}',ruler && l!=='throne' ? ruler.name : 'its Ruler');
+    landWalk(l,after || (()=>{}),{lines:lines || [],d:C.d,hint});
     return true;
   }catch(e){ return false; }
 }
@@ -4320,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 336;
+const GAME_VERSION = 337;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6741,16 +6756,23 @@ function firstGame(){
   firstGameOpen();
 }
 function firstGameOpen(){
-  const ov = vOverlay('intro', 'street'); const T = vTimeline(ov, 600);
-  ov.innerHTML = `<div class="vland"><b class="vk i1">Everybody wants a crown.</b><b class="vk i2">Yours starts here.</b><b class="vk i3">Your move.</b></div>`;
-  ov.classList.add('illustrated-opening');
+  const ov = vOverlay('intro', 'street');
+  ov.innerHTML = `<div class="vland"><b class="vk i1">Everybody wants a crown.</b><b class="vk i2">Yours starts here.</b><b class="vk i3">Your move.</b><button type="button" class="btn opening-next">Continue</button></div>`;
+  ov.classList.add('illustrated-opening','b1');
   coachMark('intro');
-  (async () => {
-    requestAnimationFrame(() => ov.classList.add('b1')); await T.wait(1000);
-    ov.classList.add('b2'); await T.wait(800);
-    ov.classList.add('b3'); await T.wait(700);
-    ov.classList.add('out'); startBlind(); await new Promise(r => setTimeout(r, 300)); ov.remove();
-  })();
+  const next=ov.querySelector('button');
+  let page=1;
+  ov.onclick=()=>{
+    if(page>=4) return;
+    page++;
+    if(page<=3){
+      ov.classList.add('b'+page);
+      if(page===3) next.textContent='Begin battle';
+      return;
+    }
+    ov.classList.add('out');startBlind();setTimeout(()=>ov.remove(),300);
+  };
+  next.focus({preventScroll:true});
 }
 // How to Play is the permanent reference (the first-run lessons are contextual cards).
 function howTo(){ fullGuide(); }
@@ -11068,7 +11090,6 @@ function crownHandoff(land){
       runnerFigure(worn);
     scene.querySelector('small').textContent = beat.speaker;
     scene.querySelector('p').textContent = beat.line;
-    next.textContent = index === beats.length-1 ? 'Finish scene' : 'Continue';
   }
   draw();
   document.body.appendChild(scene);
@@ -11109,11 +11130,16 @@ async function landConquered(l){
   { const M = CROWN_MYST[Math.min(n, WORLD_TOTAL) - 1]; const vm = ov.querySelector('.vmyst');
     if(M && vm){ const S = crownSay(n);
       vm.innerHTML = M.map(x => `<span>${x}</span>`).join('') + (S ? `<span class="vsay"><b>${S.who}</b>“${S.line}”</span>` : '') + `<span class="vperk">${crownTacticsText(crownTactics())}</span>`; beat('bm');   // v196: what the Crown gives, in place of the ability choice
-      for(let t = 900 + (M.join(' ') + (S ? S.line : '')).length * 38; t > 0 && !T.skipped(); t -= 700) await T.wait(Math.min(700, t)); } }   // (full reading time under reduced motion too)
-  // v130: the Crown's permanent ability is chosen right here, over the ceremony (same choice, same rule: one of three, for good)
-  if(all){ ov.classList.add('out'); await new Promise(r => setTimeout(r, 400)); ov.remove(); musicDip(1); return fourthReveal(l); }
+    }
+  }
   beat('b6');
   musicDip(1);
+  if(all){
+    const btns=ov.querySelector('.vbtns');
+    btns.innerHTML='<button type="button" class="btn">Continue</button>';
+    btns.querySelector('button').onclick=()=>{ov.remove();fourthReveal(l);};
+    return;
+  }
   const next = BASE_LANDS[BASE_LANDS.indexOf(l) + 1];
   const btns = ov.querySelector('.vbtns');
   btns.innerHTML = `<button class="btn" id="vgo">${next ? `Continue to ${PACKS.find(x => x.id === next).name}` : 'Choose your next land'}</button><button class="btn ghost" id="vvault">See my crowns</button>`;
