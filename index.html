@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=341"></script>
-<script src="piece-designs.js?v=341"></script>
-<script src="character-style.js?v=341"></script>
-<script src="campaign-opponents.js?v=341"></script>
-<script src="campaign-dialogue.js?v=341"></script>
-<link rel="stylesheet" href="character-style.css?v=341">
+<script src="gameplay-polish.js?v=342"></script>
+<script src="piece-designs.js?v=342"></script>
+<script src="character-style.js?v=342"></script>
+<script src="campaign-opponents.js?v=342"></script>
+<script src="campaign-dialogue.js?v=342"></script>
+<link rel="stylesheet" href="character-style.css?v=342">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=341">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=341">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=341">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=342">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=342">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=342">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=341">
-<link rel="stylesheet" href="ruler-style.css?v=341">
-<link rel="stylesheet" href="gameplay-polish.css?v=341">
-<link rel="stylesheet" href="storybook.css?v=341">
-<link rel="stylesheet" href="outfitter.css?v=341">
+<link rel="stylesheet" href="city-board.css?v=342">
+<link rel="stylesheet" href="ruler-style.css?v=342">
+<link rel="stylesheet" href="gameplay-polish.css?v=342">
+<link rel="stylesheet" href="storybook.css?v=342">
+<link rel="stylesheet" href="outfitter.css?v=342">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4335,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 341;
+const GAME_VERSION = 342;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6185,30 +6185,30 @@ function rematchAsk(l, after){
    Stalemate, or 150 of your moves without a mate, is a draw (no reward). */
 const OLD_GAME_MAX = 150;
 const OLD_GAME = {
-  street:{who:'Ada', rating:800, cash:25, art:'ada-ledger',
+  street:{who:'Ada', rating:450, cash:25, art:'ada-ledger',
     ask:'Ada pulls a worn board out from under the ledger. “Before anyone wrote a crown in this book, the gate settled arguments over this. No tricks, no swaps. Just two Kings. Play me?”',
     win:'Ada tips her King over and laughs. She turns the ledger to its first page. There are no names on it, only games, written out move by move. “My teacher said the gate kept games before it ever kept names. Whoever wrote the first crown in here had just lost one.”',
     lose:'“Again?” Ada sets the pieces back up without looking. “My teacher beat me for six winters.”'},
-  medieval:{who:'Bram', rating:950, cash:35, art:'bram',
+  medieval:{who:'Bram', rating:550, cash:35, art:'bram',
     ask:'Bram lays a board across two sawhorses. The squares are cut into the oak by hand. “My father played every carter who crossed. Old rules. Beat me and I’ll show you what’s under it.”',
     win:'Bram turns the board over. On the underside is his father’s chalk crown. “He marked the planks he trusted to hold a cart, and the boards where someone beat him fair. Said it was the same mark for the same reason.”',
     lose:'Bram taps the board with his cane. “Sound wood. Shaky opening. Come back when you’ve listened to it a while.”'},
-  greek:{who:'Thalia', rating:1100, cash:45, art:'thalia',
+  greek:{who:'Thalia', rating:650, cash:45, art:'thalia',
     ask:'Thalia sweeps her wreaths aside and sets out a board of marble squares. “The first laurels weren’t for kings. They were for this. Want to earn one the old way?”',
     win:'Thalia sets a plain green laurel on your hood. “The games came first. The crowns came later, when people wanted a prize that stayed on after the game was over.” She keeps the crooked one in her own hair.',
     lose:'Thalia straightens your King with one finger. “Round ones sell. Crooked ones win. Try the crooked way next time.”'},
-  fantasy:{who:'Vesper', rating:1250, cash:55, art:'vesper',
+  fantasy:{who:'Vesper', rating:750, cash:55, art:'vesper',
     ask:'Vesper sets her lamp on a stump and scratches a board into the ash. “Travellers used to call their moves across this gap, lamp to lamp. No one could cheat in the dark. Play me the old way?”',
     win:'Across the gap, a second lamp blinks twice. Vesper answers it. “Whoever they are, they’ve played me for years. They never asked for anything but the game. Nobody asked for a crown until the road started leading to one.”',
     lose:'Vesper shades her lamp. “You were looking at the wrong light. Again, when you’re ready.”'},
-  throne:{who:'Linnet', rating:1400, cash:70, art:'linnet',
+  throne:{who:'Linnet', rating:850, cash:70, art:'linnet',
     ask:'Linnet sets her bell aside and opens a small cabinet by the doors. Inside is a board, the pieces still standing. “The last game played in this hall was never finished. The porter says it can be, if someone plays it from the start. Will you?”',
     win:'Linnet rings the bell once, softly. Far up the steps, the old porter answers. “He says that’s the first finished game in this hall since the crowns came. Before them, every game here had an end.”',
     lose:'Linnet sets the pieces back in the cabinet, exactly as they were. “It has waited this long. It can wait for you.”'}
 };
 const oldGame = () => !!(MATCH && MATCH.oldgame);
 const oldGameWon = l => !!(ACH['oldgame_' + l] != null && ACH['oldgame_' + l] === (ACH.campaign_epoch || 0));
-function oldGameRating(l, d = cdiff()){ return Math.max(400, OLD_GAME[l].rating + (d === 'easy' ? -200 : d === 'hard' ? 200 : 0)); }
+function oldGameRating(l, d = cdiff()){ return Math.max(300, OLD_GAME[l].rating + (d === 'easy' ? -150 : d === 'hard' ? 150 : 0)); }   // v342: gentler (was 800-1400, ±200): plain chess has no tiles, swaps or Tactics to lean on
 function oldGameButton(){
   const g = OLD_GAME[land()]; if(!g || !RUN || RUN.gauntlet || MATCH) return '';
   return `<button type="button" class="btn ghost oldgame-btn" data-oldgame>${oldGameWon(land()) ? `Play the old game again <small>Just for the game</small>` : `Play the old game <small>Plain chess · win $${g.cash}</small>`}</button>`;

@@ -27,7 +27,7 @@ assert.equal(E('RUN.money'),35);assert.equal(E('ACH.oldgame_pay'),undefined);E('
 E(`ACH.oldgame_pay={l:'street',cash:25,ep:1};oldGamePay()`);assert.equal(E('RUN.money'),35,'an old campaign’s reward is dropped');
 E(`RUN.gauntlet=true;ACH.oldgame_pay={l:'street',cash:25,ep:2};oldGamePay()`);assert.equal(E('RUN.money'),35);assert(E('!!ACH.oldgame_pay'),'waits for the campaign');
 // strength by Land and difficulty
-assert.equal(E(`oldGameRating('street','normal')`),800);assert.equal(E(`oldGameRating('throne','normal')`),1400);
-assert.equal(E(`oldGameRating('street','easy')`),600);assert.equal(E(`oldGameRating('throne','hard')`),1600);
+/* v342: gentler guides (450-850, ±150) */assert.equal(E(`oldGameRating('street','normal')`),450);assert.equal(E(`oldGameRating('throne','normal')`),850);
+assert.equal(E(`oldGameRating('street','easy')`),300);assert.equal(E(`oldGameRating('throne','hard')`),1000);
 assert(src.includes("B.ai = {rating:oldGameRating(l, diff),")&&src.includes("const prevPack = PACK, diff = cdiff();"),'difficulty is read before the match starts (cdiff() reads normal during a match)');
 console.log('PASS: v339 the old game: plain chess with each Land’s guide (checkmate only, no score, Tactics, swaps or dice, stalemate and 150 moves draw), story lines, rising cash paid once per Land per campaign, never saved mid-game, version.');
