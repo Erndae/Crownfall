@@ -15,7 +15,7 @@ assert(pb.includes('const duel = duelOn() ? curPersona() : null;'));
 const foe=pb.indexOf('<div class="duelfoe" id="duelFoe">${portrait(duel)}'),board=pb.indexOf('<div class="boardArea">'),me=pb.indexOf('<div class="duelme" id="duelMe">'),pinfo=pb.indexOf('<div class="pinfo" id="pinfo">');
 assert(foe>0&&foe<board&&board<me&&me<pinfo,'opponent band > board > your band > piece info');
 assert(pb.slice(foe,board).includes('<span class="mood" id="mood">'),'the mood tag moved into their band');
-assert(pb.slice(me,pinfo).includes('${runnerFigure()}')&&pb.slice(me,pinfo).includes('<span class="hand" id="hand">')&&pb.slice(me,pinfo).includes('${relicRow()}'),'your Crownrunner, hint line and tiles');
+assert(pb.slice(me,pinfo).includes('${runnerPortrait()}')&&pb.slice(me,pinfo).includes('<span class="hand" id="hand">')&&pb.slice(me,pinfo).includes('${relicRow()}'),'your Crownrunner, hint line and tiles');
 assert(pb.includes(': `<div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">'),'the old rows when not face to face');
 assert(css.includes('#app.duelslim .duelfoe,#app.duelslim .duelme{border:0'),'slim strips when space is short (v310: decided by the board, not the screen height)');
 E('RUN=null;B=null');

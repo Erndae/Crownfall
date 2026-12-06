@@ -194,3 +194,6 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 
 .ending .en-walker>.outfit-figure{height:100%;width:auto;margin:auto}
 @media(prefers-reduced-motion:no-preference){.ending.walk:not(.calm) .en-scene.on .en-walker>.outfit-figure{animation:ensway 1.2s ease-in-out 18}}
+
+.stage-traveler #stageCharacter{display:grid;width:100%;justify-items:center;padding:0;border:0;background:transparent;color:inherit}
+.stage-traveler #turnPortrait{width:100%;min-height:44px;padding:4px;border:0;border-top:1px solid #806d52;background:#272326;color:#ffdf9e;font:600 14px system-ui}
