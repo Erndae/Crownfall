@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=338"></script>
-<script src="piece-designs.js?v=338"></script>
-<script src="character-style.js?v=338"></script>
-<script src="campaign-opponents.js?v=338"></script>
-<script src="campaign-dialogue.js?v=338"></script>
-<link rel="stylesheet" href="character-style.css?v=338">
+<script src="gameplay-polish.js?v=339"></script>
+<script src="piece-designs.js?v=339"></script>
+<script src="character-style.js?v=339"></script>
+<script src="campaign-opponents.js?v=339"></script>
+<script src="campaign-dialogue.js?v=339"></script>
+<link rel="stylesheet" href="character-style.css?v=339">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=338">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=338">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=338">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=339">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=339">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=339">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=338">
-<link rel="stylesheet" href="ruler-style.css?v=338">
-<link rel="stylesheet" href="gameplay-polish.css?v=338">
-<link rel="stylesheet" href="storybook.css?v=338">
-<link rel="stylesheet" href="outfitter.css?v=338">
+<link rel="stylesheet" href="city-board.css?v=339">
+<link rel="stylesheet" href="ruler-style.css?v=339">
+<link rel="stylesheet" href="gameplay-polish.css?v=339">
+<link rel="stylesheet" href="storybook.css?v=339">
+<link rel="stylesheet" href="outfitter.css?v=339">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3291,7 +3291,7 @@ function arrivalShopNote(){
   const reply = scene.replies.find(r => r.id === ACH[scene.saveKey]);
   if(!reply) return `<button type="button" id="meetArrival" class="btn ghost" data-shop-anchor="arrival">Meet ${scene.target}</button>`;
   const name = scene.saveKey === 'ada_reply' && reply.id === 'name' ? 'Ada' : scene.target;
-  return `<details class="arrival-note" data-shop-anchor="arrival"><summary>Speak to ${name}</summary><img src="assets/intro/${scene.art}.webp" alt="${scene.alt}"><p>${reply.memory}</p>${keepsakeScene(KEEPSAKE_STORIES[land()])}${land()==='throne' && OUTFIT.pin.filter(i=>i.gift).every(outfitOwned) ? '<button type="button" class="btn ghost" data-bell-film>Ask about the four marks on the bell</button>' : ''}</details>`;
+  return `<details class="arrival-note" data-shop-anchor="arrival"><summary>Speak to ${name}</summary><img src="assets/intro/${scene.art}.webp" alt="${scene.alt}"><p>${reply.memory}</p>${keepsakeScene(KEEPSAKE_STORIES[land()])}${oldGameButton()}${land()==='throne' && OUTFIT.pin.filter(i=>i.gift).every(outfitOwned) ? '<button type="button" class="btn ghost" data-bell-film>Ask about the four marks on the bell</button>' : ''}</details>`;
 }
 function crownWalkMotion(figure, crowns){
   // Sample the stride and the trailing swing together so they settle before arrival.
@@ -4043,7 +4043,7 @@ function migrateIntroRule(r, battle){
   if(r.fightTarget?.key === key) delete r.fightTarget;
 }
 function introRuleFree(id){return !!(RUN && !RUN.gauntlet && !RUN.match && !MATCH && RUN.circuit !== 'ruler' && RUN.ante === 1 && RUN.introRuleFree && id === bossAt(1));}
-function enterLand(){ if(!RUN) return; if(RUN.match && RUN.rematch){ document.body.dataset.pack = RUN.land; setCircuitData(''); applyLandTheme(); return; }   // v289: a rematch keeps its Land's look
+function enterLand(){ if(!RUN) return; if(RUN.match && (RUN.rematch || RUN.oldgame)){ document.body.dataset.pack = RUN.land; setCircuitData(''); applyLandTheme(); return; }   // v289: a rematch keeps its Land's look (v339: and the old game)
   if(RUN.match){ RUN.land = 'arena'; arenaOn(); return; } if(!RUN.land) RUN.land = PACK; if(RUN.bosses){ const n = nStages(); if(RUN.bosses.length > n) RUN.bosses = RUN.bosses.slice(0, n); while(RUN.bosses.length < n) RUN.bosses.push(pick(BOSSES).id); RUN.bosses[n-1] = RUN.circuit === 'ruler' ? 'ruler' : 'mini'; gmPlace(); if(!RUN.won && RUN.ante > n){ RUN.ante = n; RUN.blind = 2; } } migrateIntroRule(RUN, B); if(PACK !== RUN.land){ setPack(RUN.land); musicRestart(); } }
 function setPack(id){ PACK = id; document.body.dataset.pack = gArenaOn() ? 'gauntlet' : id; if(gArenaOn()) document.body.dataset.gtier = gTier(gWave()).id; applyLandTheme(); applyNames(id); try{ localStorage.setItem('crownfall-pack', id); }catch(e){} }
 function landsScreen(after){
@@ -4335,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 338;
+const GAME_VERSION = 339;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6062,6 +6062,7 @@ function projectedMoveScore(from, to, promotion){
     res.steps.push({src:'twist', name:DAILY_TWISTS[dTwist()].name, x:2}); res.mult = +(res.mult * 2).toFixed(2); res.total *= 2; res.label = DAILY_TWISTS[dTwist()].name + '! ' + res.label; }
   { const tv = B.board[to] || epVictim(B.board, from, to);   // v283: a Thrall taken again is worth nothing
     if(res && tv && tv.side === 'en' && tv.thrall) Object.assign(res, {steps:[], chips:0, mult:0, total:0, label:'Thrall · no points', thrallNo:true}); }
+  if(res && oldGame()){ const tv = B.board[to] || epVictim(B.board, from, to); Object.assign(res, {steps:[], chips:0, mult:0, total:0, label:tv ? `${TYPE[B.board[from].t].name} takes ${TYPE[tv.t].name}${res.check ? ' + Check' : ''}` : 'Check'}); }   // v339: the old game keeps no score
   return res;
 }
 
@@ -6086,7 +6087,8 @@ const matchDiff = () => MATCH_DIFF[MATCH && MATCH.diff] || MATCH_DIFF.challenger
 function arenaOn(){ document.body.dataset.pack = 'arena'; setCircuitData(''); document.body.dataset.opp = ''; document.body.dataset.otreat = ''; applyLandTheme(); }
 function arenaOff(){ if(document.body.dataset.pack !== PACK){ document.body.dataset.pack = PACK; applyLandTheme(); } }
 function matchStored(){ try{ const x = JSON.parse(localStorage.getItem(MATCH_KEY) || 'null'); return x && x.RUN && x.B && x.M && x.RUN.match ? x : null; }catch(e){ return null; } }
-function matchWrite(){ if(MATCH && MATCH.ruler) return;   // v289: a Ruler rematch is never saved (and never touches the Crown Match save)
+function matchWrite(){ if(MATCH && (MATCH.ruler || MATCH.oldgame)) return;   // (v339: nor the old game)
+    // v289: a Ruler rematch is never saved (and never touches the Crown Match save)
   try{ const s = enSnap && B && !B.done ? JSON.parse(enSnap) : {RUN, B}; s.M = MATCH; localStorage.setItem(MATCH_KEY, JSON.stringify(s)); }catch(e){} }
 function matchStandardBoard(){
   const b = Array(64).fill(null);
@@ -6174,11 +6176,127 @@ function rematchAsk(l, after){
   m.classList.add('themed', 'rematch');
   m.querySelectorAll('[data-rd]').forEach(b2 => b2.onclick = () => { m.remove(); rematchStart(l, b2.dataset.rd); });
 }
+/* v339 THE OLD GAME: in every Land the guide (Ada, Bram, Thalia, Vesper, Linnet) offers a game of plain chess, "as it was
+   played before the crowns": the standard 16 vs 16 armies, White (you) moves first, checkmate wins. No score, swaps,
+   Tactics, tiles, Armor, dice or move limit. It runs as a match (MATCH.oldgame), so the Campaign save is never touched
+   while it is on; a win pays cash and tells a piece of the guide's story, once per Land per campaign (any number of
+   tries). The payment waits in ACH.oldgame_pay until the campaign is loaded again, so it can never be lost or doubled.
+   Stalemate, or 150 of your moves without a mate, is a draw (no reward). */
+const OLD_GAME_MAX = 150;
+const OLD_GAME = {
+  street:{who:'Ada', rating:800, cash:25, art:'ada-ledger',
+    ask:'Ada pulls a worn board out from under the ledger. “Before anyone wrote a crown in this book, the gate settled arguments over this. No tricks, no swaps. Just two Kings. Play me?”',
+    win:'Ada tips her King over and laughs. She turns the ledger to its first page. There are no names on it, only games, written out move by move. “My teacher said the gate kept games before it ever kept names. Whoever wrote the first crown in here had just lost one.”',
+    lose:'“Again?” Ada sets the pieces back up without looking. “My teacher beat me for six winters.”'},
+  medieval:{who:'Bram', rating:950, cash:35, art:'bram',
+    ask:'Bram lays a board across two sawhorses. The squares are cut into the oak by hand. “My father played every carter who crossed. Old rules. Beat me and I’ll show you what’s under it.”',
+    win:'Bram turns the board over. On the underside is his father’s chalk crown. “He marked the planks he trusted to hold a cart, and the boards where someone beat him fair. Said it was the same mark for the same reason.”',
+    lose:'Bram taps the board with his cane. “Sound wood. Shaky opening. Come back when you’ve listened to it a while.”'},
+  greek:{who:'Thalia', rating:1100, cash:45, art:'thalia',
+    ask:'Thalia sweeps her wreaths aside and sets out a board of marble squares. “The first laurels weren’t for kings. They were for this. Want to earn one the old way?”',
+    win:'Thalia sets a plain green laurel on your hood. “The games came first. The crowns came later, when people wanted a prize that stayed on after the game was over.” She keeps the crooked one in her own hair.',
+    lose:'Thalia straightens your King with one finger. “Round ones sell. Crooked ones win. Try the crooked way next time.”'},
+  fantasy:{who:'Vesper', rating:1250, cash:55, art:'vesper',
+    ask:'Vesper sets her lamp on a stump and scratches a board into the ash. “Travellers used to call their moves across this gap, lamp to lamp. No one could cheat in the dark. Play me the old way?”',
+    win:'Across the gap, a second lamp blinks twice. Vesper answers it. “Whoever they are, they’ve played me for years. They never asked for anything but the game. Nobody asked for a crown until the road started leading to one.”',
+    lose:'Vesper shades her lamp. “You were looking at the wrong light. Again, when you’re ready.”'},
+  throne:{who:'Linnet', rating:1400, cash:70, art:'linnet',
+    ask:'Linnet sets her bell aside and opens a small cabinet by the doors. Inside is a board, the pieces still standing. “The last game played in this hall was never finished. The porter says it can be, if someone plays it from the start. Will you?”',
+    win:'Linnet rings the bell once, softly. Far up the steps, the old porter answers. “He says that’s the first finished game in this hall since the crowns came. Before them, every game here had an end.”',
+    lose:'Linnet sets the pieces back in the cabinet, exactly as they were. “It has waited this long. It can wait for you.”'}
+};
+const oldGame = () => !!(MATCH && MATCH.oldgame);
+const oldGameWon = l => !!(ACH['oldgame_' + l] != null && ACH['oldgame_' + l] === (ACH.campaign_epoch || 0));
+function oldGameRating(l, d = cdiff()){ return Math.max(400, OLD_GAME[l].rating + (d === 'easy' ? -200 : d === 'hard' ? 200 : 0)); }
+function oldGameButton(){
+  const g = OLD_GAME[land()]; if(!g || !RUN || RUN.gauntlet || MATCH) return '';
+  return `<button type="button" class="btn ghost oldgame-btn" data-oldgame>${oldGameWon(land()) ? `Play the old game again <small>Just for the game</small>` : `Play the old game <small>Plain chess · win $${g.cash}</small>`}</button>`;
+}
+function oldGameAsk(){
+  const l = land(), g = OLD_GAME[l]; if(!g) return;
+  const m = modal(`<small class="wkick">${(PACKS.find(x => x.id === l) || {}).name}</small><h2>The old game</h2>
+    <img class="oldgame-art" src="assets/intro/${g.art}.webp" alt="">
+    <p>${g.ask}</p>
+    <p class="muted oldgame-rules">Plain chess: you play White and move first. Checkmate wins. No score, swaps, Tactics or tiles. Stalemate is a draw.</p>
+    <p class="muted oldgame-prize">${oldGameWon(l) ? `You won here this campaign. This one is just for the game.` : `Win: <b class="money">$${g.cash}</b> and ${g.who}’s story. Try as often as you like.`}</p>
+    <button class="btn" id="ogGo">Play ${g.who}</button><button class="btn ghost" id="ogNo">Not now</button>`, '#ogNo');
+  m.classList.add('themed', 'oldgame');
+  m.querySelector('#ogGo').onclick = () => { m.remove(); oldGameStart(l); };
+}
+function oldGameStart(l){
+  if(!OLD_GAME[l] || !RUN || RUN.gauntlet || MATCH) return;
+  save();   // the campaign is safe in storage before the old game takes the board
+  const prevPack = PACK, diff = cdiff();
+  document.querySelectorAll('.modal,.peekbar').forEach(x => x.remove());
+  MATCH = {v:1, oldgame:l, diff, prevPack, active:true, result:null};
+  RUN = {match:true, oldgame:true, ante:1, blind:0, money:0, relics:[], cards:[], roster:MATCH_ROSTER.slice(), lv:{P:1,N:1,B:1,R:1,Q:1,K:1}, bosses:[null, null, null, 'mini'],
+    restocks:0, best:0, won:false, circuit:'match', tier:'medium', stats:{kingCaps:0, knightCaps:0, spent:0}, land:l,
+    lives:1, livesBought:0, journeys:1, armyStages:0, bonusSwaps:0};
+  enSnap = null; enCommitted = false;
+  B = {board:matchStandardBoard(), score:0, moves:999, movesStart:999, par:999, moveLimit:null, moveCount:0, swaps:0, caps:0, lost:0, streak:0, target:1e9, wave:REINF_MAX + 1, capBy:[]};
+  B.ai = {rating:oldGameRating(l, diff), n:16, comp:'K1 Q1 R2 B2 N2 P8', style:null, prot:0, sig:null};
+  B.aiRef = CFAI.material(B.board); B.startVal = enemyValue(B.board);
+  B.seen = {}; B.seenEn = {}; B.checks = 0; B.log = []; B.tac = null; tacState(); B.shadow = null; crInit();
+  B.roll = {state:'done', first:'me', me:6, en:1, ties:[]};   // White moves first: no Initiative roll
+  B.trapSq = []; B.trapsLeft = 0; B.openDone = true;
+  if(PACK !== l) setPack(l);
+  document.body.classList.add('oldgame-on');
+  logPos(`The old game · ${OLD_GAME[l].who}`, -1, -1, 'fx');
+  playBlind(false);
+}
+function oldGameResult(){
+  const r = MATCH.result, l = MATCH.oldgame, g = OLD_GAME[l], first = r.win && !oldGameWon(l), log = B && B.log;
+  if(first){ ACH['oldgame_' + l] = ACH.campaign_epoch || 0; ACH.oldgame_pay = {l, cash:g.cash, ep:ACH.campaign_epoch || 0}; saveAch(); }
+  const how = r.win ? 'Checkmate' : r.how === 'DRAW' ? `Draw · ${OLD_GAME_MAX} moves` : (MATCH_HOW[r.how] || r.how) + (r.how === 'STALEMATE' ? ' · draw' : '');
+  const m = modal(`<small class="wkick">The old game · ${g.who}</small>
+    <h2 class="mres ${r.win ? 'w' : 'l'}">${r.win ? 'Victory' : r.how === 'STALEMATE' || r.how === 'DRAW' ? 'Draw' : 'Defeat'}</h2>
+    <img class="oldgame-art" src="assets/intro/${g.art}.webp" alt="">
+    <p>${r.win ? g.win : g.lose}</p>
+    <div class="kv"><span>Result</span><b>${how}</b></div>
+    <div class="kv"><span>Your moves</span><b>${r.moves}</b></div>
+    ${first ? `<div class="kv"><span>${g.who}’s purse</span><b class="money">+$${g.cash}</b></div>` : ''}
+    <button class="btn" id="ogBack">${first ? `Collect $${g.cash}` : 'Back to the Land'}</button>${r.win ? '' : `<button class="btn ghost" id="ogAgain">Play again</button>`}<button class="btn ghost" id="mpeek">View the board</button>`, null);
+  m.classList.add('mresult', 'oldgame');
+  if(!r.win) m.dataset.lossReason = r.how;
+  addPeek(m, log);
+  m.querySelector('#ogBack').onclick = () => { m.remove(); oldGameLeave(); };
+  const again = m.querySelector('#ogAgain'); if(again) again.onclick = () => { m.remove(); oldGameLeave(true); oldGameStart(l); };
+}
+// back to the campaign exactly as it was saved, then pay a waiting reward
+function oldGameLeave(stay){
+  const pp = MATCH && MATCH.prevPack; MATCH = null; RUN = null; B = null; enSnap = null; enCommitted = false; busy = false;
+  document.body.classList.remove('oldgame-on');
+  if(!loadRun()){ return title(); }
+  if(pp && PACK !== pp && PACKS.some(x => x.id === pp)) setPack(pp);
+  oldGamePay();
+  if(stay) return;
+  RUN.inShop ? shop() : continueCampaign();
+}
+function oldGameMenu(){
+  const g = OLD_GAME[MATCH.oldgame];
+  const m = modal(`<h2>The old game · ${g.who}</h2>
+    <p class="muted" style="margin:0">Plain chess. Checkmate wins. Your campaign is waiting just as you left it.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" id="snd2">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="mus2">Music: ${musicOn?'On':'Off'}</button></div>
+    ${confirmMoveControl()}
+    <button class="btn" id="back">Back to the game</button>
+    <button class="btn ghost" id="ogLeave">Leave the game</button>`, '#back');
+  m.querySelector('#mus2').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
+  m.querySelector('#snd2').onclick = e => { soundOn = !soundOn; try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
+  bindConfirmMoves(m);
+  m.querySelector('#ogLeave').onclick = async () => { m.remove(); for(let k = 0; busy && k < 60; k++) await sleep(100); oldGameLeave(); };
+}
+function oldGamePay(){
+  const p = ACH.oldgame_pay; if(!p || !RUN || RUN.gauntlet || RUN.match || MATCH) return;
+  delete ACH.oldgame_pay; saveAch();
+  if(p.ep !== (ACH.campaign_epoch || 0)) return;   // a reward from a finished campaign stays there
+  RUN.money += p.cash; RUN.stats = RUN.stats || {kingCaps:0, knightCaps:0, spent:0}; save();
+  setTimeout(() => { try{ showTip(`<b>+$${p.cash} from ${OLD_GAME[p.l].who}</b><br>Paid for the old game.`); }catch(e){} }, 400);
+}
 // leave the match (title screen): its save stays (CONTINUE CROWN MATCH), the Campaign comes back from storage
 function matchLeave(){
   if(!MATCH) return;
   MATCH.active = false; matchWrite();
-  const pp = MATCH.prevPack; MATCH = null; RUN = null; B = null; enSnap = null; enCommitted = false; busy = false;
+  const pp = MATCH.prevPack; MATCH = null; RUN = null; B = null; enSnap = null; enCommitted = false; busy = false; document.body.classList.remove('oldgame-on');   // (v339)
   if(pp && PACK !== pp && PACKS.some(x => x.id === pp)) setPack(pp);   // (a v127 match could switch it)
   arenaOff();
 }
@@ -6224,6 +6342,7 @@ function matchEnd(win, how){
   B.done = true; if(win) B.won = true;
   MATCH.result = {win, how, score:B.score, target:B.target, moves:B.moveCount || 0, diff:MATCH.diff, at:Date.now()};
   if(MATCH.ruler) rematchNote(MATCH.ruler, win);   // v289
+  if(MATCH.oldgame){ enSnap = null; enCommitted = false; if(win) sfx.win(); else sfx.lose(); return oldGameResult(); }   // v339
   enSnap = null; enCommitted = false; save();
   if(win) sfx.win(); else sfx.lose();
   matchResultShow();
@@ -6232,6 +6351,7 @@ const MATCH_HOW = {SCORE:'Score', CHECKMATE:'Checkmate', MATED:'Checkmated', STA
 function matchResultShow(){
   if(!MATCH || !MATCH.result || document.querySelector('.mresult')) return;
   if(MATCH.ruler) return rematchResultShow();   // v289
+  if(MATCH.oldgame) return oldGameResult();   // v339
   const r = MATCH.result, d = MATCH_DIFF[r.diff] || MATCH_DIFF.challenger, log = B && B.log;
   const m = modal(`<p class="muted" style="margin:0;text-align:center">Crown Match · ${d.name}</p>
     <h2 class="mres ${r.win ? 'w' : 'l'}">${r.win ? 'Victory' : 'Defeat'}</h2>
@@ -6267,6 +6387,7 @@ function rematchResultShow(){
   m.querySelector('#rmhome').onclick = () => { m.remove(); title(); landsScreen(title); };
 }
 function matchMenu(){
+  if(MATCH && MATCH.oldgame) return oldGameMenu();   // v339
   const rm = MATCH && MATCH.ruler;   // v289
   const m = modal(`<h2>${rm ? `Rematch · ${RULER().name}` : 'Crown Match'}</h2>
     <p class="muted" style="margin:0">${rm ? `Practice · ${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · target ${B.target.toLocaleString()} · no campaign effect` : `${matchDiff().name} · AI ${matchDiff().rating} · target ${B.target.toLocaleString()}`}</p>
@@ -7444,7 +7565,7 @@ function playBlind(resumed){
   sceneMusic('battle');
   app.innerHTML = `
     <div class="phud">
-      <div class="pblind">${MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
+      <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
       <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div><button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
     </div>
     <div class="pscore">
@@ -8320,7 +8441,7 @@ function bindConfirmMoves(m){m.querySelector('#confirmMoves').onclick=e=>{const 
 /* v176: one announced Guard encounter per later Land. Existing fight saves keep their original rules. */
 function guardEncounterPlanned(){ return !!(RUN && MODE === 'campaign' && !RUN.gauntlet && !MATCH && ['greek','fantasy','throne'].includes(land()) && RUN.circuit === 'harbor' && RUN.ante === 3); }
 function guardsLeft(board = B?.board){ return !B?.guardIds ? 0 : (board || []).filter(p => p && p.side === 'en' && B.guardIds.includes(p.id)).length; }
-function scoreGoalReady(){ return !!(B && B.score >= B.target && guardsLeft() === 0); }
+function scoreGoalReady(){ return !oldGame() && !!(B && B.score >= B.target && guardsLeft() === 0); }   // (v339: the old game is won by checkmate only)
 function initGuards(){
   if(!guardEncounterPlanned() || B.guardIds) return;
   // Prefer defended officers. Mark existing pieces, never add pieces, armor, or score requirements.
@@ -8336,7 +8457,7 @@ function guardBrief(planned=false){
   return `<p class="guard-brief"><b>Guard encounter · ${n} defender${n === 1 ? '' : 's'} left</b><br>Remove both shield-marked defenders and reach the score target, or checkmate to win immediately. All combo points still count.</p>`;
 }
 
-function goalText(){if(B?.guardIds && guardsLeft())return `CHECKMATE OR ${B.target.toLocaleString()} POINTS + ${guardsLeft()} DEFENDERS`;return CrownfallPolish.objective({score:B?.score,target:B?.target,pending:B?.pendingWin,mateOnly:finalPhase()&&!B?.ckFinal,hold:B?.ckFinal&&B.score>=B.target&&B.moveCount<=Math.max(B.ckFinalAt,B.ckHoldAt??-1),moves:B?.moveLimit?B.moves:null});}
+function goalText(){if(oldGame())return 'CHECKMATE WINS';if(B?.guardIds && guardsLeft())return `CHECKMATE OR ${B.target.toLocaleString()} POINTS + ${guardsLeft()} DEFENDERS`;return CrownfallPolish.objective({score:B?.score,target:B?.target,pending:B?.pendingWin,mateOnly:finalPhase()&&!B?.ckFinal,hold:B?.ckFinal&&B.score>=B.target&&B.moveCount<=Math.max(B.ckFinalAt,B.ckHoldAt??-1),moves:B?.moveLimit?B.moves:null});}
 function encounterHTML(planned=false){
   const plan=planned&&RUN&&!RUN.gauntlet?campaignBossPlan(RUN):null;
   const f=CrownfallPolish.formation(plan?.signature||B?.ai?.sig,plan?.style||B?.ai?.style);
@@ -9132,6 +9253,7 @@ async function doMove(from, to, pt){
   if(gaveCheck && !MATCH && !(RUN && RUN.gauntlet)){ RUN.stats = RUN.stats || {kingCaps:0, knightCaps:0, spent:0}; RUN.stats.checks = (RUN.stats.checks || 0) + 1; if(RUN.stats.checks >= 5) unlockAch('rt_king'); }
   updateHud();
   if(enemyMated()){ save(); busy = false; return checkmateWin(); }      // v156: saved first, so a refresh comes back to the mate
+  if(oldGame() && B.moveCount >= OLD_GAME_MAX){ busy = false; return matchEnd(false, 'DRAW'); }   // v339: a game that won't end is a draw
   if(scoreGoalReady() && !(B.ckFinal && B.moveCount <= Math.max(B.ckFinalAt, B.ckHoldAt == null ? -1 : B.ckHoldAt))){
     // Winning capture: a capture that first reaches the target only counts if that piece survives the enemy's reply
     const sp = victim && (score0 < B.target || guardBefore > 0) && B.board[to] && B.board[to].side === 'me' ? B.board[to] : null;
@@ -9177,6 +9299,7 @@ const TAC_MAX = 3;
 function tacState(){ if(!B.tac) B.tac = {n:0, earned:0, init:false, gambit:false, gambitT:null, used:{scout:0, swap:0, init:0, gambit:0}, ckSeen:{}, lastCk:null, pend:[]}; return B.tac; }
 function glassBreaks(){ const hit = Math.random() < GLASS_BREAK; if(window.__glass) window.__glass.push(hit); return hit; }   // one roll per Glass capture
 function tacGain(k, why, at){
+  if(oldGame()) return;   // v339: no Tactics in the old game
   const t = tacState(), before = t.n; t.n = Math.min(TAC_MAX, t.n + k); const got = t.n - before;
   (window.__tac = window.__tac || []).push({why, got, n:t.n});
   if(!got) return;
@@ -9416,7 +9539,8 @@ async function enemyPhaseRun(to){
     if(!B.enPhase.plan){
       if(B.bonus > 0){ B.bonus--; $('#hand').innerHTML = '<span class="money">Bonus move!</span> Go again'; if(to >= 0) pop(to, 'Go again!', 'fxg'); break; }
       if(B.skip > 0){ B.skip--; $('#hand').textContent = `${C('fortress').name} holds: enemy skips its turn${B.skip ? ` (${B.skip} more)` : ''}`; break; }
-      if(!anyLegal(B.board, 'en')){ if(RUN && RUN.gauntlet && !MATCH && !inCheck(B.board, 'en') && !B.pendingWin){ busy = false; return gDraw('player'); }   // v152: the enemy is stalemated: a draw (a pending winning capture still wins)
+      if(!anyLegal(B.board, 'en')){ if(RUN && RUN.gauntlet && !MATCH && !inCheck(B.board, 'en') && !B.pendingWin){ busy = false; return gDraw('player'); }
+        if(oldGame() && !inCheck(B.board, 'en')){ busy = false; return matchEnd(false, 'STALEMATE'); }   // v339: stalemate is a draw   // v152: the enemy is stalemated: a draw (a pending winning capture still wins)
         $('#hand').textContent = 'Enemy has no legal moves and passes'; break; }
       if(n) await sleep(T(150));
     }
@@ -10296,7 +10420,8 @@ function toastCatch(){
 }
 let conceding = false;
 /* ---------- Lone King: the army is gone ---------- */
-const loneKing = () => { if(!B || B.done || B.won) return false; const mine = B.board.filter(q => q && q.side === 'me'); return mine.length === 1 && mine[0].t === 'K'; };
+const loneKing = () => { if(!B || B.done || B.won || oldGame()) return false;   // (v339: a bare King plays on in the old game)
+  const mine = B.board.filter(q => q && q.side === 'me'); return mine.length === 1 && mine[0].t === 'K'; };
 const LONE_LINES = {
   'Rush Hour Rex':'No crew left to run with.', 'Skyline Sal':'Looks lonely up there.', 'Dockmaster Dee':'Your crew’s gone overboard.',
   'Night Owl Nico':'Long night when you’re alone.', 'Kingpin Vex':'All alone now.',
@@ -12532,6 +12657,7 @@ function shop(){ purseSpill();   // v209
   </section>`);
   const note=app.querySelector('.arrival-note'), story=KEEPSAKE_STORIES[land()];
   const bellFilm=note?.querySelector('[data-bell-film]');
+  const og=note?.querySelector('[data-oldgame]'); if(og) og.onclick=e=>{ e.stopPropagation(); oldGameAsk(); };   // v339
   if(bellFilm) bellFilm.onclick=()=>arrivalFilm('four-bells');
   if(note && story) note.onclick=e=>{
     const b=e.target.closest('[data-clue],[data-claim-pin]');

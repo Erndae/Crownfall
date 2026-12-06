@@ -1,8 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;
 const src=fs.readFileSync(__dirname+'/index.html','utf8');
-assert(src.includes('const GAME_VERSION = 338;'));
-const sw=fs.readFileSync(__dirname+'/sw.js','utf8');assert(sw.includes("crownfall-v338"));
+const sw=fs.readFileSync(__dirname+'/sw.js','utf8');assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=338&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 // Hoarder: +1 Brilliance per $4, capped at +10
 const hoard=m=>E(`R('hoarder').on({money:${m}})`);
 assert.equal(hoard(3),null);assert.equal(hoard(8).m,2);assert.equal(hoard(40).m,10);assert.equal(hoard(300).m,10,'a full purse no longer gives +75');

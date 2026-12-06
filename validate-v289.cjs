@@ -24,7 +24,7 @@ E("localStorage.removeItem('crownfall-rematch-rec');rematchNote('greek',true);re
 // wired: Journey button for beaten Land Rulers only, the rematch keeps its Land's look, no money in a rematch, its own result
 assert(src.includes("${won && REMATCH_LANDS.includes(l) ? `<button class=\"jrematch\" data-rm=\"${l}\">"));
 assert(!E('REMATCH_LANDS.includes("throne")'),'the Fallen Throne is not offered');
-assert(src.includes("if(RUN.match && RUN.rematch){ document.body.dataset.pack = RUN.land;"));
+assert(src.includes("if(RUN.match && (RUN.rematch || RUN.oldgame)){ document.body.dataset.pack = RUN.land;"))   /* v339: the old game keeps its Land look too */;
 assert(src.includes("if(RULE('tax') && !MATCH){"));
 assert(src.includes("if(MATCH.ruler) return rematchResultShow();   // v289")&&src.includes("if(MATCH.ruler) rematchNote(MATCH.ruler, win);   // v289"));
 assert(src.includes("if(RUN && !MATCH) save();   // the campaign in memory is safe in storage before the rematch takes the board"));
