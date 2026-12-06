@@ -819,3 +819,61 @@ body.oldgame-on .pstats, body.oldgame-on .pscore, body.oldgame-on #swapBtn, body
 .duelfoe .ogcap.foe{flex-basis:100%;margin-top:0}
 #app.duelslim .duelfoe .ogcap.foe{min-height:18px}
 body.oldgame-on .pblind .rtag{color:#151217}
+
+/* v344 title screen, one sheet: Continue is the one big button; every other choice is a row on one dark sheet */
+section.tsheet-screen{gap:12px!important}
+section.tsheet-screen .tmaincta{width:100%;margin:0;background:#c4203a!important;color:#f6eedf!important;border-color:#ee5a70!important;box-shadow:0 5px 0 #6e1620,0 3px 14px #7d0f2080!important;padding-block:14px 12px!important;border-radius:14px!important}
+.tsheet{display:flex;flex-direction:column;border-radius:14px;background:rgba(18,15,26,.8);overflow:hidden;box-shadow:0 8px 24px #0007}
+.trow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;margin:0;padding:0 16px;box-sizing:border-box;background:none;border:0;border-bottom:1px solid rgba(243,234,216,.1);border-radius:0;color:#f3ead8;font-family:var(--display,serif);font-size:16.5px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.trow:last-child{border-bottom:0}
+.trow:active,.tdaily-go:active{background:rgba(255,255,255,.05)}
+.trow > span{display:inline-flex;align-items:center;gap:9px}
+.trow > i,.tdaily .tgo{font-style:normal;font-family:var(--body,system-ui,sans-serif);font-size:13.5px;color:#c9bfd9;white-space:nowrap}
+.trow .runner-portrait{width:30px;height:30px}
+.trow .crowns{display:inline-flex}
+.trow-note{padding:6px 16px!important;border-bottom:1px solid rgba(243,234,216,.1)}
+.tdaily{flex-wrap:wrap;padding:8px 16px 10px;cursor:default}
+.tdaily-go{position:relative;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:46px;margin:0;padding:0;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
+.tdaily-go b{font-family:var(--display,serif);font-size:16.5px;font-weight:700;color:#f0a24a}
+.tdaily-go span{font-family:var(--body,system-ui,sans-serif);font-size:12.5px;color:#c9bfd9}
+.tdaily .tgo{position:absolute;right:0;top:50%;transform:translateY(-50%);color:#f0a24a;font-weight:600}
+.tdaily-new{min-height:38px;padding:0 14px;border-radius:20px;background:none;border:1px solid #f0a24a99;color:#f0a24a;font:600 13px var(--body,system-ui,sans-serif)!important;cursor:pointer}
+.tdaily .dtw-title{flex-basis:100%;margin:3px 0 0;font-size:12px;line-height:1.35;color:#a99fbb;text-align:left}
+.tfoot{display:flex;justify-content:center;align-items:center;gap:20px}
+.tfoot .tlink,.tfoot .tsetbtn{width:auto!important;min-height:44px;margin:0!important;padding:8px 4px!important;background:none!important;border:0!important;box-shadow:none!important;color:#e8dcc0!important;font:500 14.5px var(--body,system-ui,sans-serif)!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer}
+.tfoot .tsetbtn small{display:none}
+section.tsheet-screen > .bests{font-size:12.5px}
+section.tsheet-screen > .savebadge{font-size:11.5px}
+body[data-pack] #app .tsheet :is(.trow,.tdaily-go b){font-family:var(--display)!important;font-variant:small-caps;letter-spacing:.018em;font-weight:700}
+body[data-pack] #app .tsheet :is(.trow > i,.tdaily-go span,.tgo,.dtw-title,.tdaily-new){font-family:var(--body)!important;font-variant:normal;letter-spacing:0}
+body[data-pack] #app .tsheet .dtw-title small{letter-spacing:.06em}
+body[data-pack] #app .tfoot :is(.tlink,.tsetbtn){font-family:var(--body)!important;font-variant:normal!important;font-weight:500!important;display:inline-flex!important;align-items:center;line-height:1.2!important}
+.tdaily-go{padding-right:64px}
+.tfoot{gap:clamp(10px,4vw,20px)}
+.tfoot > *{height:44px;white-space:nowrap}
+body[data-pack] #app .tfoot .tsetbtn{border:0!important;background:none!important;box-shadow:none!important;transform:none!important;position:static!important;top:auto!important}
+body[data-pack] #app .tfoot .tsetbtn{flex-direction:row!important;justify-content:center}
+
+/* v344 shop, market stall: under the header, your tiles, cards, army and the Outfitter sit on the Land's art, unboxed */
+body[data-pack] .shopscr .shophead{border-bottom:0!important;box-shadow:none!important}
+.shopscr .stall{display:flex;flex-direction:column;gap:12px;margin:0 -12px;padding:10px 14px 16px;border-radius:0 0 18px 18px;color:#f3ead8;
+  background:linear-gradient(180deg,var(--book-ink,#1c1726) 0,rgba(22,17,30,.82) 70px,rgba(22,17,30,.7) 55%,rgba(22,17,30,.94) 100%),var(--stall-art) center 30%/cover;box-shadow:0 10px 22px -10px #000a}
+body[data-pack] .shopscr .stall .inv{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+body[data-pack] .shopscr .stall :is(.invlab b,.cardrow .lab,.armystrip .lab b){color:#f3ead8!important}
+body[data-pack] .shopscr .stall :is(.invlab em,.armystrip .lab em){color:#d8b6ff!important}
+body[data-pack] .shopscr .stall .relics{position:relative;padding:0 2px 13px}
+body[data-pack] .shopscr .stall .relics::after{content:'';position:absolute;left:-6px;right:-6px;bottom:0;height:9px;border-radius:3px;background:linear-gradient(#7a5434,#3c2818);box-shadow:0 6px 10px #0009}
+body[data-pack] .shopscr .stall .relic .rn{color:#efe4cf!important}
+body[data-pack] .shopscr .stall .relic.empty{background:none!important;border:2px dashed #ffffff33!important;box-shadow:none!important}
+body[data-pack] .shopscr .stall .cards2{display:flex!important;justify-content:center;padding:6px 0 4px}
+body[data-pack] .shopscr .stall .mycard{width:46%;margin:0 -2%;box-shadow:0 10px 20px -6px #000c!important;transform:rotate(-4deg);transform-origin:bottom center}
+body[data-pack] .shopscr .stall .mycard + .mycard{transform:rotate(4deg) translateY(2px)}
+body[data-pack] .shopscr .stall .mycard.empty{background:none!important;border:2px dashed #ffffff40!important;box-shadow:none!important}
+body[data-pack] .shopscr .stall .army{border:0!important;box-shadow:none!important;border-radius:40px 40px 12px 12px!important;padding:10px 8px!important;
+  background:radial-gradient(ellipse at 50% 0,rgba(150,120,210,.32),rgba(26,20,38,.55) 72%)!important}
+body[data-pack] .shopscr .stall .apc{background:none!important;border:0!important;box-shadow:none!important}
+body[data-pack] .shopscr .stall .fit-launch{margin:0!important;padding:2px 0!important;background:none!important;border:0!important;box-shadow:none!important;color:#f3ead8!important}
+body[data-pack] .shopscr .stall .relics .relic .rn{color:#efe4cf!important;text-shadow:0 1px 2px #000}
+body[data-pack] .shopscr .shophead + .stall{margin-top:-14px;padding-top:20px}
+body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;text-shadow:0 1px 2px #000}
+@media (max-width:360px){body[data-pack] .shopscr .stall .mycard > span{display:none}}

@@ -38,7 +38,7 @@ assert.equal(JSON.parse(E("localStorage.getItem('crownfall-daily')")).days[today
 assert(E("JSON.stringify(G_SHARED)").includes('crownfall-daily'),'readable from the Campaign title too');
 // wiring
 for(const x of ["return dailyWin(vScore, vLog, laRes, mate, captureFinish);","return dailyFinish(false, why);","const dSeed = RUN.gauntlet && RUN.daily && !MATCH ? dailySeed('army' + RUN.gWave) : null;","if(dSeed) dSeed();",
-  "if(RUN.dPick) return dailyPick(gNextWave);","<b>Daily Run</b><small>Ten waves, the same for everyone today. A new run every day.</small>","$('#grec').onclick = () => dailyRecords();","daily:dailyToday(), dScore:0});"])assert(src.includes(x),x);
+  "if(RUN.dPick) return dailyPick(gNextWave);","<b>Daily Run</b><span>",   /* v344: the Daily Run is one row of the title sheet */"$('#grec').onclick = () => dailyRecords();","daily:dailyToday(), dScore:0});"])assert(src.includes(x),x);
 assert(!src.includes('Enter the Gauntlet')&&!src.includes('One army. Endless challengers.'),'the endless Gauntlet is gone from view');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=230&&sw.includes("'crownfall-v"+RegExp.$1+"'")&&!src.includes('?v=229'));
 console.log('PASS: 10 seeded waves (same run per date, two per Land, bosses at 5 and 10), difficulty curve, 1-of-3 rewards from the date, score with cash bonus, daily best, plays and streak, title and routing, version.');
