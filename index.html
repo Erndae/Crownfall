@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=333"></script>
-<script src="piece-designs.js?v=333"></script>
-<script src="character-style.js?v=333"></script>
-<script src="campaign-opponents.js?v=333"></script>
-<script src="campaign-dialogue.js?v=333"></script>
-<link rel="stylesheet" href="character-style.css?v=333">
+<script src="gameplay-polish.js?v=334"></script>
+<script src="piece-designs.js?v=334"></script>
+<script src="character-style.js?v=334"></script>
+<script src="campaign-opponents.js?v=334"></script>
+<script src="campaign-dialogue.js?v=334"></script>
+<link rel="stylesheet" href="character-style.css?v=334">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=333">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=333">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=333">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=334">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=334">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=334">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=333">
-<link rel="stylesheet" href="ruler-style.css?v=333">
-<link rel="stylesheet" href="gameplay-polish.css?v=333">
-<link rel="stylesheet" href="storybook.css?v=333">
-<link rel="stylesheet" href="outfitter.css?v=333">
+<link rel="stylesheet" href="city-board.css?v=334">
+<link rel="stylesheet" href="ruler-style.css?v=334">
+<link rel="stylesheet" href="gameplay-polish.css?v=334">
+<link rel="stylesheet" href="storybook.css?v=334">
+<link rel="stylesheet" href="outfitter.css?v=334">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2901,7 +2901,10 @@ const OUTFIT = {
     {id:'slate',name:'Iron blue',cost:24}, {id:'ivory',name:'Olympian ivory',cost:38},
     {id:'violet',name:'Twilight violet',cost:54},
     {id:'pine',name:'Pinewood cloak',cost:30}, {id:'ember',name:'Ember cloak',cost:44},
-    {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true}
+    {id:'dockhand',name:'Dockrunner Oilskin',cost:28,frontArt:'front-dockhand',ability:'Earn $1 on your first capture of each campaign fight.'},
+    {id:'copperwing',name:'Copperwing Mantle',cost:42,frontArt:'front-copperwing',ability:'Knight captures gain +16 Material in campaign fights.',piece:'N',material:16},
+    {id:'ironwatch',name:'Ironwatch Coat',cost:54,frontArt:'front-ironwatch',ability:'Rook captures from 3 or more squares away gain +1 Brilliance in campaign fights.',piece:'R',range:3,brilliance:1},
+    {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true,frontArt:'front-regalia',ability:'King captures gain +2 Brilliance in campaign fights.',piece:'K',brilliance:2}
   ],
   bag: [
     {id:'russet',name:'Russet satchel',cost:0}, {id:'courier',name:'Winged courier',cost:18},
@@ -2935,8 +2938,15 @@ const OUTFIT = {
 const outfitSlots = {cloak:'Cloaks',bag:'Bags',belt:'Belts',lantern:'Lanterns',mask:'Masks',glove:'Gloves',boot:'Boots',pin:'Keepsakes'};
 const outfitArt = id => `assets/intro/outfit/${id}.webp`;
 const outfitOwned = item => (!item.gift && !item.cost) || !!ACH['outfit_owned_'+item.id];
+function campaignGearActive(){
+  return MODE==='campaign' && RUN && !RUN.gauntlet && !RUN.match && !MATCH;
+}
 function activePin(id){
-  return MODE==='campaign' && RUN && !RUN.gauntlet && !RUN.match && !MATCH && ACH.outfit_worn_pin===id && !!ACH['outfit_owned_'+id];
+  return campaignGearActive() && ACH.outfit_worn_pin===id && !!ACH['outfit_owned_'+id];
+}
+function activeCampaignOutfit(){
+  if(!campaignGearActive()) return null;
+  return OUTFIT.cloak.find(item => item.id===ACH.outfit_worn_cloak && item.ability && outfitOwned(item));
 }
 function wornOutfit(){
   const worn = {};
@@ -2959,7 +2969,8 @@ function satchelPins(front=false){
 function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, crownLimit=BASE_LANDS.length){
   const earned = BASE_LANDS.map((land,i)=>i<crownLimit && landWon(land));
   const count = earned.filter(Boolean).length;
-  const base = outfitArt(front ? (worn.cloak==='regalia' ? 'front-regalia' : 'front-runner') : 'runner-'+worn.cloak);
+  const cloak = OUTFIT.cloak.find(item => item.id===worn.cloak);
+  const base = outfitArt(front ? cloak.frontArt || 'front-runner' : 'runner-'+worn.cloak);
   const layer = (id,x,y,w,h,cls='') => `<img class="${cls}" alt="" src="${outfitArt(id)}" style="left:${x/1024*100}%;top:${y/1536*100}%;width:${w/1024*100}%;height:${h/1536*100}%">`;
   const dyedLeather = slot => {
     const dye = OUTFIT[slot].find(item=>item.id===worn[slot]);
@@ -2982,7 +2993,7 @@ function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, cro
     worn.lantern && worn.lantern!=='lantern-none' ? layer(worn.lantern.replace('lantern-','hung-'),319,675,120,213) : '',
     layer(worn.bag==='russet'?'front-russet':'runner-'+worn.bag,372,197,427,736,'front-satchel')
   ].join('') : '';
-  return `<span class="outfit-figure${front?' front-figure':''}" data-cloak="${worn.cloak}" role="${inspectCrowns?'group':'img'}" aria-label="Your Crownrunner wearing ${OUTFIT.cloak.find(i=>i.id===worn.cloak).name} with ${OUTFIT.bag.find(i=>i.id===worn.bag).name} and ${count} World Crowns">
+  return `<span class="outfit-figure${front?' front-figure':''}" data-cloak="${worn.cloak}" role="${inspectCrowns?'group':'img'}" aria-label="Your Crownrunner wearing ${cloak.name} with ${OUTFIT.bag.find(i=>i.id===worn.bag).name} and ${count} World Crowns">
     <img alt="" src="${base}">${dyedLeather('boot')}${dyedLeather('glove')}${frontGear}${!front && worn.lantern && worn.lantern!=='lantern-none'?layer(worn.lantern.replace('lantern-','hung-'),594,746,120,213):''}${!front && worn.belt && worn.belt!=='belt-courier'?layer('runner-'+worn.belt,450,607,215,158):''}${front || worn.bag==='russet'?'':layer('runner-'+worn.bag,205,190,427,736)}
     ${satchelPins(front)}
     ${worn.pin && worn.pin!=='pin-none'?layer(worn.pin,front?532:446,537,53,53):''}
@@ -3054,7 +3065,7 @@ function characterScreen(canShop=false,after){
     const locked=item.requiresEnding && !owned && !lastEnding();
     if(locked) action.textContent='Finish a campaign ending to unlock';
     action.disabled=locked || equipped || (!owned && (!canShop || RUN.money<item.cost));
-    q('.fit-notice').textContent=message || (locked?'After either ending, buy the complete armor and cloak here for $80.':'') || item.ability || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
+    q('.fit-notice').textContent=[message, locked?'After either ending, buy it here for $'+item.cost+'.':'', item.ability].filter(Boolean).join(' ') || (owned?'Owned across campaigns':canShop?'Purchased gear stays with you across campaigns.':'Try on gear here. Buy it at a campaign shop.');
   }
   function frame(view){
     q('.fit-model').dataset.view=view;
@@ -4294,7 +4305,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 333;
+const GAME_VERSION = 334;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5940,6 +5951,12 @@ function scoreCapture(from, to, pt){
   const [fr, fc] = rc(from), [trr, tcc] = rc(to);
   const ctx = {capture:!!victim, check, a, v, vv, dist: Math.max(Math.abs(fr-trr), Math.abs(fc-tcc)), fork, before:B.caps, money:RUN.money, left:B.moves-1, promo, lost:B.lost, mine:nb.filter(p => p && p.side === 'me' && p.t !== 'K').length,
     risky: attacksOn(nb, 'en').includes(to), lastOne: !!victim && nb.filter(p => p && p.side === 'en' && p.t !== 'K').length === 0, streak: B.streak > 0};
+  const outfit = victim && b[from].side==='me' && activeCampaignOutfit();
+  if(outfit && outfit.piece===a && ctx.dist >= (outfit.range || 0)){
+    const c = outfit.material || 0, m = outfit.brilliance || 0;
+    chips += c; mult += m;
+    steps.push({src:'outfit',name:outfit.name,c,m});
+  }
   const me = b[from];
   if(victim && hasE(me,'iron')){ mult += 4; steps.push({src:'ench', name:ENCH.iron.name, m:4}); }
   if(victim && hasE(me,'fire')){ chips += 50; steps.push({src:'ench', name:ENCH.fire.name, c:50}); }
@@ -9036,8 +9053,9 @@ async function doMove(from, to, pt){
     if(victim){ B.streak++; if(B.streak >= 5) packAch('combo'); B.vic = B.vic || []; B.vic.push(victim.t); if(B.vic.includes('R') && B.vic.includes('Q')) packAch('siege'); }
     else if(res.check) B.streak = 0;
     showCombo();
-    const gold = RUN.relics.reduce((s,id) => s + (R(id).onCapMoney||0), 0) + (victim && hasE(mover,'gold') ? 2 : 0);
-    if(gold && victim){ RUN.money += gold; pop(to, `+$${gold}`, 'fxg'); sfx.coin(); }
+    const dockPay = victim && B.caps===1 && activeCampaignOutfit()?.id==='dockhand' ? 1 : 0;
+    const gold = RUN.relics.reduce((s,id) => s + (R(id).onCapMoney||0), 0) + (victim && hasE(mover,'gold') ? 2 : 0) + dockPay;
+    if(gold && victim){ RUN.money += gold; pop(to, `+$${gold}${dockPay ? " · Oilskin" : ""}`, 'fxg'); sfx.coin(); }
     if(victim){
       B.nextX = 0; B.forkX = 0; if(mover.t === 'K') B.kingX = 0;
       B.capBy = B.capBy || []; B.capBy.push(mover.t);
