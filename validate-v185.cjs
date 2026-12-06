@@ -22,7 +22,7 @@ E(`window.__e={wch:['nope','strategist']}`);assert.notEqual(E('evWagerOptions(wi
 const start=id=>{run();E(`B.challenge={id:'${id}',used:0,caps:0,kcaps:0,circuit:true,ev:true,wg:true}`);};
 const mv=(t,cap)=>E(`chalAfterMove({t:'${t}',side:'me'},${cap?"{t:'P',side:'en'}":'null'})`);
 start('streak');mv('R',1);assert.equal(E('B.challenge.n'),1);mv('R',0);assert.equal(E('B.challenge.n'),0,'A quiet move breaks the run');mv('N',1);assert(!E('!!B.challenge.done'));assert.equal(E('chalState(null,false).prog'),'1/2');mv('P',1);assert(E('B.challenge.done'));
-start('kingcap');mv('Q',1);mv('R',1);assert(!E('!!B.challenge.done'));assert.equal(E('chalState(null,false).status'),'King captures 0/1');mv('K',0);assert(!E('!!B.challenge.done'));mv('K',1);assert(E('B.challenge.done'));
+/* v338: the King's Hand counts checks */const mc=(t,cap,ck)=>E(`chalAfterMove({t:'${t}',side:'me'},${cap?"{t:'P',side:'en'}":'null'},${ck})`);start('kingcap');mc('K',1,false);mc('Q',1,false);assert(!E('!!B.challenge.done'));assert.equal(E('chalState(null,false).status'),'Checks 0/2');mc('R',0,true);assert(!E('!!B.challenge.done'));mc('B',1,true);assert(E('B.challenge.done'));
 start('pawncap');mv('P',1);mv('N',1);mv('R',0);assert.equal(E('B.challenge.n'),1);assert.equal(E('chalState(null,false).prog'),'1/2');mv('P',1);assert(E('B.challenge.done'));
 for(const id of ['streak','kingcap','pawncap']){start(id);assert.equal(E('chalState(null,false).name'),E(`C('${id}').name`));assert(E('chalState(null,false).goal.length>8'));assert.equal(JSON.stringify(E('chalWinReward()')),'{"cash":0,"swap":0}');E('chalExpire();chalEnemyCapture()');assert(!E('!!B.challenge.failed'),id+' never fails mid-fight');}
 // existing Challenges are untouched

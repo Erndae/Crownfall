@@ -18,7 +18,7 @@ function capture(piece, from, to, armor=0){
     return projectedMoveScore(${from},${to});
   })()`);
 }
-const cases = [['copperwing','N',42,25,16,0],['ironwatch','R',56,32,0,1],['regalia','K',61,53,0,2]];
+const cases = [['copperwing','N',42,25,0,2],['ironwatch','R',56,32,0,2]];   /* v338 values; the Regalia now gives a Tactic, not a capture bonus */
 for(const [id,piece,from,to,material,brilliance] of cases){
   wear(id);
   const base = capture(piece,from,to);

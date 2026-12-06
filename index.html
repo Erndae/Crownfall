@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=337"></script>
-<script src="piece-designs.js?v=337"></script>
-<script src="character-style.js?v=337"></script>
-<script src="campaign-opponents.js?v=337"></script>
-<script src="campaign-dialogue.js?v=337"></script>
-<link rel="stylesheet" href="character-style.css?v=337">
+<script src="gameplay-polish.js?v=338"></script>
+<script src="piece-designs.js?v=338"></script>
+<script src="character-style.js?v=338"></script>
+<script src="campaign-opponents.js?v=338"></script>
+<script src="campaign-dialogue.js?v=338"></script>
+<link rel="stylesheet" href="character-style.css?v=338">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=337">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=337">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=337">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=338">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=338">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=338">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=337">
-<link rel="stylesheet" href="ruler-style.css?v=337">
-<link rel="stylesheet" href="gameplay-polish.css?v=337">
-<link rel="stylesheet" href="storybook.css?v=337">
-<link rel="stylesheet" href="outfitter.css?v=337">
+<link rel="stylesheet" href="city-board.css?v=338">
+<link rel="stylesheet" href="ruler-style.css?v=338">
+<link rel="stylesheet" href="gameplay-polish.css?v=338">
+<link rel="stylesheet" href="storybook.css?v=338">
+<link rel="stylesheet" href="outfitter.css?v=338">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2435,7 +2435,7 @@ CARDS.push(
   {id:'blitzer',    circuit:'downtown', name:'The Blitzer',    cost:4, col:'#ff3d9a', challenge:true, desc:'<b>Challenge:</b> make 3 captures within your next 5 moves. Reward: <b class="fxc">+150 Material</b> on the finishing capture.'},
   {id:'bodyguard',  circuit:'rooftop',  name:'The Bodyguard',  cost:5, col:'#19e3c9', desc:'The enemy can’t capture anything on its next <b>2 turns</b>.'},
   {id:'defector',   circuit:'rooftop',  name:'The Defector',   cost:5, col:'#19e3c9', target:'defect', desc:'An enemy Pawn or Knight switches to <b>your side</b> for this round.'},
-  {id:'decree',     circuit:'rooftop',  name:'The Royal Decree', cost:4, col:'#19e3c9', desc:'Your King’s next capture gets <b class="fxx">×5 Brilliance</b>.'},
+  {id:'decree',     circuit:'rooftop',  name:'The Royal Decree', cost:4, col:'#19e3c9', desc:'Your next move that gives check gets <b class="fxx">×5 Brilliance</b>.'},   /* v338: was the King's next capture */
   {id:'stampede',   circuit:'harbor',   name:'The Stampede',   cost:4, col:'#ff7b1c', desc:'Knight captures get <b class="fxm">+6 Brilliance</b> for the rest of this round.'},
   {id:'forkcard',   circuit:'harbor',   name:'The Fork Artist', cost:4, col:'#ff7b1c', desc:'Your next capture gets <b class="fxm">+6 Brilliance</b> for every enemy it attacks after landing.'},
   {id:'recruiter',  circuit:'harbor',   name:'The Recruiter',  cost:4, col:'#ff7b1c', challenge:true, desc:'<b>Challenge:</b> make 2 Knight captures this round. Reward: a <b>Knight</b> joins your army for good.'},
@@ -2446,7 +2446,7 @@ CARDS.push(
 // v185: identities for the wager-only Challenges. circuit:'wager' matches no Circuit, so shops, gifts and the Gauntlet never offer them.
 CARDS.push(
   {id:'streak',  circuit:'wager', name:'The One-Two',     cost:0, col:'#ffb15c', challenge:true, desc:'<b>Challenge:</b> make 2 captures on back-to-back moves. Reward: <b>+1 Tactic</b>.'},
-  {id:'kingcap', circuit:'wager', name:'The King’s Hand', cost:0, col:'#ffe14d', challenge:true, desc:'<b>Challenge:</b> capture a piece with your King. Reward: <b>+1 Tactic</b>.'},
+  {id:'kingcap', circuit:'wager', name:'The King’s Hand', cost:0, col:'#ffe14d', challenge:true, desc:'<b>Challenge:</b> give check 2 times. Reward: <b>+1 Tactic</b>.'},   /* v338: was a King capture */
   {id:'pawncap', circuit:'wager', name:'The Front Line',  cost:0, col:'#5fe08a', challenge:true, desc:'<b>Challenge:</b> make 2 captures with Pawns. Reward: <b>+1 Tactic</b>.'},
 );
 const C = id => CARDS.find(c => c.id === id);
@@ -2455,8 +2455,8 @@ const C = id => CARDS.find(c => c.id === id);
 const CIRCUITS = [
   {id:'downtown', name:'Downtown Blitz', col:'#ff3d9a', tag:'Speed and pressure',
    ability:'<b>Rush Hour:</b> Blitz battles give you +2 moves, but targets are 10% higher.'},
-  {id:'rooftop', name:'Rooftop Kings', col:'#19e3c9', tag:'Your King fights',
-   ability:'<b>Crown Jewel:</b> your King’s captures get ×2 Brilliance, and you get +1 swap every round.'},
+  {id:'rooftop', name:'Rooftop Kings', col:'#19e3c9', tag:'Check the King',
+   ability:'<b>Crown Jewel:</b> moves that give check get ×2 Brilliance, and you get +1 swap every round.'},   /* v338: was King captures ×2 */
   {id:'harbor', name:'Harbor Knights', col:'#ff7b1c', tag:'Jumps and forks',
    ability:'<b>Cavalry Yard:</b> start with an extra Knight, and Knights start at level 2.'},
   {id:'midnight', name:'Midnight Market', col:'#ffe14d', tag:'Money talks',
@@ -2506,7 +2506,7 @@ ACHS.push(
   {id:'dt_speed', c:'downtown', name:'Speed Demon', desc:'Win a round in 4 moves or fewer.'},
   {id:'dt_chain', c:'downtown', name:'Chain Gang', desc:'Make 4 captures in a row in one round.'},
   {id:'dt_rush', c:'downtown', name:'Rush Job', desc:'Beat a Stage boss using 5 moves or fewer.'},
-  {id:'rt_king', c:'rooftop', name:'Royal Hunt', desc:'Capture 5 pieces with your King in one game.'},
+  {id:'rt_king', c:'rooftop', name:'Royal Hunt', desc:'Give check 5 times in one game.'},
   {id:'rt_untouch', c:'rooftop', name:'Untouchable', desc:'Beat a Stage boss without losing a piece.'},
   {id:'rt_mate', c:'rooftop', name:'Royal Checkmate', desc:'Checkmate a Stage boss.'},
   {id:'hb_fork', c:'harbor', name:'Double Trouble', desc:'Land a capture that attacks 3 or more enemies.'},
@@ -2594,7 +2594,7 @@ const RELICS = [
   {id:'pawnstorm', name:'Pawn Storm', r:'common', cost:4, fx:'+40', fc:'c', icon:'P', desc:'Pawn captures give <b class="fxc">+40 Material</b>.', on:c => c.a==='P' ? {c:40} : null},
   {id:'diagonal', name:'Holy Diagonal', r:'uncommon', cost:7, fx:'×2', fc:'x', icon:'B', desc:'Bishop captures give <b class="fxx">×2 Brilliance</b>.', on:c => c.a==='B' ? {x:2} : null},
   {id:'rooklift', name:'Rook Lift', r:'common', cost:5, fx:'+60', fc:'c', icon:'R', desc:'Rook captures give <b class="fxc">+60 Material</b>.', on:c => c.a==='R' ? {c:60} : null},
-  {id:'royalguard', name:'Royal Guard', r:'common', cost:5, fx:'+4', fc:'m', icon:'Q', desc:'Queen and King captures give <b class="fxm">+4 Brilliance</b>.', on:c => (c.a==='Q'||c.a==='K') ? {m:4} : null},
+  {id:'royalguard', name:'Royal Guard', r:'common', cost:5, fx:'+6', fc:'m', icon:'Q', desc:'Queen captures give <b class="fxm">+6 Brilliance</b>.', on:c => c.a==='Q' ? {m:6} : null}   /* v338: was Queen and King +4 */,
   {id:'fork', name:'Fork Master', r:'uncommon', cost:6, fx:'+3', fc:'m', desc:'<b class="fxm">+3 Brilliance</b> for each enemy the capturing piece attacks after it lands.', on:c => c.fork ? {m:3*c.fork} : null},
   {id:'longshot', name:'Long Shot', r:'common', cost:5, fx:'+2', fc:'m', desc:'<b class="fxm">+2 Brilliance</b> for each square past 2 that the capture travels.', on:c => c.dist > 2 ? {m:2*(c.dist-2)} : null},
   {id:'momentum', name:'Momentum', r:'uncommon', cost:6, fx:'+1', fc:'m', desc:'<b class="fxm">+1 Brilliance</b> for every capture already made this round.', on:c => c.before ? {m:c.before} : null},
@@ -2602,7 +2602,7 @@ const RELICS = [
   {id:'tempo', name:'Tempo', r:'common', cost:5, fx:'+1', fc:'g', desc:'Blitz battles begin with <b>+1 move</b>.', blitzMoves:1},
   {id:'shuffle', name:'Castling Rights', r:'common', cost:4, fx:'+1', fc:'g', desc:'<b>+1 Swap</b> every round.', swaps:1},
   {id:'piggy', name:'Piggy Bank', r:'common', cost:4, fx:'$2', fc:'g', desc:'Earn <b class="fxg">$2</b> at the end of every round.', endMoney:2},
-  {id:'hoarder', name:'Hoarder', r:'uncommon', cost:6, fx:'$→M', fc:'m', desc:'<b class="fxm">+1 Brilliance</b> for every $4 you have.', on:c => c.money >= 4 ? {m:Math.floor(c.money/4)} : null},
+  {id:'hoarder', name:'Hoarder', r:'uncommon', cost:6, fx:'$→M', fc:'m', desc:'<b class="fxm">+1 Brilliance</b> for every $4 you have, up to <b class="fxm">+10</b>.', on:c => c.money >= 4 ? {m:Math.min(10, Math.floor(c.money/4))} : null}   /* v338: capped (a full $300 purse gave +75) */,
   {id:'regicide', name:'Regicide', r:'uncommon', cost:5, fx:'×3', fc:'x', check:true, desc:'Any move that gives <b>check</b> gets <b class="fxx">×3 Brilliance</b>.', on:c => c.check ? {x:3} : null},
   {id:'harass', name:'Harasser', r:'common', cost:4, fx:'+50', fc:'c', check:true, desc:'Any move that gives <b>check</b> gets <b class="fxc">+50 Material</b>.', on:c => c.check ? {c:50} : null},
   {id:'underdog', name:'Underdog', r:'rare', cost:8, fx:'×2', fc:'x', desc:'When a weaker piece captures a stronger one, <b class="fxx">×2 Brilliance</b>.', on:c => TYPE[c.a].val < TYPE[c.v].val ? {x:2} : null},
@@ -2615,7 +2615,7 @@ const RELICS = [
   {id:'sweep', name:'Clean Sweep', r:'rare', cost:7, fx:'×4', fc:'x', desc:'Capturing the last enemy piece (other than the King) gives <b class="fxx">×4 Brilliance</b>.', on:c => c.lastOne ? {x:4} : null},
   {id:'aegis', name:'Riot Shield', r:'rare', cost:8, fx:'+2', fc:'g', desc:'At the start of each round your strongest piece (not the King) becomes <b>Armored</b>: it blocks the next <b>2 captures</b>. Attackers bounce off and waste their turn.'},
   {id:'trap', name:'Booby Trap', r:'uncommon', cost:6, fx:'1', fc:'x', desc:'Once per round, tap it to hide a <b>trap</b> on an empty square or under one of your pieces. The first enemy piece to land there is either <b>destroyed</b> (you score 3× its value) or <b>turns to your side</b> for the round.'},
-  {id:'chain', name:'Chain Reaction', r:'rare', cost:8, fx:'×1.5', fc:'x', desc:'Consecutive captures (no quiet move between) give <b class="fxx">×1.5 Brilliance</b>.', on:c => c.streak ? {x:1.5} : null},
+  {id:'chain', name:'Chain Reaction', r:'rare', cost:8, fx:'×2', fc:'x', desc:'Consecutive captures (no quiet move between) give <b class="fxx">×2 Brilliance</b>.', on:c => c.streak ? {x:2} : null}   /* v338: was ×1.5 */,
 ];
 const R = id => RELICS.find(r => r.id === id);
 /* v308 TILES WEAR OUT (every Land's tiles, campaign only): a tile lasts a number of fights set by its rarity (common 6,
@@ -2908,9 +2908,9 @@ const OUTFIT = {
   suit: [
     {id:'suit-none',name:'Wear selected cloak',cost:0},
     {id:'dockhand',name:'Dockrunner Oilskin',cost:28,frontArt:'front-dockhand',ability:'Earn $1 on your first capture of each campaign fight.'},
-    {id:'copperwing',name:'Copperwing Mantle',cost:42,frontArt:'front-copperwing',ability:'Knight captures gain +16 Material in campaign fights.',piece:'N',material:16},
-    {id:'ironwatch',name:'Ironwatch Coat',cost:54,frontArt:'front-ironwatch',ability:'Rook captures from 3 or more squares away gain +1 Brilliance in campaign fights.',piece:'R',range:3,brilliance:1},
-    {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true,frontArt:'front-regalia',ability:'King captures gain +2 Brilliance in campaign fights.',piece:'K',brilliance:2}
+    {id:'copperwing',name:'Copperwing Mantle',cost:42,frontArt:'front-copperwing',ability:'Knight captures gain +2 Brilliance in campaign fights.',piece:'N',brilliance:2}   /* v338: was +16 Material */,
+    {id:'ironwatch',name:'Ironwatch Coat',cost:54,frontArt:'front-ironwatch',ability:'Rook captures from 3 or more squares away gain +2 Brilliance in campaign fights.',piece:'R',range:3,brilliance:2}   /* v338: was +1 */,
+    {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true,frontArt:'front-regalia',ability:'Begin each campaign fight with one extra Tactic.',tactic:1}   /* v338: was +2 Brilliance on King captures */
   ],
   bag: [
     {id:'russet',name:'Russet satchel',cost:0}, {id:'courier',name:'Winged courier',cost:18},
@@ -4335,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 337;
+const GAME_VERSION = 338;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5994,12 +5994,12 @@ function scoreCapture(from, to, pt){
   if(victim && hasE(me,'rise')){ chips += 40; steps.push({src:'ench', name:ENCH.rise.name, c:40}); }
   if(victim && hasE(me,'edge') && TYPE[v].val >= T0.val){ mult += 3; steps.push({src:'ench', name:ENCH.edge.name, m:3}); }
   if(victim && hasE(me,'crystal')){ mult *= 2; steps.push({src:'ench', name:ENCH.crystal.name, x:2}); }
-  if(victim && a === 'K' && isC('rooftop')){ mult *= 2; steps.push({src:'circuit', x:2}); }
+  if(check && isC('rooftop')){ mult *= 2; steps.push({src:'circuit', x:2}); }   // v338: checks, not King captures
   if(victim && B.bounty && victim.id === B.bounty.id){ mult *= 2; steps.push({src:'ench', name:'Bounty', x:2}); }   // v225: the bounty capture scores double
   if(victim && B.pact && B.pact.k === 'fury'){ mult += (B.pact.fury || B.pact.n); steps.push({src:'ench', name:'The Hunger', m:(B.pact.fury || B.pact.n)}); }   // v223
   if(victim && chalBonusNow()){ chips += CHALLENGES.blitzer.material; steps.push({src:'card', name:CHALLENGES.blitzer.name || 'Blitzer', c:CHALLENGES.blitzer.material}); }   // the capture that completes the challenge
   if(victim && a === 'N' && B.knightBuff){ mult += B.knightBuff; steps.push({src:'card', name:C('stampede').name, m:B.knightBuff}); }
-  if(victim && a === 'K' && B.kingX){ mult *= B.kingX; steps.push({src:'card', name:C('decree').name, x:B.kingX}); }
+  if(check && B.kingX){ mult *= B.kingX; steps.push({src:'card', name:C('decree').name, x:B.kingX}); }   // v338: the next check
   if(victim && B.forkX && fork){ mult += B.forkX*fork; steps.push({src:'card', name:C('forkcard').name, m:B.forkX*fork}); }
   RUN.relics.forEach((id, k) => { const rel = R(id); if(!rel.on) return; if(!ctx.capture && !rel.check) return; const e = rel.on(ctx); if(!e) return;
     if(e.c){ chips += e.c; steps.push({src:'relic', name:rel.name, k, c:e.c}); }
@@ -7396,6 +7396,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
   B.seen = {}; B.seenEn = {}; B.checks = 0; B.log = []; B.tac = null; tacState(); B.shadow = null; crInit();   // castling rights for this fight's own King/Rook pairs
   B.tac.n = crownTactics();   // v196: World Crowns start the fight with Tactics ready (not counted as earned)
   if(activePin('emberglass')) B.tac.n++;
+  if(activeCampaignOutfit()?.tactic){ if(B.tac.n < TAC_MAX) B.tac.n++; else B.swaps++; }   // v338 Thronewalker Regalia (a full Tactic bar gives a swap instead)
   cpChallenge();   // v134: some Circuits open with a free existing Challenge
   evStartFight();   // v139: next-fight event effects (once)
   B.roll = window.__noRoll ? {state:'done', first:'me', me:6, en:1, ties:[]} : {state:'pending'};   // Initiative Roll: who moves first (once per fight)   // Crown Command: full every fight
@@ -9097,15 +9098,16 @@ async function doMove(from, to, pt){
     if(victim) coach('brilliance');
     if(victim){ B.streak++; if(B.streak >= 5) packAch('combo'); B.vic = B.vic || []; B.vic.push(victim.t); if(B.vic.includes('R') && B.vic.includes('Q')) packAch('siege'); }
     else if(res.check) B.streak = 0;
+    if(res.check && !res.rep) B.kingX = 0;   // v338: the Royal Decree is spent on the check it boosted
     showCombo();
     const dockPay = victim && B.caps===1 && activeCampaignOutfit()?.id==='dockhand' ? 1 : 0;
     const gold = RUN.relics.reduce((s,id) => s + (R(id).onCapMoney||0), 0) + (victim && hasE(mover,'gold') ? 2 : 0) + dockPay;
     if(gold && victim){ RUN.money += gold; pop(to, `+$${gold}${dockPay ? " · Oilskin" : ""}`, 'fxg'); sfx.coin(); }
     if(victim){
-      B.nextX = 0; B.forkX = 0; if(mover.t === 'K') B.kingX = 0;
+      B.nextX = 0; B.forkX = 0;
       B.capBy = B.capBy || []; B.capBy.push(mover.t);
       RUN.stats = RUN.stats || {kingCaps:0, knightCaps:0, spent:0};
-      if(mover.t === 'K'){ RUN.stats.kingCaps++; if(RUN.stats.kingCaps >= 5) unlockAch('rt_king'); }
+      if(mover.t === 'K') RUN.stats.kingCaps++;   // (v338: Royal Hunt now counts checks)
       if(mover.t === 'N'){ RUN.stats.knightCaps++; if(RUN.stats.knightCaps >= 12) unlockAch('hb_knight'); if(RUN.stats.knightCaps >= 5) packAch('knight'); }
       if(res.fork >= 3) unlockAch('hb_fork');
       if(B.streak >= 4) unlockAch('dt_chain');
@@ -9125,7 +9127,9 @@ async function doMove(from, to, pt){
     $('#hand').textContent = 'Quiet move';
   }
   springDockCrate(to); runGreenLight(to); runVantage(to); bountyClaim(victim, to); runBanner(to);
-  chalAfterMove(mover, victim);
+  const gaveCheck = !!(res && res.check && !res.rep);   // v338: checks drive the King's Hand and Royal Hunt (a repeated check doesn't count)
+  chalAfterMove(mover, victim, gaveCheck);
+  if(gaveCheck && !MATCH && !(RUN && RUN.gauntlet)){ RUN.stats = RUN.stats || {kingCaps:0, knightCaps:0, spent:0}; RUN.stats.checks = (RUN.stats.checks || 0) + 1; if(RUN.stats.checks >= 5) unlockAch('rt_king'); }
   updateHud();
   if(enemyMated()){ save(); busy = false; return checkmateWin(); }      // v156: saved first, so a refresh comes back to the mate
   if(scoreGoalReady() && !(B.ckFinal && B.moveCount <= Math.max(B.ckFinalAt, B.ckHoldAt == null ? -1 : B.ckHoldAt))){
@@ -10180,7 +10184,7 @@ const CHALLENGES = {
   recruiter:  {knightCaps:2,            goal:'2 Knight captures',         reward:'A Knight joins your army'},
   // v185 wager-only Challenges (never sold or dealt as cards): a capture counter, optionally by piece type or in a row
   streak:     {need:2, streak:true,     goal:'2 captures in a row',       reward:'+1 Tactic', label:'Captures in a row'},
-  kingcap:    {need:1, by:'K',          goal:'Capture a piece with your King', reward:'+1 Tactic', label:'King captures'},
+  kingcap:    {need:2, check:true,      goal:'Give check 2 times',        reward:'+1 Tactic', label:'Checks'},   // v338: was 1 King capture
   pawncap:    {need:2, by:'P',          goal:'2 captures with Pawns',     reward:'+1 Tactic', label:'Pawn captures'},
 };
 const chalOn = () => !!(B && B.challenge && !B.challenge.done && !B.challenge.failed);
@@ -10197,7 +10201,7 @@ function chalStart(id){
 }
 // scoring asks this before the capture is scored: will this capture complete the Blitzer challenge?
 function chalBonusNow(){ const c = B && B.challenge; return !!(c && c.id === 'blitzer' && chalOn() && c.used < CHALLENGES.blitzer.moves && c.caps === CHALLENGES.blitzer.captures - 1); }
-function chalAfterMove(mover, victim){
+function chalAfterMove(mover, victim, check){
   if(!chalOn()) return;
   const c = B.challenge, R0 = CHALLENGES[c.id];
   c.used++;
@@ -10207,7 +10211,7 @@ function chalAfterMove(mover, victim){
       if(betaCan('N')){ recruitAdd('N'); chalToast('Challenge complete', 'A Knight joins your army', 'ok'); }
       else { RUN.money += 4; chalToast('Challenge complete', paceOK() ? 'Army full: +$4 instead' : 'Recruit used this Circuit: +$4 instead', 'ok'); }
       save(); } }
-  if(R0.need){ const hit = !!victim && (!R0.by || !!(mover && mover.t === R0.by));   // v185: generic capture counters
+  if(R0.need){ const hit = R0.check ? !!check : !!victim && (!R0.by || !!(mover && mover.t === R0.by));   // v185: generic capture counters (v338: or checks)
     c.n = R0.streak ? (hit ? (c.n || 0) + 1 : 0) : (c.n || 0) + (hit ? 1 : 0);
     if(c.n >= R0.need){ c.done = true; tacGain(1, 'challenge'); chalToast('Challenge complete', R0.reward, 'ok'); } }
   save();
