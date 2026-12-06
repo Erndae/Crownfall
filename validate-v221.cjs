@@ -8,7 +8,7 @@ assert(sw.includes(`'./assets/intro/${n}.webp'`),n+' cached');}
 for(const n of ['fig-city','fig-c1','fig-c2','fig-c3','fig-c4']){const b=fs.readFileSync(__dirname+'/assets/intro/'+n+'.webp');assert(b.includes(Buffer.from('ALPH'))||(b[20]&0x10),n+' has transparency');}
 // wiring: the walk plays first, then the existing chapter card; returns true at once so the short Land card does not also show
 const ch=src.slice(src.indexOf('function landChapter(l, lines'),src.indexOf('function landIntro(l)'));
-assert(ch.includes('const show = () => {')&&ch.includes('landWalk(l, show, {lines:lines || [], d:C.d,'))   // v273: the card is told inside the walk;
+assert(ch.includes('landWalk(l,after || (()=>{}),{lines:lines || [],d:C.d,hint});'))   /* v337: the walk itself now carries the chapter; no separate card after it */   // v273: the card is told inside the walk;
 const lw=src.slice(src.indexOf('function landWalk(l, then, story){'),src.indexOf('function landChapter(l, lines'));
 assert(lw.includes('<button class="lw-skip" type="button">')&&lw.includes("fromShop ? 'Back to shop' : 'Skip intro'")&&lw.includes("el.querySelector('.lw-skip').onclick = e => { e.stopPropagation(); finish(); }")&&lw.includes("e.target.closest('.lw-skip')"),'Skip intro, or tap anywhere');
 const audio = lw.match(/if\(!calm\)\{ footstep\(l, steps\+\+\); stepT = setInterval\(\(\) => \{([^}]+)\}, (\d+)\); \}/);
@@ -18,10 +18,10 @@ for(const count of [0,1,4]){
   let calls=1, stopped=false;
   const tick=new Function('crowns','footstep','clearInterval','let l=0, steps=1, done=false, stepT=1;return ()=>{'+audio[1]+'}')(Array(count),()=>calls++,()=>{stopped=true});
   for(let i=0;i<12 && !stopped;i++) tick();
-  assert.equal(calls,count ? 10 : 13);
-  assert.equal(stopped,Boolean(count),'footsteps stop when the loaded satchel settles');
+  assert.equal(calls,10);   /* v337: the walk always stops after ten footsteps (before, only with crowns carried) */
+  assert.equal(stopped,true,'footsteps stop when the walk settles');
 }
-assert(lw.includes('clearInterval(stepT)'),'footsteps stop when it ends');assert(lw.includes('calm ? 3500 : 6200'));
+assert(lw.includes('clearInterval(stepT)'),'footsteps stop when it ends');assert(lw.includes("next.textContent=fromShop ? 'Back to shop' : 'Enter '+P.name; next.onclick=finish;"),'v337: the walk ends on its Enter button, not a timer');
 assert(/\.lwalk\.in \.lw-fig img\{animation:lwstep 1\.1s ease-in-out infinite\}/.test(css)&&css.includes('@keyframes lwnear')&&css.includes('@keyframes lwaway'));
 assert(css.includes('.lwalk.in .lw-bg img,.lwalk.in .lw-fig,.lwalk.in .lw-fig img{animation:none}'),'still under reduced motion');
 assert(/\.lw-skip\{[^}]*min-height:44px/.test(css)&&css.includes('env(safe-area-inset-top,0px)'));
