@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=342"></script>
-<script src="piece-designs.js?v=342"></script>
-<script src="character-style.js?v=342"></script>
-<script src="campaign-opponents.js?v=342"></script>
-<script src="campaign-dialogue.js?v=342"></script>
-<link rel="stylesheet" href="character-style.css?v=342">
+<script src="gameplay-polish.js?v=343"></script>
+<script src="piece-designs.js?v=343"></script>
+<script src="character-style.js?v=343"></script>
+<script src="campaign-opponents.js?v=343"></script>
+<script src="campaign-dialogue.js?v=343"></script>
+<link rel="stylesheet" href="character-style.css?v=343">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=342">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=342">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=342">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=343">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=343">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=343">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=342">
-<link rel="stylesheet" href="ruler-style.css?v=342">
-<link rel="stylesheet" href="gameplay-polish.css?v=342">
-<link rel="stylesheet" href="storybook.css?v=342">
-<link rel="stylesheet" href="outfitter.css?v=342">
+<link rel="stylesheet" href="city-board.css?v=343">
+<link rel="stylesheet" href="ruler-style.css?v=343">
+<link rel="stylesheet" href="gameplay-polish.css?v=343">
+<link rel="stylesheet" href="storybook.css?v=343">
+<link rel="stylesheet" href="outfitter.css?v=343">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4335,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 342;
+const GAME_VERSION = 343;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5803,7 +5803,37 @@ const HOLD_LINES = ['Thank you. For a second there, I couldn’t hear it.', 'Fun
 const WHEEL_RULER = {'Kingpin Vex':'Another one. The last one sat down and never stood up.', 'King Aldric the Iron-Handed':'I knelt to the last Bearer. I will not kneel twice.',
   'Athena, Queen of Olympus':'New face, same road. I watched the last one climb it. Do you know who waits at the top?', 'Morwen the Shadow Queen':'The throne wears a new face every turn of the Wheel. Yours will do.'};
 // lines that change with the story so far
+/* v343 REMATCH LINES: lose a life and face the same opponent again, and they remember. The retry opens with a "you
+   again" line instead of their usual intro, and if you win it they concede with a comeback line. Each Land has its own
+   voice; the four Rulers have their own retry openers, but every story line a Ruler says when beaten is kept, and the
+   Crownless King, the Hollow Crown, the Fallen Grandmaster and the throne's hold hints are never changed.
+   RUN.lostTo = {k, n}: which fight beat you (Land, Circuit, Stage, fight, opponent) and how many times in a row. */
+const REMATCH_TALK = {
+  street:{again:['Back already? Thought you learned.', 'Round two, rookie. Same block, same rules.', 'You again? Bring a better plan this time.'], third:'Third time on my block. Gotta respect the hustle.',
+    back:['Okay. You came back and you meant it.', 'Didn’t think you had another round in you.', 'Fine. You earned that one.']},
+  medieval:{again:['You return to the field. Bold, if unwise.', 'The same banner rides again? Then let us finish it.', 'Back from the healers so soon?'], third:'A third charge. The bards will want this one.',
+    back:['You fell, and you rose. That is the whole of knighthood.', 'Your return broke us. Well ridden.', 'I underestimated your return.']},
+  greek:{again:['The shades sent you back? Curious.', 'A second contest. The crowd leans forward.', 'You return to the arena. The gods are watching closer now.'], third:'Thrice into the arena. That is how legends start, or end.',
+    back:['You came back from the fall. The poets will like that.', 'This trial was yours. Well earned.', 'Defeat taught you quickly, mortal.']},
+  fantasy:{again:['The rift spat you back out? Interesting.', 'Again? The realm does love a stubborn guest.', 'You remember the way. So do I.'], third:'Third crossing. Even the mist is starting to know you.',
+    back:['You learned the spell this time.', 'The rift favors the ones who return.', 'I did not see that coming. Not from you.']},
+  throne:{again:['You climb the steps again. They always do.', 'Back on these stones. They remember your footsteps.', 'Again? The hall is patient. So am I.'], third:'Three times on these steps. Someone up there is counting too.',
+    back:['You came back up the steps. Few do.', 'This climb was yours.', 'I should have finished it the first time.']}
+};
+const REMATCH_RULER = {'Kingpin Vex':'Back on my corner? Nobody comes back to my corner.', 'King Aldric the Iron-Handed':'You return to my hall. The iron has not softened.',
+  'Athena, Queen of Olympus':'You return. Good. The first game was only the opening.', 'Morwen the Shadow Queen':'You came back through the dark. Most stay lost.'};
+const REMATCH_KEEP = ['The Crownless King', 'The Hollow Crown', 'The Fallen Grandmaster'];
+const rematchKey = () => RUN ? [RUN.land, RUN.circuit, RUN.ante, RUN.blind, bossId() || ''].join('|') : '';
+function rematchMark(){ if(!RUN || RUN.gauntlet || MATCH) return; const k = rematchKey(); RUN.lostTo = {k, n:RUN.lostTo && RUN.lostTo.k === k ? RUN.lostTo.n + 1 : 1}; }
+const rematchN = () => !!(RUN && !RUN.gauntlet && !MATCH && RUN.lostTo && RUN.lostTo.k === rematchKey()) ? RUN.lostTo.n : 0;
+function rematchLines(o, baseLose){
+  const n = rematchN(); if(!n || REMATCH_KEEP.includes(o.name)) return;
+  const T = REMATCH_TALK[land()] || REMATCH_TALK.street, h = [...(o.name || '')].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  o.intro = o.ruler ? (REMATCH_RULER[o.name] || o.intro) : n >= 2 ? T.third : T.again[(h + n) % T.again.length];
+  if(!o.ruler && o.lose === baseLose) o.lose = T.back[h % T.back.length];   // a story line set above always wins
+}
 function storyLines(o){
+  const baseLose = o.lose;   // v343
   if(o.name === 'Rush Hour Rex' && B && B.lights?.length) o.intro = 'Green lights are live. Reach one and you get a move back. My pieces get there first, and you lose one.';
   if(o.name === 'Dockmaster Dee' && B && B.crates?.length) o.intro = 'Those crates are my supplies. Touch them and my crew takes it personally.';   // v225
   const n = worldCrowns();
@@ -5872,6 +5902,7 @@ function storyLines(o){
   if(o.name === 'The Hollow Crown'){ o.lose = 'The Hunger took my will... then he took my name. Don’t let him take yours.'; }   // v219: what the Hunger leaves
   { const r = fresh && hungerReact(o.name), agree = !rk || (rk === 'fed') === (hungerLean() === 'fed'); if(r && agree) o.intro = (o.intro ? o.intro + ' ' : '') + r; }   // v224: they can tell how you have answered the Hunger
   if(o.name === 'The Fallen Grandmaster'){ o.intro = 'I was the greatest player in all the lands. I carried four Crowns to this hall once. Turn back while you still can.'; o.lose = 'I wasn’t guarding him. I was guarding you... from him.'; o.win = 'Better you fall here than reach him.'; }
+  rematchLines(o, baseLose);   // v343: the retry after a lost life
   return o;
 }
 const STYLE_TXT = {aggressive:'Aggressive: charges in and trades pieces', hunter:'King hunter: goes straight for your King', tricky:'Tricky: sets up forks and double attacks', greedy:'Greedy: grabs anything worth money', defensive:'Defensive: protects its pieces and waits for mistakes'};
@@ -7504,6 +7535,7 @@ function rulerHungerTip(){ const x = B && B.rh; if(!x) return ''; const nm = rul
   return x.k === 'starved' ? `<b>You starved the Hunger in this Land</b><br>${nm} is weaker for it: score target −${x.pct}%.`
     : `<b>${nm} grew strong on what you fed the Hunger here</b><br>${(s => s[0].toUpperCase() + s.slice(1))(rulerHungerFx(x))}.`; }
 function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
+  if(RUN && RUN.lostTo && RUN.lostTo.k !== rematchKey()) delete RUN.lostTo;   // v343: a different fight: the grudge is over
   migrateIntroRule(RUN, B);
   if(RUN && !RUN.gauntlet && !RUN.match && !MATCH && RUN.circuit !== 'ruler' && RUN.ante === 1) RUN.introStarted = true;
   midCheckpoint();   // beta 2
@@ -12253,7 +12285,7 @@ function gameOver(why){ try{ laClear(); }catch(e){}
   ptelFlush('loss'); recFight(false); tileWear();   // v281 · v308
   if(RUN && RUN.gauntlet){ gFight(false); if(lives() > 1) return loseLife(why); return gEnd(why); }   // v151
   if(MATCH) return matchEnd(false, why === 'CONCEDED' ? 'CONCEDED' : /^Checkmate/.test(why) ? 'MATED' : /^Stalemate/.test(why) ? 'STALEMATE' : /army is gone/.test(why) ? 'LONEKING' : why);
-  if(RUN && lives() > 1) return loseLife(why);
+  if(RUN && lives() > 1){ rematchMark(); return loseLife(why); }   // v343: remember who beat you, for the retry
   sfx.lose();
   const bp = curPersona(); const quote = bp ? `<div class="quote">${portrait(bp)}<span>“${bp.win}”<small>${bp.name}</small></span></div>` : '';
   const reached = RUN.ante;
