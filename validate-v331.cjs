@@ -29,7 +29,7 @@ for(let i=0;i<10;i++){E('B.saidSet=new Set()');assert.equal(E(`sayPick({check:['
 E('RUN=null;B=null');
 console.log('PASS: v331 fight lines (bigger Land pools, no repeats, "alone" only when true)');
 // v331 also: the first-time formation tip (v315) no longer fails on a hidden `let tries` (a comment had swallowed it)
-{const src2=require('node:fs').readFileSync(__dirname+'/index.html','utf8');require('node:assert/strict')(src2.includes("${ftip || 'Read the badge before you move.'}`; let tries = 0;"));}
+{const src2=require('node:fs').readFileSync(__dirname+'/index.html','utf8');require('node:assert/strict')(src2.includes("Tap their portrait any time to see it again.`;"));}
 // v331 also: your army's lines. A personality's first-capture line is said once per campaign (later soldiers of that
 // personality get a regular capture line), and no soldier repeats a line any soldier said recently (last 6).
 {const assert=require('node:assert/strict'),src3=require('node:fs').readFileSync(__dirname+'/index.html','utf8');

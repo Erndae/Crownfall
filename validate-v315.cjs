@@ -17,7 +17,7 @@ assert(src.includes('<span>Savings <small class="muted">$1 per $5, max $${saving
 for(const l of ['Seventy-five fights. Still first in line.','Seventy-five wins. Write it down.','Ten fights. More for the stories.','Twenty-five fights. Feels like more.']) assert(src.includes(l));
 assert(!/b(10|25|75):'(Ten|Twenty-five|Seventy-five)\./.test(src),'every milestone says what it counts');
 assert(gp.includes('.modal :is(.lako,.laline) b{font-family:inherit'));
-assert(src.includes("Some bosses build their army differently. ${ftip || 'Read the badge before you move.'}"));
+assert(src.includes("Some bosses build their army differently."));
 assert(src.includes("const first = !coachSeen().event && e.a !== 'echo';"));
 assert(src.includes("${tileSellFor(id0) > 0 ? `Sell for $${tileSellFor(id0)}` : 'Discard · worn out, no refund'}"));
 assert(!src.includes('A new rule for this cycle')&&src.includes('A new rule for this turning of the Wheel.'));

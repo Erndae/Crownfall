@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=345"></script>
-<script src="piece-designs.js?v=345"></script>
-<script src="character-style.js?v=345"></script>
-<script src="campaign-opponents.js?v=345"></script>
-<script src="campaign-dialogue.js?v=345"></script>
-<link rel="stylesheet" href="character-style.css?v=345">
+<script src="gameplay-polish.js?v=346"></script>
+<script src="piece-designs.js?v=346"></script>
+<script src="character-style.js?v=346"></script>
+<script src="campaign-opponents.js?v=346"></script>
+<script src="campaign-dialogue.js?v=346"></script>
+<link rel="stylesheet" href="character-style.css?v=346">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=345">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=345">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=345">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=346">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=346">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=346">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=345">
-<link rel="stylesheet" href="ruler-style.css?v=345">
-<link rel="stylesheet" href="gameplay-polish.css?v=345">
-<link rel="stylesheet" href="storybook.css?v=345">
-<link rel="stylesheet" href="outfitter.css?v=345">
+<link rel="stylesheet" href="city-board.css?v=346">
+<link rel="stylesheet" href="ruler-style.css?v=346">
+<link rel="stylesheet" href="gameplay-polish.css?v=346">
+<link rel="stylesheet" href="storybook.css?v=346">
+<link rel="stylesheet" href="outfitter.css?v=346">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2638,7 +2638,7 @@ function tileWear(){   // once per campaign fight (from recFight)
 }
 function tileNews(){   // the next calm screen says which tiles wore out
   if(!RUN || !(RUN.crumbled || []).length) return; const g = RUN.crumbled; RUN.crumbled = []; save();
-  setTimeout(() => showTip(`<b>${g.length > 1 ? `${g.length} ${UI.tiles} wore out` : `${UI.tile} worn out`}</b><br>${g.join(', ')} ${g.length > 1 ? 'have' : 'has'} crumbled after ${g.length > 1 ? 'their' : 'its'} last fight. The slot is free again.`), 700);
+  setTimeout(() => fightNote(`<b>${g.length > 1 ? `${g.length} ${UI.tiles} wore out` : `${UI.tile} worn out`}</b><br>${g.join(', ')} ${g.length > 1 ? 'have' : 'has'} crumbled after ${g.length > 1 ? 'their' : 'its'} last fight. The slot is free again.`), 700);
 }
 const RGLYPH = {
   fork:'<path d="M12 21V9M6 4v5a6 6 0 0 0 12 0V4M12 4v5"/>',
@@ -4335,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 345;
+const GAME_VERSION = 346;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6848,7 +6848,7 @@ function circuitSelect(startLand, startCircuit){
   let pickC = startCircuit && canEnter(PACK, startCircuit) ? startCircuit : nextStep(PACK);
   const lname = l => PACKS.find(x => x.id === l).name;
   const draw = () => {
-    setLandBg(null);
+    setLandBg(PACK);   // v346: the Land's art behind the map too (every Land, not only Crown City)
     if(!canEnter(PACK, pickC)) pickC = nextStep(PACK);
     const R = RULERS[PACK], won = landWon(PACK), n = conqCount(PACK), cur = nextStep(PACK), rOpen = rulerOpen(PACK);
     app.innerHTML = `<section class="screen">
@@ -7414,20 +7414,20 @@ function oppEntrance(boss, tier, view){
    board feature you have never met: ACH.oppSeen, kept for good). Otherwise the opponent says the opening line and a line
    about their army in speech bubbles that fade by themselves (the one exception to "text waits for a tap"), and the board
    rules show as a short note under the board. Tap the opponent's portrait to see the full card any time. */
-const ARMY_TALK = {
-  pawnWave:'All my Pawns are coming at once. Block the front ones if you can.',
-  promotionHorde:'Every one of my Pawns wants a crown. Stop the first one, or they all get there.',
-  phalanx:'My Pawns hold together. You’ll need an open file to get through.',
-  merchant:'I only buy the expensive pieces. Guard yours before you trade.',
-  twinQueens:'Two Queens. Trade them when you can; you won’t outlast both.',
-  knightPack:'Count my Knights, then count your forks. Trade them early.',
-  knightRush:'My Knights are already in the middle. Trade them before you open up.',
-  nightRaid:'Watch my Knights in the dark, and keep someone near your King.',
-  rookFortress:'My Rooks sit behind a wall of Pawns. Break the wall, then fight for the files.',
-  bishopCourt:'My Bishops own the long diagonals. Put a Pawn in their way.',
-  bishopGuard:'My Bishops guard my King. Trade one off and you might get in.',
-  royalGuard:'Everything I value has a guard. Take the Pawns holding them up first.',
-  mirror:'My army is your army, reflected. Change your Pawns if you want to beat it.'
+const ARMY_TALK = {   // v346: they show off their army; they never tell you how to beat it
+  pawnWave:'Count my Pawns. Then count them again.',
+  promotionHorde:'Every one of my Pawns dreams of a crown. Some of them will get one.',
+  phalanx:'My Pawns stand shoulder to shoulder. Nobody walks through.',
+  merchant:'I only bring the expensive pieces. Quality over numbers.',
+  twinQueens:'Two Queens on my side. One was never enough.',
+  knightPack:'I ride with a whole stable of Knights.',
+  knightRush:'My Knights are already at your door.',
+  nightRaid:'My Knights do their best work in the dark.',
+  rookFortress:'Welcome to my fortress. Pawns for walls, Rooks for towers.',
+  bishopCourt:'My Bishops see every diagonal on this board.',
+  bishopGuard:'My Bishops never leave my King’s side.',
+  royalGuard:'Everything I value has a bodyguard.',
+  mirror:'Look closely. My army is your army.'
 };
 const plainTxt = h => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 function oppKeys(boss){
@@ -7450,13 +7450,21 @@ function oppQuick(boss){
   if(rules.length) setTimeout(function n(){ if(B !== fight || B.done) return; if((document.querySelector('.modal, .oppin, .rpsmodal') || (B.roll && B.roll.state === 'pending')) && waits++ < 40) return setTimeout(n, 500); boardNote(rules.join(' ')); }, 900);   // after the dice
   if(ARMY_TALK[sg]) setTimeout(function t(){ if(B !== fight || B.done) return; if((document.getElementById('speech') || document.querySelector('.modal, .oppin, .rpsmodal')) && tries++ < 40) return setTimeout(t, 600); say('army', true, ARMY_TALK[sg]); }, 2600);
 }
-function boardNote(text){
+function boardNote(text, html){   // v346: notes queue up on the board, one after another, instead of stopping the game with a card
   const host = document.querySelector('.boardArea'); if(!host) return;
+  (boardNote.q = boardNote.q || []).push({text, html}); if(boardNote.on && boardNote.on.isConnected) return; boardNote.next();
+}
+boardNote.next = () => {
+  const host = document.querySelector('.boardArea'), n = (boardNote.q || []).shift(); boardNote.on = null; if(!host || !n) return;
   document.querySelectorAll('.oppnote').forEach(x => x.remove());
-  const el = document.createElement('button'); el.type = 'button'; el.className = 'oppnote'; el.textContent = text;
-  host.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
-  const gone = () => { if(!el.isConnected) return; el.classList.remove('in'); setTimeout(() => el.remove(), 300); };
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'oppnote'; if(n.html) el.innerHTML = n.html.replace(/<\/b>\s*<br>/, '</b>'); else el.textContent = n.text;
+  host.appendChild(el); boardNote.on = el; requestAnimationFrame(() => el.classList.add('in'));
+  const gone = () => { if(!el.isConnected || el.dataset.gone) return; el.dataset.gone = 1; el.classList.remove('in'); setTimeout(() => { el.remove(); if(boardNote.on === el) boardNote.next(); }, 300); };
   el.onclick = gone; setTimeout(gone, 7000);
+};
+function fightNote(html){   // v346: during a fight, news goes on the board as a note; elsewhere it stays a card
+  try{ if(B && !B.done && app.classList.contains('play') && document.querySelector('.boardArea')) return boardNote('', html); }catch(e){}
+  showTip(html);
 }
 /* v223 The Hunger's bargain. Once you carry a World Crown, the Hunger may make an offer before a Stage Battle (the third
    fight of a stage): a boon and a price, both growing with the World Crowns you carry (1-4). Take it or refuse it; the
@@ -7585,7 +7593,7 @@ function rulerHungerFx(x){ const parts = [];
 function rulerHungerTip(){ const x = B && B.rh; if(!x) return ''; const nm = rulerShort(land());
   return x.k === 'starved' ? `<b>You starved the Hunger in this Land</b><br>${nm} is weaker for it: score target −${x.pct}%.`
     : `<b>${nm} grew strong on what you fed the Hunger here</b><br>${(s => s[0].toUpperCase() + s.slice(1))(rulerHungerFx(x))}.`; }
-function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
+function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote.q = [];   // v237
   if(RUN && RUN.lostTo && RUN.lostTo.k !== rematchKey()) delete RUN.lostTo;   // v343: a different fight: the grudge is over
   migrateIntroRule(RUN, B);
   if(RUN && !RUN.gauntlet && !RUN.match && !MATCH && RUN.circuit !== 'ruler' && RUN.ante === 1) RUN.introStarted = true;
@@ -7604,8 +7612,8 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
     B.fallenArmy = !!(P && P.fallenArmy);   // v228: for 'Know Thyself'
     B.ai = {rating: aiRating(), n: en.length, comp, style: P && P.style, prot: aiSlot().prot, sig: P && P.sig ? sigBase(P.sig) : null};
     B.cp = (P && P.cp) || null;   // v134
-    if(P && P.sig && ARCHE[sigBase(P.sig)].tag && !coachSeen().sig){ coachMark('sig'); { const ftip = (() => { try{ return CrownfallPolish.formation(P.sig).tip; }catch(e){ return ''; } })(), tip = `<b>${ARCHE[sigBase(P.sig)].tag}</b><br>Some bosses build their army differently. ${ftip || 'Read the badge before you move.'}`; let tries = 0;   // v315: say what this one does. v184: one message at a time, after the opponent card and any tutorial card (v331: the v315 comment had swallowed `let tries`)
-      const later = () => { if(!app.classList.contains('play') || !B || B.done) return; if((document.querySelector('.oppin, .coach, .modal') || coachOn || (coachQ.length && !coachCool)) && tries++ < 150) return setTimeout(later, 400); showTip(tip); };
+    if(P && P.sig && ARCHE[sigBase(P.sig)].tag && !coachSeen().sig){ coachMark('sig'); { const ftip = (() => { try{ return CrownfallPolish.formation(P.sig).tip; }catch(e){ return ''; } })(), tip = `<b>${ARCHE[sigBase(P.sig)].tag}</b><br>Some bosses build their army differently. ${(ftip || '').split('. ')[0].replace(/\.$/, '')}${ftip ? '.' : ''} Tap their portrait any time to see it again.`;   // v346: what the army is, not how to beat it let tries = 0;   // v315: say what this one does. v184: one message at a time, after the opponent card and any tutorial card (v331: the v315 comment had swallowed `let tries`)
+      const later = () => { if(!app.classList.contains('play') || !B || B.done) return; if((document.querySelector('.oppin, .coach, .modal') || coachOn || (coachQ.length && !coachCool)) && tries++ < 150) return setTimeout(later, 400); fightNote(tip); };
       setTimeout(later, 1600); } }
     B.aiRef = CFAI.material(B.board); if(!RUN.gauntlet || MATCH || gOpeningOK()) break; (window.__gOpen = window.__gOpen || []).push(RUN.gWave); }
   if(dSeed) dSeed();
@@ -7625,7 +7633,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets();   // v237
   ngArmor(B.board);   // v210: New Game+
   rulerHungerApply();   // v263: the Ruler gets what you fed the Hunger in this Land
   if(B.rh){ const tip = rulerHungerTip(), fight = B; let tries = 0;
-    const later = () => { if(!app.classList.contains('play') || B !== fight || B.done) return; if((document.querySelector('.oppin, .coach, .modal, #tip') || coachOn || (coachQ.length && !coachCool)) && tries++ < 150) return setTimeout(later, 400); showTip(tip); };
+    const later = () => { if(!app.classList.contains('play') || B !== fight || B.done) return; if((document.querySelector('.oppin, .coach, .modal, #tip') || coachOn || (coachQ.length && !coachCool)) && tries++ < 150) return setTimeout(later, 400); fightNote(tip); };
     setTimeout(later, 2200); }
   edictsApply();   // v226
   hungerApply();   // v223: the Hunger's bargain, if one was taken for this battle
@@ -11478,7 +11486,7 @@ function winBlind(){
   const after = () => {
     if(fin) return fin();
     shop();
-    if(giftCard) setTimeout(() => showTip(`<b style="color:${giftCard.col}">${champName()}'s reward: ${giftCard.name}</b><br>${giftCard.desc}`), 300);
+    if(giftCard) setTimeout(() => fightNote(`<b style="color:${giftCard.col}">${champName()}'s reward: ${giftCard.name}</b><br>${giftCard.desc}`), 300);
     if(RUN.pendingGift){ const g = RUN.pendingGift; RUN.pendingGift = null; setTimeout(() => replaceCard(g, null, shop), 350); }
   };
   });

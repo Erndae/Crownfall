@@ -5,7 +5,7 @@
  const formations={
   knightRush:['Knight assault','Advanced Knights press the center. Trade the attackers before opening your King.'],
   phalanx:['Pawn formation','Connected Pawns protect one another. Open a file before committing your heavy pieces.'],
-  nightRaid:['Tactical ambush','Watch Knight forks and loose pieces. Keep a defender near your King.'],
+  nightRaid:['Tactical ambush','Knights strike from hidden angles. Watch Knight forks and loose pieces. Keep a defender near your King.'],
   bishopCourt:['Diagonal pressure','Bishops control long diagonals. Block their lines with supported Pawns.'],
   twinQueens:['Heavy attack','Two Queens create overlapping threats. Seek supported exchanges.'],
   mirror:['Mirror formation','The opponent echoes your army. Change the Pawn structure to create an imbalance.'],

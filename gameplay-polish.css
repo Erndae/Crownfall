@@ -885,3 +885,4 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 #duelFoe .spk-face.tappable{cursor:pointer}
 #duelFoe .spk-face.tappable:focus-visible{outline:2px solid #ffd23d;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.boardArea .oppnote{transition:none}}
+.boardArea .oppnote b{display:block;color:#ffd23d;font-weight:700}   /* v346: news notes have a title line */
