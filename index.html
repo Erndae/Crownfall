@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=344"></script>
-<script src="piece-designs.js?v=344"></script>
-<script src="character-style.js?v=344"></script>
-<script src="campaign-opponents.js?v=344"></script>
-<script src="campaign-dialogue.js?v=344"></script>
-<link rel="stylesheet" href="character-style.css?v=344">
+<script src="gameplay-polish.js?v=345"></script>
+<script src="piece-designs.js?v=345"></script>
+<script src="character-style.js?v=345"></script>
+<script src="campaign-opponents.js?v=345"></script>
+<script src="campaign-dialogue.js?v=345"></script>
+<link rel="stylesheet" href="character-style.css?v=345">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=344">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=344">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=344">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=345">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=345">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=345">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=344">
-<link rel="stylesheet" href="ruler-style.css?v=344">
-<link rel="stylesheet" href="gameplay-polish.css?v=344">
-<link rel="stylesheet" href="storybook.css?v=344">
-<link rel="stylesheet" href="outfitter.css?v=344">
+<link rel="stylesheet" href="city-board.css?v=345">
+<link rel="stylesheet" href="ruler-style.css?v=345">
+<link rel="stylesheet" href="gameplay-polish.css?v=345">
+<link rel="stylesheet" href="storybook.css?v=345">
+<link rel="stylesheet" href="outfitter.css?v=345">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4335,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 344;
+const GAME_VERSION = 345;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5961,7 +5961,8 @@ function say(kind, force, custom){   // v287: custom = a line of its own (a Rule
   const pp = curPersona(); if(!pp || (RUN && RUN.gauntlet)) return;   // (v152: Gauntlet challengers don't speak)
   if(!force){ const now = (B.movesStart || 0) - (B.moves || 0); if(B.lastTalk !== undefined && now - B.lastTalk < 2) return; B.lastTalk = now; }
   let line = custom || sayPick(pp, kind);   // v331: no repeats, and lines that fit the moment
-  if(kind === 'intro' && !line) line = repLine(pp);   // a boss's own intro always wins; the generic greeting is only the fallback, never both
+  if(kind === 'intro' && !line) line = repLine(pp);
+  if(kind === 'intro' && line && B) B.introLine = line;   // v345: the card shows it again   // a boss's own intro always wins; the generic greeting is only the fallback, never both
   if(!line) return;
   const old = document.getElementById('speech'); if(old) old.remove();
   const el = document.createElement('div'); el.id = 'speech'; el.className = 'speech' + (pp.ruler ? ' ruler' : '');
@@ -5969,7 +5970,8 @@ function say(kind, force, custom){   // v287: custom = a line of its own (a Rule
   const bw = $('#bw'); (bw || document.body).appendChild(el);
   try{ tone({f: pp.ruler ? 150 : 220, f2: pp.ruler ? 110 : 180, type:'sawtooth', dur:0.18, vol:0.05}); tone({f: pp.ruler ? 225 : 330, f2: pp.ruler ? 160 : 260, type:'triangle', dur:0.22, vol:0.04, at:0.08}); }catch(e){}
   el.onclick = () => el.remove();
-  clearTimeout(say.t); say.t = tapTimer(() => { el.classList.add('out'); setTimeout(() => el.remove(), 350); }, kind === 'intro' ? MSG_INTRO_MS : MSG_MS);   // v154, v265: until tapped
+  const fade = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); };
+  clearTimeout(say.t); say.t = B && B.quickTalk && (kind === 'intro' || kind === 'army') ? setTimeout(fade, 4500) : tapTimer(fade, kind === 'intro' ? MSG_INTRO_MS : MSG_MS);   // v345: the opening lines fade by themselves   // v154, v265: until tapped
 }
 // play-style adjustments to how the boss picks moves
 function styleBonus(from, to){
@@ -7394,17 +7396,67 @@ function oppTreat(boss){
 }
 const sigChip = () => { const sg = B && B.ai && B.ai.sig, A = sg && ARCHE[sg]; return A && A.tag ? `<small class="sigchip" data-sig="${sg}">${A.tag}</small>` : ''; };
 // a short name card for Rivals and Bosses (Rulers have their own intro; ordinary fights keep the stage banner)
-function oppEntrance(boss, tier){
+function oppEntrance(boss, tier, view){
   const host = document.querySelector('.boardArea'); if(!host || !boss) return;
   if(RUN && RUN.gauntlet && !MATCH) return gEntrance();   // v152: wave · formation (no names)
+  if(!view && !oppNews(boss)){ B.quickTalk = 1; return oppQuick(boss); }   // v345: nothing new on the card: the opponent just talks
+  if(view) document.querySelectorAll('.oppin').forEach(x => x.remove());
   const mech = bossChips(boss.id)[0];
   const el = document.createElement('div'); el.className = `oppin ${tier}`; el.setAttribute('aria-hidden', 'true');
-  const pp = curPersona(), line = pp ? ((Array.isArray(pp.intro) ? pick(pp.intro) : pp.intro) || repLine(pp)) : '';   // v154: the opening line lives on the card
-  if(line) B.introSaid = 1;
-  el.innerHTML = `<small class="oland">${PACKS.find(x => x.id === land()).name} · ${CIR().name}</small>${oppFace(bossName(boss.id), 'big')}<b>${bossName(boss.id)}</b><span class="otags"><i class="otag">${opponentRole(boss)}</i>${sigChip()}${mech ? `<small class="mchip">${mech}</small>` : ''}</span>${line ? `<q class="oline">${line}</q>` : ''}${encounterHTML()}${hazardHTML(true)}<small class="otap">Tap to continue</small>`;
+  const pp = curPersona(), line = view ? (B.introLine || '') : pp ? ((Array.isArray(pp.intro) ? pick(pp.intro) : pp.intro) || repLine(pp)) : '';   // v154: the opening line lives on the card
+  if(line && !view){ B.introSaid = 1; B.introLine = line; }
+  el.innerHTML = `<small class="oland">${PACKS.find(x => x.id === land()).name} · ${CIR().name}</small>${oppFace(bossName(boss.id), 'big')}<b>${bossName(boss.id)}</b><span class="otags"><i class="otag">${opponentRole(boss)}</i>${sigChip()}${mech ? `<small class="mchip">${mech}</small>` : ''}</span>${line ? `<q class="oline">${line}</q>` : ''}${encounterHTML()}${hazardHTML(true)}<small class="otap">${view ? 'Tap to close' : 'Tap to continue'}</small>`;
   host.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
   const gone = () => { if(!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 260); };
   tapCue(el); el.addEventListener('pointerdown', gone); tapTimer(gone, MSG_INTRO_MS);   // v154
+}
+/* v345 FEWER CARDS: the Rival and Boss card shows only when something on it is new to you (a formation, a boss rule or a
+   board feature you have never met: ACH.oppSeen, kept for good). Otherwise the opponent says the opening line and a line
+   about their army in speech bubbles that fade by themselves (the one exception to "text waits for a tap"), and the board
+   rules show as a short note under the board. Tap the opponent's portrait to see the full card any time. */
+const ARMY_TALK = {
+  pawnWave:'All my Pawns are coming at once. Block the front ones if you can.',
+  promotionHorde:'Every one of my Pawns wants a crown. Stop the first one, or they all get there.',
+  phalanx:'My Pawns hold together. You’ll need an open file to get through.',
+  merchant:'I only buy the expensive pieces. Guard yours before you trade.',
+  twinQueens:'Two Queens. Trade them when you can; you won’t outlast both.',
+  knightPack:'Count my Knights, then count your forks. Trade them early.',
+  knightRush:'My Knights are already in the middle. Trade them before you open up.',
+  nightRaid:'Watch my Knights in the dark, and keep someone near your King.',
+  rookFortress:'My Rooks sit behind a wall of Pawns. Break the wall, then fight for the files.',
+  bishopCourt:'My Bishops own the long diagonals. Put a Pawn in their way.',
+  bishopGuard:'My Bishops guard my King. Trade one off and you might get in.',
+  royalGuard:'Everything I value has a guard. Take the Pawns holding them up first.',
+  mirror:'My army is your army, reflected. Change your Pawns if you want to beat it.'
+};
+const plainTxt = h => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function oppKeys(boss){
+  const k = [], sg = sigBase(B && B.ai && B.ai.sig);
+  if(sg && ARCHE[sg] && ARCHE[sg].tag) k.push('f:' + sg);
+  for(const r of ruleOf(boss.id)) k.push('r:' + r);
+  const hz = plainTxt(hazardHTML(true)); if(hz) k.push('h:' + hz.replace(/\d+/g, '#').slice(0, 24));
+  if(B && B.guardIds) k.push('g:guards');
+  return k;
+}
+function oppNews(boss){   // true (and remembered) when the card has something you have not seen before
+  const seen = ACH.oppSeen || {}, ks = oppKeys(boss), fresh = ks.filter(k => !seen[k]);
+  if(!fresh.length) return false;
+  ks.forEach(k => seen[k] = 1); ACH.oppSeen = seen; saveAch(); return true;
+}
+function oppQuick(boss){
+  const sg = sigBase(B && B.ai && B.ai.sig), fight = B;
+  const rules = [plainTxt(hazardHTML(true)), B && B.guardIds ? `Remove the ${guardsLeft()} shield-marked defenders and reach the target, or checkmate.` : '', sg && DOUBLE_MARCH.has(sg) ? 'Double March: their Pawns can step two squares from any row.' : ''].filter(Boolean);
+  let tries = 0, waits = 0;
+  if(rules.length) setTimeout(function n(){ if(B !== fight || B.done) return; if((document.querySelector('.modal, .oppin, .rpsmodal') || (B.roll && B.roll.state === 'pending')) && waits++ < 40) return setTimeout(n, 500); boardNote(rules.join(' ')); }, 900);   // after the dice
+  if(ARMY_TALK[sg]) setTimeout(function t(){ if(B !== fight || B.done) return; if((document.getElementById('speech') || document.querySelector('.modal, .oppin, .rpsmodal')) && tries++ < 40) return setTimeout(t, 600); say('army', true, ARMY_TALK[sg]); }, 2600);
+}
+function boardNote(text){
+  const host = document.querySelector('.boardArea'); if(!host) return;
+  document.querySelectorAll('.oppnote').forEach(x => x.remove());
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'oppnote'; el.textContent = text;
+  host.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
+  const gone = () => { if(!el.isConnected) return; el.classList.remove('in'); setTimeout(() => el.remove(), 300); };
+  el.onclick = gone; setTimeout(gone, 7000);
 }
 /* v223 The Hunger's bargain. Once you carry a World Crown, the Hunger may make an offer before a Stage Battle (the third
    fight of a stage): a boon and a price, both growing with the World Crowns you carry (1-4). Take it or refuse it; the
@@ -7661,7 +7713,10 @@ function playBlind(resumed){
   if(!resumed && B.cpChal && chalOn()){ const cid = B.cpChal; const t = () => { if(!B || B.done || !chalOn()) return; if(busy || (B.roll && B.roll.state === 'pending') || document.querySelector('.modal,.oppin,.vict,#speech')) return later(t, 400); chalToast(`${B.cpSrc === 'event' ? 'Event bonus' : B.cpSrc ? B.cpSrc : 'Circuit bonus'} · ${C(cid).name}`, CHALLENGES[cid].goal + ' · ' + CHALLENGES[cid].reward, 'go'); }; later(t, 900); }   // v134
   { const tier = oppTier(boss); document.body.dataset.opp = RUN.gauntlet ? 'gauntlet' : tier; document.body.dataset.otreat = oppTreat(boss);   // v132 atmosphere + opponent identity
     const pb = app.querySelector('.pblind'); if(pb && boss && !MATCH){ pb.classList.add('tappable'); pb.onclick = () => { if(!busy && !document.querySelector('.modal')) bossDetails(boss); }; }
-    if(!resumed && (tier === 'rival' || tier === 'boss')) later(() => oppEntrance(boss, tier), 200); }
+    if(!resumed && (tier === 'rival' || tier === 'boss')) later(() => oppEntrance(boss, tier), 200);
+    const pf = app.querySelector('#duelFoe .spk-face');   // v345: tap the opponent's portrait for their card
+    if(pf && boss && (tier === 'rival' || tier === 'boss')){ pf.classList.add('tappable'); pf.removeAttribute('aria-hidden'); pf.setAttribute('role', 'button'); pf.tabIndex = 0; pf.setAttribute('aria-label', `About ${bossName(boss.id)}`);
+      pf.onclick = () => { if(!document.querySelector('.modal, .oppin, .rpsmodal')) oppEntrance(boss, tier, true); }; pf.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pf.onclick(); } }; } }
   if(boss && boss.ruler && land() !== 'throne') document.body.dataset.ruler = '1'; else delete document.body.dataset.ruler;
   drawBoard();
   if(B.roll && B.roll.state === 'pending'){ busy = true; rollWait(); }   // nothing moves until the Initiative Roll

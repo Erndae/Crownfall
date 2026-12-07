@@ -877,3 +877,11 @@ body[data-pack] .shopscr .stall .relics .relic .rn{color:#efe4cf!important;text-
 body[data-pack] .shopscr .shophead + .stall{margin-top:-14px;padding-top:20px}
 body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;text-shadow:0 1px 2px #000}
 @media (max-width:360px){body[data-pack] .shopscr .stall .mycard > span{display:none}}
+
+/* v345 board rules as a note under the board (fades by itself, tap to close); the opponent's portrait opens their card */
+.boardArea .oppnote{position:absolute;left:50%;bottom:8px;z-index:19;width:min(92%,360px);transform:translate(-50%,8px);opacity:0;transition:opacity .25s,transform .25s;
+  padding:8px 12px;border-radius:10px;border:1px solid #ffffff2e;background:rgba(16,12,22,.9);color:#f3ead8;font:500 13px/1.35 var(--body,system-ui,sans-serif);text-align:center;cursor:pointer;box-shadow:0 6px 16px #0008}
+.boardArea .oppnote.in{opacity:1;transform:translate(-50%,0)}
+#duelFoe .spk-face.tappable{cursor:pointer}
+#duelFoe .spk-face.tappable:focus-visible{outline:2px solid #ffd23d;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.boardArea .oppnote{transition:none}}

@@ -12,7 +12,7 @@ const html=fs.readFileSync('index.html','utf8');window.document.write(html.repla
 for(const file of ['gameplay-polish.js','piece-designs.js','character-style.js','campaign-opponents.js','campaign-dialogue.js'])window.eval(fs.readFileSync(file,'utf8')+(file==='campaign-opponents.js'?';window.campaignOpponentName=campaignOpponentName;':''));
 const bridge = `
 window.__guards={
- setup(l){soundOn=false;musicOn=false;MATCH=null;PACK=l;newRun('harbor');RUN.ante=3;window.__noRoll=true;startBlind();oppEntrance(bossObj(bossId()),'boss');},
+ setup(l){soundOn=false;musicOn=false;MATCH=null;PACK=l;newRun('harbor');RUN.ante=3;window.__noRoll=true;startBlind();ACH.oppSeen={};oppEntrance(bossObj(bossId()),'boss');},   /* v345: the card shows when its rules are new to you */
  state:()=>JSON.stringify({ids:B.guardIds,left:guardsLeft(),score:B.score,target:B.target,goal:goalText()}),
  reload(){save();loadRun();playBlind(true);},
  old(){delete B.guardIds;save();loadRun();playBlind(true);},
