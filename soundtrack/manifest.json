@@ -1,5 +1,5 @@
 {
-  "source": "Original music generated with Runway",
+  "source": "Original Crownfall soundtrack",
   "mastering": "Stereo MP3, 128 kbps, -18 LUFS target, one-second circular overlap",
   "tracks": [
     {
@@ -109,6 +109,30 @@
       "seconds": 85.63,
       "bytes": 1371462,
       "peak": 0.6558
+    },
+    {
+      "key": "ruler-challenge",
+      "title": "Iron at the Gates",
+      "file": "soundtrack/ruler-challenge.mp3",
+      "source": "Original instrumental composition",
+      "seconds": 35.56,
+      "bytes": 570139
+    },
+    {
+      "key": "ruler-rest",
+      "title": "After the Banners Fall",
+      "file": "soundtrack/ruler-rest.mp3",
+      "source": "Original instrumental composition",
+      "seconds": 58.18,
+      "bytes": 932092
+    },
+    {
+      "key": "old-table",
+      "title": "Across the Quiet Table",
+      "file": "soundtrack/old-table.mp3",
+      "source": "Original instrumental composition",
+      "seconds": 45.71,
+      "bytes": 732307
     }
   ]
 }
