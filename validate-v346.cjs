@@ -11,6 +11,6 @@ assert(src.includes("setLandBg(PACK);   // v346"));
 E(`setTimeout=()=>0;document.body.insertAdjacentHTML('beforeend','<div class="boardArea"></div>');boardNote('','<b>One</b>first');boardNote('','<b>Two</b>second');`);
 assert.equal(E(`!!boardNote.on`),true,'one note showing');
 assert.equal(E(`boardNote.q.length`),1,'the second waits its turn');
-for(const k of ["if(B && !B.done && app.classList.contains('play') && document.querySelector('.boardArea')) return boardNote('', html);","setTimeout(() => fightNote(`<b>${g.length > 1","if(giftCard) setTimeout(() => fightNote(`","fightNote(tip); };\n      setTimeout(later, 1600);","fightNote(tip); };\n    setTimeout(later, 2200);","boardNote.q = [];"])assert(src.includes(k),k);
+for(const k of ["if(B && !B.done && app.classList.contains('play') && document.querySelector('.boardArea')) return boardNote('', html);","setTimeout(() => fightNote(`<b>${g.length > 1","if(giftCard && !quick) setTimeout(() => fightNote(`","fightNote(tip); };\n      setTimeout(later, 1600);","fightNote(tip); };\n    setTimeout(later, 2200);","boardNote.q = [];"])assert(src.includes(k),k);
 assert(css.includes('.boardArea .oppnote b{display:block'));
 console.log('PASS: v346 opponents boast instead of giving tips; Land art behind the map; fight news as board notes (queued) instead of cards; version.');

@@ -50,7 +50,7 @@ assert.equal(window.localStorage.getItem('gambit-run'),saved,'Navigation leaves 
 for(let i=0;i<6;i++){
  api.setup();api.loss();$('#home').click();assert(!$('.modal,.peekbar,.vict'));assert($('#new'));
 }
-api.setup();api.win();await wait(1000);assert($('.vicm #cash'),'Victory still offers winnings');$('.vicm #cash').click();assert($('.shopscr'),'Collect opens shop');assert(!$('.vict,.vicm'));
+api.setup();api.win();await wait(1000);{const v=$('.vict');if(v){v.dispatchEvent(new window.Event('pointerdown'));await wait(600);}}assert($('.shopscr'),'A tap opens the shop');assert(!$('.vict,.vicm'));assert($('#winrcpt'),'The shop keeps the receipt');
 
 console.log('PASS: nested pause/interruption exit, stale overlays/input lock, delayed speech, replay-to-shop, victory-to-title and saved rewards.');
 await window.happyDOM.abort();window.close();

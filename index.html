@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=346"></script>
-<script src="piece-designs.js?v=346"></script>
-<script src="character-style.js?v=346"></script>
-<script src="campaign-opponents.js?v=346"></script>
-<script src="campaign-dialogue.js?v=346"></script>
-<link rel="stylesheet" href="character-style.css?v=346">
+<script src="gameplay-polish.js?v=347"></script>
+<script src="piece-designs.js?v=347"></script>
+<script src="character-style.js?v=347"></script>
+<script src="campaign-opponents.js?v=347"></script>
+<script src="campaign-dialogue.js?v=347"></script>
+<link rel="stylesheet" href="character-style.css?v=347">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=346">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=346">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=346">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=347">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=347">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=347">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=346">
-<link rel="stylesheet" href="ruler-style.css?v=346">
-<link rel="stylesheet" href="gameplay-polish.css?v=346">
-<link rel="stylesheet" href="storybook.css?v=346">
-<link rel="stylesheet" href="outfitter.css?v=346">
+<link rel="stylesheet" href="city-board.css?v=347">
+<link rel="stylesheet" href="ruler-style.css?v=347">
+<link rel="stylesheet" href="gameplay-polish.css?v=347">
+<link rel="stylesheet" href="storybook.css?v=347">
+<link rel="stylesheet" href="outfitter.css?v=347">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4335,7 +4335,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 346;
+const GAME_VERSION = 347;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7593,7 +7593,7 @@ function rulerHungerFx(x){ const parts = [];
 function rulerHungerTip(){ const x = B && B.rh; if(!x) return ''; const nm = rulerShort(land());
   return x.k === 'starved' ? `<b>You starved the Hunger in this Land</b><br>${nm} is weaker for it: score target −${x.pct}%.`
     : `<b>${nm} grew strong on what you fed the Hunger here</b><br>${(s => s[0].toUpperCase() + s.slice(1))(rulerHungerFx(x))}.`; }
-function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote.q = [];   // v237
+function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote.q = []; lastWin = null; evDone = null;   // v237
   if(RUN && RUN.lostTo && RUN.lostTo.k !== rematchKey()) delete RUN.lostTo;   // v343: a different fight: the grudge is over
   migrateIntroRule(RUN, B);
   if(RUN && !RUN.gauntlet && !RUN.match && !MATCH && RUN.circuit !== 'ruler' && RUN.ante === 1) RUN.introStarted = true;
@@ -11202,6 +11202,7 @@ function vRescue(err){ try{ console.error(err); }catch(e){} document.querySelect
    that a tap could move on (no window, animation or scene) for 6 seconds: offer a Continue that goes where the game
    would have gone (the store, or the title screen when the run has ended). */
 let stallSince = 0;
+let lastWin = null;   // v346: the last win's breakdown, shown in the shop on request
 function stallCheck(){ try{
   { const c = document.querySelector('.toastcatch'); if(c && ![...document.querySelectorAll('#bw .chaltoast')].some(t => t.classList.contains('on') || !t._dying)) c.remove(); }   // v269: never an invisible sheet with nothing under it
   const dead = app.classList.contains('play') && !document.body.classList.contains('peeking') && (!B || B.done)
@@ -11227,18 +11228,20 @@ function vOverlay(cls, l){
 }
 function musicDip(f){ if(!MM.master || !AC) return; const t = AC.currentTime; MM.master.gain.cancelScheduledValues(t); MM.master.gain.setTargetAtTime(musicLevel() * f, t, 0.25); }
 // 1) ordinary stage win: freeze → compact banner → rewards (~1.8s, no skip needed)
-async function stageWinIntro(l, score, name, opp, captureFinish){
+async function stageWinIntro(l, score, name, opp, captureFinish, pay){   // v346: pay = {cash, quote, who} puts the winnings on this banner (no separate rewards card)
   const view = battleView;
   busy = true;
   const ov = vOverlay('stage', l); const T = vTimeline(ov, 250);   // v154: a tap skips
   if(opp) ov.classList.add('opp-' + opp.tier);
   await T.wait(500);
-  ov.innerHTML = `<div class="vcard"><span class="vhit"></span><b class="vk">${captureFinish ? 'Winning capture' : opp && opp.kick ? opp.kick : 'Stage cleared'}</b>${captureFinish ? `<span class="money">+${captureFinish.toLocaleString()} points</span>` : ''}<span class="vs">Final Score: <em>${score.toLocaleString()}</em></span>${opp ? `<span class="vdef"><i>${opp.tag || (opp.tier === 'rival' ? 'Rival' : 'Boss')}</i>${opp.name}<em>Defeated</em></span>` : `<span class="vn">${name}</span>`}</div>`;
+  ov.innerHTML = `<div class="vcard"><span class="vhit"></span><b class="vk">${captureFinish ? 'Winning capture' : opp && opp.kick ? opp.kick : 'Stage cleared'}</b>${captureFinish ? `<span class="money">+${captureFinish.toLocaleString()} points</span>` : ''}<span class="vs">Final Score: <em>${score.toLocaleString()}</em></span>${opp ? `<span class="vdef"><i>${opp.tag || (opp.tier === 'rival' ? 'Rival' : 'Boss')}</i>${opp.name}<em>Defeated</em></span>` : `<span class="vn">${name}</span>`}${pay ? `${pay.quote ? `<q class="vquote">${pay.quote}</q>` : ''}<span class="vpay">Winnings <b class="money">+$${pay.cash}</b></span><button type="button" class="vrev">Review the round</button>` : ''}</div>`;
+  if(pay){ const rb = ov.querySelector('.vrev'); if(rb) rb.addEventListener('pointerdown', () => { ov.dataset.rev = '1'; }); }
   victorySound(l, false);
   const bd = $('#bw'); if(bd && !calm) bd.animate([{transform:'scale(1)'},{transform:'scale(1.012)'},{transform:'scale(1)'}], {duration:260});
   requestAnimationFrame(() => ov.classList.add('in'));
   tapCue(ov.querySelector('.vcard')); await T.wait(msgT(4500));   // v154: readable; v265: until tapped
   ov.classList.add('out'); await T.wait(220); ov.remove(); if(view === battleView) busy = false;
+  return ov.dataset.rev ? 'review' : '';
 }
 // 2) ruler defeated: board stays, darkens, music dips (no restart), name reveal (~3s, tap after 1s)
 async function rulerDefeatIntro(l, rulerName){
@@ -11473,21 +11476,25 @@ function winBlind(){
   // presentation → the existing rewards window
   const rewardView = battleView;
   const intro = vRuler && vLand === 'throne' ? Promise.resolve()                       // the Crownless King keeps his own story flow
-    : vRuler ? rulerDefeatIntro(vLand, rulerShort(vLand)) : stageWinIntro(vLand, vScore, vName, vOpp, captureFinish);
-  intro.catch(vRescue).then(() => {   // v265: a broken animation still reaches the rewards
+    : vRuler ? rulerDefeatIntro(vLand, rulerShort(vLand)) : stageWinIntro(vLand, vScore, vName, vOpp, captureFinish, {cash:total, quote:bp && bp.lose});
+  const quick = !vRuler;   // v346: an ordinary win pays out on its banner; the full breakdown waits in the shop (tap Winnings)
+  if(quick && !fin) lastWin = {html:html.replace(/<button class="btn" id="cash">[\s\S]*$/, ''), total, gift:giftCard};
+  intro.catch(vRescue).then(how => {   // v265: a broken animation still reaches the rewards
   if(rewardView !== battleView) return;
+  const after = () => {
+    if(fin) return fin();
+    shop();
+    if(giftCard && !quick) setTimeout(() => fightNote(`<b style="color:${giftCard.col}">${champName()}'s reward: ${giftCard.name}</b><br>${giftCard.desc}`), 300);
+    if(RUN.pendingGift){ const g = RUN.pendingGift; RUN.pendingGift = null; setTimeout(() => replaceCard(g, null, shop), 350); }
+  };
+  if(quick && how !== 'review'){ sfx.coin(); return after(); }
   const m = modal(html, null); m.classList.add('vicm'); addPeek(m, vLog);
+  if(how === 'review'){ const pk = m.querySelector('#peek'); if(pk) pk.click(); }
   let paid = false;
   m.querySelector('#cash').onclick = () => {
     if(paid) return; paid = true;
     m.remove(); sfx.coin();
     after();
-  };
-  const after = () => {
-    if(fin) return fin();
-    shop();
-    if(giftCard) setTimeout(() => fightNote(`<b style="color:${giftCard.col}">${champName()}'s reward: ${giftCard.name}</b><br>${giftCard.desc}`), 300);
-    if(RUN.pendingGift){ const g = RUN.pendingGift; RUN.pendingGift = null; setTimeout(() => replaceCard(g, null, shop), 350); }
   };
   });
 }
@@ -11615,6 +11622,7 @@ function evShow(){
   const e = RUN && RUN.ev && RUN.ev.pend; if(!e || !RUN.inShop) return;
   if(document.querySelector('.evmodal')) return;
   if(document.querySelector('.modal, .vict, .landintro')) return setTimeout(evShow, 400);         // after the rewards window / a card gift
+  if(e.a !== 'echo') return;   // v346: encounters are offers on the market stall (evStallHTML), not cards
   if(e.sel) return e.sel.c ? evWagerConfirm(e) : evWagerChoose(e);   // v141: a wager being set up (saved step)
   const l = land(), c = RUN.circuit, csd = csDef(l, c) || {}, col = (CIR() || {}).col;
   const [title, text] = e.a === 'echo' ? EV_ECHO[l] : EV_TXT[e.a][e.li];
@@ -11653,8 +11661,8 @@ function evChoose(e, o){
   RUN.ev.pend = null; coachMark('event');
   if(RUN.ev.next){ RUN.ev.pend = RUN.ev.next; RUN.ev.next = null; }   // v144: a Crown Echo that had to share this transition comes next
   if(window.__eLog) window.__eLog.push({k:'event', a:e.a, land:RUN.land, circuit:RUN.circuit, stage:e.stage, pick:o.k, cash, chal:o.c || null});
+  if(e.a !== 'echo') evDone = {title:(EV_TXT[e.a] && EV_TXT[e.a][e.li] || [''])[0], b:o.b, note:o.k === 'pass' ? '' : note};   // v346: the stall says what you took
   checkMoneyAch(); save(); shop();
-  if(note) setTimeout(() => showTip(`<b>${o.b}</b><br>${note}`), 120);
 }
 // v141 wager steps: choose how to prove it (Play fast · Blitzer / Play clean · Strategist), then confirm. Nothing is
 // charged before ACCEPT; each step is saved in the pending event, so a refresh comes back to the same step.
@@ -11691,6 +11699,40 @@ function evWagerConfirm(e){
   m.classList.add('evmodal'); m.style.setProperty('--c2', (csDef(land(), RUN.circuit) || {}).c2 || (CIR() || {}).col);
   m.querySelector('#evback').onclick = () => { m.remove(); e.sel = {k:e.sel.k}; save(); evWagerChoose(e); };
   m.querySelector('#evgo').onclick = () => { if(m.dataset.done || RUN.money < st) return; m.dataset.done = 1; m.remove(); const o = evOpts(e).find(x => x.k === e.sel.k); delete e.sel; evChoose(e, {...o, c}); };
+}
+/* v346 ENCOUNTERS ON THE STALL: a between-fight encounter is an offer in the shop, not a card. Take one option, or
+   ignore it: leaving for the next fight passes on it. A wager picks its Challenge right there (the button says the
+   stake and the payout, so there is no separate confirm step). Crown Echoes (story) still play as their own scene. */
+let evDone = null;
+function evStallHTML(){
+  const e = RUN && RUN.ev && RUN.ev.pend;
+  if(!e || e.a === 'echo'){ return evDone ? `<div class="evstall done"><p class="evkick">Encounter · ${evDone.title}</p><p class="evtext"><b>${evDone.b}</b>${evDone.note ? ` · ${evDone.note}` : ' · You kept moving.'}</p></div>` : ''; }
+  const [title, text] = EV_TXT[e.a][e.li], csd = csDef(land(), RUN.circuit) || {};
+  const situ = e.a === 'brief' ? `${text} The Stage boss is <b>${e.v.boss}</b>${e.v.rule ? `: ${e.v.rule}` : '.'}` : Array.isArray(text) ? text.join(' ') : text;
+  let body;
+  if(e.sel){ const dd = e.sel.k === 'stake', st = e.v.stake || 0, win = dd ? `$${st * 3}` : `+$${e.v.pay}`;
+    body = `<p class="evtext">${dd ? `Stake $${st}: win your next 2 fights on the first try and complete one Challenge.` : `Stake $${st}: win the next fight on the first try and complete one Challenge.`} Success: <b>${win}</b> · Failure: lose the $${st}.</p>
+      <div class="evopts">${evWagerOptions(e).map(id => `<button class="evopt" data-evc="${id}" ${RUN.money < st ? 'disabled' : ''}><b>${EV_WLAB[id]} · ${C(id).name}</b><span>${CHALLENGES[id].goal}</span><em>Bet $${st}</em>${RUN.money < st ? `<small>Need $${st}</small>` : ''}</button>`).join('')}<button class="evopt pass" data-evback><b>Back</b></button></div>`; }
+  else { const opts = evOpts(e);
+    body = `<p class="evtext">${situ}</p><div class="evopts">${opts.map((o, i) => o.k === 'pass' ? '' : `<button class="evopt" data-evo="${i}" ${o.dis ? 'disabled' : ''}><b>${o.b}</b>${o.d ? `<span>${o.d}</span>` : ''}${o.tag ? `<em>${o.tag}</em>` : ''}${o.dis ? `<small>${o.dis}</small>` : ''}</button>`).join('')}</div><p class="evskip">Not interested? Just head to the next fight.</p>`; }
+  return `<div class="evstall" style="--c2:${csd.c2 || (CIR() || {}).col}"><p class="evkick">${csd.ic ? `<i>${csd.ic}&#xFE0E;</i>` : ''}Encounter · ${CIR().name}</p><h3 class="evtitle">${title}</h3>${body}</div>`;
+}
+function evStallBind(){
+  const e = RUN && RUN.ev && RUN.ev.pend; if(!e || e.a === 'echo') return;
+  app.querySelectorAll('[data-evo]').forEach(b => b.onclick = () => { if(b.disabled) return; const o = evOpts(e)[+b.dataset.evo]; if(!o) return;
+    if(o.k === 'bet' || o.k === 'stake'){ e.sel = {k:o.k}; save(); return shop(); }
+    evChoose(e, o); });
+  app.querySelectorAll('[data-evc]').forEach(b => b.onclick = () => { if(b.disabled || !e.sel) return; const o = evOpts(e).find(x => x.k === e.sel.k); delete e.sel; evChoose(e, {...o, c:b.dataset.evc}); });
+  app.querySelectorAll('[data-evback]').forEach(b => b.onclick = () => { e.sel = null; save(); shop(); });
+}
+function evLeave(){   // heading to the next fight without answering: pass
+  const e = RUN && RUN.ev && RUN.ev.pend; if(!e || e.a === 'echo') return;
+  RUN.ev.pend = null; coachMark('event'); if(RUN.ev.next){ RUN.ev.pend = RUN.ev.next; RUN.ev.next = null; }
+  if(window.__eLog) window.__eLog.push({k:'event', a:e.a, land:RUN.land, circuit:RUN.circuit, stage:e.stage, pick:'pass', cash:0, chal:null});
+}
+function winReceiptHTML(){
+  if(!lastWin) return '';
+  return `<button type="button" class="winrcpt" id="winrcpt">Last fight · <b class="money">+$${lastWin.total}</b>${lastWin.gift ? ` · new card: <b style="color:${lastWin.gift.col}">${lastWin.gift.name}</b>` : ''}<span>Details ›</span></button>`;
 }
 // the next fight begins: temporary effects are applied once, then gone
 function evStartFight(){
@@ -12750,6 +12792,7 @@ function shop(){ purseSpill();   // v209
       <div class="shoptitle"><h2>${UI.shop}</h2><span class="shopcash"><span class="money">$${RUN.money}</span>${hearts(L)}${purseCapped() ? `<small class="hoardline">${RUN.money >= PURSE_CAP ? 'Purse full · ' : ''}Hoard $${hoardNow().toLocaleString('en-US')}</small>` : ''}</span></div>
     </div>
     <div class="stall" style="--stall-art:url('assets/intro/bg-${land()}.webp')">   <!-- v344 market stall: your things on the Land's art, no boxes -->
+    ${winReceiptHTML()}${evStallHTML()}
     <div class="inv">
       <div class="invlab"><b>${UI.tiles} · ${RUN.relics.length}/5</b>${RUN.relics.length ? '<em>Tap one to sell it</em>' : ''}</div>
       ${relicRow()}
@@ -12821,7 +12864,9 @@ function shop(){ purseSpill();   // v209
   $('#reroll').onclick = () => { const c = restockCost(); if(RUN.money < c) return; RUN.money -= c; RUN.restocks = (RUN.restocks || 0) + 1; genShop(); sfx.coin(); shop(); };
   $('#buylife').onclick = () => { if(RUN.money < lifeCost() || lives() >= maxLives() || lifeBoughtHere()) return; spend(lifeCost()); RUN.lives = lives() + 1; RUN.livesBought = (RUN.livesBought || 0) + 1; RUN.lifeLand = land(); sfx.win(); save(); shop(); showTip(`<b>+1 life</b><br>You now have ${RUN.lives}.`); };
   $('#sback').onclick = () => { save(); title(); };
-  $('#next').onclick = () => { RUN.inShop = false; if(RUN.gauntlet){ RUN.shop = null; save(); return gNextWave(); } blindSelect(); };
+  evStallBind();   // v346
+  { const wr = $('#winrcpt'); if(wr) wr.onclick = () => { const w = lastWin; if(!w) return; const m = modal(`${w.html}${w.gift ? `<p class="laline"><b style="color:${w.gift.col}">New card · ${w.gift.name}</b> ${w.gift.desc}</p>` : ''}<button class="btn" id="wrok">Close</button>`, '#wrok'); m.classList.add('vicm'); }; }
+  $('#next').onclick = () => { evLeave(); RUN.inShop = false; if(RUN.gauntlet){ RUN.shop = null; save(); return gNextWave(); } blindSelect(); };
   coach('shop');
   restoreShopScroll(shopPosition);
 }

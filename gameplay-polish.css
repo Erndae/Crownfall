@@ -886,3 +886,16 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 #duelFoe .spk-face.tappable:focus-visible{outline:2px solid #ffd23d;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.boardArea .oppnote{transition:none}}
 .boardArea .oppnote b{display:block;color:#ffd23d;font-weight:700}   /* v346: news notes have a title line */
+
+/* v346 the win banner pays out (no rewards card); the shop keeps a receipt; encounters are offers on the stall */
+.vcard .vquote{max-width:30ch;font:italic 14px/1.35 var(--body,system-ui,sans-serif);color:#e9e4d9;quotes:'“' '”'}
+.vcard .vpay{font-size:16px;color:#e9e4d9}.vcard .vpay b{font-family:var(--display);font-size:22px;margin-left:4px}
+.vcard .vrev{margin-top:4px;background:none;border:0;color:var(--vb,#ffd23d);font:600 13px/1 var(--body,system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px;padding:8px 10px;cursor:pointer}
+.shopscr .stall .winrcpt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;padding:9px 12px;border:0;border-radius:10px;background:rgba(10,8,14,.72);color:#f3ead8;font:500 14px/1.3 var(--body,system-ui,sans-serif);text-align:left;cursor:pointer}
+.shopscr .stall .winrcpt span{margin-left:auto;color:#d8b6ff;font-size:13px}
+.shopscr .stall .evstall{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(10,8,14,.8);border-left:4px solid var(--c2,#ffe14d)}
+.shopscr .stall .evstall .evtitle{font-size:22px!important;color:#fff}
+.shopscr .stall .evstall .evtext{margin:0;font-size:14px;line-height:1.4;color:#e9e4d9}
+.shopscr .stall .evstall .evopts{display:flex;flex-direction:column;gap:8px}
+.shopscr .stall .evstall .evskip{margin:0;font-size:12.5px;color:#cfc6b6}
+.shopscr .stall .evstall.done{gap:4px;padding:9px 12px}
