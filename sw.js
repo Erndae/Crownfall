@@ -1,6 +1,6 @@
 // Crownfall offline cache. Bump VERSION when you upload a new index.html.
 // Music in soundtrack/ is cached on demand.
-const VERSION = 'crownfall-v350';
+const VERSION = 'crownfall-v351';
 // v229: the first visit downloads only what the first session needs (the page once, scripts, icons, land and crown art,
 // portraits, Crown City's walk-in). Later art (the other Lands' walk-ins, the ending paintings) is cached the first time
 // it is shown, and topped up quietly a little after launch on a good connection, so the game still works offline.
@@ -20,17 +20,17 @@ const FILES = [
   './assets/intro/outfit/raven.webp',
   './assets/intro/outfit/slate.webp',
   './assets/intro/outfit/violet.webp',
-  './outfitter.css?v=350', './storybook.css?v=350', './assets/cards/street.webp',
+  './outfitter.css?v=351', './storybook.css?v=351', './assets/cards/street.webp',
   './assets/relics/street.webp', './assets/relics/medieval.webp', './assets/relics/greek.webp',
   './assets/relics/fantasy.webp', './assets/relics/throne.webp',
   './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/road-opponents.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp', './assets/intro/bg-street.webp',
   './assets/intro/fig-city.webp', './assets/splash/crown-city-night.webp', './assets/splash/royal-courtyard.webp', './assets/splash/road-to-the-crown.webp',
-  './gameplay-polish.js?v=350', './gameplay-polish.css?v=350', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
-  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=350',
-  './character-style.js?v=350', './character-style.css?v=350', './campaign-opponents.js?v=350', './campaign-dialogue.js?v=350',
-  './city-board.css?v=350', './ruler-style.css?v=350', './downtown-journey.webp', './index.html',
-  './manifest.webmanifest?v=5', './cf-icon-192.png?v=350', './cf-icon-512.png?v=350', './cf-touch-180.png?v=350',
-  './cf-favicon-32.png?v=350', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
+  './gameplay-polish.js?v=351', './gameplay-polish.css?v=351', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
+  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=351',
+  './character-style.js?v=351', './character-style.css?v=351', './campaign-opponents.js?v=351', './campaign-dialogue.js?v=351',
+  './city-board.css?v=351', './ruler-style.css?v=351', './downtown-journey.webp', './index.html',
+  './manifest.webmanifest?v=5', './cf-icon-192.png?v=351', './cf-icon-512.png?v=351', './cf-touch-180.png?v=351',
+  './cf-favicon-32.png?v=351', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
   './olympian-court.webp', './shattered-realm.webp', './fallen-throne.webp', './spray-paint-crown.webp',
   './iron-circlet.webp', './olive-wreath.webp', './moonstone-tiara.webp'
 ];
@@ -58,7 +58,8 @@ const LATER = [
   './assets/story/rail.webp',
   './assets/story/morwen-offer.webp', './assets/story/morwen-tiara.webp', './assets/story/morwen-gloves.webp',
   './assets/story/athena-offer.webp', './assets/story/athena-wreath.webp', './assets/story/athena-gloves.webp',
-  './assets/story/iron-aldric.webp',
+  './assets/story/iron-aldric.webp', './assets/story/iron-hooks.webp', './assets/story/iron-offer.webp', './assets/story/iron-seam.webp',
+  './crown-of-crowns.webp', './obsidian-crown.webp', './shard-crown.webp',
   './assets/story/iron-circlet-close.webp',
   './assets/story/iron-gloves.webp',
   './assets/story/rift.webp',
@@ -141,24 +142,45 @@ const LATER = [
   './assets/ending/transformation.webp', './assets/ending/crown-refused.webp', './assets/ending/throne-approach.webp', './assets/ending/throne-walker.webp',
   './assets/ending/crown-lift.webp', './assets/ending/kingdom-balcony.webp'
 ];
-// Cache each file on its own so one missing file can never stop the whole cache from installing.
-const cacheAll = list => caches.open(VERSION).then(c => Promise.allSettled(list.map(f => c.match(f).then(hit => hit || c.add(f)))));
+// v351 PICTURES FIRST: art (pictures and fonts) lives in its own cache that survives updates, and is shown straight from the
+// phone; a quick check in the background picks up any picture that changed (it costs almost nothing when nothing did).
+// Before this, every picture waited for the network first, and every update threw the whole art cache away, so after
+// an update all ~20 MB of art came down again while the game was trying to show it.
+const ART = 'crownfall-art';
+const isArt = p => /\.(webp|png|jpe?g|svg|gif)$/i.test(p);
+const pick = f => isArt(f.split('?')[0]) ? ART : VERSION;
+// Cache each file on its own so one missing file can never stop the whole cache from installing; art already on the phone is kept.
+const cacheAll = list => Promise.allSettled(list.map(f => caches.open(pick(f)).then(c => c.match(f).then(hit => hit || c.add(f)))));
 // the page asks for the rest once the first session is under way (see swTopUp in index.html)
 self.addEventListener('message', e => { if(e.data && e.data.type === 'topup') e.waitUntil(cacheAll(LATER)); });
-self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => Promise.allSettled(FILES.map(f => c.add(f)))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => /^crownfall-v\d+$/.test(k) && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('install', e => { e.waitUntil(cacheAll(FILES).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => /^crownfall-v\d+$/.test(k) && k !== VERSION).map(k => caches.open(k).then(old =>
+  // move any art an older version cached into the lasting art cache, then drop the old version
+  old.keys().then(rs => caches.open(ART).then(art => Promise.all(rs.filter(r => isArt(new URL(r.url).pathname)).map(r => art.match(r).then(hit => hit || old.match(r).then(res => res && art.put(r, res))))))).then(() => caches.delete(k))))))
+  .then(() => self.clients.claim())); });
+const fresh = {};   // pictures already re-checked since this worker started
 self.addEventListener('fetch', e => {
   if(e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if(url.origin === location.origin && url.pathname.endsWith('.mp4')) return; // Let the browser handle byte ranges.
-  const keep = r => { if(r && r.ok){ const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; };  // never cache 404s
+  const keep = (r, name) => { if(r && r.ok){ const copy = r.clone(); caches.open(name || VERSION).then(c => c.put(e.request, copy)); } return r; };  // never cache 404s
   if(url.origin === location.origin && url.pathname.endsWith('.mp3')){
     // music: cache first (fetched on demand the first time a track is needed, then reused)
     e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(keep)));
+  } else if(url.origin === location.origin && isArt(url.pathname)){
+    // pictures: straight from the phone; re-checked once per launch in the background
+    e.respondWith(caches.open(ART).then(c => c.match(e.request, {ignoreSearch:true}).then(hit => {
+      const check = () => fetch(e.request, {cache:'no-cache'}).then(r => keep(r, ART));
+      if(hit){ if(!fresh[url.pathname]){ fresh[url.pathname] = 1; e.waitUntil(check().catch(() => {})); } return hit; }
+      fresh[url.pathname] = 1; return check().catch(() => caches.match(e.request).then(r => r || Response.error()));
+    })));
+  } else if(url.origin === location.origin && url.searchParams.has('v')){
+    // scripts and styles carry the build number in their address, so the copy on the phone is always the right one
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(keep)));
   } else if(url.origin === location.origin){
-    // network first so updates show up; cache only as offline fallback
+    // the page itself: network first so updates show up; cache only as offline fallback
     e.respondWith(fetch(e.request).then(keep).catch(() => caches.match(e.request).then(r => r || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
   } else if(url.hostname.includes('fonts.g')){
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(keep)));
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(r2 => keep(r2, ART))));
   }
 });
