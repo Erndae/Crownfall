@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=348"></script>
-<script src="piece-designs.js?v=348"></script>
-<script src="character-style.js?v=348"></script>
-<script src="campaign-opponents.js?v=348"></script>
-<script src="campaign-dialogue.js?v=348"></script>
-<link rel="stylesheet" href="character-style.css?v=348">
+<script src="gameplay-polish.js?v=349"></script>
+<script src="piece-designs.js?v=349"></script>
+<script src="character-style.js?v=349"></script>
+<script src="campaign-opponents.js?v=349"></script>
+<script src="campaign-dialogue.js?v=349"></script>
+<link rel="stylesheet" href="character-style.css?v=349">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=348">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=348">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=348">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=349">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=349">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=349">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=348">
-<link rel="stylesheet" href="ruler-style.css?v=348">
-<link rel="stylesheet" href="gameplay-polish.css?v=348">
-<link rel="stylesheet" href="storybook.css?v=348">
-<link rel="stylesheet" href="outfitter.css?v=348">
+<link rel="stylesheet" href="city-board.css?v=349">
+<link rel="stylesheet" href="ruler-style.css?v=349">
+<link rel="stylesheet" href="gameplay-polish.css?v=349">
+<link rel="stylesheet" href="storybook.css?v=349">
+<link rel="stylesheet" href="outfitter.css?v=349">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4341,7 +4341,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 348;
+const GAME_VERSION = 349;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7542,9 +7542,11 @@ const HUNGER_ODDS = 0.25, HUNGER_PITY = 6, HUNGER_FED_ACH = 6;
 function hungerRoll(){ let h = 2166136261;
   for(const ch of `${ACH.campaign_epoch || 0}|${ACH.ngplus || 0}|${hungerKey()}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
   return (h % 10000) / 10000; }
+const hungerCirc = () => (+ACH.campaign_epoch || 0) * 10000 + (+ACH.ngplus || 0) * 100 + PACKS.findIndex(x => x.id === RUN.land) * 4 + CS_CIRC.indexOf(RUN.circuit);   // v349: this circuit's place in the campaign
 function hungerComes(){ const h = hungerTally(), gap = h.gap == null ? 1 : h.gap;   // Stage Battles since the last bargain (kept for the campaign, across Circuits and Lands)
-  const yes = gap >= 1 && (hungerRoll() < HUNGER_ODDS || gap >= HUNGER_PITY);
-  h.gap = yes ? 0 : gap + 1; ACH.hunger = h; saveAch(); return yes; }
+  const rested = h.cAt == null || hungerCirc() - h.cAt >= 2;   // v349: at most every other circuit (it skips the circuit after one where it came)
+  const yes = gap >= 1 && rested && (hungerRoll() < HUNGER_ODDS || gap >= HUNGER_PITY);
+  h.gap = yes ? 0 : gap + 1; if(yes) h.cAt = hungerCirc(); ACH.hunger = h; saveAch(); return yes; }
 function hungerAsk(go){
   if(!hungerDue()) return go();
   RUN.pactKey = hungerKey(); if(!hungerComes()){ save(); return go(); }   // v235: decided once for this Stage Battle
@@ -10891,7 +10893,9 @@ function laIntroShow(){
     if(onTitle || !RUN || MATCH || !Array.isArray(RUN.laNewPend) || !RUN.laNewPend.length) return;
     if(app.classList.contains('play') || document.querySelector('.modal, .recintro, .lachap, .landintro, .vict, .coach, #tip, .carrive, .lwalk')) return setTimeout(laIntroShow, 600);   // v326: + after the circuit card and the arrival walk
     const id = RUN.laNewPend.shift(), ri = RUN.roster.findIndex(s => s && laParse(s) && laParse(s).id === id); save();
-    if(ri < 0) return laIntroShow();
+    const met = Array.isArray(ACH.laMet) ? ACH.laMet : [];   // v349: a recruit is introduced once, even if a checkpoint brings back the run from before they joined
+    if(ri < 0 || met.includes(id)) return laIntroShow();
+    ACH.laMet = met.concat(id).slice(-80); saveAch();
     const ch = laParse(RUN.roster[ri]), x = parseR(RUN.roster[ri]);
     const el = document.createElement('div'); el.className = 'recintro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `New recruit: ${ch.n}, ${TYPE[x.t].name}, ${LA_P[ch.p]}`);
     el.innerHTML = `<div class="ri-card"><small class="ri-k">New recruit</small><span class="ri-pc">${pieceSVG(x.t, 'me', x.e)}</span><b>${ch.n} · ${TYPE[x.t].name}</b><i class="ri-p">${LA_PI[ch.p]} ${LA_P[ch.p]}</i><q>${laJoinLine(ch)}</q><em>${LA_PD[ch.p]}</em><small class="ri-tap">Tap to continue</small></div>`;
@@ -11804,6 +11808,7 @@ const CIRCUIT_STORY = {
 };
 const circuitStory = (l, n, fresh, won, rebuilt) => (fresh && !won && !rebuilt && CIRCUIT_STORY[l] && CIRCUIT_STORY[l][n - 1]) || '';
 function circuitCleared(l, cid, fresh, rebuilt){
+  if(rebuilt && !landWon(l)){ clearRun(); sfx.win(); return circuitSelect(l, nextStep(l)); }   // v349: winning back the way to the Ruler goes straight to the map (no repeat of the circuit card)
   const c = CIRCUITS.find(x => x.id === cid), n = conqCount(l), R = RULERS[l], boss = (MINIS[l] || MINIS.street)[cid], won = landWon(l), nx = nextStep(l);
   if(fresh && !(+bkGet().at)) backupDue('You conquered a circuit');   // v285: until the first backup
   const pk = PACKS.find(x => x.id === l).name, nxName = nx === 'ruler' ? '' : CIRCUITS.find(x => x.id === nx).name;

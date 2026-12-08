@@ -11,11 +11,11 @@ const walk=ep=>JSON.parse(E(`(()=>{MATCH=null;ACH.campaign_epoch=${ep};ACH.ngplu
   return JSON.stringify(seq)})()`));
 let total=0,n=0,worstQuiet=0;
 for(let ep=0;ep<200;ep++){const s=walk(ep);n++;total+=s.reduce((a,b)=>a+b,0);
-  for(let i=1;i<s.length;i++)assert(!(s[i]&&s[i-1]),`epoch ${ep}: two Stage Battles in a row`);
+  for(let i=1;i<s.length;i++)assert(!(s[i]&&s[i-1]),`epoch ${ep}: two Stage Battles in a row`);for(let c=1;c<16;c++)assert(!(s.slice(c*3,c*3+3).includes(1)&&s.slice(c*3-3,c*3).includes(1)),`epoch ${ep}: two circuits in a row`);
   let q=0;for(const x of s){q=x?0:q+1;worstQuiet=Math.max(worstQuiet,q);} }
 const avg=total/n;
-assert(avg>=10&&avg<=19,`about 1 in 4 of 64 Stage Battles (avg ${avg.toFixed(1)})`);
-assert(worstQuiet<=6,`never more than 6 quiet Stage Battles (${worstQuiet})`);
+assert(avg>=5&&avg<=8,`v349: at most every other circuit, 16 circuits (avg ${avg.toFixed(1)})`);
+assert(worstQuiet<=9,`never more than 9 quiet Stage Battles (${worstQuiet})`);
 // decided once per Stage Battle: a retry (same key) is never offered again; the same campaign and battle always rolls the same
 E("ACH.campaign_epoch=3;ACH.edicts=['hungry'];ACH.hunger={ep:3,fed:0,refused:0,gap:0};RUN={land:'greek',circuit:'harbor',ante:2,blind:2,money:30,relics:[],roster:['K']}");
 const r1=E("hungerRoll()"),r2=E("hungerRoll()");assert.equal(r1,r2);
