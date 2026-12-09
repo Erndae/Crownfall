@@ -11,7 +11,7 @@ assert(worker.includes('./storybook.css?v=' + version));
 
 const cardMarks = run('CARDS.map(c => cardIllustration(c.id))');
 assert(cardMarks.every(mark => mark.includes('aria-hidden="true"')));
-assert.equal(new Set(cardMarks).size, cardMarks.length);
+{ const own = run("CARDS.filter(c => c.circuit !== 'dare').map(c => cardIllustration(c.id))"); assert.equal(new Set(own).size, own.length); }   // v352: dare-only Challenges borrow art
 for (const land of ['street', 'medieval', 'greek', 'fantasy', 'throne']) {
   run(`setPack('${land}')`);
   const cards = run('CARD_ART_ORDER.map(id=>cardIllustration(id))');

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=351"></script>
-<script src="piece-designs.js?v=351"></script>
-<script src="character-style.js?v=351"></script>
-<script src="campaign-opponents.js?v=351"></script>
-<script src="campaign-dialogue.js?v=351"></script>
-<link rel="stylesheet" href="character-style.css?v=351">
+<script src="gameplay-polish.js?v=352"></script>
+<script src="piece-designs.js?v=352"></script>
+<script src="character-style.js?v=352"></script>
+<script src="campaign-opponents.js?v=352"></script>
+<script src="campaign-dialogue.js?v=352"></script>
+<link rel="stylesheet" href="character-style.css?v=352">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=351">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=351">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=351">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=352">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=352">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=352">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=351">
-<link rel="stylesheet" href="ruler-style.css?v=351">
-<link rel="stylesheet" href="gameplay-polish.css?v=351">
-<link rel="stylesheet" href="storybook.css?v=351">
-<link rel="stylesheet" href="outfitter.css?v=351">
+<link rel="stylesheet" href="city-board.css?v=352">
+<link rel="stylesheet" href="ruler-style.css?v=352">
+<link rel="stylesheet" href="gameplay-polish.css?v=352">
+<link rel="stylesheet" href="storybook.css?v=352">
+<link rel="stylesheet" href="outfitter.css?v=352">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2448,6 +2448,16 @@ CARDS.push(
   {id:'streak',  circuit:'wager', name:'The One-Two',     cost:0, col:'#ffb15c', challenge:true, desc:'<b>Challenge:</b> make 2 captures on back-to-back moves. Reward: <b>+1 Tactic</b>.'},
   {id:'kingcap', circuit:'wager', name:'The King’s Hand', cost:0, col:'#ffe14d', challenge:true, desc:'<b>Challenge:</b> give check 2 times. Reward: <b>+1 Tactic</b>.'},   /* v338: was a King capture */
   {id:'pawncap', circuit:'wager', name:'The Front Line',  cost:0, col:'#5fe08a', challenge:true, desc:'<b>Challenge:</b> make 2 captures with Pawns. Reward: <b>+1 Tactic</b>.'},
+);
+// v352: identities for the dare-only Challenges (circuit:'dare' matches no Circuit, so shops and gifts never offer them)
+CARDS.push(
+  {id:'stablehand',  circuit:'dare', name:'The Stable Hand',   cost:0, col:'#c58cff', challenge:true, desc:'<b>Challenge:</b> make 2 captures with Knights. Reward: <b>+$7</b>.'},
+  {id:'longdiag',    circuit:'dare', name:'The Long Diagonal', cost:0, col:'#6ec8ff', challenge:true, desc:'<b>Challenge:</b> make 2 captures with Bishops. Reward: <b>+$7</b>.'},
+  {id:'towertoll',   circuit:'dare', name:'The Tower Toll',    cost:0, col:'#ff8a5c', challenge:true, desc:'<b>Challenge:</b> make 2 captures with Rooks. Reward: <b>+$7</b>.'},
+  {id:'queenerrand', circuit:'dare', name:'The Queen’s Errand', cost:0, col:'#ff6fae', challenge:true, desc:'<b>Challenge:</b> make 3 captures with your Queen. Reward: <b>+$8</b>.'},
+  {id:'pressure',    circuit:'dare', name:'The Pressure',      cost:0, col:'#ffe14d', challenge:true, desc:'<b>Challenge:</b> give check 3 times. Reward: <b>+$8</b>.'},
+  {id:'threepeat',   circuit:'dare', name:'The Three-Peat',    cost:0, col:'#ffb15c', challenge:true, desc:'<b>Challenge:</b> make 3 captures on back-to-back moves. Reward: <b>+$10</b>.'},
+  {id:'footsoldier', circuit:'dare', name:'The Foot Soldier',  cost:0, col:'#5fe08a', challenge:true, desc:'<b>Challenge:</b> make 2 captures with Pawns. Reward: <b>+$6</b>.'},
 );
 const C = id => CARDS.find(c => c.id === id);
 
@@ -3649,7 +3659,7 @@ function edictPick(then){
     ${wst ? `<p class="ed-why">${wst === 'broke' ? 'Reforging the crowns has a price. The Hunger names its terms, and every term stays for the turns after.' : 'The king you became rules the Lands now, and his laws stay for the turns after.'}</p>` : ''}
     <p>${wst ? 'Each one adds' : 'A new rule for this turning of the Wheel. It stays for every turning after, and each Edict adds'} <b>+15%</b> to your campaign score.</p>
     ${offer.map(id => `<button class="ed-card" data-ed="${id}"><b>${EDICTS[id].name}</b><span>${EDICTS[id].desc}</span></button>`).join('')}
-    ${held.length ? `<p class="muted ed-held">Already in force: ${held.map(id => EDICTS[id].name).join(', ')}</p>` : ''}</div>`);
+    ${held.length ? `<div class="ed-held"><p>Already in force</p>${held.map(id => `<div class="ed-heldone"><b>${EDICTS[id].name}</b><span>${EDICTS[id].desc}</span></div>`).join('')}</div>` : ''}</div>`);   // v352: what each one does, not just its name
   m.querySelectorAll('.ed-card').forEach(b => b.onclick = () => { m.remove(); ACH.edict_next = b.dataset.ed; saveAch(); then(); coach('edicts'); });   // v227: the tip follows once
 }
 function edictsApply(){   // at the start of every campaign fight
@@ -4351,7 +4361,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 351;
+const GAME_VERSION = 352;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -10442,6 +10452,14 @@ const CHALLENGES = {
   streak:     {need:2, streak:true,     goal:'2 captures in a row',       reward:'+1 Tactic', label:'Captures in a row'},
   kingcap:    {need:2, check:true,      goal:'Give check 2 times',        reward:'+1 Tactic', label:'Checks'},   // v338: was 1 King capture
   pawncap:    {need:2, by:'P',          goal:'2 captures with Pawns',     reward:'+1 Tactic', label:'Pawn captures'},
+  // v352 dare-only Challenges (Street Challenge and its kin): more variety; they pay cash with the win
+  stablehand: {need:2, by:'N',          goal:'2 captures with Knights',   reward:'+$7', cash:7, label:'Knight captures'},
+  longdiag:   {need:2, by:'B',          goal:'2 captures with Bishops',   reward:'+$7', cash:7, label:'Bishop captures'},
+  towertoll:  {need:2, by:'R',          goal:'2 captures with Rooks',     reward:'+$7', cash:7, label:'Rook captures'},
+  queenerrand:{need:3, by:'Q',          goal:'3 captures with your Queen', reward:'+$8', cash:8, label:'Queen captures'},
+  pressure:   {need:3, check:true,      goal:'Give check 3 times',        reward:'+$8', cash:8, label:'Checks'},
+  threepeat:  {need:3, streak:true,     goal:'3 captures in a row',       reward:'+$10', cash:10, label:'Captures in a row'},
+  footsoldier:{need:2, by:'P',          goal:'2 captures with Pawns',     reward:'+$6', cash:6, label:'Pawn captures'},
 };
 const chalOn = () => !!(B && B.challenge && !B.challenge.done && !B.challenge.failed);
 function chalStart(id){
@@ -10469,7 +10487,7 @@ function chalAfterMove(mover, victim, check){
       save(); } }
   if(R0.need){ const hit = R0.check ? !!check : !!victim && (!R0.by || !!(mover && mover.t === R0.by));   // v185: generic capture counters (v338: or checks)
     c.n = R0.streak ? (hit ? (c.n || 0) + 1 : 0) : (c.n || 0) + (hit ? 1 : 0);
-    if(c.n >= R0.need){ c.done = true; tacGain(1, 'challenge'); chalToast('Challenge complete', R0.reward, 'ok'); } }
+    if(c.n >= R0.need){ c.done = true; if(!R0.cash) tacGain(1, 'challenge'); chalToast('Challenge complete', R0.cash ? `${R0.reward} with the win` : R0.reward, 'ok'); } }
   save();
 }
 // after a move that didn't win: has a move window closed?
@@ -10482,6 +10500,8 @@ function chalEnemyCapture(){ if(chalOn() && B.challenge.id === 'strategist'){ B.
 // the win pays Hustler / Strategist inside the normal rewards (winBlind runs once per round and saves once)
 function chalWinReward(){
   const none = {cash:0, swap:0};
+  { const c = B && B.challenge, R0 = c && CHALLENGES[c.id];   // v352: a finished dare counter pays its cash with the win
+    if(c && R0 && R0.need && R0.cash && c.done && !c.paid){ c.paid = true; return {cash:R0.cash, swap:0, name:C(c.id).name}; } }
   if(!chalOn()) return none; const c = B.challenge, R0 = CHALLENGES[c.id];
   if(c.id === 'hustler' && c.used > R0.moves) return none;
   if(c.id !== 'hustler' && c.id !== 'strategist') return none;
@@ -11621,7 +11641,11 @@ function evRoll(stage){
   if(a === 'brief'){ const id = bossAt(RUN.ante); v.boss = bossName(id); v.rule = (BOSSES.find(x => x.id === id) || {}).desc || ''; }
   if(a === 'cache') v.cash = [4, 5, 6, 7, 8][li];
   if(a === 'heal') v.cost = Math.max(8, Math.round(lifeCost() * 0.6));
-  if(a === 'dare'){ const c = ['hustler', 'blitzer', 'strategist']; const i = Math.floor(r() * 3); v.c = [c[i], c[(i + 1 + Math.floor(r() * 2)) % 3]]; }
+  if(a === 'dare'){   // v352: one classic Challenge and one of the dare-only ones (only for pieces in your army)
+    const has = t => ((RUN && RUN.roster) || []).filter(x => x && parseR(x).t === t).length, g = !!(RUN && RUN.gauntlet);
+    const classic = ['hustler', 'blitzer', 'strategist'].filter(id => !(g && G_MOVE_CARDS.includes(id)));
+    const extra = ['pressure', 'threepeat'].concat(has('N') ? ['stablehand'] : [], has('B') ? ['longdiag'] : [], has('R') ? ['towertoll'] : [], has('Q') ? ['queenerrand'] : [], has('P') >= 2 ? ['footsoldier'] : []);
+    v.c = [classic[Math.floor(r() * classic.length)], extra[Math.floor(r() * extra.length)]]; }
   if(a === 'recruit'){ const pool = ['P', 'N', 'B', 'R'].filter(betaCan); const t1 = pool[Math.floor(r() * pool.length)] || 'P'; let t2 = pool[Math.floor(r() * pool.length)] || t1; if(t2 === t1 && pool.length > 1) t2 = pool[(pool.indexOf(t1) + 1) % pool.length];
     v.r = [...new Set([t1, t2])].map(t => ({t, cost:price(TYPE[t].cost)})); }   // the shop's own price: a choice, not a discount
   ev.pend = {a, stage, li, v}; ev.n++;
@@ -12663,8 +12687,9 @@ const CARD_ART_ORDER = [
   'blitzer','bodyguard','defector','decree','stampede','forkcard',
   'recruiter','pawnbroker','loanshark','appraiser','streak','kingcap','pawncap'
 ];
+const CARD_ART_ALIAS = {stablehand:'recruiter', longdiag:'wizard', towertoll:'fortress', queenerrand:'decree', pressure:'kingcap', threepeat:'streak', footsoldier:'pawncap'};   // v352: dare-only Challenges borrow the closest existing picture
 function cardIllustration(id){
-  const slot = CARD_ART_ORDER.indexOf(id);
+  const slot = CARD_ART_ORDER.indexOf(CARD_ART_ALIAS[id] || id);
   if(slot < 0) return '';
   const theme = Object.hasOwn(NAMES, PACK) ? PACK : 'street';
   return `<i class="story-card-art" aria-hidden="true" style="background-image:url('assets/cards/${theme}.webp');background-position:${slot % 5 * 25}% ${Math.floor(slot / 5) * 25}%"></i>`;

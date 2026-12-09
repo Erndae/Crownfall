@@ -899,3 +899,10 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 .shopscr .stall .evstall .evopts{display:flex;flex-direction:column;gap:8px}
 .shopscr .stall .evstall .evskip{margin:0;font-size:12.5px;color:#cfc6b6}
 .shopscr .stall .evstall.done{gap:4px;padding:9px 12px}
+
+/* v352 edicts already in force: each one with what it does */
+.edicts div.ed-held{margin:12px 0 0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.edicts div.ed-held>p{margin:0;font-size:12.5px;letter-spacing:.08em;color:#cdbf9f}
+.edicts .ed-heldone{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px dashed rgba(214,178,94,.45)}
+.edicts .ed-heldone b{display:block;color:#e8d6a8;font-size:15px}
+.edicts .ed-heldone span{display:block;font-size:13.5px;line-height:1.35;color:#d8d2c4}
