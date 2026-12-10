@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=353"></script>
-<script src="piece-designs.js?v=353"></script>
-<script src="character-style.js?v=353"></script>
-<script src="campaign-opponents.js?v=353"></script>
-<script src="campaign-dialogue.js?v=353"></script>
-<link rel="stylesheet" href="character-style.css?v=353">
+<script src="gameplay-polish.js?v=354"></script>
+<script src="piece-designs.js?v=354"></script>
+<script src="character-style.js?v=354"></script>
+<script src="campaign-opponents.js?v=354"></script>
+<script src="campaign-dialogue.js?v=354"></script>
+<link rel="stylesheet" href="character-style.css?v=354">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=353">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=353">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=353">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=354">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=354">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=354">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -976,12 +976,7 @@ body[data-pack] .modal.journey > .box{background:#18171a}
   box-shadow:inset 3px 3px 0 rgba(255,255,255,.35),inset -3px -3px 0 rgba(0,0,0,.28),3px 3px 0 rgba(0,0,0,.6)!important;
   background-image:linear-gradient(135deg,rgba(255,255,255,.18),transparent 45%),radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px)!important;background-size:auto,5px 5px!important}
 .relics > .relic:nth-child(even){--tile-bg:var(--td,#8f8a82);--tile-ink:#fff}
-/* each Land's version of a tile: Crown City pins, Iron Kingdom seals, Olympian medallions, rune stones, obsidian seals */
-body[data-pack="street"] .relic:not(.empty){--tile-bg:#a7adb5!important;--tile-ink:#15171a!important;border-radius:50%!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 1.5px,transparent 1.5px 5px),radial-gradient(circle,transparent 58%,rgba(0,0,0,.35) 60%,transparent 64%)!important;background-size:auto!important}
-body[data-pack="medieval"] .relic:not(.empty){--tile-bg:#b4aea3!important;--tile-ink:#1c1a18!important;border-radius:6px 6px 50% 50%/6px 6px 38% 38%!important;background-image:linear-gradient(90deg,transparent 46%,rgba(0,0,0,.18) 46% 54%,transparent 54%),linear-gradient(135deg,rgba(255,255,255,.25),transparent 50%)!important;background-size:auto!important}
-body[data-pack="greek"] .relic:not(.empty){--tile-bg:#e3d6b8!important;--tile-ink:#2a2014!important;border-radius:50%!important;border-color:#8a6a2a!important;background-image:radial-gradient(circle,transparent 60%,rgba(138,106,42,.55) 61% 67%,transparent 68%),conic-gradient(rgba(61,123,255,.14) 25%,transparent 0 50%,rgba(61,123,255,.14) 0 75%,transparent 0)!important;background-size:auto,8px 8px!important}
-body[data-pack="fantasy"] .relic:not(.empty){--tile-bg:#9b96ad!important;--tile-ink:#16121f!important;border-radius:44% 56% 48% 52%/56% 44% 58% 42%!important;background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle,rgba(179,107,255,.25),transparent 70%)!important;background-size:auto!important;filter:drop-shadow(0 0 4px rgba(179,107,255,.55))}
-body[data-pack="throne"] .relic:not(.empty){--tile-bg:#4a3238!important;--tile-ink:#f5c542!important;border-radius:28% 6% 28% 6%!important;background-image:linear-gradient(120deg,transparent 45%,rgba(224,38,63,.45) 46% 49%,transparent 50%),linear-gradient(160deg,rgba(255,255,255,.12),transparent 50%)!important;background-size:auto!important}
+body[data-pack] .relic:not(.empty):not(.mythic-slot){--tile-bg:#a7adb5!important;--tile-ink:#15171a!important;border-radius:50%!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 1.5px,transparent 1.5px 5px),radial-gradient(circle,transparent 58%,rgba(0,0,0,.35) 60%,transparent 64%)!important;background-size:auto!important}
 .relic::before{content:"";position:absolute;top:3px;left:3px;width:7px;height:7px;transform:rotate(45deg);background:var(--common);border:1.5px solid #0d0d0d}
 .relic.uncommon::before{background:var(--uncommon)} .relic.rare::before{background:var(--rare)}
 .relic.empty::before{display:none}
@@ -2306,11 +2301,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=353">
-<link rel="stylesheet" href="ruler-style.css?v=353">
-<link rel="stylesheet" href="gameplay-polish.css?v=353">
-<link rel="stylesheet" href="storybook.css?v=353">
-<link rel="stylesheet" href="outfitter.css?v=353">
+<link rel="stylesheet" href="city-board.css?v=354">
+<link rel="stylesheet" href="ruler-style.css?v=354">
+<link rel="stylesheet" href="gameplay-polish.css?v=354">
+<link rel="stylesheet" href="storybook.css?v=354">
+<link rel="stylesheet" href="outfitter.css?v=354">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2418,30 +2413,30 @@ const parseR = s => { const [t, e] = s.split(':'); return {t, e: e || null}; };
 
 /* ---------- grandmaster cards ---------- */
 const CARDS = [
-  {id:'strategist', name:'The Strategist', cost:4, col:'#3d8bff', challenge:true, desc:'<b>Challenge:</b> win without losing another piece. Reward: <b class="fxg">$8</b> + 1 Swap next round.'},
-  {id:'sacrificer', name:'The Sacrificer', cost:5, col:'#ff4a5c', target:'enemy', desc:'Destroy any enemy piece except the King and score <b>3× its value</b>.'},
-  {id:'attacker', name:'The Attacker', cost:4, col:'#ff7a2f', desc:'Your next capture gets <b class="fxx">×3 Brilliance</b>.'},
-  {id:'fortress', name:'The Fortress', cost:5, col:'#a9bdd6', desc:'The enemy skips its next <b>2 turns</b>.'},
-  {id:'shuffler', name:'The Shuffler', cost:3, col:'#b98cff', desc:'Scatter every enemy piece except the King to new squares.'},
-  {id:'wizard', name:'The Endgame Wizard', cost:4, col:'#6ff3ff', target:'pawn', desc:'Turn one of your Pawns into a Queen right now.'},
-  {id:'alchemist', name:'The Alchemist', cost:5, col:'#5fe08a', target:'mine', desc:'Pick one of your pieces, then choose <b>1 of 3 enhancements</b> for it. It keeps it for the rest of the game.'},
-  {id:'mentor', name:'The Mentor', cost:4, col:'#f0b64a', target:'mine', desc:'A free Training level: tap one of your pieces and its piece type goes up <b>1 level</b> (max Lv.6).'},
-  {id:'banker', name:'The Banker', cost:5, col:'#f0b64a', desc:'Double your money (up to <b class="fxg">+$15</b>).'},
-  {id:'blunder', name:'The Distraction', cost:4, col:'#b98cff', desc:'The enemy’s next move is a <b>blunder</b>: it plays the worst move it can find.'},
+  {id:'strategist', name:'Hold the Line', cost:4, col:'#3d8bff', challenge:true, desc:'<b>Challenge:</b> win without losing another piece. Reward: <b class="fxg">$8</b> + 1 Swap next round.'},
+  {id:'sacrificer', name:'Broken Effigy', cost:5, col:'#ff4a5c', target:'enemy', desc:'Destroy any enemy piece except the King and score <b>3× its value</b>.'},
+  {id:'attacker', name:'Decisive Blow', cost:4, col:'#ff7a2f', desc:'Your next capture gets <b class="fxx">×3 Brilliance</b>.'},
+  {id:'fortress', name:'Sealed Gates', cost:5, col:'#a9bdd6', desc:'The enemy skips its next <b>2 turns</b>.'},
+  {id:'shuffler', name:'Scattered Ranks', cost:3, col:'#b98cff', desc:'Scatter every enemy piece except the King to new squares.'},
+  {id:'wizard', name:'Crowning Day', cost:4, col:'#6ff3ff', target:'pawn', desc:'Turn one of your Pawns into a Queen right now.'},
+  {id:'alchemist', name:'Gemwright’s Hand', cost:5, col:'#5fe08a', target:'mine', desc:'Pick one of your pieces, then choose <b>1 of 3 enhancements</b> for it. It keeps it for the rest of the game.'},
+  {id:'mentor', name:'Master’s Compass', cost:4, col:'#f0b64a', target:'mine', desc:'A free Training level: tap one of your pieces and its piece type goes up <b>1 level</b> (max Lv.6).'},
+  {id:'banker', name:'Matched Fortune', cost:5, col:'#f0b64a', desc:'Double your money (up to <b class="fxg">+$15</b>).'},
+  {id:'blunder', name:'Blind Spot', cost:4, col:'#b98cff', desc:'The enemy’s next move is a <b>blunder</b>: it plays the worst move it can find.'},
 ];
 CARDS.push(
-  {id:'sprinter',   circuit:'downtown', name:'The Sprinter',   cost:4, col:'#ff3d9a', desc:'Your next move gets no enemy reply: <b>2 moves in a row</b>.'},
-  {id:'hustler',    circuit:'downtown', name:'The Hustler',    cost:3, col:'#ff3d9a', challenge:true, desc:'<b>Challenge:</b> win within your next 5 moves. Reward: <b class="fxg">$10</b>.'},
-  {id:'blitzer',    circuit:'downtown', name:'The Blitzer',    cost:4, col:'#ff3d9a', challenge:true, desc:'<b>Challenge:</b> make 3 captures within your next 5 moves. Reward: <b class="fxc">+150 Material</b> on the finishing capture.'},
-  {id:'bodyguard',  circuit:'rooftop',  name:'The Bodyguard',  cost:5, col:'#19e3c9', desc:'The enemy can’t capture anything on its next <b>2 turns</b>.'},
-  {id:'defector',   circuit:'rooftop',  name:'The Defector',   cost:5, col:'#19e3c9', target:'defect', desc:'An enemy Pawn or Knight switches to <b>your side</b> for this round.'},
-  {id:'decree',     circuit:'rooftop',  name:'The Royal Decree', cost:4, col:'#19e3c9', desc:'Your next move that gives check gets <b class="fxx">×5 Brilliance</b>.'},   /* v338: was the King's next capture */
-  {id:'stampede',   circuit:'harbor',   name:'The Stampede',   cost:4, col:'#ff7b1c', desc:'Knight captures get <b class="fxm">+6 Brilliance</b> for the rest of this round.'},
-  {id:'forkcard',   circuit:'harbor',   name:'The Fork Artist', cost:4, col:'#ff7b1c', desc:'Your next capture gets <b class="fxm">+6 Brilliance</b> for every enemy it attacks after landing.'},
-  {id:'recruiter',  circuit:'harbor',   name:'The Recruiter',  cost:4, col:'#ff7b1c', challenge:true, desc:'<b>Challenge:</b> make 2 Knight captures this round. Reward: a <b>Knight</b> joins your army for good.'},
-  {id:'pawnbroker', circuit:'midnight', name:'The Pawnbroker', cost:3, col:'#ffe14d', desc:'Get <b class="fxg">$3</b> for every Pawn in your army.'},
-  {id:'loanshark',  circuit:'midnight', name:'The Loan Shark', cost:2, col:'#ffe14d', desc:'Get <b class="fxg">$12</b> now. Your next round pays no round reward.'},
-  {id:'appraiser',  circuit:'midnight', name:'The Appraiser',  cost:4, col:'#ffe14d', desc:'Every capture this round also earns <b class="fxg">$1</b>.'},
+  {id:'sprinter',   circuit:'downtown', name:'Fleet Foot',   cost:4, col:'#ff3d9a', desc:'Your next move gets no enemy reply: <b>2 moves in a row</b>.'},
+  {id:'hustler',    circuit:'downtown', name:'Five-Move Wager',    cost:3, col:'#ff3d9a', challenge:true, desc:'<b>Challenge:</b> win within your next 5 moves. Reward: <b class="fxg">$10</b>.'},
+  {id:'blitzer',    circuit:'downtown', name:'Threefold Strike',    cost:4, col:'#ff3d9a', challenge:true, desc:'<b>Challenge:</b> make 3 captures within your next 5 moves. Reward: <b class="fxc">+150 Material</b> on the finishing capture.'},
+  {id:'bodyguard',  circuit:'rooftop',  name:'Safe Passage',  cost:5, col:'#19e3c9', desc:'The enemy can’t capture anything on its next <b>2 turns</b>.'},
+  {id:'defector',   circuit:'rooftop',  name:'Turned Banner',   cost:5, col:'#19e3c9', target:'defect', desc:'An enemy Pawn or Knight switches to <b>your side</b> for this round.'},
+  {id:'decree',     circuit:'rooftop',  name:'Writ of Check', cost:4, col:'#19e3c9', desc:'Your next move that gives check gets <b class="fxx">×5 Brilliance</b>.'},   /* v338: was the King's next capture */
+  {id:'stampede',   circuit:'harbor',   name:'Thundering Hooves',   cost:4, col:'#ff7b1c', desc:'Knight captures get <b class="fxm">+6 Brilliance</b> for the rest of this round.'},
+  {id:'forkcard',   circuit:'harbor',   name:'Forked Road', cost:4, col:'#ff7b1c', desc:'Your next capture gets <b class="fxm">+6 Brilliance</b> for every enemy it attacks after landing.'},
+  {id:'recruiter',  circuit:'harbor',   name:'Knight’s Muster',  cost:4, col:'#ff7b1c', challenge:true, desc:'<b>Challenge:</b> make 2 Knight captures this round. Reward: a <b>Knight</b> joins your army for good.'},
+  {id:'pawnbroker', circuit:'midnight', name:'Pawn Levy', cost:3, col:'#ffe14d', desc:'Get <b class="fxg">$3</b> for every Pawn in your army.'},
+  {id:'loanshark',  circuit:'midnight', name:'Payday Advance', cost:2, col:'#ffe14d', desc:'Get <b class="fxg">$12</b> now. Your next round pays no round reward.'},
+  {id:'appraiser',  circuit:'midnight', name:'Bounty Ledger',  cost:4, col:'#ffe14d', desc:'Every capture this round also earns <b class="fxg">$1</b>.'},
 );
 // v185: identities for the wager-only Challenges. circuit:'wager' matches no Circuit, so shops, gifts and the Gauntlet never offer them.
 CARDS.push(
@@ -2524,7 +2519,7 @@ ACHS.push(
   {id:'hb_horse', c:'harbor', name:'Horsepower', desc:'Win a round where every capture (at least 3) was made by a Knight.'},
   {id:'mm_stacks', c:'midnight', name:'Fat Stacks', desc:'Hold $40 at once.'},
   {id:'mm_spender', c:'midnight', name:'Big Spender', desc:'Spend $60 in the shop in one game.'},
-  {id:'mm_full', c:'midnight', name:'Full House', desc:'Own 5 tiles (Pins, Seals, Medallions, Rune Stones) at once.'},
+  {id:'mm_full', c:'midnight', name:'Full House', desc:'Own 5 tiles at once.'},
 );
 let MATCH = null;   // v127 Crown Match in progress: {v, diff, prevPack, active, result} (see CROWN MATCH)
 let ACH = {}; try{ ACH = JSON.parse(localStorage.getItem('gambit-ach') || '{}') || {}; }catch(e){}
@@ -2610,45 +2605,45 @@ function checkMoneyAch(){ if(RUN && RUN.money >= 25) packAch('cash'); if(RUN && 
 
 /* ---------- relics ---------- */
 const RELICS = [
-  {id:'cavalry', name:'Cavalry', r:'common', cost:5, fx:'+4', fc:'m', icon:'N', desc:'Knight captures give <b class="fxm">+4 Brilliance</b>.', on:c => c.a==='N' ? {m:4} : null},
-  {id:'pawnstorm', name:'Pawn Storm', r:'common', cost:4, fx:'+40', fc:'c', icon:'P', desc:'Pawn captures give <b class="fxc">+40 Material</b>.', on:c => c.a==='P' ? {c:40} : null},
-  {id:'diagonal', name:'Holy Diagonal', r:'uncommon', cost:7, fx:'×2', fc:'x', icon:'B', desc:'Bishop captures give <b class="fxx">×2 Brilliance</b>.', on:c => c.a==='B' ? {x:2} : null},
-  {id:'rooklift', name:'Rook Lift', r:'common', cost:5, fx:'+60', fc:'c', icon:'R', desc:'Rook captures give <b class="fxc">+60 Material</b>.', on:c => c.a==='R' ? {c:60} : null},
-  {id:'royalguard', name:'Royal Guard', r:'common', cost:5, fx:'+6', fc:'m', icon:'Q', desc:'Queen captures give <b class="fxm">+6 Brilliance</b>.', on:c => c.a==='Q' ? {m:6} : null}   /* v338: was Queen and King +4 */,
-  {id:'fork', name:'Fork Master', r:'uncommon', cost:6, fx:'+3', fc:'m', desc:'<b class="fxm">+3 Brilliance</b> for each enemy the capturing piece attacks after it lands.', on:c => c.fork ? {m:3*c.fork} : null},
-  {id:'longshot', name:'Long Shot', r:'common', cost:5, fx:'+2', fc:'m', desc:'<b class="fxm">+2 Brilliance</b> for each square past 2 that the capture travels.', on:c => c.dist > 2 ? {m:2*(c.dist-2)} : null},
-  {id:'momentum', name:'Momentum', r:'uncommon', cost:6, fx:'+1', fc:'m', desc:'<b class="fxm">+1 Brilliance</b> for every capture already made this round.', on:c => c.before ? {m:c.before} : null},
-  {id:'opening', name:'Opening Book', r:'uncommon', cost:6, fx:'×3', fc:'x', desc:'The first capture of each round gives <b class="fxx">×3 Brilliance</b>.', on:c => c.before===0 ? {x:3} : null},
-  {id:'tempo', name:'Tempo', r:'common', cost:5, fx:'+1', fc:'g', desc:'Blitz battles begin with <b>+1 move</b>.', blitzMoves:1},
-  {id:'shuffle', name:'Castling Rights', r:'common', cost:4, fx:'+1', fc:'g', desc:'<b>+1 Swap</b> every round.', swaps:1},
-  {id:'piggy', name:'Piggy Bank', r:'common', cost:4, fx:'$2', fc:'g', desc:'Earn <b class="fxg">$2</b> at the end of every round.', endMoney:2},
-  {id:'hoarder', name:'Hoarder', r:'uncommon', cost:6, fx:'$→M', fc:'m', desc:'<b class="fxm">+1 Brilliance</b> for every $4 you have, up to <b class="fxm">+10</b>.', on:c => c.money >= 4 ? {m:Math.min(10, Math.floor(c.money/4))} : null}   /* v338: capped (a full $300 purse gave +75) */,
-  {id:'regicide', name:'Regicide', r:'uncommon', cost:5, fx:'×3', fc:'x', check:true, desc:'Any move that gives <b>check</b> gets <b class="fxx">×3 Brilliance</b>.', on:c => c.check ? {x:3} : null},
-  {id:'harass', name:'Harasser', r:'common', cost:4, fx:'+50', fc:'c', check:true, desc:'Any move that gives <b>check</b> gets <b class="fxc">+50 Material</b>.', on:c => c.check ? {c:50} : null},
-  {id:'underdog', name:'Underdog', r:'rare', cost:8, fx:'×2', fc:'x', desc:'When a weaker piece captures a stronger one, <b class="fxx">×2 Brilliance</b>.', on:c => TYPE[c.a].val < TYPE[c.v].val ? {x:2} : null},
-  {id:'laststand', name:'Last Stand', r:'uncommon', cost:6, fx:'×2', fc:'x', desc:'Captures made while you have 4 or fewer pieces besides your King give <b class="fxx">×2 Brilliance</b>.', on:c => c.mine <= 4 ? {x:2} : null},
-  {id:'trophy', name:'Trophy Hunter', r:'common', cost:5, fx:'+V', fc:'c', desc:'Captured pieces give their value again as <b class="fxc">Material</b>.', on:c => c.vv ? {c:c.vv} : null},
-  {id:'promo', name:'Early Promotion', r:'uncommon', cost:5, fx:'+10', fc:'m', desc:'Pawns promote on rank 6. A promotion gives <b class="fxm">+10 Brilliance</b>.', on:c => c.promo ? {m:10} : null},
-  {id:'gold', name:'Gold Leaf', r:'uncommon', cost:6, fx:'$1', fc:'g', desc:'Earn <b class="fxg">$1</b> for every capture.', onCapMoney:1},
-  {id:'martyr', name:'Martyr', r:'common', cost:5, fx:'+3', fc:'m', desc:'<b class="fxm">+3 Brilliance</b> for each of your pieces lost this round.', on:c => c.lost ? {m:3*c.lost} : null},
-  {id:'nerve', name:'Nerves of Steel', r:'rare', cost:8, fx:'×2', fc:'x', desc:'<b class="fxx">×2 Brilliance</b> if the capturing piece lands on a square an enemy attacks.', on:c => c.risky ? {x:2} : null},
-  {id:'sweep', name:'Clean Sweep', r:'rare', cost:7, fx:'×4', fc:'x', desc:'Capturing the last enemy piece (other than the King) gives <b class="fxx">×4 Brilliance</b>.', on:c => c.lastOne ? {x:4} : null},
-  {id:'aegis', name:'Riot Shield', r:'rare', cost:8, fx:'+2', fc:'g', desc:'At the start of each round your strongest piece (not the King) becomes <b>Armored</b>: it blocks the next <b>2 captures</b>. Attackers bounce off and waste their turn.'},
-  {id:'trap', name:'Booby Trap', r:'uncommon', cost:6, fx:'1', fc:'x', desc:'Once per round, tap it to hide a <b>trap</b> on an empty square or under one of your pieces. The first enemy piece to land there is either <b>destroyed</b> (you score 3× its value) or <b>turns to your side</b> for the round.'},
-  {id:'chain', name:'Chain Reaction', r:'rare', cost:8, fx:'×2', fc:'x', desc:'Consecutive captures (no quiet move between) give <b class="fxx">×2 Brilliance</b>.', on:c => c.streak ? {x:2} : null}   /* v338: was ×1.5 */,
+  {id:'cavalry', name:'Knight’s Spur', r:'common', cost:5, fx:'+4', fc:'m', icon:'N', desc:'Knight captures give <b class="fxm">+4 Brilliance</b>.', on:c => c.a==='N' ? {m:4} : null},
+  {id:'pawnstorm', name:'Pawn Column', r:'common', cost:4, fx:'+40', fc:'c', icon:'P', desc:'Pawn captures give <b class="fxc">+40 Material</b>.', on:c => c.a==='P' ? {c:40} : null},
+  {id:'diagonal', name:'Bishop’s Line', r:'uncommon', cost:7, fx:'×2', fc:'x', icon:'B', desc:'Bishop captures give <b class="fxx">×2 Brilliance</b>.', on:c => c.a==='B' ? {x:2} : null},
+  {id:'rooklift', name:'Rook Battery', r:'common', cost:5, fx:'+60', fc:'c', icon:'R', desc:'Rook captures give <b class="fxc">+60 Material</b>.', on:c => c.a==='R' ? {c:60} : null},
+  {id:'royalguard', name:'Queen’s Favor', r:'common', cost:5, fx:'+6', fc:'m', icon:'Q', desc:'Queen captures give <b class="fxm">+6 Brilliance</b>.', on:c => c.a==='Q' ? {m:6} : null}   /* v338: was Queen and King +4 */,
+  {id:'fork', name:'Divided Front', r:'uncommon', cost:6, fx:'+3', fc:'m', desc:'<b class="fxm">+3 Brilliance</b> for each enemy the capturing piece attacks after it lands.', on:c => c.fork ? {m:3*c.fork} : null},
+  {id:'longshot', name:'Far Reach', r:'common', cost:5, fx:'+2', fc:'m', desc:'<b class="fxm">+2 Brilliance</b> for each square past 2 that the capture travels.', on:c => c.dist > 2 ? {m:2*(c.dist-2)} : null},
+  {id:'momentum', name:'Turning Wheel', r:'uncommon', cost:6, fx:'+1', fc:'m', desc:'<b class="fxm">+1 Brilliance</b> for every capture already made this round.', on:c => c.before ? {m:c.before} : null},
+  {id:'opening', name:'First Stroke', r:'uncommon', cost:6, fx:'×3', fc:'x', desc:'The first capture of each round gives <b class="fxx">×3 Brilliance</b>.', on:c => c.before===0 ? {x:3} : null},
+  {id:'tempo', name:'Borrowed Time', r:'common', cost:5, fx:'+1', fc:'g', desc:'Blitz battles begin with <b>+1 move</b>.', blitzMoves:1},
+  {id:'shuffle', name:'Crossed Paths', r:'common', cost:4, fx:'+1', fc:'g', desc:'<b>+1 Swap</b> every round.', swaps:1},
+  {id:'piggy', name:'Campaign Purse', r:'common', cost:4, fx:'$2', fc:'g', desc:'Earn <b class="fxg">$2</b> at the end of every round.', endMoney:2},
+  {id:'hoarder', name:'Weighed Silver', r:'uncommon', cost:6, fx:'$→M', fc:'m', desc:'<b class="fxm">+1 Brilliance</b> for every $4 you have, up to <b class="fxm">+10</b>.', on:c => c.money >= 4 ? {m:Math.min(10, Math.floor(c.money/4))} : null}   /* v338: capped (a full $300 purse gave +75) */,
+  {id:'regicide', name:'King’s Peril', r:'uncommon', cost:5, fx:'×3', fc:'x', check:true, desc:'Any move that gives <b>check</b> gets <b class="fxx">×3 Brilliance</b>.', on:c => c.check ? {x:3} : null},
+  {id:'harass', name:'Herald’s Call', r:'common', cost:4, fx:'+50', fc:'c', check:true, desc:'Any move that gives <b>check</b> gets <b class="fxc">+50 Material</b>.', on:c => c.check ? {c:50} : null},
+  {id:'underdog', name:'Unequal Exchange', r:'rare', cost:8, fx:'×2', fc:'x', desc:'When a weaker piece captures a stronger one, <b class="fxx">×2 Brilliance</b>.', on:c => TYPE[c.a].val < TYPE[c.v].val ? {x:2} : null},
+  {id:'laststand', name:'Last Garrison', r:'uncommon', cost:6, fx:'×2', fc:'x', desc:'Captures made while you have 4 or fewer pieces besides your King give <b class="fxx">×2 Brilliance</b>.', on:c => c.mine <= 4 ? {x:2} : null},
+  {id:'trophy', name:'Victor’s Cup', r:'common', cost:5, fx:'+V', fc:'c', desc:'Captured pieces give their value again as <b class="fxc">Material</b>.', on:c => c.vv ? {c:c.vv} : null},
+  {id:'promo', name:'Sixth Rank', r:'uncommon', cost:5, fx:'+10', fc:'m', desc:'Pawns promote on rank 6. A promotion gives <b class="fxm">+10 Brilliance</b>.', on:c => c.promo ? {m:10} : null},
+  {id:'gold', name:'Capture Bounty', r:'uncommon', cost:6, fx:'$1', fc:'g', desc:'Earn <b class="fxg">$1</b> for every capture.', onCapMoney:1},
+  {id:'martyr', name:'Fallen Standard', r:'common', cost:5, fx:'+3', fc:'m', desc:'<b class="fxm">+3 Brilliance</b> for each of your pieces lost this round.', on:c => c.lost ? {m:3*c.lost} : null},
+  {id:'nerve', name:'Trial by Fire', r:'rare', cost:8, fx:'×2', fc:'x', desc:'<b class="fxx">×2 Brilliance</b> if the capturing piece lands on a square an enemy attacks.', on:c => c.risky ? {x:2} : null},
+  {id:'sweep', name:'Bare Throne', r:'rare', cost:7, fx:'×4', fc:'x', desc:'Capturing the last enemy piece (other than the King) gives <b class="fxx">×4 Brilliance</b>.', on:c => c.lastOne ? {x:4} : null},
+  {id:'aegis', name:'Twin Shields', r:'rare', cost:8, fx:'+2', fc:'g', desc:'At the start of each round your strongest piece (not the King) becomes <b>Armored</b>: it blocks the next <b>2 captures</b>. Attackers bounce off and waste their turn.'},
+  {id:'trap', name:'Hidden Teeth', r:'uncommon', cost:6, fx:'1', fc:'x', desc:'Once per round, tap it to hide a <b>trap</b> on an empty square or under one of your pieces. The first enemy piece to land there is either <b>destroyed</b> (you score 3× its value) or <b>turns to your side</b> for the round.'},
+  {id:'chain', name:'Unbroken Links', r:'rare', cost:8, fx:'×2', fc:'x', desc:'Consecutive captures (no quiet move between) give <b class="fxx">×2 Brilliance</b>.', on:c => c.streak ? {x:2} : null}   /* v338: was ×1.5 */,
 ];
 /* Ruler's Challenge: the board is a self-contained study. Its moves never touch B or RUN. */
 const MYTHIC_TILES = [
-  {id:'span',name:'Keystone of the Span',icon:'R',desc:'If your first capture of a fight is made by a rook, gain ×3 Brilliance.',triggers:c=>c.a==='R' && c.before===0},
-  {id:'warrant',name:'Knight’s Warrant',icon:'N',desc:'When a knight captures and attacks at least two enemies from its new square, gain ×3 Brilliance.',triggers:c=>c.a==='N' && c.fork>=2},
-  {id:'bell',name:'Bell of Reversal',icon:'B',desc:'After losing a piece this fight, gain ×3 Brilliance whenever a capture gives check.',triggers:c=>c.lost>0 && c.check},
-  {id:'spire',name:'Ivory Spire',icon:'B',desc:'Gain ×3 Brilliance when a bishop captures from four or more squares away.',triggers:c=>c.a==='B' && c.dist>=4},
-  {id:'seal',name:'Royal Seal',icon:'K',desc:'Gain ×3 Brilliance when your king captures.',triggers:c=>c.a==='K'},
-  {id:'thorn',name:'Gilded Thorn',icon:'P',desc:'Gain ×3 Brilliance when a pawn captures a queen.',triggers:c=>c.a==='P' && c.v==='Q'},
-  {id:'torch',name:'Last Torch',icon:'R',desc:'Gain ×3 Brilliance when you capture on your last move.',triggers:c=>c.left===0},
-  {id:'pike',name:'Silver Pike',icon:'P',desc:'Gain ×3 Brilliance when a pawn captures with check.',triggers:c=>c.a==='P' && c.check},
-  {id:'glass',name:'Looking Glass',icon:'Q',desc:'Gain ×3 Brilliance when your queen captures the opposing queen.',triggers:c=>c.a==='Q' && c.v==='Q'},
-  {id:'oath',name:'Bishop’s Oath',icon:'B',desc:'Gain ×3 Brilliance when a bishop captures a knight.',triggers:c=>c.a==='B' && c.v==='N'}
+  {id:'span',name:'First Crossing',icon:'R',desc:'If your first capture of a fight is made by a rook, gain ×3 Brilliance.',triggers:c=>c.a==='R' && c.before===0},
+  {id:'warrant',name:'Twinspur Crest',icon:'N',desc:'When a knight captures and attacks at least two enemies from its new square, gain ×3 Brilliance.',triggers:c=>c.a==='N' && c.fork>=2},
+  {id:'bell',name:'Requiem Bell',icon:'B',desc:'After losing a piece this fight, gain ×3 Brilliance whenever a capture gives check.',triggers:c=>c.lost>0 && c.check},
+  {id:'spire',name:'Ivory Needle',icon:'B',desc:'Gain ×3 Brilliance when a bishop captures from four or more squares away.',triggers:c=>c.a==='B' && c.dist>=4},
+  {id:'seal',name:'Sovereign’s Hand',icon:'K',desc:'Gain ×3 Brilliance when your king captures.',triggers:c=>c.a==='K'},
+  {id:'thorn',name:'Thorn of Succession',icon:'P',desc:'Gain ×3 Brilliance when a pawn captures a queen.',triggers:c=>c.a==='P' && c.v==='Q'},
+  {id:'torch',name:'Final Ember',icon:'R',desc:'Gain ×3 Brilliance when you capture on your last move.',triggers:c=>c.left===0},
+  {id:'pike',name:'Crownprick Pike',icon:'P',desc:'Gain ×3 Brilliance when a pawn captures with check.',triggers:c=>c.a==='P' && c.check},
+  {id:'glass',name:'Twin Consorts',icon:'Q',desc:'Gain ×3 Brilliance when your queen captures the opposing queen.',triggers:c=>c.a==='Q' && c.v==='Q'},
+  {id:'oath',name:'Crozier’s Oath',icon:'B',desc:'Gain ×3 Brilliance when a bishop captures a knight.',triggers:c=>c.a==='B' && c.v==='N'}
 ];
 const mythicTile = () => campaignGearActive() && MYTHIC_TILES.find(tile=>tile.id===ACH.mythicSlot);
 const bridgeAvailable = () => campaignGearActive() && landWon('medieval');
@@ -2802,10 +2797,12 @@ const RELIC_ART_ORDER = [
 ];
 function relicIcon(r){
   const slot = RELIC_ART_ORDER.indexOf(r.id);
-  if(slot >= 0 && PACKS.some(pack => pack.id === document.body.dataset.pack)){
+  if(slot >= 0){
     const x = (slot % 5) * 25, y = Math.floor(slot / 5) * 20;
     return `<span class="relic-art" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
   }
+  const mythic = MYTHIC_TILES.findIndex(tile => tile.id === r.id);
+  if(mythic >= 0) return `<i class="mythic-art" aria-hidden="true" style="background-position:${mythic%5*25}% ${Math.floor(mythic/5)*100}%"></i>`;
   if(r.icon) return `<svg class="rg" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor" stroke="none">${SHAPE[r.icon].replace('class="cut"','style="stroke:var(--tile-bg,#ddd);fill:none" stroke-width="2"').replace('class="eye"','style="fill:var(--tile-bg,#ddd)"')}<rect x="9" y="30.5" width="22" height="5" rx="2"/></g></svg>`;
   return `<svg class="rg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${RGLYPH[r.id] || ''}</svg>`;
 }
@@ -3098,12 +3095,11 @@ function wornOutfit(){
 }
 function satchelPins(front=false){
   const slots = front ? [[464,270],[484,326],[504,382],[521,441],[538,501]] : [[555,269],[531,325],[510,382],[490,441],[471,501]];
-  const theme = BASE_LANDS.includes(RUN?.land) || RUN?.land === 'throne' ? RUN.land : 'street';
   return (RUN?.relics || []).slice(0,slots.length).map((id,i)=>{
     const tile = RELIC_ART_ORDER.indexOf(id);
     if(tile < 0) return '';
     const [x,y] = slots[i];
-    return `<span aria-hidden="true" class="satchel-pin" data-pin="${id}" style="left:${x/1024*100}%;top:${y/1536*100}%;background-image:url('assets/relics/${theme}.webp');background-position:${tile%5*25}% ${Math.floor(tile/5)*20}%"></span>`;
+    return `<span aria-hidden="true" class="satchel-pin" data-pin="${id}" style="left:${x/1024*100}%;top:${y/1536*100}%;background-image:url('assets/relics/commonwealth.webp');background-position:${tile%5*25}% ${Math.floor(tile/5)*20}%"></span>`;
   }).join('');
 }
 function portraitFront(){ return ACH.portraitFacing==='front'; }
@@ -3543,7 +3539,7 @@ document.body.dataset.pack = PACK;
 /* ---------- themed names for every land ---------- */
 const NAMES = {
   street: {
-    ui:{shop:'Corner Store', tile:'Pin', tiles:'Pins', card:'Playbook card', cardShort:'Playbook', recruit:'Join the Crew', special:'Special crew', training:'Training', drill:'training', forge:'The Custom Shop', forgeAct:'Customize a piece', restock:'Restock', powers:'mods'},
+    ui:{shop:'Corner Store', recruit:'Join the Crew', special:'Special crew', training:'Training', drill:'training', forge:'The Custom Shop', forgeAct:'Customize a piece', restock:'Restock', powers:'mods'},
     ench:{gold:'Blinged', iron:'Chrome', fire:'Blazing', crystal:'Iced', thorn:'Spiked'},
     circ:{downtown:['Downtown Blitz','Rush Hour'], rooftop:['Rooftop Kings','Crown Jewel'], harbor:['Harbor Knights','Cavalry Yard'], midnight:['Midnight Market','Street Deals']},
     card:{blunder:'The Distraction', strategist:'The Coach', sacrificer:'The Enforcer', attacker:'The Heavy Hitter', fortress:'The Lockdown', shuffler:'The Scrambler', wizard:'The Glow-Up', alchemist:'The Customizer', mentor:'The OG', banker:'The Money Man',
@@ -3551,7 +3547,7 @@ const NAMES = {
     relic:{cavalry:'Horsepower', pawnstorm:'Pawn Crew', diagonal:'Crosswalk', rooklift:'Tower Block', royalguard:'VIP Security', fork:'Double Tag', longshot:'Long Shot', momentum:'On a Roll', opening:'First Strike', tempo:'Extra Time', shuffle:'Switch-Up', piggy:'The Stash',
       hoarder:'Bankroll', regicide:'Call Out', harass:'Heckler', underdog:'Underdog', laststand:'Clutch', trophy:'Trophy Case', promo:'Fast Track', gold:'Gold Chain', martyr:'For the Crew', nerve:'No Fear', sweep:'Clean Sweep', chain:'Combo Chain', aegis:'Riot Shield', trap:'Booby Trap'}},
   medieval: {
-    ui:{shop:'Market Square', tile:'Iron Seal', tiles:'Iron Seals', card:'Royal Scroll', cardShort:'Scroll', recruit:'Men-at-Arms', special:'Knighted recruit', training:'Barracks', drill:'training', forge:'The Blacksmith', forgeAct:'Temper a piece', restock:'New wares', powers:'blessings'},
+    ui:{shop:'Market Square', recruit:'Men-at-Arms', special:'Knighted recruit', training:'Barracks', drill:'training', forge:'The Blacksmith', forgeAct:'Temper a piece', restock:'New wares', powers:'blessings'},
     ench:{gold:'Gilded', iron:'Forged', fire:'Burning', crystal:'Glass', thorn:'Briar'},
     circ:{downtown:['The King’s Road','Forced March'], rooftop:['The Warrior King','Crown Jewel'], harbor:['Cavalry Charge','Royal Stables'], midnight:['Merchant Guild','Guild Prices']},
     card:{blunder:'The False Messenger', strategist:'The War Council', sacrificer:'The Assassin', attacker:'The Berserker', fortress:'The Portcullis', shuffler:'The Jester', wizard:'The Coronation', alchemist:'The Alchemist', mentor:'The Master-at-Arms', banker:'The Treasurer',
@@ -3559,7 +3555,7 @@ const NAMES = {
     relic:{cavalry:'Knight’s Stable', pawnstorm:'Peasant Levy', diagonal:'Cathedral Path', rooklift:'Siege Tower', royalguard:'Royal Guard', fork:'Master Tactician', longshot:'Longbow', momentum:'War Drums', opening:'Opening Gambit', tempo:'Hourglass', shuffle:'Castling Rights', piggy:'Treasury',
       hoarder:'Counting House', regicide:'Regicide', harass:'Town Crier', underdog:'Peasant Revolt', laststand:'Last Stand', trophy:'Trophy Hall', promo:'Knighting Ceremony', gold:'Gold Leaf', martyr:'Martyr', nerve:'Nerves of Steel', sweep:'Scorched Earth', chain:'Rolling Thunder', aegis:'Tower Shield', trap:'Pit Trap'}},
   greek: {
-    ui:{shop:'The Agora Stalls', tile:'Mosaic Medallion', tiles:'Mosaic Medallions', card:'Oracle card', cardShort:'Oracle', recruit:'Heroes for Hire', special:'Demigod recruit', training:'Gymnasium', drill:'trials', forge:'Forge of Hephaestus', forgeAct:'Ask for a divine gift', restock:'New offerings', powers:'gifts'},
+    ui:{shop:'The Agora Stalls', recruit:'Heroes for Hire', special:'Demigod recruit', training:'Gymnasium', drill:'trials', forge:'Forge of Hephaestus', forgeAct:'Ask for a divine gift', restock:'New offerings', powers:'gifts'},
     ench:{gold:'Midas', iron:'Bronze', fire:'Promethean', crystal:'Aether', thorn:'Medusa'},
     circ:{downtown:['The Marathon','Swift as Hermes'], rooftop:['Throne of Olympus','Divine King'], harbor:['The Trojan Horse','Horse of Troy'], midnight:['The Golden Fleece','Traders of Colchis']},
     card:{blunder:'Eris’s Golden Apple', strategist:'Athena’s Plan', sacrificer:'Artemis’s Arrow', attacker:'Ares’s Fury', fortress:'The Walls of Troy', shuffler:'Pandora’s Box', wizard:'Apotheosis', alchemist:'Hephaestus’s Gift', mentor:'Chiron’s Lesson', banker:'Midas’s Touch',
@@ -3567,7 +3563,7 @@ const NAMES = {
     relic:{cavalry:'Pegasus Stable', pawnstorm:'Hoplite Phalanx', diagonal:'Temple Priests', rooklift:'The Colossus', royalguard:'Myrmidons', fork:'Trident of Poseidon', longshot:'Bow of Apollo', momentum:'Olympic Torch', opening:'Oracle’s Prophecy', tempo:'Sundial', shuffle:'Castor and Pollux', piggy:'Drachma Jar',
       hoarder:'Midas Hoard', regicide:'Titanomachy', harass:'The Furies', underdog:'Cyclops Slayer', laststand:'Thermopylae', trophy:'Laurel Trophy', promo:'Ascension', gold:'Golden Fleece', martyr:'Hero’s Sacrifice', nerve:'Spartan Courage', sweep:'Hydra’s Last Head', chain:'Chains of Prometheus', aegis:'Aegis of Athena', trap:'Hephaestus’s Snare'}},
   fantasy: {
-    ui:{shop:'Wizard’s Bazaar', tile:'Rune Stone', tiles:'Rune Stones', card:'Spell card', cardShort:'Spell', recruit:'Summon', special:'Enchanted summon', training:'Spell Lessons', drill:'lessons', forge:'The Enchanter', forgeAct:'Cast an enchantment', restock:'Conjure new wares', powers:'enchantments'},
+    ui:{shop:'Wizard’s Bazaar', recruit:'Summon', special:'Enchanted summon', training:'Spell Lessons', drill:'lessons', forge:'The Enchanter', forgeAct:'Cast an enchantment', restock:'Conjure new wares', powers:'enchantments'},
     ench:{gold:'Hoard-gold', iron:'Runesteel', fire:'Emberfire', crystal:'Starglass', thorn:'Thornwood'},
     circ:{downtown:['Wind Walk','Haste'], rooftop:['The Sorcerer King','Crown of Power'], harbor:['Griffin Riders','Griffin Roost'], midnight:['Goblin Bazaar','Goblin Deals']},
     card:{blunder:'Confusion Hex', strategist:'Time Warp', sacrificer:'Banish', attacker:'Battle Rage', fortress:'Frost Prison', shuffler:'Chaos Storm', wizard:'Transmute', alchemist:'Enchant', mentor:'Wisdom of the Ancients', banker:'Dragon’s Hoard',
@@ -3576,17 +3572,16 @@ const NAMES = {
       hoarder:'Dragon Hoard', regicide:'Kingslayer', harass:'Banshee Wail', underdog:'Giant Slayer', laststand:'Final Spell', trophy:'Monster Trophies', promo:'Ascension Rune', gold:'Midas Rune', martyr:'Phoenix Ashes', nerve:'Dragon Heart', sweep:'Purge', chain:'Arcane Cascade', aegis:'Warding Rune', trap:'Glyph of Binding'}},
 };
 CIRCUITS.forEach(c => { c.abText = c.ability.replace(/^<b>[^<]*<\/b>\s*/, ''); });
-let UI = NAMES.street.ui;
+const tileLabels = {tile:'Tile', tiles:'Tiles', card:'Playbook Tile', cardShort:'Playbook'};
+let UI = {...NAMES.street.ui, ...tileLabels};
 function applyNames(l){
-  const N = NAMES[l] || NAMES.street; UI = N.ui;
-  RELICS.forEach(r => { if(N.relic[r.id]) r.name = N.relic[r.id]; });
-  CARDS.forEach(c => { if(N.card[c.id]) c.name = N.card[c.id]; });
+  const N = NAMES[l] || NAMES.street; UI = {...N.ui, ...tileLabels};
   Object.keys(ENCH).forEach(k => { if(N.ench[k]) ENCH[k].name = N.ench[k]; });
   CIRCUITS.forEach(c => { const x = N.circ[c.id]; if(x){ c.name = x[0]; c.ability = `<b>${x[1]}:</b> ${c.abText}`; } });
   ACHS.forEach(a => { if(a.conq) a.name = CIRCUITS.find(c => c.id === a.c).name + ': Conquered'; });
 }
 NAMES.throne = {
-  ui:{shop:'The Black Market of Kings', tile:'Obsidian Seal', tiles:'Obsidian Seals', card:'Crown card', cardShort:'Crown', recruit:'The Oathsworn', special:'Crowned recruit', training:'Trial of Kings', drill:'trials', forge:'The Crownsmith', forgeAct:'Reforge a piece', restock:'New tributes', powers:'marks'},
+  ui:{shop:'The Black Market of Kings', recruit:'The Oathsworn', special:'Crowned recruit', training:'Trial of Kings', drill:'trials', forge:'The Crownsmith', forgeAct:'Reforge a piece', restock:'New tributes', powers:'marks'},
   ench:{gold:'Crowned', iron:'Obsidian', fire:'Ashfire', crystal:'Shardglass', thorn:'Thorncrown'},
   circ:{downtown:['The Ashen Road','Relentless'], rooftop:['The King Unbound','Crown Jewel'], harbor:['Knights of Ruin','Black Stables'], midnight:['The Tribute Hall','Royal Tribute']},
   card:{blunder:'The Whisper of Doubt', strategist:'The Last Council', sacrificer:'The Executioner', attacker:'The Wrath of Kings', fortress:'The Black Gate', shuffler:'The Shattering', wizard:'The Crowning', alchemist:'The Crownsmith’s Mark', mentor:'The Old King', banker:'The Royal Vault',
@@ -4471,7 +4466,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 353;
+const GAME_VERSION = 354;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7282,7 +7277,7 @@ function bindRelicTips(root, onSell){
       const owned=MYTHIC_TILES.filter(t=>t.id===tile.id || ACH['mythicOwned_'+t.id]);
       const dialog=document.createElement('dialog');
       dialog.className='bridge-dialog';
-      dialog.innerHTML='<header><h2>Mythic collection</h2></header><section>'+owned.map(t=>`<p><b>${t.name}</b><br>${t.desc}<br><button class="btn" data-equip="${t.id}" ${t.id===tile.id?'disabled':''}>${t.id===tile.id?'Equipped':'Equip'}</button></p>`).join('')+'</section><footer><button class="btn" data-close>Back</button></footer>';
+      dialog.innerHTML='<header><h2>Mythic collection</h2></header><section>'+owned.map(t=>`<p>${relicIcon(t)} <b>${t.name}</b><br>${t.desc}<br><button class="btn" data-equip="${t.id}" ${t.id===tile.id?'disabled':''}>${t.id===tile.id?'Equipped':'Equip'}</button></p>`).join('')+'</section><footer><button class="btn" data-close>Back</button></footer>';
       document.body.append(dialog);
       dialog.onclose=()=>dialog.remove();
       dialog.onclick=e=>{
@@ -12830,8 +12825,7 @@ const CARD_ART_ALIAS = {stablehand:'recruiter', longdiag:'wizard', towertoll:'fo
 function cardIllustration(id){
   const slot = CARD_ART_ORDER.indexOf(CARD_ART_ALIAS[id] || id);
   if(slot < 0) return '';
-  const theme = Object.hasOwn(NAMES, PACK) ? PACK : 'street';
-  return `<i class="story-card-art" aria-hidden="true" style="background-image:url('assets/cards/${theme}.webp');background-position:${slot % 5 * 25}% ${Math.floor(slot / 5) * 25}%"></i>`;
+  return `<i class="story-card-art" aria-hidden="true" style="background-image:url('assets/cards/commonwealth.webp');background-position:${slot % 5 * 25}% ${Math.floor(slot / 5) * 25}%"></i>`;
 }
 function cardRow(){
   RUN.cards = RUN.cards || [];

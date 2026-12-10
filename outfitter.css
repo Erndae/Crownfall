@@ -245,3 +245,6 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .bridge-card{padding:12px 8px;margin-bottom:10px;border:1px solid #a78451;border-radius:5px;background:radial-gradient(ellipse at top,#594734,#27212b 75%)}
 .bridge-card span,.bridge-card small{display:block}
 .bridge-card span svg{width:42px;height:42px;color:#e8ce98}
+
+.mythic-art{display:inline-block;vertical-align:middle;width:42px;aspect-ratio:1;background:url("assets/relics/mythic.webp") no-repeat;background-size:500% 200%;border-radius:5px}
+.mythic-mark .mythic-art{height:100%;width:auto;max-width:100%}
