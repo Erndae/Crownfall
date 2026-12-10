@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=355"></script>
-<script src="piece-designs.js?v=355"></script>
-<script src="character-style.js?v=355"></script>
-<script src="campaign-opponents.js?v=355"></script>
-<script src="campaign-dialogue.js?v=355"></script>
-<link rel="stylesheet" href="character-style.css?v=355">
+<script src="gameplay-polish.js?v=357"></script>
+<script src="piece-designs.js?v=357"></script>
+<script src="character-style.js?v=357"></script>
+<script src="campaign-opponents.js?v=357"></script>
+<script src="campaign-dialogue.js?v=357"></script>
+<link rel="stylesheet" href="character-style.css?v=357">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=355">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=355">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=355">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=357">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=357">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=357">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2301,11 +2301,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=355">
-<link rel="stylesheet" href="ruler-style.css?v=355">
-<link rel="stylesheet" href="gameplay-polish.css?v=355">
-<link rel="stylesheet" href="storybook.css?v=355">
-<link rel="stylesheet" href="outfitter.css?v=355">
+<link rel="stylesheet" href="city-board.css?v=357">
+<link rel="stylesheet" href="ruler-style.css?v=357">
+<link rel="stylesheet" href="gameplay-polish.css?v=357">
+<link rel="stylesheet" href="storybook.css?v=357">
+<link rel="stylesheet" href="outfitter.css?v=357">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2669,17 +2669,91 @@ function bridgeTurn(board,from,to,turn){
   const text=reply ? 'Aldric moves '+TYPE[moved[reply[0]].t].name.toLowerCase()+' from '+sqName(reply[0])+' to '+sqName(reply[1])+'.' : 'Aldric has no legal reply.';
   return {board:result,over:!!take || turn===3 || !reply,text:take ? text+' Your rook is taken.' : turn===3 ? text+' The crossing is closed.' : text};
 }
-function bridgeReward(epoch){
-  if(!bridgeAvailable() || (ACH.campaign_epoch||0)!==epoch) throw Error('Campaign changed');
+const vexAvailable = () => campaignGearActive() && landWon('street');
+function vexStartBoard(){
+  const board=Array(64).fill(null);
+  board[0]={t:'K',side:'en'};
+  board[19]={t:'K',side:'me'};
+  board[44]={t:'Q',side:'me'};
+  return board;
+}
+function vexTurn(board,from,to,turn){
+  if(!CFAI.legalGame(board,'me').some(([a,b])=>a===from && b===to)) return null;
+  const moved=applyMove(board,from,to);
+  const replies=CFAI.legalGame(moved,'en');
+  if(!replies.length){
+    const won=inCheck(moved,'en');
+    return {board:moved,won,over:true,text:won?'Checkmate. Vex has nowhere to go.':'Stalemate. Leave Vex a move until you give check.'};
+  }
+  // Take an exposed queen first, otherwise head for the square with the most exits.
+  let best=-1,reply;
+  for(const [a,b] of replies){
+    const next=applyMove(moved,a,b);
+    const score=moved[b]?.t==='Q' ? 100 : CFAI.legalGame(next,'en').length;
+    if(score>best){best=score;reply={board:next,over:score===100 || turn===3,text:score===100?'Vex takes your queen.':turn===3?'Vex escapes the net.':'Vex moves to '+sqName(b)+'.'};}
+  }
+  return reply;
+}
+const rulerStudies={
+  greek:{title:'The Olive Fork',host:'Athena',goal:'Fork the king and rook with your knight, then capture the rook.',limit:2,
+    pieces:[[60,'K'],[25,'N'],[4,'K','en'],[0,'R','en']]},
+  fantasy:{title:'Behind the Veil',host:'Morwen',goal:'Move your knight so it and the uncovered bishop both give check.',limit:1,
+    pieces:[[62,'K'],[56,'B'],[28,'N'],[7,'K','en']]},
+  throne:{title:'The Last Rank',host:'The Fallen Throne',goal:'Use your two rooks to checkmate in two moves or fewer.',limit:2,
+    pieces:[[63,'K'],[16,'R'],[25,'R'],[4,'K','en']]}
+};
+function studyAvailable(id){
+  return campaignGearActive() && (id==='throne' ? RUN.land==='throne' || landWon(id) : landWon(id));
+}
+function studyBoard(id){
+  const board=Array(64).fill(null);
+  for(const [square,t,side='me'] of rulerStudies[id].pieces) board[square]={t,side};
+  return board;
+}
+function studyTurn(id,board,from,to,turn){
+  if(!CFAI.legalGame(board,'me').some(([a,b])=>a===from && b===to)) return null;
+  const moved=applyMove(board,from,to);
+  const king=kingIdx(moved,'en');
+  const replies=CFAI.legalGame(moved,'en');
+  const checks=moved.filter((p,i)=>p?.side==='me' && attackSquares(moved,i).includes(king));
+  let won=false;
+  if(id==='greek'){
+    if(turn===1 && !(moved[to].t==='N' && checks.length && attackSquares(moved,to).includes(0)))
+      return {board:moved,over:true,text:'The knight needs to threaten both targets at once.'};
+    won=turn===2 && moved[to].t==='N' && board[to]?.t==='R';
+  }else if(id==='fantasy') won=checks.some(p=>p.t==='N') && checks.some(p=>p.t==='B');
+  else won=!replies.length && checks.length>0;
+  if(won) return {board:moved,won:true,text:'Challenge complete.'};
+  if(turn>=rulerStudies[id].limit || !replies.length) return {board:moved,over:true,text:'The challenge slipped away. Try another line.'};
+  const [a,b]=replies.find(([,b])=>moved[b]?.side==='me') || replies[0];
+  return {board:applyMove(moved,a,b),text:rulerStudies[id].host+' replies with '+sqName(a)+'–'+sqName(b)+'.'};
+}
+function studyOffers(){
+  return Object.entries(rulerStudies).filter(([id])=>studyAvailable(id)).map(([id,s])=>{
+    const cash=ACH['studyWon_'+id] || MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
+    return `<button class="bridge-offer" type="button" data-study="${id}"><small>${s.host}</small><b>${s.title}</b><span>${cash?'Win $5':'Win a random unowned Mythic tile'}</span></button>`;
+  }).join('');
+}
+function bridgeReward(epoch,vex=false,study=null){
+  const winKey=study?'studyWon_'+study:'vexCornerWon';
+  if(!(study?studyAvailable(study):vex?vexAvailable():bridgeAvailable()) || (ACH.campaign_epoch||0)!==epoch) throw Error('Campaign changed');
   const disk=JSON.parse(localStorage.getItem('gambit-ach') || '{}');
   if((disk.campaign_epoch||0)!==epoch) throw Error('Campaign changed');
   const earned=mergeAch(ACH,disk);
   if(disk.mythicSlot) earned['mythicOwned_'+disk.mythicSlot]=1;
   const pool=MYTHIC_TILES.filter(t=>!earned['mythicOwned_'+t.id]);
+  if((vex || study) && (earned[winKey] || !pool.length)){
+    earned[winKey]=1;
+    localStorage.setItem('gambit-ach',JSON.stringify(earned));
+    Object.assign(ACH,earned);
+    RUN.money+=5;save();
+    return null;
+  }
   const tile=pool.length ? pick(pool) : mythicTile();
   earned['mythicOwned_'+tile.id]=1;
   earned.mythicSlot=disk.mythicSlot || tile.id;
-  earned.ironBridgeBadge=1;
+  if(vex || study) earned[winKey]=1;
+  else earned.ironBridgeBadge=1;
   localStorage.setItem('gambit-ach',JSON.stringify(earned));
   Object.assign(ACH,earned);stamp();
   return tile;
@@ -2688,28 +2762,36 @@ function bridgeShopButton(){
   if(!bridgeAvailable()) return '';
   return '<button type="button" class="bridge-offer" data-bridge><small>King Aldric’s challenge</small><b>Hold the Bridge</b><span>'+(MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id])?'Practice the crossing':'Win a random unowned Mythic tile')+'</span></button>';
 }
-function bridgeChallenge(){
-  if(!bridgeAvailable() || document.querySelector('.bridge-dialog')) return;
-  const epoch=ACH.campaign_epoch||0, practice=MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
+function vexShopButton(){
+  if(!vexAvailable()) return '';
+  const cash=ACH.vexCornerWon || MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
+  return '<button type="button" class="bridge-offer" data-vex><small>Kingpin Vex · Crown City</small><b>Corner the King</b><span>'+ (cash?'Win $5':'Win a random unowned Mythic tile')+'</span></button>';
+}
+function bridgeChallenge(vex=false,id=null){
+  const study=rulerStudies[id];
+  const limit=study?.limit || 3;
+  const available=study?()=>studyAvailable(id):vex?vexAvailable:bridgeAvailable;
+  if(!available() || document.querySelector('.bridge-dialog')) return;
+  const epoch=ACH.campaign_epoch||0, practice=!study && !vex && MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
   const dialog=document.createElement('dialog');
-  dialog.className='bridge-dialog';dialog.setAttribute('aria-label','King Aldric’s challenge');
+  dialog.className='bridge-dialog';dialog.setAttribute('aria-label',study?study.title:vex?'Kingpin Vex’s challenge':'King Aldric’s challenge');
   document.body.append(dialog);
-  dialog.innerHTML='<header><small>King Aldric · Iron Kingdom</small><h2>Hold the Bridge</h2></header><section></section><footer><button type="button" class="btn ghost" data-close>Back to shop</button></footer>';
+  dialog.innerHTML='<header><small>'+(study?study.host:vex?'Kingpin Vex · Crown City':'King Aldric · Iron Kingdom')+'</small><h2>'+(study?study.title:vex?'Corner the King':'Hold the Bridge')+'</h2></header><section></section><footer><button type="button" class="btn ghost" data-close>Back to shop</button></footer>';
   const panel=dialog.querySelector('section');
   let board,selected,turn,done,saving=false;
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
-  dialog.onclose=()=>{dialog.remove();if(bridgeAvailable() && RUN.inShop) shop();};
+  dialog.onclose=()=>{dialog.remove();if(available() && RUN.inShop) shop();};
   function reset(){
-    board=bridgeStartBoard();selected=null;turn=0;done=false;
-    draw('Aldric’s bishop threatens your rook on a1.');
+    board=study?studyBoard(id):vex?vexStartBoard():bridgeStartBoard();selected=null;turn=0;done=false;
+    draw(study?'Select one of your pieces.':vex?'Vex has two exits. Use your king and queen to close the net.':'Aldric’s bishop threatens your rook on a1.');
   }
   function draw(note){
     const moves=selected===null?[]:CFAI.legalGame(board,'me').filter(([f])=>f===selected).map(([,t])=>t);
     const cells=board.map((p,i)=>{
-      const square=sqName(i), goal=i===BRIDGE_GOAL, label=square+(goal?', bridge':'')+(p?', '+(p.side==='me'?'your ':'Aldric’s ')+TYPE[p.t].name:'');
+      const square=sqName(i), goal=!study && !vex && i===BRIDGE_GOAL, label=square+(goal?', bridge':'')+(p?', '+(p.side==='me'?'your ':study?'opposing ':vex?'Vex’s ':'Aldric’s ')+TYPE[p.t].name:'');
       return `<button type="button" class="bridge-cell ${((i>>3)+(i%8))%2?'dark':'light'}${goal?' goal':''}${moves.includes(i)?' legal':''}" data-square="${i}" aria-label="${label}" aria-pressed="${selected===i}" ${done?'disabled':''}>${p?pieceSVG(p.t,p.side):''}${goal?'<small>e3</small>':''}</button>`;
     }).join('');
-    panel.innerHTML=`<p>Bring your rook safely to the marked square, <b>e3</b>, in three moves.</p><div class="bridge-board" role="group" aria-label="Puzzle board">${cells}</div><div class="bridge-status" role="status"><strong>${done?'Result':'Move '+Math.min(3,turn+1)+' of 3'}</strong> ${note}</div>`;
+    panel.innerHTML=`<p>${study?study.goal:vex?'Checkmate Vex in three moves or fewer.':'Bring your rook safely to the marked square, <b>e3</b>, in three moves.'}</p><div class="bridge-board" role="group" aria-label="Puzzle board">${cells}</div><div class="bridge-status" role="status"><strong>${done?'Result':'Move '+Math.min(limit,turn+1)+' of '+limit}</strong> ${note}</div>`;
   }
   function action(label,fn){
     const button=document.createElement('button');button.type='button';button.className='btn';button.textContent=label;button.onclick=fn;panel.append(button);
@@ -2718,9 +2800,10 @@ function bridgeChallenge(){
     if(saving) return;
     saving=true;dialog.querySelector('[data-close]').disabled=true;
     try{
-      const tile=navigator.locks?.request ? await navigator.locks.request('crownfall-bridge-reward',()=>bridgeReward(epoch)) : bridgeReward(epoch);
+      const tile=navigator.locks?.request ? await navigator.locks.request('crownfall-bridge-reward',()=>bridgeReward(epoch,vex,id)) : bridgeReward(epoch,vex,id);
       if(!dialog.open) return;
-      panel.innerHTML=`<div class="bridge-prize">${bridgeBadge}<p>Iron Kingdom badge earned</p><div class="bridge-card"><span>${relicIcon(tile)}</span><small>Mythic tile · collected</small><h3>${tile.name}</h3></div><p>${tile.desc}</p><p class="muted">Tap the Mythic slot in the shop to choose which card to equip.</p></div>`;
+      if(!tile){panel.innerHTML='<p>Victory. You earned $5.</p>';return;}
+      panel.innerHTML=`<div class="bridge-prize">${study?'<p>'+study.title+' · First victory</p>':vex?'<p>Corner the King · First victory</p>':bridgeBadge+'<p>Iron Kingdom badge earned</p>'}<div class="bridge-card"><span>${relicIcon(tile)}</span><small>Mythic tile · collected</small><h3>${tile.name}</h3></div><p>${tile.desc}</p><p class="muted">Tap the Mythic slot in the shop to choose which card to equip.</p></div>`;
     }catch(e){
       if(dialog.open){panel.innerHTML='<p>Your reward could not be saved. Try again in this campaign.</p>';action('Save reward',collect);}
     }finally{saving=false;dialog.querySelector('[data-close]').disabled=false;}
@@ -2733,7 +2816,7 @@ function bridgeChallenge(){
       selected=selected===sq?null:sq;draw(selected===null?'Select one of your pieces.':'Choose a highlighted square.');return;
     }
     if(selected===null) return;
-    const result=bridgeTurn(board,selected,sq,turn+1);if(!result) return;
+    const result=study?studyTurn(id,board,selected,sq,turn+1):(vex?vexTurn:bridgeTurn)(board,selected,sq,turn+1);if(!result) return;
     board=result.board;turn++;selected=null;done=result.won || result.over;draw(result.text);
     if(result.won && !practice) collect();
     else if(done) action('Try again',reset);
@@ -3914,7 +3997,7 @@ function ngAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); ACH.ng_next = next; ACH.ng_story_next = st; saveAch(); edictPick(() => diffPick(() => wheelName(() => draftScreen()))); };   // v259   // v231: then the difficulty   // v226: choose an Edict first
 }
-const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('mythicOwned_') || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
+const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
 function mergeAch(local, cloud){
   const le = +local.campaign_epoch || 0, ce = +cloud.campaign_epoch || 0, out = {};
   for(const k in cloud) if(!isCampaignKey(k)) out[k] = cloud[k];
@@ -4466,7 +4549,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 355;
+const GAME_VERSION = 357;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7288,7 +7371,7 @@ function bindRelicTips(root, onSell){
         const control=equipped ? '<strong class="mythic-equipped">Equipped</strong>' : owns(t) ? `<button class="btn" data-equip="${t.id}" aria-label="Equip ${t.name}">Equip</button>` : '<small>Undiscovered</small>';
         return `<li>${relicIcon(t)}<div><b>${t.name}</b><p>${t.desc}</p>${control}</div></li>`;
       }).join('');
-      dialog.innerHTML=`<header><small>${owned.length} of ${MYTHIC_TILES.length} collected</small><h2 id="mythic-heading">Mythic collection</h2></header><section>${owned.length<MYTHIC_TILES.length ? '<p>Win Hold the Bridge at a shop after defeating King Aldric to draw a new card.</p>' : ''}<ul>${cards}</ul></section><footer><button class="btn" data-close>Back to shop</button></footer>`;
+      dialog.innerHTML=`<header><small>${owned.length} of ${MYTHIC_TILES.length} collected</small><h2 id="mythic-heading">Mythic collection</h2></header><section>${owned.length<MYTHIC_TILES.length ? '<p>Win ruler challenges to draw unowned Mythics. Hold the Bridge awards another draw each time you win.</p>' : ''}<ul>${cards}</ul></section><footer><button class="btn" data-close>Back to shop</button></footer>`;
       document.body.append(dialog);
       dialog.onclose=()=>dialog.remove();
       dialog.onclick=e=>{
@@ -7300,7 +7383,7 @@ function bindRelicTips(root, onSell){
       };
       dialog.showModal();return;
     }
-    showTip(tile?`<b>${tile.name}</b> · Mythic<br>${tile.desc}<br>Equipped for this campaign.`:'<b>Mythic slot · empty</b><br>Beat King Aldric, then solve his challenge at a campaign shop to draw a special tile.');
+    showTip(tile?`<b>${tile.name}</b> · Mythic<br>${tile.desc}<br>Equipped for this campaign.`:'<b>Mythic slot · empty</b><br>Beat Vex or Aldric, then solve their challenge at a campaign shop to draw a special tile.');
   };
   root.querySelectorAll('[data-rk]').forEach(el => el.onclick = () => {
     const r = R(RUN.relics[+el.dataset.rk]);
@@ -13000,7 +13083,7 @@ function shop(){ purseSpill();   // v209
     </div>
     ${MODE==='campaign' && !MATCH ? '<button class="fit-launch" data-shop-anchor="outfitter" id="openOutfitter"><span class="fit-mini">'+runnerPortrait()+'</span><b>Crownrunner Outfitter</b><span aria-hidden="true">›</span></button>' : ''}
     </div>
-    ${bridgeShopButton()}
+    ${vexShopButton()}${bridgeShopButton()}${studyOffers()}
     ${arrivalShopNote()}
     ${recruitSec}
     <h3 class="ssec" data-shop-anchor="section-training" style="--sc:#19b5ff">${UI.training} <button type="button" class="training-help" id="trainingHelp">How it works</button></h3>${trainPanelHTML(true)}
@@ -13010,7 +13093,9 @@ function shop(){ purseSpill();   // v209
     <div class="shopfoot"><button class="btn ghost" id="reroll" ${cash(restockCost()) ? 'disabled' : ''}>${UI.restock === 'Restock' ? 'Restock shop' : UI.restock} · $${restockCost()}</button><button class="btn" id="next">${RUN.gauntlet ? `Wave ${RUN.gWave}` : 'Next round'}</button></div>
   </section>`);
   const note=app.querySelector('.arrival-note'), story=KEEPSAKE_STORIES[land()];
-  const challenge=app.querySelector('[data-bridge]');if(challenge) challenge.onclick=bridgeChallenge;
+  const challenge=app.querySelector('[data-bridge]');if(challenge) challenge.onclick=()=>bridgeChallenge();
+  app.querySelectorAll('[data-study]').forEach(button=>button.onclick=()=>bridgeChallenge(false,button.dataset.study));
+  const vexButton=app.querySelector('[data-vex]');if(vexButton) vexButton.onclick=()=>bridgeChallenge(true);
   const bellFilm=note?.querySelector('[data-bell-film]');
   const og=note?.querySelector('[data-oldgame]'); if(og) og.onclick=e=>{ e.stopPropagation(); oldGameAsk(); };   // v339
   if(bellFilm) bellFilm.onclick=()=>arrivalFilm('four-bells');
