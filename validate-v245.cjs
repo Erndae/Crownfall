@@ -16,13 +16,13 @@ for (const land of ['street', 'medieval', 'greek', 'fantasy', 'throne']) {
   run(`setPack('${land}')`);
   const cards = run('CARD_ART_ORDER.map(id=>cardIllustration(id))');
   assert.equal(new Set(cards).size,25);
-  const cardAsset = 'assets/cards/' + land + '.webp';
+  const cardAsset = 'assets/cards/commonwealth.webp';
   assert(cards.every(mark=>mark.includes(cardAsset)));
   assert(worker.includes(cardAsset) && fs.existsSync(path.join(__dirname,cardAsset)));
   const marks = run('RELICS.map(r => relicIcon(r))');
   assert.equal(new Set(marks).size, 26, land);
   assert(marks.every(mark => mark.includes('relic-art')));
-  const asset = 'assets/relics/' + land + '.webp';
+  const asset = 'assets/relics/commonwealth.webp';
   assert(worker.includes('./' + asset));
   assert.equal(fs.readFileSync(path.join(__dirname, asset)).toString('ascii', 8, 12), 'WEBP');
 }

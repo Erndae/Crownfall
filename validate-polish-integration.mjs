@@ -121,13 +121,13 @@ api.bonusFixture();
 await api.tap(42);
 const capture = $('#board [data-i="25"]');
 assert(capture.querySelector('.capture-bonus-mark'));
-assert.match(capture.dataset.captureBonus,/Horsepower \+4 Brilliance/);
+assert.match(capture.dataset.captureBonus,/Knight’s Spur \+4 Brilliance/);
 assert.equal(documentCount('#board .capture-bonus-mark'),1);
 function documentCount(selector){return window.document.querySelectorAll(selector).length;}
 window.setTimeout=(fn,ms)=>ms===420?globalThis.setTimeout(fn,0):0;
 capture.onpointerdown({isPrimary:true,button:0,clientX:0,clientY:0});
 await new Promise(r=>globalThis.setTimeout(r,10));
-assert.match($('#tip').textContent,/Horsepower/);
+assert.match($('#tip').textContent,/Knight’s Spur/);
 capture.onpointerup();
 capture.onclick({detail:1});
 assert.equal(api.state().score,0,'Holding a target does not play the move');
@@ -140,7 +140,7 @@ $('#back').click();
 await api.tap(42);
 assert.match($('#board [data-i="25"]').dataset.captureBonus,/\+720 points/);
 await api.tap(25);
-assert.match($('#pinfo .preview-effects').textContent,/Horsepower \+4 Brilliance · Charge ×1.5 Brilliance/);
+assert.match($('#pinfo .preview-effects').textContent,/Knight’s Spur \+4 Brilliance · Charge ×1.5 Brilliance/);
 assert.equal(api.state().score,0);
 await $('#commitPreview').onclick();
 assert.equal(api.state().score,720);
@@ -160,7 +160,7 @@ window.setTimeout=(fn,ms)=>{
 };
 await api.scoringSequence();
 assert.deepEqual(beats.slice(0,-1).map(label=>label.split(' · ')[1]),[
- 'Knight base','Rook captured','Chrome','Horsepower','The Heavy Hitter','Capture streak',
+ 'Knight base','Rook captured','Chrome','Knight’s Spur','Decisive Blow','Capture streak',
 ]);
 assert.equal(api.state().score,3000);
 assert(recordStamp,'A higher capture gets the run-record stamp');
