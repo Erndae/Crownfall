@@ -248,3 +248,11 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 
 .mythic-art{display:inline-block;vertical-align:middle;width:42px;aspect-ratio:1;background:url("assets/relics/mythic.webp") no-repeat;background-size:500% 200%;border-radius:5px}
 .mythic-mark .mythic-art{height:100%;width:auto;max-width:100%}
+.mythic-collection ul{list-style:none;padding:0;margin:0}
+.mythic-collection li{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start;gap:12px;padding:12px 0;border-top:1px solid #65513d}
+.mythic-collection li .mythic-art{width:46px;height:46px}
+.mythic-collection li p{margin:4px 0}
+.mythic-collection li small{color:#d0c1ad}
+.mythic-collection .mythic-equipped{color:#f3ce89}
+.mythic-collection li .btn{width:auto;min-height:44px;margin-top:4px}
+.mythic-collection footer{position:sticky;bottom:0;background:#211c1a}

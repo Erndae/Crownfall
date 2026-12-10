@@ -901,3 +901,8 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 .edicts .ed-heldone{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px dashed rgba(214,178,94,.45)}
 .edicts .ed-heldone b{display:block;color:#e8d6a8;font-size:15px}
 .edicts .ed-heldone span{display:block;font-size:13.5px;line-height:1.35;color:#d8d2c4}
+
+/* Let the longest tile name determine the height of the shop shelf. */
+.shop-tile-cell{min-width:0;display:grid;align-content:start;gap:7px}
+.shop-tile-cell>.relic{width:100%}
+.shop-tile-cell>label{display:block;text-align:center;font:700 11px/1.15 var(--display);color:#efe4cf;text-shadow:0 1px 2px #000;overflow-wrap:anywhere;cursor:pointer}
