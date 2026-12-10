@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=352"></script>
-<script src="piece-designs.js?v=352"></script>
-<script src="character-style.js?v=352"></script>
-<script src="campaign-opponents.js?v=352"></script>
-<script src="campaign-dialogue.js?v=352"></script>
-<link rel="stylesheet" href="character-style.css?v=352">
+<script src="gameplay-polish.js?v=353"></script>
+<script src="piece-designs.js?v=353"></script>
+<script src="character-style.js?v=353"></script>
+<script src="campaign-opponents.js?v=353"></script>
+<script src="campaign-dialogue.js?v=353"></script>
+<link rel="stylesheet" href="character-style.css?v=353">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=352">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=352">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=352">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=353">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=353">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=353">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2306,11 +2306,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=352">
-<link rel="stylesheet" href="ruler-style.css?v=352">
-<link rel="stylesheet" href="gameplay-polish.css?v=352">
-<link rel="stylesheet" href="storybook.css?v=352">
-<link rel="stylesheet" href="outfitter.css?v=352">
+<link rel="stylesheet" href="city-board.css?v=353">
+<link rel="stylesheet" href="ruler-style.css?v=353">
+<link rel="stylesheet" href="gameplay-polish.css?v=353">
+<link rel="stylesheet" href="storybook.css?v=353">
+<link rel="stylesheet" href="outfitter.css?v=353">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2637,6 +2637,115 @@ const RELICS = [
   {id:'trap', name:'Booby Trap', r:'uncommon', cost:6, fx:'1', fc:'x', desc:'Once per round, tap it to hide a <b>trap</b> on an empty square or under one of your pieces. The first enemy piece to land there is either <b>destroyed</b> (you score 3× its value) or <b>turns to your side</b> for the round.'},
   {id:'chain', name:'Chain Reaction', r:'rare', cost:8, fx:'×2', fc:'x', desc:'Consecutive captures (no quiet move between) give <b class="fxx">×2 Brilliance</b>.', on:c => c.streak ? {x:2} : null}   /* v338: was ×1.5 */,
 ];
+/* Ruler's Challenge: the board is a self-contained study. Its moves never touch B or RUN. */
+const MYTHIC_TILES = [
+  {id:'span',name:'Keystone of the Span',icon:'R',desc:'If your first capture of a fight is made by a rook, gain ×3 Brilliance.',triggers:c=>c.a==='R' && c.before===0},
+  {id:'warrant',name:'Knight’s Warrant',icon:'N',desc:'When a knight captures and attacks at least two enemies from its new square, gain ×3 Brilliance.',triggers:c=>c.a==='N' && c.fork>=2},
+  {id:'bell',name:'Bell of Reversal',icon:'B',desc:'After losing a piece this fight, gain ×3 Brilliance whenever a capture gives check.',triggers:c=>c.lost>0 && c.check},
+  {id:'spire',name:'Ivory Spire',icon:'B',desc:'Gain ×3 Brilliance when a bishop captures from four or more squares away.',triggers:c=>c.a==='B' && c.dist>=4},
+  {id:'seal',name:'Royal Seal',icon:'K',desc:'Gain ×3 Brilliance when your king captures.',triggers:c=>c.a==='K'},
+  {id:'thorn',name:'Gilded Thorn',icon:'P',desc:'Gain ×3 Brilliance when a pawn captures a queen.',triggers:c=>c.a==='P' && c.v==='Q'},
+  {id:'torch',name:'Last Torch',icon:'R',desc:'Gain ×3 Brilliance when you capture on your last move.',triggers:c=>c.left===0},
+  {id:'pike',name:'Silver Pike',icon:'P',desc:'Gain ×3 Brilliance when a pawn captures with check.',triggers:c=>c.a==='P' && c.check},
+  {id:'glass',name:'Looking Glass',icon:'Q',desc:'Gain ×3 Brilliance when your queen captures the opposing queen.',triggers:c=>c.a==='Q' && c.v==='Q'},
+  {id:'oath',name:'Bishop’s Oath',icon:'B',desc:'Gain ×3 Brilliance when a bishop captures a knight.',triggers:c=>c.a==='B' && c.v==='N'}
+];
+const mythicTile = () => campaignGearActive() && MYTHIC_TILES.find(tile=>tile.id===ACH.mythicSlot);
+const bridgeAvailable = () => campaignGearActive() && landWon('medieval');
+const bridgeBadge = '<svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#48342a" stroke="#e6c17b" stroke-width="2" d="M2 3h28v18q-1 8-14 13Q3 29 2 21Z"/><path fill="#e0bc79" d="M6 11h3v3h3v-3h3v3h3v-3h3v3h3v-3h2v15h-5v-4a5 5 0 0 0-10 0v4H6Z"/></svg>';
+function bridgeStartBoard(){
+  const board=Array(64).fill(null);
+  // White: Kg1, Ra1, Nb1. Black: Kb3, Bb2, Pa2. The far bridge square is e3.
+  for(const [sq,t,side] of [[62,'K','me'],[56,'R','me'],[57,'N','me'],[41,'K','en'],[49,'B','en'],[48,'P','en']]) board[sq]={side,t};
+  return board;
+}
+const BRIDGE_GOAL=44;
+function bridgeTurn(board,from,to,turn){
+  const legal=CFAI.legalGame(board,'me');
+  if(!legal.some(([a,b])=>a===from && b===to)) return null;
+  const moved=applyMove(board,from,to);
+  const rook=moved.findIndex(p=>p?.side==='me' && p.t==='R');
+  const replies=CFAI.legalGame(moved,'en');
+  const take=replies.find(([,target])=>target===rook);
+  if(rook===BRIDGE_GOAL && !take) return {board:moved,won:true,text:'Your rook holds e3. The bridge is yours.'};
+  // Aldric takes the exposed rook, otherwise he moves his king off the bridge or sends the bishop after it.
+  const reply=take || replies.find(([a,b])=>a===41 && b===40) || replies.find(([a,b])=>a===49 && b===42) || replies[0];
+  const result=reply ? applyMove(moved,...reply) : moved;
+  const text=reply ? 'Aldric moves '+TYPE[moved[reply[0]].t].name.toLowerCase()+' from '+sqName(reply[0])+' to '+sqName(reply[1])+'.' : 'Aldric has no legal reply.';
+  return {board:result,over:!!take || turn===3 || !reply,text:take ? text+' Your rook is taken.' : turn===3 ? text+' The crossing is closed.' : text};
+}
+function bridgeReward(epoch){
+  if(!bridgeAvailable() || (ACH.campaign_epoch||0)!==epoch) throw Error('Campaign changed');
+  const disk=JSON.parse(localStorage.getItem('gambit-ach') || '{}');
+  if((disk.campaign_epoch||0)!==epoch) throw Error('Campaign changed');
+  const earned=mergeAch(ACH,disk);
+  if(disk.mythicSlot) earned['mythicOwned_'+disk.mythicSlot]=1;
+  const pool=MYTHIC_TILES.filter(t=>!earned['mythicOwned_'+t.id]);
+  const tile=pool.length ? pick(pool) : mythicTile();
+  earned['mythicOwned_'+tile.id]=1;
+  earned.mythicSlot=disk.mythicSlot || tile.id;
+  earned.ironBridgeBadge=1;
+  localStorage.setItem('gambit-ach',JSON.stringify(earned));
+  Object.assign(ACH,earned);stamp();
+  return tile;
+}
+function bridgeShopButton(){
+  if(!bridgeAvailable()) return '';
+  return '<button type="button" class="bridge-offer" data-bridge><small>King Aldric’s challenge</small><b>Hold the Bridge</b><span>'+(MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id])?'Practice the crossing':'Win a random unowned Mythic tile')+'</span></button>';
+}
+function bridgeChallenge(){
+  if(!bridgeAvailable() || document.querySelector('.bridge-dialog')) return;
+  const epoch=ACH.campaign_epoch||0, practice=MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
+  const dialog=document.createElement('dialog');
+  dialog.className='bridge-dialog';dialog.setAttribute('aria-label','King Aldric’s challenge');
+  document.body.append(dialog);
+  dialog.innerHTML='<header><small>King Aldric · Iron Kingdom</small><h2>Hold the Bridge</h2></header><section></section><footer><button type="button" class="btn ghost" data-close>Back to shop</button></footer>';
+  const panel=dialog.querySelector('section');
+  let board,selected,turn,done,saving=false;
+  dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+  dialog.onclose=()=>{dialog.remove();if(bridgeAvailable() && RUN.inShop) shop();};
+  function reset(){
+    board=bridgeStartBoard();selected=null;turn=0;done=false;
+    draw('Aldric’s bishop threatens your rook on a1.');
+  }
+  function draw(note){
+    const moves=selected===null?[]:CFAI.legalGame(board,'me').filter(([f])=>f===selected).map(([,t])=>t);
+    const cells=board.map((p,i)=>{
+      const square=sqName(i), goal=i===BRIDGE_GOAL, label=square+(goal?', bridge':'')+(p?', '+(p.side==='me'?'your ':'Aldric’s ')+TYPE[p.t].name:'');
+      return `<button type="button" class="bridge-cell ${((i>>3)+(i%8))%2?'dark':'light'}${goal?' goal':''}${moves.includes(i)?' legal':''}" data-square="${i}" aria-label="${label}" aria-pressed="${selected===i}" ${done?'disabled':''}>${p?pieceSVG(p.t,p.side):''}${goal?'<small>e3</small>':''}</button>`;
+    }).join('');
+    panel.innerHTML=`<p>Bring your rook safely to the marked square, <b>e3</b>, in three moves.</p><div class="bridge-board" role="group" aria-label="Puzzle board">${cells}</div><div class="bridge-status" role="status"><strong>${done?'Result':'Move '+Math.min(3,turn+1)+' of 3'}</strong> ${note}</div>`;
+  }
+  function action(label,fn){
+    const button=document.createElement('button');button.type='button';button.className='btn';button.textContent=label;button.onclick=fn;panel.append(button);
+  }
+  async function collect(){
+    if(saving) return;
+    saving=true;dialog.querySelector('[data-close]').disabled=true;
+    try{
+      const tile=navigator.locks?.request ? await navigator.locks.request('crownfall-bridge-reward',()=>bridgeReward(epoch)) : bridgeReward(epoch);
+      if(!dialog.open) return;
+      panel.innerHTML=`<div class="bridge-prize">${bridgeBadge}<p>Iron Kingdom badge earned</p><div class="bridge-card"><span>${relicIcon(tile)}</span><small>Mythic tile · collected</small><h3>${tile.name}</h3></div><p>${tile.desc}</p><p class="muted">Tap the Mythic slot in the shop to choose which card to equip.</p></div>`;
+    }catch(e){
+      if(dialog.open){panel.innerHTML='<p>Your reward could not be saved. Try again in this campaign.</p>';action('Save reward',collect);}
+    }finally{saving=false;dialog.querySelector('[data-close]').disabled=false;}
+  }
+  dialog.oncancel=e=>{if(saving) e.preventDefault();};
+  panel.onclick=e=>{
+    const cell=e.target.closest('[data-square]');if(!cell || done) return;
+    const sq=Number(cell.dataset.square);
+    if(board[sq]?.side==='me'){
+      selected=selected===sq?null:sq;draw(selected===null?'Select one of your pieces.':'Choose a highlighted square.');return;
+    }
+    if(selected===null) return;
+    const result=bridgeTurn(board,selected,sq,turn+1);if(!result) return;
+    board=result.board;turn++;selected=null;done=result.won || result.over;draw(result.text);
+    if(result.won && !practice) collect();
+    else if(done) action('Try again',reset);
+  };
+  reset();dialog.showModal();
+}
+
 const R = id => RELICS.find(r => r.id === id);
 /* v308 TILES WEAR OUT (every Land's tiles, campaign only): a tile lasts a number of fights set by its rarity (common 6,
    uncommon 8, rare 10). Every campaign fight you play with it, won or lost, uses one; at 0 it crumbles and frees its slot.
@@ -3027,7 +3136,8 @@ function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, cro
     return inspectCrowns ? `<button type="button" class="hung-crown" data-crown="${l}" aria-label="Inspect ${landCrownName(l)}" style="${style}">${art}</button>` :
       `<span class="hung-crown" style="${style}">${art}</span>`;
   }).join('');
-  const pins = satchelPins(front) + (worn.pin && worn.pin!=='pin-none' ? layer(worn.pin,front?532:446,537,53,53) : '');
+  const badge = ACH.ironBridgeBadge ? `<span class="bridge-badge" style="left:${(front?553:457)/1024*100}%;top:34.0%" role="img" aria-label="Iron Kingdom badge">${bridgeBadge}</span>` : '';
+  const pins = badge + satchelPins(front) + (worn.pin && worn.pin!=='pin-none' ? layer(worn.pin,front?532:446,537,53,53) : '');
   const frontBag = () => {
     const bag = layer(worn.bag==='russet'?'front-russet':'runner-'+worn.bag,372,197,427,736,'front-satchel');
     // Fit the leather above the hip ring to each painted shoulder. Pins travel with the strap.
@@ -3809,7 +3919,7 @@ function ngAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); ACH.ng_next = next; ACH.ng_story_next = st; saveAch(); edictPick(() => diffPick(() => wheelName(() => draftScreen()))); };   // v259   // v231: then the difficulty   // v226: choose an Edict first
 }
-const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
+const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('mythicOwned_') || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
 function mergeAch(local, cloud){
   const le = +local.campaign_epoch || 0, ce = +cloud.campaign_epoch || 0, out = {};
   for(const k in cloud) if(!isCampaignKey(k)) out[k] = cloud[k];
@@ -4361,7 +4471,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 352;
+const GAME_VERSION = 353;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6065,6 +6175,10 @@ function scoreCapture(from, to, pt){
     if(e.c){ chips += e.c; steps.push({src:'relic', name:rel.name, k, c:e.c}); }
     if(e.m){ mult += e.m; steps.push({src:'relic', name:rel.name, k, m:e.m}); }
     if(e.x){ mult *= e.x; steps.push({src:'relic', name:rel.name, k, x:e.x}); } });
+  const mythic=victim && b[from].side==='me' && mythicTile();
+  if(mythic && mythic.triggers(ctx)){
+    mult*=3;steps.push({src:'mythic',name:mythic.name,x:3});
+  }
   if(victim && B.nextX){ mult *= B.nextX; steps.push({src:'card', name:C('attacker').name, x:B.nextX}); }
   if(victim && B.streak > 0){ const cx = comboX(B.streak); mult *= cx; steps.push({src:'combo', x:cx}); }
   if(!victim && B.checks > 0){ const f = Math.pow(0.5, Math.min(B.checks, 4)); mult *= f; steps.push({src:'fatigue', x:f}); }
@@ -7154,9 +7268,34 @@ function relicRow(){
     if(!id){ h += `<div class="relic empty"></div>`; continue; }
     const r = R(id), lw = tileWears(), left = lw ? tileLeft(id) : 0;
     h += `<button class="relic ${r.r}${lw && left <= 1 ? ' tlast' : ''}" data-rk="${i}" aria-label="${r.name}${lw ? `, ${left} ${left === 1 ? 'fight' : 'fights'} left` : ''}">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span><span class="rn">${r.name}</span>${lw ? `<i class="tleft">${left}</i>` : ''}</button>`; }   // v308: fights left
-  return `<div class="relics" id="relics">${h}</div>`;
+  if(!campaignGearActive()) return `<div class="relics" id="relics">${h}</div>`;
+  const tile=mythicTile();
+  const name=tile?tile.name:'Empty Mythic slot';
+  const slot=`<button type="button" class="relic mythic-slot" data-mythic aria-label="${name}"><span class="mythic-mark">${tile?relicIcon(tile):'◇'}</span><small>Mythic</small></button>`;
+  return `<div class="relics with-mythic" id="relics">${h}${slot}</div>`;
 }
 function bindRelicTips(root, onSell){
+  const special=root.querySelector('[data-mythic]');
+  if(special) special.onclick=()=>{
+    const tile=mythicTile();
+    if(tile && onSell){
+      const owned=MYTHIC_TILES.filter(t=>t.id===tile.id || ACH['mythicOwned_'+t.id]);
+      const dialog=document.createElement('dialog');
+      dialog.className='bridge-dialog';
+      dialog.innerHTML='<header><h2>Mythic collection</h2></header><section>'+owned.map(t=>`<p><b>${t.name}</b><br>${t.desc}<br><button class="btn" data-equip="${t.id}" ${t.id===tile.id?'disabled':''}>${t.id===tile.id?'Equipped':'Equip'}</button></p>`).join('')+'</section><footer><button class="btn" data-close>Back</button></footer>';
+      document.body.append(dialog);
+      dialog.onclose=()=>dialog.remove();
+      dialog.onclick=e=>{
+        if(e.target.hasAttribute('data-close')) dialog.close();
+        const id=e.target.dataset.equip;
+        if(!owned.some(t=>t.id===id)) return;
+        ACH['mythicOwned_'+tile.id]=1;
+        ACH.mythicSlot=id;saveAch();dialog.close();shop();
+      };
+      dialog.showModal();return;
+    }
+    showTip(tile?`<b>${tile.name}</b> · Mythic<br>${tile.desc}<br>Equipped for this campaign.`:'<b>Mythic slot · empty</b><br>Beat King Aldric, then solve his challenge at a campaign shop to draw a special tile.');
+  };
   root.querySelectorAll('[data-rk]').forEach(el => el.onclick = () => {
     const r = R(RUN.relics[+el.dataset.rk]);
     if(r.id === 'trap' && B && !B.done && app.classList.contains('play') && !onSell){
@@ -10267,7 +10406,7 @@ async function playScore(res, at, capture = false){
   try {
     const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
     for(const s of res.steps){
-      if(s.src === 'relic'){ const r = document.querySelector(`[data-rk="${s.k}"]`); if(r){ r.classList.remove('fire'); void r.offsetWidth; r.classList.add('fire'); } }
+      if(s.src === 'relic' || s.src==='mythic'){ const r = document.querySelector(s.src==='mythic'?'[data-mythic]':`[data-rk="${s.k}"]`); if(r){ r.classList.remove('fire'); void r.offsetWidth; r.classList.add('fire'); } }
       if(s.c){ chips += s.c; cc.textContent = number(chips); bump(cc); sfx.chip(i); }
       if(s.m){ mult += s.m; cm.textContent = '×' + number(mult); bump(cm); sfx.mult(i); }
       if(s.x){ mult *= s.x; cm.textContent = '×' + number(mult); bump(cm); sfx.xm(i); }
@@ -12849,13 +12988,14 @@ function shop(){ purseSpill();   // v209
     <div class="stall" style="--stall-art:url('assets/intro/bg-${land()}.webp')">   <!-- v344 market stall: your things on the Land's art, no boxes -->
     ${winReceiptHTML()}${evStallHTML()}
     <div class="inv">
-      <div class="invlab"><b>${UI.tiles} · ${RUN.relics.length}/5</b>${RUN.relics.length ? '<em>Tap one to sell it</em>' : ''}</div>
+      <div class="invlab"><b>${UI.tiles} · ${RUN.relics.length}/5</b>${RUN.relics.length ? '<em>Tap a regular tile to sell it</em>' : ''}</div>
       ${relicRow()}
       ${cardRow()}
       ${armyStrip()}
     </div>
     ${MODE==='campaign' && !MATCH ? '<button class="fit-launch" data-shop-anchor="outfitter" id="openOutfitter"><span class="fit-mini">'+runnerPortrait()+'</span><b>Crownrunner Outfitter</b><span aria-hidden="true">›</span></button>' : ''}
     </div>
+    ${bridgeShopButton()}
     ${arrivalShopNote()}
     ${recruitSec}
     <h3 class="ssec" data-shop-anchor="section-training" style="--sc:#19b5ff">${UI.training} <button type="button" class="training-help" id="trainingHelp">How it works</button></h3>${trainPanelHTML(true)}
@@ -12865,6 +13005,7 @@ function shop(){ purseSpill();   // v209
     <div class="shopfoot"><button class="btn ghost" id="reroll" ${cash(restockCost()) ? 'disabled' : ''}>${UI.restock === 'Restock' ? 'Restock shop' : UI.restock} · $${restockCost()}</button><button class="btn" id="next">${RUN.gauntlet ? `Wave ${RUN.gWave}` : 'Next round'}</button></div>
   </section>`);
   const note=app.querySelector('.arrival-note'), story=KEEPSAKE_STORIES[land()];
+  const challenge=app.querySelector('[data-bridge]');if(challenge) challenge.onclick=bridgeChallenge;
   const bellFilm=note?.querySelector('[data-bell-film]');
   const og=note?.querySelector('[data-oldgame]'); if(og) og.onclick=e=>{ e.stopPropagation(); oldGameAsk(); };   // v339
   if(bellFilm) bellFilm.onclick=()=>arrivalFilm('four-bells');

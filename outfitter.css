@@ -205,3 +205,43 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 
 .stage-traveler #stageCharacter{display:grid;width:100%;justify-items:center;padding:0;border:0;background:transparent;color:inherit}
 .stage-traveler #turnPortrait{width:100%;min-height:44px;padding:4px;border:0;border-top:1px solid #806d52;background:#272326;color:#ffdf9e;font:600 14px system-ui}
+
+/* The sixth space is exclusively for a ruler's Mythic reward. */
+#app .relics.with-mythic{grid-template-columns:repeat(6,minmax(0,1fr))}
+#app.play .relics.with-mythic{grid-template-columns:repeat(6,minmax(0,42px));gap:clamp(3px,1.3vw,8px)}
+#app.play .with-mythic>.relic{max-width:100%}
+#app .with-mythic>.mythic-slot{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;border:2px double #dcb771!important;border-radius:7px!important;background:radial-gradient(ellipse at top,#645043,#272030 70%)!important;color:#f8dda1!important}
+.mythic-slot::before{display:none}
+.mythic-mark{display:grid;place-items:center;height:60%;width:100%;font:600 20px Georgia,serif}
+.mythic-mark .rg{width:78%;height:100%}
+.mythic-slot small{font:600 clamp(8px,2.3vw,11px)/1 Georgia,serif;color:#ffe3a9}
+@media(max-height:680px){#app.play .relics.with-mythic{grid-template-columns:repeat(6,minmax(0,34px))}}
+.bridge-badge{position:absolute;width:2.75%;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 1px #201510)}
+.bridge-badge svg{width:100%;display:block}
+.bridge-offer{display:grid;gap:3px;width:100%;padding:14px 18px;text-align:left;border:1px solid #a08050;border-radius:5px;color:#fff2d6;background:linear-gradient(90deg,#201913 12%,#211c15ed 63%,#19171f63),url('iron-kingdom.webp') center 47%/cover}
+.bridge-offer b{font:600 21px Georgia,serif}
+.bridge-offer small,.bridge-dialog header small,.bridge-prize small{color:#e7c98d;font:600 11px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.bridge-offer span{font-size:13px}
+.bridge-dialog{box-sizing:border-box;width:min(430px,calc(100vw - 16px));max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px);margin:auto;padding:0;border:1px solid #a88c5f;border-radius:8px;background:#211c1a;color:#f6ead2;overflow:auto}
+.bridge-dialog::backdrop{background:#100e10dc}
+.bridge-dialog header{padding:14px 16px;background:linear-gradient(90deg,#1e1916ed,#261d18ac 65%,#1d17126b),url('iron-kingdom.webp') center 35%/cover;border-bottom:1px solid #826943}
+.bridge-dialog h2,.bridge-dialog h3{margin:3px 0 0;font:600 26px Georgia,serif;color:#fff0c9}
+.bridge-dialog section{padding:10px 14px 0}
+.bridge-dialog p,.bridge-dialog .bridge-status{margin:0 0 10px;line-height:1.35}
+.bridge-dialog footer{padding:10px 14px 14px}
+.bridge-dialog .btn{width:100%}
+.bridge-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,53dvh);margin:0 auto 10px;border:2px solid #604d35;box-sizing:border-box}
+.bridge-cell{appearance:none;position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:0;color:#57391f}
+.bridge-cell.light{background:#cdb994}.bridge-cell.dark{background:#81694e}
+.bridge-cell svg.pc{width:88%;height:88%;display:block;pointer-events:none;--mef:#fae1ae;--mes:#392715;--enemy:#e4b58c;--enf:#392827}
+.bridge-cell.goal{box-shadow:inset 0 0 0 3px #f5d477}
+.bridge-cell small{position:absolute;right:2px;bottom:0;font:bold 10px Georgia;color:#fff7d9;background:#33281f}
+.bridge-cell[aria-pressed=true]{outline:3px solid #ffe295;outline-offset:-3px}
+.bridge-cell.legal::after{content:'';position:absolute;width:26%;height:26%;border:2px solid #332611;border-radius:50%;background:#ffe6a9c9}
+.bridge-cell:focus-visible{z-index:1;outline:2px solid white;outline-offset:-2px}
+.bridge-cell:disabled{opacity:1}
+.bridge-status{min-height:2.6em}.bridge-status strong{color:#edca8b}
+.bridge-prize{text-align:center;padding:12px}.bridge-prize svg{width:52px}.bridge-prize h3{margin:6px 0 12px}
+.bridge-card{padding:12px 8px;margin-bottom:10px;border:1px solid #a78451;border-radius:5px;background:radial-gradient(ellipse at top,#594734,#27212b 75%)}
+.bridge-card span,.bridge-card small{display:block}
+.bridge-card span svg{width:42px;height:42px;color:#e8ce98}
