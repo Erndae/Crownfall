@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=357"></script>
-<script src="piece-designs.js?v=357"></script>
-<script src="character-style.js?v=357"></script>
-<script src="campaign-opponents.js?v=357"></script>
-<script src="campaign-dialogue.js?v=357"></script>
-<link rel="stylesheet" href="character-style.css?v=357">
+<script src="gameplay-polish.js?v=358"></script>
+<script src="piece-designs.js?v=358"></script>
+<script src="character-style.js?v=358"></script>
+<script src="campaign-opponents.js?v=358"></script>
+<script src="campaign-dialogue.js?v=358"></script>
+<link rel="stylesheet" href="character-style.css?v=358">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=357">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=357">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=357">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=358">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=358">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=358">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2301,11 +2301,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=357">
-<link rel="stylesheet" href="ruler-style.css?v=357">
-<link rel="stylesheet" href="gameplay-polish.css?v=357">
-<link rel="stylesheet" href="storybook.css?v=357">
-<link rel="stylesheet" href="outfitter.css?v=357">
+<link rel="stylesheet" href="city-board.css?v=358">
+<link rel="stylesheet" href="ruler-style.css?v=358">
+<link rel="stylesheet" href="gameplay-polish.css?v=358">
+<link rel="stylesheet" href="storybook.css?v=358">
+<link rel="stylesheet" href="outfitter.css?v=358">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2700,10 +2700,40 @@ const rulerStudies={
   fantasy:{title:'Behind the Veil',host:'Morwen',goal:'Move your knight so it and the uncovered bishop both give check.',limit:1,
     pieces:[[62,'K'],[56,'B'],[28,'N'],[7,'K','en']]},
   throne:{title:'The Last Rank',host:'The Fallen Throne',goal:'Use your two rooks to checkmate in two moves or fewer.',limit:2,
-    pieces:[[63,'K'],[16,'R'],[25,'R'],[4,'K','en']]}
+    pieces:[[63,'K'],[16,'R'],[25,'R'],[4,'K','en']]},
+  vexMaster:{base:'street',host:'Kingpin Vex',title:'The Queen’s Price',limit:2,
+    goal:'Force Vex to take your queen, then deliver checkmate on your second move.',
+    pieces:[[62,'K'],[20,'Q'],[23,'N'],[7,'K','en'],[5,'R','en'],[14,'P','en'],[15,'P','en']]},
+  aldricMaster:{base:'medieval',host:'King Aldric',title:'The Last Defender',limit:3,target:44,
+    goal:'Answer three checks without moving your king off the bridge at e3.',
+    pieces:[[44,'K'],[59,'R'],[50,'B'],[7,'K','en'],[0,'R','en'],[27,'N','en'],[17,'P','en'],[21,'P','en']]},
+  athenaMaster:{base:'greek',host:'Athena',title:'Three Voices',limit:3,
+    goal:'Move your queen, knight and rook once each. Give check every turn and finish with mate.',
+    pieces:[[32,'K'],[45,'Q'],[11,'N'],[8,'R'],[7,'K','en'],[51,'R','en']]},
+  morwenMaster:{base:'fantasy',host:'Morwen',title:'Out of the Snare',limit:3,
+    goal:'Escape check and take Morwen’s queen with your king within three moves.',
+    pieces:[[63,'K'],[60,'R'],[45,'B'],[1,'K','en'],[47,'Q','en']]},
+  throneMaster:{base:'throne',host:'The Crownless King',title:'Four Knocks',limit:4,
+    goal:'Check the king on every move and deliver mate in four moves or fewer.',
+    pieces:[[21,'K'],[29,'N'],[44,'R'],[6,'K','en']]}
 };
+const masters=Object.keys(rulerStudies).filter(id=>rulerStudies[id].base);
+const challengeIds=[...masters.map(id=>rulerStudies[id].base),...masters];
+const studyKey=id=>id==='street'?'vexCornerWon':'studyWon_'+id;
+function studyWon(id,record=ACH){
+  if(record[studyKey(id)]) return true;
+  // Before v358 only Aldric could award cards without recording a campaign win.
+  // The badge alone persists across campaigns and cannot prove a clear.
+  if(id!=='medieval' || !record.ironBridgeBadge || !record[landCrownId('medieval')]) return false;
+  const owned=MYTHIC_TILES.filter(t=>record['mythicOwned_'+t.id] || record.mythicSlot===t.id).length;
+  return owned>challengeIds.filter(k=>record[studyKey(k)]).length;
+}
+const studyCount=(record=ACH)=>challengeIds.filter(id=>studyWon(id,record)).length;
 function studyAvailable(id){
-  return campaignGearActive() && (id==='throne' ? RUN.land==='throne' || landWon(id) : landWon(id));
+  if(!campaignGearActive() || !rulerStudies[id]) return false;
+  const base=rulerStudies[id].base;
+  if(base) return studyWon(base);
+  return landWon(id) || (id==='throne' && RUN.land==='throne');
 }
 function studyBoard(id){
   const board=Array(64).fill(null);
@@ -2716,6 +2746,48 @@ function studyTurn(id,board,from,to,turn){
   const king=kingIdx(moved,'en');
   const replies=CFAI.legalGame(moved,'en');
   const checks=moved.filter((p,i)=>p?.side==='me' && attackSquares(moved,i).includes(king));
+  const study=rulerStudies[id];
+  if(study.base){
+    const fail=text=>({board:moved,over:true,text});
+    const mate=checks.length && !replies.length;
+    let reply,won=false;
+    if(id==='vexMaster'){
+      if(turn===1 && (moved[to].t!=='Q' || !replies.length || !replies.every(([,b])=>b===to)))
+        return fail('Leave Vex no reply except taking your queen.');
+      won=turn===2 && mate;
+    }else if(id==='aldricMaster'){
+      if(kingIdx(moved,'me')!==study.target) return fail('Your king left the bridge.');
+      won=turn===study.limit;
+      // Aldric presses the bridge from the third rank, then captures a blocking piece.
+      reply=replies.find(([a,b])=>a===0 && b===40) ||
+        replies.find(([a,b])=>inCheck(applyMove(moved,a,b),'me'));
+    }else if(id==='morwenMaster'){
+      won=moved[to].t==='K' && board[to]?.t==='Q';
+      if(board[to]?.t==='Q' && !won) return fail('Your king must take the queen.');
+      // Chase the king down the g-file, taking the interposing bishop if possible.
+      reply=replies.find(([a,b])=>moved[a].t==='Q' && b===(turn===1?46:54) && inCheck(applyMove(moved,a,b),'me')) ||
+        replies.find(([a,b])=>inCheck(applyMove(moved,a,b),'me'));
+    }else{
+      if(!checks.length) return fail('Keep the king in check on every move.');
+      if(id==='athenaMaster'){
+        if(moved[to].usedInStudy || !['Q','N','R'].includes(moved[to].t))
+          return fail('Move a different piece each time.');
+        moved[to]={...moved[to],usedInStudy:true};
+        won=mate && turn===3;
+      }else{
+        won=mate;
+        // Retreat along the back rank before venturing forward.
+        reply=replies.find(([,b])=>b===5) || replies.find(([,b])=>b===6);
+      }
+    }
+    if(won) return {board:moved,won:true,text:'Master Challenge complete.'};
+    if(turn>=study.limit || !replies.length) return fail('The line slipped away. Try again.');
+    const [a,b]=reply || replies.find(([,b])=>moved[b]) || replies[0];
+    const next=applyMove(moved,a,b);
+    const text=study.host+' plays '+sqName(a)+'–'+sqName(b)+'.';
+    if(!CFAI.legalGame(next,'me').length) return {board:next,over:true,text:text+' No moves left.'};
+    return {board:next,text:text+(inCheck(next,'me')?' Check!':'')};
+  }
   let won=false;
   if(id==='greek'){
     if(turn===1 && !(moved[to].t==='N' && checks.length && attackSquares(moved,to).includes(0)))
@@ -2728,67 +2800,89 @@ function studyTurn(id,board,from,to,turn){
   const [a,b]=replies.find(([,b])=>moved[b]?.side==='me') || replies[0];
   return {board:applyMove(moved,a,b),text:rulerStudies[id].host+' replies with '+sqName(a)+'–'+sqName(b)+'.'};
 }
+function studyPrize(id){
+  if(studyWon(id)) return 'Completed · Replay for $5';
+  return MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id] || ACH.mythicSlot===t.id) ? 'Win $5' : 'Win a random unowned Mythic tile';
+}
 function studyOffers(){
-  return Object.entries(rulerStudies).filter(([id])=>studyAvailable(id)).map(([id,s])=>{
-    const cash=ACH['studyWon_'+id] || MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
-    return `<button class="bridge-offer" type="button" data-study="${id}"><small>${s.host}</small><b>${s.title}</b><span>${cash?'Win $5':'Win a random unowned Mythic tile'}</span></button>`;
+  if(!campaignGearActive()) return '';
+  const regular=Object.entries(rulerStudies).filter(([id,s])=>!s.base && studyAvailable(id)).map(([id,s])=>
+    `<button class="bridge-offer" type="button" style="--realm:url('${LAND_ART[id]}')" data-study="${id}"><small>${s.host}</small><b>${s.title}</b><span>${studyPrize(id)}</span></button>`).join('');
+  const rows=masters.map(id=>{
+    const s=rulerStudies[id], open=studyAvailable(id);
+    if(!open && !landWon(s.base) && !(s.base==='throne' && RUN.land==='throne')) return '';
+    const title=rulerStudies[s.base]?.title || (s.base==='street'?'Corner the King':'Hold the Bridge');
+    return `<button type="button" class="bridge-offer" ${open?'data-study="'+id+'"':'disabled'}><small>${s.host}</small><b>${s.title}</b><span>${open?studyPrize(id):'Complete “'+title+'” first'}</span></button>`;
   }).join('');
+  if(!rows) return regular;
+  return regular+`<details class="master-list" data-shop-anchor="masters"><summary>Master Challenges <span>${masters.filter(id=>studyWon(id)).length}/5</span></summary>
+    <div class="master-goal"><img src="${outfitArt('front-grandmaster')}" alt=""><div><b>Royal Grandmaster</b>
+    <p>${studyCount()}/10 challenges complete · ${ACH.outfit_owned_grandmaster?'Unlocked in Outfits':'Solve all ten this campaign to unlock the outfit permanently.'}</p>
+    <small>+2 Brilliance on bishop captures</small></div></div>${rows}</details>`;
 }
 function bridgeReward(epoch,vex=false,study=null){
-  const winKey=study?'studyWon_'+study:'vexCornerWon';
+  const id=study || (vex?'street':'medieval');
   if(!(study?studyAvailable(study):vex?vexAvailable():bridgeAvailable()) || (ACH.campaign_epoch||0)!==epoch) throw Error('Campaign changed');
   const disk=JSON.parse(localStorage.getItem('gambit-ach') || '{}');
   if((disk.campaign_epoch||0)!==epoch) throw Error('Campaign changed');
   const earned=mergeAch(ACH,disk);
-  if(disk.mythicSlot) earned['mythicOwned_'+disk.mythicSlot]=1;
+  if(earned.mythicSlot) earned['mythicOwned_'+earned.mythicSlot]=1;
+  if(studyWon('medieval',earned)) earned.studyWon_medieval=1;
   const pool=MYTHIC_TILES.filter(t=>!earned['mythicOwned_'+t.id]);
-  if((vex || study) && (earned[winKey] || !pool.length)){
-    earned[winKey]=1;
-    localStorage.setItem('gambit-ach',JSON.stringify(earned));
-    Object.assign(ACH,earned);
-    RUN.money+=5;save();
-    return null;
+  const tile=!studyWon(id,earned) && pool.length ? pick(pool) : null;
+  earned[studyKey(id)]=1;
+  if(id==='medieval') earned.ironBridgeBadge=1;
+  if(tile){
+    earned['mythicOwned_'+tile.id]=1;
+    earned.mythicSlot=disk.mythicSlot || earned.mythicSlot || tile.id;
   }
-  const tile=pool.length ? pick(pool) : mythicTile();
-  earned['mythicOwned_'+tile.id]=1;
-  earned.mythicSlot=disk.mythicSlot || tile.id;
-  if(vex || study) earned[winKey]=1;
-  else earned.ironBridgeBadge=1;
+  if(studyCount(earned)===challengeIds.length) earned.outfit_owned_grandmaster=1;
   localStorage.setItem('gambit-ach',JSON.stringify(earned));
-  Object.assign(ACH,earned);stamp();
+  Object.assign(ACH,earned);
+  if(tile) stamp();
+  else {RUN.money+=5;save();}
   return tile;
 }
 function bridgeShopButton(){
   if(!bridgeAvailable()) return '';
-  return '<button type="button" class="bridge-offer" data-bridge><small>King Aldric’s challenge</small><b>Hold the Bridge</b><span>'+(MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id])?'Practice the crossing':'Win a random unowned Mythic tile')+'</span></button>';
+  return '<button type="button" class="bridge-offer" data-bridge><small>King Aldric’s challenge</small><b>Hold the Bridge</b><span>'+studyPrize('medieval')+'</span></button>';
 }
 function vexShopButton(){
   if(!vexAvailable()) return '';
-  const cash=ACH.vexCornerWon || MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
-  return '<button type="button" class="bridge-offer" data-vex><small>Kingpin Vex · Crown City</small><b>Corner the King</b><span>'+ (cash?'Win $5':'Win a random unowned Mythic tile')+'</span></button>';
+  return '<button type="button" class="bridge-offer" style="--realm:url(crown-city.webp)" data-vex><small>Kingpin Vex · Crown City</small><b>Corner the King</b><span>'+studyPrize('street')+'</span></button>';
 }
 function bridgeChallenge(vex=false,id=null){
   const study=rulerStudies[id];
   const limit=study?.limit || 3;
   const available=study?()=>studyAvailable(id):vex?vexAvailable:bridgeAvailable;
   if(!available() || document.querySelector('.bridge-dialog')) return;
-  const epoch=ACH.campaign_epoch||0, practice=!study && !vex && MYTHIC_TILES.every(t=>ACH['mythicOwned_'+t.id]);
+  const epoch=ACH.campaign_epoch||0, hadOutfit=!!ACH.outfit_owned_grandmaster;
+  const realm=study?.base || id || (vex?'street':'medieval');
+  const nextMaster=!study?.base && !studyWon(realm) && masters.find(key=>rulerStudies[key].base===realm);
   const dialog=document.createElement('dialog');
+  dialog.style.setProperty('--realm', 'url("'+LAND_ART[realm]+'")');
   dialog.className='bridge-dialog';dialog.setAttribute('aria-label',study?study.title:vex?'Kingpin Vex’s challenge':'King Aldric’s challenge');
   document.body.append(dialog);
-  dialog.innerHTML='<header><small>'+(study?study.host:vex?'Kingpin Vex · Crown City':'King Aldric · Iron Kingdom')+'</small><h2>'+(study?study.title:vex?'Corner the King':'Hold the Bridge')+'</h2></header><section></section><footer><button type="button" class="btn ghost" data-close>Back to shop</button></footer>';
+  dialog.innerHTML='<header><small>'+(study?.base?'Master · ':'')+(study?study.host:vex?'Kingpin Vex · Crown City':'King Aldric · Iron Kingdom')+'</small><h2>'+(study?study.title:vex?'Corner the King':'Hold the Bridge')+'</h2></header><section></section><footer><button type="button" class="btn ghost" data-close>Back to shop</button></footer>';
   const panel=dialog.querySelector('section');
   let board,selected,turn,done,saving=false;
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
-  dialog.onclose=()=>{dialog.remove();if(available() && RUN.inShop) shop();};
+  dialog.onclose=()=>{
+    dialog.remove();
+    if(available() && RUN.inShop){
+      shop();
+      const list=app.querySelector('.master-list');
+      if(list && (study?.base || (nextMaster && studyWon(realm)))) list.open=true;
+    }
+  };
   function reset(){
     board=study?studyBoard(id):vex?vexStartBoard():bridgeStartBoard();selected=null;turn=0;done=false;
-    draw(study?'Select one of your pieces.':vex?'Vex has two exits. Use your king and queen to close the net.':'Aldric’s bishop threatens your rook on a1.');
+    draw(study?inCheck(board,'me')?'Your king is in check.':'Select one of your pieces.':vex?'Vex has two exits. Use your king and queen to close the net.':'Aldric’s bishop threatens your rook on a1.');
   }
   function draw(note){
     const moves=selected===null?[]:CFAI.legalGame(board,'me').filter(([f])=>f===selected).map(([,t])=>t);
     const cells=board.map((p,i)=>{
-      const square=sqName(i), goal=!study && !vex && i===BRIDGE_GOAL, label=square+(goal?', bridge':'')+(p?', '+(p.side==='me'?'your ':study?'opposing ':vex?'Vex’s ':'Aldric’s ')+TYPE[p.t].name:'');
+      const square=sqName(i), goal=study ? i===study.target : !vex && i===BRIDGE_GOAL, label=square+(goal?', bridge':'')+(p?', '+(p.side==='me'?'your ':study?'opposing ':vex?'Vex’s ':'Aldric’s ')+TYPE[p.t].name:'');
       return `<button type="button" class="bridge-cell ${((i>>3)+(i%8))%2?'dark':'light'}${goal?' goal':''}${moves.includes(i)?' legal':''}" data-square="${i}" aria-label="${label}" aria-pressed="${selected===i}" ${done?'disabled':''}>${p?pieceSVG(p.t,p.side):''}${goal?'<small>e3</small>':''}</button>`;
     }).join('');
     panel.innerHTML=`<p>${study?study.goal:vex?'Checkmate Vex in three moves or fewer.':'Bring your rook safely to the marked square, <b>e3</b>, in three moves.'}</p><div class="bridge-board" role="group" aria-label="Puzzle board">${cells}</div><div class="bridge-status" role="status"><strong>${done?'Result':'Move '+Math.min(limit,turn+1)+' of '+limit}</strong> ${note}</div>`;
@@ -2802,8 +2896,11 @@ function bridgeChallenge(vex=false,id=null){
     try{
       const tile=navigator.locks?.request ? await navigator.locks.request('crownfall-bridge-reward',()=>bridgeReward(epoch,vex,id)) : bridgeReward(epoch,vex,id);
       if(!dialog.open) return;
-      if(!tile){panel.innerHTML='<p>Victory. You earned $5.</p>';return;}
-      panel.innerHTML=`<div class="bridge-prize">${study?'<p>'+study.title+' · First victory</p>':vex?'<p>Corner the King · First victory</p>':bridgeBadge+'<p>Iron Kingdom badge earned</p>'}<div class="bridge-card"><span>${relicIcon(tile)}</span><small>Mythic tile · collected</small><h3>${tile.name}</h3></div><p>${tile.desc}</p><p class="muted">Tap the Mythic slot in the shop to choose which card to equip.</p></div>`;
+      const progress=!hadOutfit && ACH.outfit_owned_grandmaster ?
+        '<div class="master-goal"><img src="'+outfitArt('front-grandmaster')+'" alt=""><div><b>Royal Grandmaster unlocked</b><p>10/10 complete. Equip it in Outfits for +2 Brilliance on bishop captures.</p></div></div>' :
+        '<p class="master-progress">'+studyCount()+'/10 challenges complete'+(nextMaster?'<br>Master Challenge unlocked · '+rulerStudies[nextMaster].title:'')+'</p>';
+      if(!tile){panel.innerHTML='<p>Victory. You earned $5.</p>'+progress;return;}
+      panel.innerHTML=`<div class="bridge-prize">${study?'<p>'+study.title+' · First victory</p>':vex?'<p>Corner the King · First victory</p>':bridgeBadge+'<p>Iron Kingdom badge earned</p>'}<div class="bridge-card"><span>${relicIcon(tile)}</span><small>Mythic tile · collected</small><h3>${tile.name}</h3></div><p>${tile.desc}</p><p class="muted">Tap the Mythic slot in the shop to choose which card to equip.</p></div>${progress}`;
     }catch(e){
       if(dialog.open){panel.innerHTML='<p>Your reward could not be saved. Try again in this campaign.</p>';action('Save reward',collect);}
     }finally{saving=false;dialog.querySelector('[data-close]').disabled=false;}
@@ -2818,7 +2915,7 @@ function bridgeChallenge(vex=false,id=null){
     if(selected===null) return;
     const result=study?studyTurn(id,board,selected,sq,turn+1):(vex?vexTurn:bridgeTurn)(board,selected,sq,turn+1);if(!result) return;
     board=result.board;turn++;selected=null;done=result.won || result.over;draw(result.text);
-    if(result.won && !practice) collect();
+    if(result.won) collect();
     else if(done) action('Try again',reset);
   };
   reset();dialog.showModal();
@@ -3119,6 +3216,7 @@ const OUTFIT = {
     {id:'dockhand',name:'Dockrunner Oilskin',cost:28,frontArt:'front-dockhand',ability:'Earn $1 on your first capture of each campaign fight.'},
     {id:'copperwing',name:'Copperwing Mantle',cost:42,frontArt:'front-copperwing',ability:'Knight captures gain +2 Brilliance in campaign fights.',piece:'N',brilliance:2}   /* v338: was +16 Material */,
     {id:'ironwatch',name:'Ironwatch Coat',cost:54,frontArt:'front-ironwatch',ability:'Rook captures from 3 or more squares away gain +2 Brilliance in campaign fights.',piece:'R',range:3,brilliance:2}   /* v338: was +1 */,
+    {id:'grandmaster',name:'Royal Grandmaster',cost:0,gift:true,frontArt:'front-grandmaster',ability:'Bishop captures gain +2 Brilliance in campaign fights.',piece:'B',brilliance:2},
     {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true,frontArt:'front-regalia',ability:'Begin each campaign fight with one extra Tactic.',tactic:1}   /* v338: was +2 Brilliance on King captures */
   ],
   bag: [
@@ -3220,7 +3318,7 @@ function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, cro
   const frontBag = () => {
     const bag = layer(worn.bag==='russet'?'front-russet':'runner-'+worn.bag,372,197,427,736,'front-satchel');
     // Fit the leather above the hip ring to each painted shoulder. Pins travel with the strap.
-    const [x,y] = {dockhand:[366,287],copperwing:[362,271],ironwatch:[348,240],regalia:[365,243]}[cloak.id] || [368,246];
+    const [x,y] = {dockhand:[366,287],copperwing:[362,271],ironwatch:[348,240],grandmaster:[375,266],regalia:[365,243]}[cloak.id] || [368,246];
     const join=612, sourceX=444, sourceY=235;
     const shear=(x-sourceX)/(sourceY-join), scale=(y-join)/(sourceY-join);
     return `<span class="front-bag-body">${bag}</span><span class="front-bag-strap" style="transform:matrix(1,0,${shear},${scale},0,0)">${bag}${pins}</span>`;
@@ -4549,7 +4647,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 357;
+const GAME_VERSION = 358;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7371,7 +7469,7 @@ function bindRelicTips(root, onSell){
         const control=equipped ? '<strong class="mythic-equipped">Equipped</strong>' : owns(t) ? `<button class="btn" data-equip="${t.id}" aria-label="Equip ${t.name}">Equip</button>` : '<small>Undiscovered</small>';
         return `<li>${relicIcon(t)}<div><b>${t.name}</b><p>${t.desc}</p>${control}</div></li>`;
       }).join('');
-      dialog.innerHTML=`<header><small>${owned.length} of ${MYTHIC_TILES.length} collected</small><h2 id="mythic-heading">Mythic collection</h2></header><section>${owned.length<MYTHIC_TILES.length ? '<p>Win ruler challenges to draw unowned Mythics. Hold the Bridge awards another draw each time you win.</p>' : ''}<ul>${cards}</ul></section><footer><button class="btn" data-close>Back to shop</button></footer>`;
+      dialog.innerHTML=`<header><small>${owned.length} of ${MYTHIC_TILES.length} collected</small><h2 id="mythic-heading">Mythic collection</h2></header><section>${owned.length<MYTHIC_TILES.length ? '<p>Solve each ruler’s challenge to unlock their Master Challenge. Your first win in each puzzle draws an unowned Mythic. Replays and wins with a full collection pay $5.</p>' : ''}<ul>${cards}</ul></section><footer><button class="btn" data-close>Back to shop</button></footer>`;
       document.body.append(dialog);
       dialog.onclose=()=>dialog.remove();
       dialog.onclick=e=>{
@@ -7383,7 +7481,7 @@ function bindRelicTips(root, onSell){
       };
       dialog.showModal();return;
     }
-    showTip(tile?`<b>${tile.name}</b> · Mythic<br>${tile.desc}<br>Equipped for this campaign.`:'<b>Mythic slot · empty</b><br>Beat Vex or Aldric, then solve their challenge at a campaign shop to draw a special tile.');
+    showTip(tile?`<b>${tile.name}</b> · Mythic<br>${tile.desc}<br>Equipped for this campaign.`:'<b>Mythic slot · empty</b><br>Solve a ruler challenge at a campaign shop to draw a Mythic tile.');
   };
   root.querySelectorAll('[data-rk]').forEach(el => el.onclick = () => {
     const r = R(RUN.relics[+el.dataset.rk]);

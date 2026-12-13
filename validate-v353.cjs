@@ -15,8 +15,10 @@ assert(third.won);
 assert.equal(third.board[44].t,'R');
 assert.equal(E('MYTHIC_TILES.length'),10);
 const draws=new Set();
-for(let i=0;i<10;i++){
-  draws.add(E('bridgeReward(ACH.campaign_epoch).id'));
+E("for(const l of BASE_LANDS) ACH[landCrownId(l)]=1;RUN.land='throne';saveAch()");
+for(const id of ['medieval','street','greek','fantasy','throne',...E('masters')]){
+  const study=['medieval','street'].includes(id) ? null : id;
+  draws.add(E(`bridgeReward(ACH.campaign_epoch,${id==='street'},${JSON.stringify(study)}).id`));
   E('ACH=JSON.parse(localStorage.getItem("gambit-ach"))');
   assert.equal(E('RUN.relics.length'),5);
   assert.equal(E('relicRow().match(/data-mythic/g).length'),1);
