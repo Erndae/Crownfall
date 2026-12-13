@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=359"></script>
-<script src="piece-designs.js?v=359"></script>
-<script src="character-style.js?v=359"></script>
-<script src="campaign-opponents.js?v=359"></script>
-<script src="campaign-dialogue.js?v=359"></script>
-<link rel="stylesheet" href="character-style.css?v=359">
+<script src="gameplay-polish.js?v=360"></script>
+<script src="piece-designs.js?v=360"></script>
+<script src="character-style.js?v=360"></script>
+<script src="campaign-opponents.js?v=360"></script>
+<script src="campaign-dialogue.js?v=360"></script>
+<link rel="stylesheet" href="character-style.css?v=360">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=359">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=359">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=359">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=360">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=360">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=360">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2301,11 +2301,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=359">
-<link rel="stylesheet" href="ruler-style.css?v=359">
-<link rel="stylesheet" href="gameplay-polish.css?v=359">
-<link rel="stylesheet" href="storybook.css?v=359">
-<link rel="stylesheet" href="outfitter.css?v=359">
+<link rel="stylesheet" href="city-board.css?v=360">
+<link rel="stylesheet" href="ruler-style.css?v=360">
+<link rel="stylesheet" href="gameplay-polish.css?v=360">
+<link rel="stylesheet" href="storybook.css?v=360">
+<link rel="stylesheet" href="outfitter.css?v=360">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3167,6 +3167,8 @@ function landPassage(l, then){
   try{
     const P = LAND_PASSAGE[l], st = passageSeen(); st.seen.push(l); try{ localStorage.setItem(PASSAGE_KEY, JSON.stringify(st)); }catch(e){}
     const name = PACKS.find(x => x.id === l).name, lines = P.lines.map((x, k) => (k === 1 && crownsReforged() && FREED_PASSAGE[l] ? FREED_PASSAGE[l] : x).replace('{C}', landCrownName(P.from)).replace('{N}', nameOr('yours')));   // v216: line 2 is the Land under the hold
+    rememberRoad(l,lines);
+    if(storyMode()!=='Full') return go();
     const el = document.createElement('div'); el.className = 'passage' + (calm ? ' calm' : ''); el.dataset.land = l; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'The road to ' + name);
     const img = (land, cls) => LAND_ART[land] ? `<img class="${cls}" src="${LAND_ART[land]}" alt=""${LAND_FOCUS[land] ? ` style="object-position:${LAND_FOCUS[land]}"` : ''}>` : '';
     el.innerHTML = `${img(P.from, 'pa-from')}${img(l, 'pa-to')}<span class="pa-shade"></span>
@@ -3626,6 +3628,11 @@ function crownWalkMotion(figure, crowns){
 function landWalk(l, then, story){
   const W = WALK[l]; if(!W){ then(); return; }
   const fromShop = Boolean(story && story.fromShop);
+  if(story && !fromShop){
+    rememberRoad(l,story.lines);
+    rememberStory(l,'arrival','Arrival',[story.d,story.hint].filter(Boolean),[walkArt(W[0])]);
+    if(storyMode()!=='Full') story={...story,lines:[]};
+  }
   const P = PACKS.find(x => x.id === l), el = document.createElement('div');
   el.className = 'lwalk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Land ${LAND_NUM[l] || ''}: ${P.name}`);
   el.innerHTML = `<div class="lw-bg"><img src="${walkArt(W[0])}" alt=""></div><div class="lw-fig">${runnerFigure()}</div>
@@ -3660,6 +3667,8 @@ function landWalk(l, then, story){
       button.type='button'; button.textContent=reply.text;
       button.onclick=()=>{
         figure.innerHTML=`<img class="reply-plate" src="assets/story/${reply.id}.webp" alt="">`;
+        rememberStory(l,'reply',scene.speaker,[line.textContent,reply.text,reply.answer],
+          ['assets/intro/'+scene.art+'.webp',null,'assets/story/'+reply.id+'.webp']);
         ACH[scene.saveKey]=reply.id;
         saveAch();
         if(l==='street' && reply.id==='name') panel.querySelector('strong').textContent='Ada';
@@ -3669,7 +3678,9 @@ function landWalk(l, then, story){
         choices.replaceChildren(next); next.focus();
         if(l==='medieval' && reply.id==='plank'){
           line.textContent='Bram sets the marked board aside for safekeeping.';
-          arrivalFilm('chalk-crown');
+          const film=ARRIVAL_FILMS['chalk-crown'];
+          rememberStory(l,'plank',film.title,film.beats,['assets/intro/bram.webp']);
+          if(storyMode()!=='Minimal') arrivalFilm('chalk-crown');
         }
       };
       choices.append(button);
@@ -3689,6 +3700,7 @@ function landWalk(l, then, story){
   const imgs = [...el.querySelectorAll('img')], go = () => { if(done || el.classList.contains('in')) return;
     el.classList.add('in');
     if(fromShop){ conversation(); return; }
+    if(story && storyMode()==='Minimal'){ conversation(true); return; }
     const crowns = el.querySelectorAll('.lw-fig .hung-crown');
     if(crowns.length){
       el.classList.add('carrying');
@@ -4095,7 +4107,7 @@ function ngAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); ACH.ng_next = next; ACH.ng_story_next = st; saveAch(); edictPick(() => diffPick(() => wheelName(() => draftScreen()))); };   // v259   // v231: then the difficulty   // v226: choose an Edict first
 }
-const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
+const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('journal_') || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
 function mergeAch(local, cloud){
   const le = +local.campaign_epoch || 0, ce = +cloud.campaign_epoch || 0, out = {};
   for(const k in cloud) if(!isCampaignKey(k)) out[k] = cloud[k];
@@ -4381,11 +4393,13 @@ function landsScreen(after){
   const m = modal(`<div class="jtop"><div><small>${runnerTitle()}${CDIFF[ACH.cdiff] ? ' · ' + CDIFF[ACH.cdiff].name : ''}</small><h2>Journey</h2>${hardMarkHTML('jhard')}</div><button class="btn ghost backbtn" id="pdone">Done</button></div>
     <div class="jworld${W >= WORLD_TOTAL ? ' all' : ''}"><span><small>World Crowns</small><b>${W} <i>/ ${WORLD_TOTAL}</i></b></span><span class="jbar"><i style="width:${W / WORLD_TOTAL * 100}%"></i></span>${W >= WORLD_TOTAL ? '<em class="jopen">4 / 4 · Fallen Throne unlocked</em>' : ''}</div>
     ${treasuryTotal() > 0 ? `<div class="jtreasury"><span><small>Royal Treasury</small><b>$${treasuryTotal().toLocaleString('en-US')}</b></span><em>${treasuryRank() || 'No rank yet'}${treasuryNext() ? ` · next at $${treasuryNext()[0]}: ${treasuryNext()[1]}` : ''}${bestCampaign() ? `<br>Best campaign $${bestCampaign().toLocaleString('en-US')}` : ''}</em></div>` : ''}
+    <button class="btn ghost" data-journal>Story Journal</button>
     <button class="jrecord" id="jrec"><span><small>Campaign Record</small><b>${num0((recOf('cstats') || {}).w)} won · ${num0((recOf('cstats') || {}).l)} lost</b></span><em>Rulers, captures, best scores ›</em></button>
     ${hungerRecordHTML()}${edictsHTML()}
     <div class="jpath"><svg class="jcracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${cracks}</svg>
       ${PACKS.map((x, i) => (i ? link(i - 1) : '') + chapter(x, i)).join('')}</div>`, '#pdone', after);
   m.classList.add('journey', 'jmin'); if(hardWon()) m.classList.add('hardwon');   // v241 · v303 minimalist
+  bindStoryControls(m);
   m.querySelector('#jrec').onclick = e => { e.stopPropagation(); campaignRecord(); };   // v281
   m.querySelectorAll('[data-rm]').forEach(b2 => b2.onclick = e => { e.stopPropagation(); if(RUN && RUN.land && !onTitle){ showTip('<b>Finish this fight first</b><br>Rematches start from the Journey on the title screen.'); return; } m.remove(); rematchAsk(b2.dataset.rm, () => landsScreen(title)); });   // v289
   m.querySelectorAll('[data-crown]').forEach(c => c.onclick = e => { e.stopPropagation(); const l = c.dataset.crown;
@@ -4647,7 +4661,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 359;
+const GAME_VERSION = 360;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6898,6 +6912,8 @@ function circuitArrival(){
   if(!RUN || MATCH || RUN.circuit === 'ruler' || RUN.ante !== 1 || RUN.csArrived === RUN.circuit) return;
   RUN.csArrived = RUN.circuit; save();
   const l = land(), d = csDef(l, RUN.circuit); if(!d) return; const myst = csMyst(l, RUN.circuit);
+  if(myst) rememberStory(l,'circuit_'+RUN.circuit,CIR().name,[myst],[LAND_ART[l]]);
+  if(storyMode()!=='Full'){ RUN.csQuiet=RUN.circuit;save();return; }
   if(conqCount(l) === 0 && !landWon(l)){ RUN.csQuiet = RUN.circuit; save(); return; }   // v273: a Land's first circuit: no card (shown on the stage map instead)
   const arrivalView = battleView, arrivalRun = RUN;
   const go = () => { if(arrivalView !== battleView || RUN !== arrivalRun || onTitle) return; if(document.querySelector('.landintro, .lachap')) return setTimeout(go, 250);
@@ -7079,12 +7095,105 @@ function backupNudge(){
 }
 /* v304 SETTINGS (title screen): the music, sound and speed switches, the music volume and the Save code, in one window,
    so the title keeps only the ways into the game. */
+const storyModes = {
+  Full:'All story scenes and recruit introductions.',
+  Balanced:'Major scenes and choices. Read road stories and recruit introductions in the journal.',
+  Minimal:'Essential cinematics and choices. Read extra scenes in the journal.'
+};
+function storyMode(){
+  const mode=rawGet('crownfall-story-mode');
+  return Object.hasOwn(storyModes,mode) ? mode : 'Balanced';
+}
+function storyControls(){
+  return `<button class="btn ghost" data-story-settings>Story mode · ${storyMode()}</button>
+    <button class="btn ghost" data-journal>Story Journal</button>`;
+}
+function bindStoryControls(root){
+  const settings=root.querySelector('[data-story-settings]');
+  if(settings) settings.onclick=()=>{
+    const options=Object.entries(storyModes).map(([mode,detail])=>
+      `<button class="btn ${mode===storyMode()?'':'ghost'}" data-mode="${mode}" aria-pressed="${mode===storyMode()}">${mode}<small>${detail}</small></button>`).join('');
+    const picker=modal(`<h2>Story mode</h2>${options}<button class="btn ghost" data-cancel>Back</button>`,'[data-cancel]');
+    picker.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
+      rawSet('crownfall-story-mode',button.dataset.mode);
+      settings.textContent='Story mode · '+storyMode();
+      picker.remove();
+    });
+  };
+  const journal=root.querySelector('[data-journal]');
+  if(journal) journal.onclick=openJournal;
+}
+function rememberStory(l,key,title,lines,art=[]){
+  if(MODE!=='campaign' || MATCH || RUN?.gauntlet || !LAND_CHAPTER[l]) return;
+  const id='journal_'+l+'_'+key;
+  if(ACH[id]) return;
+  ACH[id]={land:l,title,lines,art};
+  saveAch();
+}
+function rememberRoad(l,lines){
+  if(lines?.length) rememberStory(l,'road','On the road',lines,lines.map((_,i)=>roadPicture(l,i) || LAND_ART[l]));
+}
+function openJournal(){
+  const dialog=document.createElement('dialog');
+  dialog.className='story-journal';
+  dialog.setAttribute('aria-labelledby','journal-heading');
+  dialog.innerHTML='<header><h2 id="journal-heading">Story Journal</h2><button class="btn ghost">Back</button></header><section></section>';
+  const body=dialog.querySelector('section');
+  const roads=passageSeen().seen;
+  const entries=Object.keys(ACH).filter(k=>k.startsWith('journal_')).map(k=>ACH[k]);
+  for(const pack of PACKS){
+    const l=pack.id;
+    const pages=entries.filter(e=>e?.land===l && Array.isArray(e.lines));
+    // Older campaigns already have the chosen replies, discoveries and cleared circuits.
+    const add=(key,title,lines,art)=>{
+      if(!ACH['journal_'+l+'_'+key]) pages.push({title,lines,art});
+    };
+    if(roads.includes(l) && LAND_PASSAGE[l]){
+      const lines=passageLines(l);
+      add('road','On the road',lines,lines.map((_,i)=>roadPicture(l,i) || LAND_ART[l]));
+    }
+    if(landWon(l) || conqCount(l) || RUN?.land===l) add('arrival','Arrival',[LAND_CHAPTER[l].d],[LAND_ART[l]]);
+    const scene=ARRIVAL_TALK[l], reply=scene?.replies.find(r=>r.id===ACH[scene.saveKey]);
+    if(reply) add('reply',scene.speaker,[scene.line,reply.text,reply.answer],['assets/intro/'+scene.art+'.webp',null,'assets/story/'+reply.id+'.webp']);
+    if(EV_ECHO[l] && evEchoSeen(l)) add('echo',...EV_ECHO[l],[LAND_ART[l]]);
+    for(let i=0;i<conqCount(l);i++) add('clear'+i,'Circuit '+(i+1),[CIRCUIT_STORY[l][i]],[LAND_ART[l]]);
+    const gift=KEEPSAKE_STORIES[l];
+    if(gift && ACH['outfit_owned_'+gift.item]) add('gift',OUTFIT.pin.find(p=>p.id===gift.item).name,[gift.discovery],[outfitArt(gift.item)]);
+    if(!pages.length) continue;
+    const heading=document.createElement('h3');
+    heading.textContent=pack.name;
+    body.append(heading);
+    for(const page of pages){
+      const entry=document.createElement('details'), title=document.createElement('summary');
+      title.textContent=page.title;
+      entry.append(title);
+      page.lines.forEach((line,i)=>{
+        const src=page.art?.[i];
+        if(typeof src==='string' && /^(assets\/|[a-z0-9-]+\.webp$)/i.test(src)){
+          const img=document.createElement('img');
+          img.loading='lazy';img.alt='';img.src=src;entry.append(img);
+        }
+        const paragraph=document.createElement('p');
+        paragraph.textContent=String(line).replace(/<[^>]*>/g,'');
+        entry.append(paragraph);
+      });
+      body.append(entry);
+    }
+  }
+  if(!body.childElementCount) body.textContent='Your first entry appears when you reach Crown City.';
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  dialog.onclose=()=>dialog.remove();
+  document.body.append(dialog);
+  dialog.showModal();
+}
 function titleSettings(){
   const m = modal(`<small class="wkick">Crownfall ${VERSION_LABEL()}</small><h2>Settings</h2>
     <div class="setg three"><button class="btn ghost" id="mus">Music: ${musicOn?'On':'Off'}</button><button class="btn ghost" id="snd">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="spd">Speed: ${fast?'Fast':'Normal'}</button></div>
     ${musicControls('mvol')}
+    ${storyControls()}
     <button class="btn ghost savecodebtn" id="savecode">Save code<small>Back up or move to another phone · ${backupAgo()}</small></button>
     <button class="btn" id="tsdone">Done</button>`, '#tsdone', () => { const b = $('#tsettings small'); if(b) b.textContent = `Music, sound, speed · Save code · ${backupAgo()}`; });
+  bindStoryControls(m);
   m.classList.add('themed', 'tsettings');
   const q = x => m.querySelector(x);
   q('#mus').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
@@ -7614,7 +7723,9 @@ function blindSelect(){
   onTitle = false;
   app.classList.remove('play');
   document.body.dataset.mood = 'calm';
-  RUN.inShop = false; B = null; roadStart(); save();
+  RUN.inShop = false; B = null; roadStart();
+  if(campaignGearActive() && !rulerRoad() && RUN.ante===1 && storyMode()!=='Full') RUN.csQuiet=RUN.circuit;
+  save();
   const t = targetFor;
   const boss = bossObj(bossAt(RUN.ante));
   app.innerHTML = `<section class="screen smap">
@@ -10972,6 +11083,7 @@ function gameMenu(){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" id="snd2">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="mus2">Music: ${musicOn?'On':'Off'}</button></div>
     ${musicControls('mvol2')}
     ${confirmMoveControl()}
+    ${RUN && !RUN.gauntlet ? storyControls() : ''}
     <button class="btn ghost" id="chat2">Piece chatter: ${laOn() ? 'On' : 'Off'}</button>
     ${RUN && RUN.gauntlet ? '' : `<button class="btn ghost" id="sty2">Journey · ${worldCrowns()}/${WORLD_TOTAL}</button>`}
     <button class="btn ghost" id="expl">How scoring works</button>
@@ -10981,6 +11093,7 @@ function gameMenu(){
   m.classList.add('themed');   // v287 lettering
   const cq = m.querySelector('#concede'); if(cq) cq.onclick = () => { m.remove(); concedeAsk(); };
   m.querySelector('#army').onclick = () => { m.remove(); armyInfo(); };
+  bindStoryControls(m);
   m.querySelector('#chat2').onclick = e => { const on = !laOn(); try{ localStorage.setItem('crownfall-chatter', on ? 'on' : 'off'); }catch(_){} e.target.textContent = 'Piece chatter: ' + (on ? 'On' : 'Off'); if(!on) document.querySelectorAll('.lachat').forEach(x => x.remove()); };
   m.querySelector('#mus2').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
   bindMusicControls(m, 'mvol2');
@@ -11122,6 +11235,7 @@ function laSay(ri, ev, a3, a4){
   const opts = (a3 && typeof a3 === 'object') ? a3 : {force:!!a4}, tok = B;
   const ch = laOfRi(ri), F = laFight(); if(!ch || !F || MATCH || !laOn()) return false;
   const pri = LA_PRI[ev] || 1, big = !!LA_BIG[ev] || a3 === true, mv = B.moveCount || 0;
+  if(campaignGearActive() && !opts.force && (storyMode()==='Minimal' || (storyMode()==='Balanced' && !big && F.said>=1))) return false;
   if(!opts.retry){ F.st.tried++; }
   if(B.done && !opts.force) return false;
   if(!big && (F.said >= 3 || (F.said > 0 && mv - F.at < 2))){ laStat('cool', ev, ch.p); return false; }
@@ -11254,6 +11368,8 @@ function laIntroShow(){
     if(ri < 0 || met.includes(id)) return laIntroShow();
     ACH.laMet = met.concat(id).slice(-80); saveAch();
     const ch = laParse(RUN.roster[ri]), x = parseR(RUN.roster[ri]);
+    rememberStory(land(),'recruit_'+id,ch.n+' · '+TYPE[x.t].name,[laJoinLine(ch),LA_PD[ch.p]]);
+    if(storyMode()!=='Full') return laIntroShow();
     const el = document.createElement('div'); el.className = 'recintro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `New recruit: ${ch.n}, ${TYPE[x.t].name}, ${LA_P[ch.p]}`);
     el.innerHTML = `<div class="ri-card"><small class="ri-k">New recruit</small><span class="ri-pc">${pieceSVG(x.t, 'me', x.e)}</span><b>${ch.n} · ${TYPE[x.t].name}</b><i class="ri-p">${LA_PI[ch.p]} ${LA_P[ch.p]}</i><q>${laJoinLine(ch)}</q><em>${LA_PD[ch.p]}</em><small class="ri-tap">Tap to continue</small></div>`;
     document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
@@ -11683,6 +11799,8 @@ function crownHandoff(land){
     {shot:'crown', speaker:landCrownName('street'), line:'Gold paint has worn away along the rim, right where Vex used to grip it.'},
     {shot:'road', speaker:'The Crownrunner', line:'One empty hook clicks shut. Beyond the market, the old rail line leads out of the city.'}
   ];
+  rememberStory(land,'handoff',landCrownName(land),beats.map(b=>b.speaker+' — '+b.line),
+    [RULERS[land].art,crownArt(land,WORLD_TIER(land)),LAND_ART[land]]);
   scene.innerHTML = `<div class="handoff-stage"></div><footer><small></small><p aria-live="polite"></p><button class="btn">Continue</button></footer>`;
   const stage = scene.querySelector('.handoff-stage');
   const next = scene.querySelector('button');
@@ -12006,6 +12124,8 @@ function evShow(){
   if(e.sel) return e.sel.c ? evWagerConfirm(e) : evWagerChoose(e);   // v141: a wager being set up (saved step)
   const l = land(), c = RUN.circuit, csd = csDef(l, c) || {}, col = (CIR() || {}).col;
   const [title, text] = e.a === 'echo' ? EV_ECHO[l] : EV_TXT[e.a][e.li];
+  rememberStory(l,'echo',title,text,[LAND_ART[l]]);
+  if(storyMode()==='Minimal') return evChoose(e,evOpts(e)[0]);
   const first = !coachSeen().event && e.a !== 'echo';   // v315: a Crown Echo has no choice to make
   const opts = evOpts(e);
   const situ = e.a === 'brief' ? `${text} The Stage boss is <b>${e.v.boss}</b>${e.v.rule ? `: ${e.v.rule}` : '.'}` : Array.isArray(text) ? text.map(x => `<span>${x}</span>`).join('') : text;
@@ -12178,11 +12298,13 @@ function circuitCleared(l, cid, fresh, rebuilt){
   clearRun(); sfx.win();
   const pips = CIRCUITS.map(x => `<i class="${circuitDone(l, x.id) ? 'on' : ''}${x.id === cid ? ' new' : ''}" style="--pc:${x.col}" title="${x.name}"></i>`).join('') + `<i class="r${won ? ' on' : ''}" title="${R.name}">♛</i>`;
   const csd = csDef(l, cid) || {};
+  const beat=circuitStory(l,n,fresh,won,rebuilt);
+  if(beat) rememberStory(l,'clear'+(n-1),c.name,[beat],[LAND_ART[l]]);
   const ccm = modal(`<div class="ceremony" style="height:112px;--c2:${csd.c2 || c.col};--cs-ink:${CS_INK[l] || '#000'}"><div class="cc-art">${csSVG(l, cid, 'bot')}</div><div class="cglow"></div><span class="clearbadge" style="--cc:${c.col}">✓</span></div>
     <p class="cckick">${boss} has fallen · ${fresh ? 'Circuit conquered!' : 'Circuit cleared!'}</p>
     <h2 class="cctitle" style="--cc:${c.col};--c2:${csd.c2 || c.col}">${csd.ic ? `<i class="cic">${csd.ic}&#xFE0E;</i>` : ''}${c.name}<span>Cleared</span></h2>
     <div class="ccprog" style="--lc:${R.gem}"><span class="ccpips">${pips}</span><b>${n} of ${CIRCUITS.length} ${pk} Circuits Complete</b></div>
-    ${circuitStory(l, n, fresh, won, rebuilt) ? `<p class="ccstory">${circuitStory(l, n, fresh, won, rebuilt)}</p>` : ''}
+    ${storyMode()!=='Minimal' && circuitStory(l, n, fresh, won, rebuilt) ? `<p class="ccstory">${circuitStory(l, n, fresh, won, rebuilt)}</p>` : ''}
     ${rebuilt ? `<p class="rbnote"><b>Circuit 4 is cleared again.</b><br>Return to the Ruler.</p>` : ''}
     <p style="text-align:center;font-size:14px;margin:0">${rebuilt ? '' : won ? `${pk} is already yours.` : nx === 'ruler' ? `<b style="color:${R.gem}">Every circuit is yours. ${R.name} will see you now!</b>` : `Next: <b>${nxName}</b>.`}</p>
     <p class="muted" style="text-align:center;font-size:12.5px;margin:0">Your army, ${UI.tiles.toLowerCase()}, cards, money and lives come with you.</p>

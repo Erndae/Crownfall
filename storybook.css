@@ -210,3 +210,16 @@ body[data-pack] #app .btn small{font-family:var(--body);font-variant:normal}
   background:#25232a url("assets/intro/fig-city.webp") 48% 33% / 220% auto no-repeat;
 }
 body[data-pack] #app .titlemotto{white-space:normal;text-wrap:balance;font-size:clamp(14px,4vw,19px)}
+
+.story-journal{width:min(92vw,490px);max-height:84dvh;box-sizing:border-box;padding:0;background:#201b19;color:#f6ecd7;border:1px solid #ab8650;border-radius:8px;overscroll-behavior:contain}
+.story-journal::backdrop{background:#0b0806d9}
+.story-journal header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#211b18;border-bottom:1px solid #765a37;z-index:1}
+.story-journal header .btn{width:auto;font-size:15px;min-height:44px}
+.story-journal h2,.story-journal h3{font-family:var(--display);color:#f2cf8c;margin:0}
+.story-journal h2{font-size:23px}
+.story-journal section{padding:14px 16px 24px}
+.story-journal h3{margin:16px 0 7px}
+.story-journal details{border-bottom:1px solid #594531}
+.story-journal summary{cursor:pointer;padding:14px 0;line-height:1.35}
+.story-journal img{display:block;margin:auto;width:100%;max-height:38dvh;object-fit:contain}
+.story-journal p{margin:12px 0 18px;line-height:1.5}
