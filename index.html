@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=360"></script>
-<script src="piece-designs.js?v=360"></script>
-<script src="character-style.js?v=360"></script>
-<script src="campaign-opponents.js?v=360"></script>
-<script src="campaign-dialogue.js?v=360"></script>
-<link rel="stylesheet" href="character-style.css?v=360">
+<script src="gameplay-polish.js?v=361"></script>
+<script src="piece-designs.js?v=361"></script>
+<script src="character-style.js?v=361"></script>
+<script src="campaign-opponents.js?v=361"></script>
+<script src="campaign-dialogue.js?v=361"></script>
+<link rel="stylesheet" href="character-style.css?v=361">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=360">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=360">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=360">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=361">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=361">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=361">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2301,11 +2301,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=360">
-<link rel="stylesheet" href="ruler-style.css?v=360">
-<link rel="stylesheet" href="gameplay-polish.css?v=360">
-<link rel="stylesheet" href="storybook.css?v=360">
-<link rel="stylesheet" href="outfitter.css?v=360">
+<link rel="stylesheet" href="city-board.css?v=361">
+<link rel="stylesheet" href="ruler-style.css?v=361">
+<link rel="stylesheet" href="gameplay-polish.css?v=361">
+<link rel="stylesheet" href="storybook.css?v=361">
+<link rel="stylesheet" href="outfitter.css?v=361">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2865,7 +2865,8 @@ function bridgeChallenge(vex=false,id=null){
   document.body.append(dialog);
   dialog.innerHTML='<header><small>'+(study?.base?'Master · ':'')+(study?study.host:vex?'Kingpin Vex · Crown City':'King Aldric · Iron Kingdom')+'</small><h2>'+(study?study.title:vex?'Corner the King':'Hold the Bridge')+'</h2></header><section></section><footer><button type="button" class="btn ghost" data-close>Back to shop</button></footer>';
   const panel=dialog.querySelector('section');
-  let board,selected,turn,done,saving=false;
+  let board,selected,turn,done,saving=false,moving=false;
+  { const cs=getComputedStyle(app); for(const v of ['--light','--dark','--rim','--mef','--mes','--enf','--enemy','--pcf']){ const x=cs.getPropertyValue(v); if(x) dialog.style.setProperty(v,x.trim()); } }   // v361: the Land's own board colors
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     dialog.remove();
@@ -2879,13 +2880,30 @@ function bridgeChallenge(vex=false,id=null){
     board=study?studyBoard(id):vex?vexStartBoard():bridgeStartBoard();selected=null;turn=0;done=false;
     draw(study?inCheck(board,'me')?'Your king is in check.':'Select one of your pieces.':vex?'Vex has two exits. Use your king and queen to close the net.':'Aldric’s bishop threatens your rook on a1.');
   }
-  function draw(note){
+  function draw(note){   // v361: the same board as a regular fight: the Land's squares and pieces, dots for moves, rings for captures, check marked
     const moves=selected===null?[]:CFAI.legalGame(board,'me').filter(([f])=>f===selected).map(([,t])=>t);
     const cells=board.map((p,i)=>{
       const square=sqName(i), goal=study ? i===study.target : !vex && i===BRIDGE_GOAL, label=square+(goal?', bridge':'')+(p?', '+(p.side==='me'?'your ':study?'opposing ':vex?'Vex’s ':'Aldric’s ')+TYPE[p.t].name:'');
-      return `<button type="button" class="bridge-cell ${((i>>3)+(i%8))%2?'dark':'light'}${goal?' goal':''}${moves.includes(i)?' legal':''}" data-square="${i}" aria-label="${label}" aria-pressed="${selected===i}" ${done?'disabled':''}>${p?pieceSVG(p.t,p.side):''}${goal?'<small>e3</small>':''}</button>`;
+      const cls=['bridge-cell','sq',((i>>3)+(i%8))%2?'d':'l']; if(goal) cls.push('goal'); if(selected===i) cls.push('sel');
+      if(p && p.t==='K' && inCheck(board,p.side)) cls.push('threat','chk');
+      const mark=moves.includes(i) ? (p ? '<span class="ring"></span>' : '<span class="dot"></span>') : '';
+      return `<button type="button" class="${cls.join(' ')}" data-square="${i}" data-i="${i}" aria-label="${label}" aria-pressed="${selected===i}" ${done?'disabled':''}>${p?pieceSVG(p.t,p.side):''}${mark}${goal?'<small>'+sqName(i)+'</small>':''}${i%8===0?'<span class="coord">'+(8-(i>>3))+'</span>':''}</button>`;
     }).join('');
     panel.innerHTML=`<p>${study?study.goal:vex?'Checkmate Vex in three moves or fewer.':'Bring your rook safely to the marked square, <b>e3</b>, in three moves.'}</p><div class="bridge-board" role="group" aria-label="Puzzle board">${cells}</div><div class="bridge-status" role="status"><strong>${done?'Result':'Move '+Math.min(limit,turn+1)+' of '+limit}</strong> ${note}</div>`;
+  }
+  // v361: moves slide like on the fight board, and the reply comes a beat later as its own move
+  function slide(from,to){
+    const a=panel.querySelector(`[data-i="${from}"]`), b=panel.querySelector(`[data-i="${to}"]`), pc=a&&a.querySelector('.pc');
+    if(!a||!b||!pc||calm||matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    const ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect(), dx=rb.left-ra.left, dy=rb.top-ra.top; pc.style.zIndex=6;
+    return pc.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx/2}px,${dy/2}px) scale(1.1)`},{transform:`translate(${dx}px,${dy}px) scale(1)`}],{duration:T(190),easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'}).finished.catch(()=>{});
+  }
+  function replyOf(before,after){   // the opponent's move: the square its piece left and the one it reached
+    let f=-1,t=-1;
+    for(let i=0;i<64;i++){ const x=before[i],y=after[i];
+      if(x&&x.side==='en'&&!(y&&y.side==='en'&&y.t===x.t)) f=f<0?i:f;
+      if(y&&y.side==='en'&&!(x&&x.side==='en'&&x.t===y.t)) t=t<0?i:t; }
+    return f>=0&&t>=0?{f,t}:null;
   }
   function action(label,fn){
     const button=document.createElement('button');button.type='button';button.className='btn';button.textContent=label;button.onclick=fn;panel.append(button);
@@ -2906,15 +2924,23 @@ function bridgeChallenge(vex=false,id=null){
     }finally{saving=false;dialog.querySelector('[data-close]').disabled=false;}
   }
   dialog.oncancel=e=>{if(saving) e.preventDefault();};
-  panel.onclick=e=>{
-    const cell=e.target.closest('[data-square]');if(!cell || done) return;
+  panel.onclick=async e=>{
+    const cell=e.target.closest('[data-square]');if(!cell || done || moving) return;
     const sq=Number(cell.dataset.square);
     if(board[sq]?.side==='me'){
       selected=selected===sq?null:sq;draw(selected===null?'Select one of your pieces.':'Choose a highlighted square.');return;
     }
     if(selected===null) return;
-    const result=study?studyTurn(id,board,selected,sq,turn+1):(vex?vexTurn:bridgeTurn)(board,selected,sq,turn+1);if(!result) return;
-    board=result.board;turn++;selected=null;done=result.won || result.over;draw(result.text);
+    const from=selected;
+    const result=study?studyTurn(id,board,from,sq,turn+1):(vex?vexTurn:bridgeTurn)(board,from,sq,turn+1);
+    if(!result){ selected=null; draw('Select one of your pieces.'); return; }   // like the fight board: a tap elsewhere lets go
+    moving=true; selected=null;
+    try{
+      draw('…'); await slide(from,sq);
+      const mine=applyMove(board,from,sq), reply=replyOf(mine,result.board);
+      if(reply){ board=mine; draw('…'); await new Promise(r=>setTimeout(r,T(380))); await slide(reply.f,reply.t); }
+    }catch(err){}
+    board=result.board;turn++;done=result.won || result.over;moving=false;draw(result.text);
     if(result.won) collect();
     else if(done) action('Try again',reset);
   };
@@ -4661,7 +4687,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 360;
+const GAME_VERSION = 361;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
