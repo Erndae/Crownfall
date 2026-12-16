@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=370"></script>
-<script src="piece-designs.js?v=370"></script>
-<script src="character-style.js?v=370"></script>
-<script src="campaign-opponents.js?v=370"></script>
-<script src="campaign-dialogue.js?v=370"></script>
-<link rel="stylesheet" href="character-style.css?v=370">
+<script src="gameplay-polish.js?v=371"></script>
+<script src="piece-designs.js?v=371"></script>
+<script src="character-style.js?v=371"></script>
+<script src="campaign-opponents.js?v=371"></script>
+<script src="campaign-dialogue.js?v=371"></script>
+<link rel="stylesheet" href="character-style.css?v=371">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=370">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=370">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=370">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=371">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=371">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=371">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2327,11 +2327,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=370">
-<link rel="stylesheet" href="ruler-style.css?v=370">
-<link rel="stylesheet" href="gameplay-polish.css?v=370">
-<link rel="stylesheet" href="storybook.css?v=370">
-<link rel="stylesheet" href="outfitter.css?v=370">
+<link rel="stylesheet" href="city-board.css?v=371">
+<link rel="stylesheet" href="ruler-style.css?v=371">
+<link rel="stylesheet" href="gameplay-polish.css?v=371">
+<link rel="stylesheet" href="storybook.css?v=371">
+<link rel="stylesheet" href="outfitter.css?v=371">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3325,7 +3325,7 @@ const OUTFIT = {
     {id:'nightwatch',name:'Nightwatch satchel',cost:66}
   ],
   pin: [{id:'pin-none',name:'None',cost:0},
-    {id:'ledgerquill',name:'Ada’s ledger quill',gift:true,ability:'Save $2 on each shop restock, down to $1.'},
+    {id:'ledgerquill',get name(){ return ogAdaText('Ada’s ledger quill'); },gift:true,ability:'Save $2 on each shop restock, down to $1.'},
     {id:'oakmark',name:'Bridgekeeper’s mark',gift:true,ability:'Begin each campaign fight with one extra swap.'},
     {id:'sprig',name:'Thalia’s laurel pin',gift:true,ability:'Save $1 on each tile recharge, down to $1.'},
     {id:'emberglass',name:'Wayfinder’s amber',gift:true,ability:'+10 Material on captures throughout each fight (battle bonus capped at +30).'}],
@@ -3662,7 +3662,7 @@ function keepsakeScene(story){
   const clue=ACH['arrival_clue_'+story.item];
   if(!clue) return `<p>${story.prompt}</p>${story.leads.map((label,i)=>`<button class="btn ghost" data-clue="${i}">${label}</button>`).join(' ')}`;
   if(clue.visit===keepsakeVisit()) return '<p>Come back after another fight.</p>';
-  return `<img class="story-gift" src="${outfitArt(story.item)}" alt=""><p>${story.endings[clue.choice]}</p><button class="btn ghost" data-claim-pin>Accept ${OUTFIT.pin.find(i=>i.id===story.item).name}</button>`;
+  return `<img class="story-gift" src="${outfitArt(story.item)}" alt=""><p>${ogAdaText(story.endings[clue.choice])}</p><button class="btn ghost" data-claim-pin>Accept ${ogAdaText(OUTFIT.pin.find(i=>i.id===story.item).name)}</button>`;
 }
 const ARRIVAL_FILMS = {
   'chalk-crown':{title:'The loose plank',poster:'bram', beats:['Bram taps the timber. One plank answers with a hollow knock.', 'Together you turn the loose board over.', 'On the underside, someone has chalked a crown.']},
@@ -5201,7 +5201,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 370;
+const GAME_VERSION = 371;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6567,7 +6567,7 @@ const PERSONA = {
   'The Hollow Crown': {style:'hunter', intro:'I wore a crown once. The Hunger ate the rest of me. Now I take them.', capture:['Empty, like me.','Another crown for the hollow.'], hurt:['I feel nothing.','You cannot hurt what is already empty.'], check:'Your crown will be mine.', lose:'Finally... rest.', win:'Hollow. Like your hopes.'},
   'The Ruined Knight': {style:'defensive', intro:'My oath is broken. My blade is not.', capture:['Ruin follows me.','Fallen, like my order.'], hurt:['Old wounds.','Still standing.'], check:'Your king will know ruin.', lose:'My oath... is fulfilled.', win:'Ruin. Always ruin.'},
   'The Tithe Lord': {style:'greedy', intro:'Every step on this road costs you. I will collect.', capture:['Tribute accepted.','Your debt grows.'], hurt:['That will be added to your bill.','Theft from the throne!'], check:'Your king is the final payment.', lose:'The debt... is forgiven.', win:'Paid in full.'},
-  'The Crownless King': {style:'hunter', intro:'Every crown you carry was once mine. I have come to take them back.', capture:['Mine. All of it is mine.','The throne remembers.'], hurt:['You wound a king without a crown?','I have lost more than that.'], check:'Kneel before the throne you cannot hold.', lose:'Take it... the Crown of Crowns. May it weigh on you as it did on me.', win:'The throne will never be yours.'},
+  'The Crownless King': {style:'hunter', intro:'Every crown you carry was once mine. You have carried them all the way home.', capture:['Mine. All of it is mine.','The throne remembers.'], hurt:['You wound a king without a crown?','I have lost more than that.'], check:'Kneel before the throne you cannot hold.', lose:'Take it... the Crown of Crowns. May it weigh on you as it did on me.', win:'The throne will never be yours.'},
 };
 const SIMPLE_TALK = {
   "Speedy Rico": {intro:"You only get so many moves. Better make them count.", capture:["Gone in a flash!"], hurt:["Whoa, slow down!"], check:"Gone in a flash!", lose:"Outpaced... for once.", win:"Too slow, too bad."},
@@ -6714,7 +6714,7 @@ function storyLines(o){
     if(o.name === 'Morwen the Shadow Queen'){ o.intro = 'Three crowns follow you. Take mine and the road will open. Do not mistake an open door for an invitation.'; o.lose = 'Four. He knows.'; }
   }
   if(o.name === 'The Crownless King'){
-    o.intro = throneCrowns() ? 'Again, Bearer? The throne remembers you.' : 'Welcome home, Bearer. Every crown you carry was once mine. I have come to take them back.';
+    o.intro = throneCrowns() ? 'Again, Bearer? The throne remembers you.' : 'Welcome home, Bearer. Every crown you carry was once mine. Now I take them back.';
     o.capture = ['Mine, Bearer. All of it is mine.', 'The throne remembers.'];
     o.hurt = ['You wound a king without a crown?', 'I have lost more than that, Bearer.'];
     o.check = 'Kneel, Bearer, before the throne you cannot hold.';
@@ -6753,7 +6753,7 @@ function storyLines(o){
   let rk = null;   // v313: which way this Ruler's own Land went, so the campaign-wide line below never contradicts it
   { const r = o.ruler && RULER_HUNGER[o.name] && !MATCH ? rulerHunger(land()) : null;   // v263: fed or starved by you in this Land
     if(r && !(o.name === 'Morwen the Shadow Queen' && n === WORLD_TOTAL - 1)){ o.intro = RULER_HUNGER[o.name][r.k]; rk = r.k; } }
-  if(nm && o.name === 'The Crownless King' && !fallenRecord() && !ngStory()) o.intro = throneCrowns() ? `Again, ${nm}? The throne remembers you.` : crownsReforged() ? `You broke my crown, ${nm}. They gathered the pieces. Somebody always does.` : `Welcome home, ${nm}. Every crown you carry was once mine. I have come to take them back.`;   // v218
+  if(nm && o.name === 'The Crownless King' && !fallenRecord() && !ngStory()) o.intro = throneCrowns() ? `Again, ${nm}? The throne remembers you.` : crownsReforged() ? `You broke my crown, ${nm}. They gathered the pieces. Somebody always does.` : `Welcome home, ${nm}. Every crown you carry was once mine. Now I take them back.`;   // v218
   // v216: the throne's hold on the Lands. After the first World Crown, about one ordinary opponent in three sounds released
   // when they lose (the same line for the same opponent). Hints only: nobody names the throne or says what it does.
   if(fresh && !o.ruler && o.name !== 'The Hollow Crown' && o.name !== 'The Fallen Grandmaster' && worldCrowns() >= 1 && RUN.ante >= 2){
@@ -7107,10 +7107,13 @@ function rematchAsk(l, after){
    Stalemate, or 150 of your moves without a mate, is a draw (no reward). */
 const OLD_GAME_MAX = 150;
 const OLD_GAME_REPLAY_CASH = 5;
+// v370: Ada is only called Ada once you have asked her name (as on the gate); before that she is the gate clerk
+const ogAda = () => ACH.ada_reply === 'name';
+const ogAdaText = t => ogAda() || typeof t !== 'string' ? t : t.replace(/^Ada\b/, 'The clerk').replace(/\bAda\b/g, 'the clerk');
 const OLD_GAME = {
-  street:{who:'Ada', rating:450, cash:25, art:'ada-ledger',
-    ask:'Ada pulls a worn board out from under the ledger. “Before anyone wrote a crown in this book, the gate settled arguments over this. No tricks, no swaps. Just two Kings. Play me?”',
-    win:'Ada tips her King over and laughs. She turns the ledger to its first page. There are no names on it, only games, written out move by move. “My teacher said the gate kept games before it ever kept names. Whoever wrote the first crown in here had just lost one.”',
+  street:{get who(){ return ogAda() ? 'Ada' : 'the gate clerk'; }, rating:450, cash:25, art:'ada-ledger',
+    get ask(){ return ogAdaText(this._ask); }, _ask:'Ada pulls a worn board out from under the ledger. “Before anyone wrote a crown in this book, the gate settled arguments over this. No tricks, no swaps. Just two Kings. Play me?”',
+    get win(){ return ogAdaText(this._win); }, _win:'Ada tips her King over and laughs. She turns the ledger to its first page. There are no names on it, only games, written out move by move. “My teacher said the gate kept games before it ever kept names. Whoever wrote the first crown in here had just lost one.”',
     lose:'“Again?” Ada sets the pieces back up without looking. “My teacher beat me for six winters.”'},
   medieval:{who:'Bram', rating:550, cash:35, art:'bram',
     ask:'Bram lays a board across two sawhorses. The squares are cut into the oak by hand. “My father played every carter who crossed. Old rules. Beat me and I’ll show you what’s under it.”',
@@ -7716,7 +7719,7 @@ function openJournal(){
     if(EV_ECHO[l] && evEchoSeen(l)) add('echo',...EV_ECHO[l],[LAND_ART[l]]);
     for(let i=0;i<conqCount(l);i++) add('clear'+i,'Circuit '+(i+1),[CIRCUIT_STORY[l][i]],[LAND_ART[l]]);
     const gift=KEEPSAKE_STORIES[l];
-    if(gift && ACH['outfit_owned_'+gift.item]) add('gift',OUTFIT.pin.find(p=>p.id===gift.item).name,[gift.discovery],[outfitArt(gift.item)]);
+    if(gift && ACH['outfit_owned_'+gift.item]) add('gift',ogAdaText(OUTFIT.pin.find(p=>p.id===gift.item).name),[ogAdaText(gift.discovery)],[outfitArt(gift.item)]);
     if(!pages.length) continue;
     const heading=document.createElement('h3');
     heading.textContent=pack.name;
@@ -14117,7 +14120,7 @@ function shop(){ purseSpill();   // v209
       const pin=OUTFIT.pin.find(item=>item.id===story.item);
       const reward=modal(`<small>Hidden keepsake discovered</small>
         <img src="${outfitArt(pin.id)}" width="88" height="88" style="object-fit:contain;align-self:center" alt="">
-        <h2>${pin.name}</h2><p>${story.discovery}</p>
+        <h2>${ogAdaText(pin.name)}</h2><p>${ogAdaText(story.discovery)}</p>
         <p><b>While equipped</b><br>${pin.ability}</p>
         <p class="muted">Equip this pin in the Crownrunner Outfitter under Keepsakes. You can wear one pin at a time.</p>
         <button class="btn" data-pin-done>Continue</button>`, '[data-pin-done]');

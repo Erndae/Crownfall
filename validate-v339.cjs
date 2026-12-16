@@ -4,6 +4,7 @@ const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__d
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=339&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 // every Land's guide offers the old game, with a story line for asking, winning and losing, and a reward that grows
 const lands=['street','medieval','greek','fantasy','throne'],who={street:'Ada',medieval:'Bram',greek:'Thalia',fantasy:'Vesper',throne:'Linnet'};let last=0;
+E(`ACH.ada_reply="name"`);   // v371: Ada is named once you have asked her name
 for(const l of lands){const g=JSON.parse(E(`JSON.stringify(OLD_GAME.${l})`));assert.equal(g.who,who[l]);assert(g.ask.length>60&&g.win.length>60&&g.lose.length>20);assert(g.cash>last);last=g.cash;
   assert(fs.existsSync(__dirname+'/assets/intro/'+g.art+'.webp'),g.art);assert(!/Crownless|become the King|you are the King/i.test(g.ask+g.win+g.lose),'no ending spoilers');}
 // plain chess: no score goal, Tactics, lone-King loss, dice, swaps; mate only; a stalemate or 150 moves is a draw
