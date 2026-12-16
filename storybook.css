@@ -15,19 +15,20 @@ body[data-pack] {
   --body: system-ui, -apple-system, sans-serif;
   font-family: var(--body);
 }
-body[data-pack="medieval"] {
+.bridge-dialog[data-realm="street"] {--board-pale:#cfc4aa;--board-deep:#67727a}
+body[data-pack="medieval"], .bridge-dialog[data-realm="medieval"] {
   --book-ink:#2f3039; --book-accent:#903c3c; --book-scene:url("iron-kingdom.webp");
   --board-pale:#d5c3a1; --board-deep:#807267;
 }
-body[data-pack="greek"] {
+body[data-pack="greek"], .bridge-dialog[data-realm="greek"] {
   --book-ink:#23354a; --book-accent:#994832; --book-scene:url("olympian-court.webp");
   --board-pale:#e2d4b5; --board-deep:#72858a;
 }
-body[data-pack="fantasy"] {
+body[data-pack="fantasy"], .bridge-dialog[data-realm="fantasy"] {
   --book-ink:#35304a; --book-accent:#775276; --book-scene:url("shattered-realm.webp");
   --board-pale:#d0c2cf; --board-deep:#7c708e;
 }
-body[data-pack="throne"] {
+body[data-pack="throne"], .bridge-dialog[data-realm="throne"] {
   --book-ink:#312e36; --book-accent:#8f3d44; --book-scene:url("fallen-throne.webp");
   --board-pale:#cfc3ac; --board-deep:#71666c;
 }
@@ -223,3 +224,100 @@ body[data-pack] #app .titlemotto{white-space:normal;text-wrap:balance;font-size:
 .story-journal summary{cursor:pointer;padding:14px 0;line-height:1.35}
 .story-journal img{display:block;margin:auto;width:100%;max-height:38dvh;object-fit:contain}
 .story-journal p{margin:12px 0 18px;line-height:1.5}
+
+/* Painted landscapes under dark ink and burnished brass. Keep functional
+   colors on the pieces, move markers, scoring effects and tile rarities. */
+body[data-pack] {
+  --ink-panel:linear-gradient(115deg,color-mix(in srgb,var(--book-ink) 82%,#45352b),var(--book-shadow));
+  --gilt:linear-gradient(165deg,#fff0b7 0%,#e8bc70 35%,#c18b43 100%);
+  --edge:inset 0 1px #fff0ba24,inset 0 -1px #120e0db0,0 2px 4px #09070866;
+  --rose:#f3ac95;
+  --vellum:#fff0d4;
+}
+body[data-pack]:has(.smap) {
+  background:linear-gradient(#14131980,#17141bdd 62%,#110f15f5),var(--book-scene) center/cover fixed;
+}
+body[data-pack]:has(.smap)::before,body[data-pack]:has(.smap)::after {content:none}
+body[data-pack] #app .smap .stname {color:var(--book-gold);text-shadow:0 1px 3px #100c08}
+body[data-pack] #app .smap .circname {--cc:#ecd6ab!important;background:#19151acf;color:var(--cc)}
+body[data-pack] .smap .stprog {background:#16151ce8;box-shadow:inset 0 0 0 1px #bda17466}
+body[data-pack] .smap .stpips .cur i {background:var(--gilt);color:#22170f;border-color:#fff0c6;box-shadow:0 0 0 2px #966b37}
+body[data-pack] #app .smap .bcard {
+  background:var(--ink-panel);border-color:var(--book-rule)!important;box-shadow:var(--edge);
+}
+body[data-pack] #app .smap .bcard.cur {
+  border-color:#dfbb7a!important;box-shadow:inset 0 0 0 2px #181416,inset 0 0 0 3px #bfa17188,0 4px 9px #100d13aa!important;
+}
+body[data-pack] #app .bcard.cur::before {background:var(--gilt);color:#25170a;border-radius:3px}
+body[data-pack] #app .bcard>.chip,body[data-pack] #app .otag {
+  background:#7d3535!important;color:#fff1d7;border-radius:3px!important;box-shadow:0 0 0 1px #d79570;
+}
+body[data-pack] #app .bcard>b {color:var(--book-gold)!important;text-shadow:none}
+body[data-pack] #app .bcard .bsig {color:#ebcfaa;border-color:#ae8e65}
+body[data-pack] #app .bcard .bstyle {color:#c0dad9!important}
+body[data-pack] #app .bcard>span:not(.prize) {text-wrap:balance;word-break:normal;color:var(--vellum)}
+/* Give long names the width above the portrait, clear of the score. */
+@media(max-width:480px){
+  .blinds.solo .bcard.wface {
+    grid-template-areas:"chip chip lab" "name name num" "face style rew" "chips chips more" "prize prize prize";
+    column-gap:7px;
+  }
+  .blinds.solo .bcard.wface>span:not(.prize){font-size:19px}
+}
+body[data-pack] #app :is(#play,.shopscr #next),body[data-pack] .modal .box .btn:not(.ghost,.blue,.red,.on,.gmc):enabled {
+  background:var(--gilt);color:#291a10;border-color:#edcc8d;text-shadow:0 1px #fff0ba70;box-shadow:var(--edge);
+}
+body[data-pack] :is(#app,.modal .box,dialog) .btn.ghost:not(.gmc,.on,.selected):enabled {
+  background:var(--ink-panel);border-color:#907958;color:var(--vellum);box-shadow:var(--edge);
+}
+body[data-pack] :is(#app,.modal .box,dialog) .btn.blue:enabled {background:linear-gradient(#415c69,#283e4a);color:#fff3dc;border-color:#92a9a9}
+body[data-pack] :is(#app,.modal .box,dialog) .btn:enabled:active {filter:brightness(1.17)}
+body[data-pack] :is(.modal .box,.tsheet,.outfitter,.bridge-dialog,.story-journal) {
+  border-color:var(--book-rule);box-shadow:var(--edge),0 6px 24px #08060a70;
+}
+body[data-pack] .modal .box:has(.jtop,.trainpanel,#confirmMoves) {background:var(--ink-panel)}
+body[data-pack] .jland.cur {--lc:var(--book-gold)!important}
+body[data-pack] :is(.story-journal,.outfitter,.bridge-dialog,.lw-head,.lw-story,.modal .box) :is(h2,h3,.btn,.lw-head b,.lw-replies button) {
+  font-family:var(--display);
+}
+body[data-pack] :is(.lw-story,.story-journal,.bridge-dialog) {color:var(--vellum)}
+body[data-pack] :is(.lw-replies button,.fit-back,.fit-layout #turnPortrait) {border-color:var(--book-rule);color:var(--vellum)}
+body[data-pack] .shopscr .shophead {border-color:var(--book-rule)}
+body[data-pack] #app:not(.play) .shopscr .relics .relic .rn {color:var(--vellum)!important;text-shadow:0 1px 3px #000}
+body[data-pack] #app.play :is(.pblind,.pstats,.pscore,.pinfo) {
+  background:var(--ink-panel);border-color:var(--book-rule);box-shadow:var(--edge);
+}
+body[data-pack] #app.play :is(.pblind b,.duelfoe .dfo b) {color:var(--rose);text-shadow:none}
+body[data-pack] #app.play:not(.duelslim) :is(.duelme,.duelfoe) {
+  background:linear-gradient(110deg,#211b1aee,#17151dee);box-shadow:var(--edge);border-color:#a76453;
+}
+body[data-pack] #app.play:not(.duelslim) .duelme {border-color:#c69b59}
+body[data-pack] #app.play .duelfoe :is(.spk-face,.rface) {border-radius:50%;border-color:#d8b479}
+body[data-pack] #app.play .pinfo .muted {color:#eadfc9}
+body[data-pack] #app.play .scoring-sequence {background:var(--ink-panel);border-color:#b79667;color:var(--vellum)}
+body[data-pack] #app.play .scoring-sequence small {color:#ecdbbb}
+body[data-pack] #app.play .scoring-record {border-color:#ffe49b}
+body[data-pack] #app.play .boardWrap::before {
+  background:linear-gradient(135deg,#704c2d,#e0bf80 25%,#705337 58%,#c9a161 90%,#715132)!important;
+  box-shadow:inset 0 0 0 1px #281d13,inset 0 0 0 3px #f5ddaa59,0 3px 9px #100b0bdd!important;
+}
+body[data-pack] .bridge-dialog .bridge-board {border-color:var(--book-rule);box-shadow:0 0 0 2px #23180e,0 0 0 3px #b9965c}
+body[data-pack] .bridge-board .bridge-cell.sq:not(.sel,.chk) {background-image:none!important}
+body[data-pack] .bridge-board .bridge-cell.sq.l:not(.sel,.chk) {background-color:var(--board-pale)!important}
+body[data-pack] .bridge-board .bridge-cell.sq.d:not(.sel,.chk) {background-color:var(--board-deep)!important}
+body[data-pack] .bridge-board .bridge-cell.goal:not(.sel) {box-shadow:inset 0 0 0 2px #4f3219,inset 0 0 0 4px #ffe39a}
+body[data-pack] #app .tsheet-screen .tmaincta {
+  background:var(--gilt)!important;color:#291a10!important;border-color:#ffdc97!important;
+  box-shadow:var(--edge),0 3px #6b4824!important;text-shadow:none;
+}
+body[data-pack] #app .tmaincta small {color:#392517;opacity:1}
+body[data-pack] #app.play .pblind {box-shadow:inset 3px 0 #be805e,var(--edge)!important}
+body[data-pack] #app.play .pinfo.idle {border:1px solid var(--book-rule)!important}
+body[data-pack] #app.play.duelslim :is(.duelfoe,.duelme) {
+  background:linear-gradient(90deg,#17141ceb,#19171dbf);border-radius:4px;
+}
+body[data-pack] :is(.lw-head b,.lw-story>strong,.en-panel p.caps,.en-cont) {font-family:var(--display)}
+body[data-pack] :is(.lw-skip,.ending .en-skip,.en-cont) {
+  background:#19151ddd;border-color:var(--book-rule);color:var(--vellum);box-shadow:var(--edge);
+}
+body[data-pack] .en-panel p.red {color:var(--rose)}
