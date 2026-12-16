@@ -13,11 +13,11 @@ assert.equal(E('globalThis.__ng'),1,'Continue Campaign on a finished campaign of
 E("RUN={land:'street',circuit:'downtown',ante:1,blind:1,money:1,relics:[],roster:['K'],inShop:true};shop=()=>{globalThis.__shop=1};continueCampaign()");
 assert.equal(E('globalThis.__shop'),1);assert.equal(E('globalThis.__ng'),1);E('RUN=null');
 // New Game+ itself: a full restart in Crown City, one cycle harder
-E("ACH.ng_next=1;teamIntro=()=>{};draftConfirm({N:1,B:1})");
+E("ACH.ng_next=1;teamIntro=()=>{};draftConfirm('merchants')");
 assert.equal(E('ACH.ngplus'),1);assert.equal(E('campaignComplete()'),false,'the throne is not won any more');
 assert.equal(E('frontierLand()'),'street','the frontier is Crown City');assert.equal(E('worldCrowns()'),0,'no World Crowns carried over');
 assert.equal(E('getCarry()'),null);assert.equal(E('getCheckpoint()'),null);assert.equal(E('endingSave().pending'),null);
-assert(E('!!draftGet()')&&E('draftGet().r.map(s=>s[0]).sort().join("")')==='BKN'&&E('draftGet().seen')===0,'the new army is the one just drafted');
+assert(E('!!draftGet()')&&E('draftGet().r.map(s=>s[0]).sort().join("")')==='BBKNPPPR'&&E('draftGet().army')==='merchants'&&E('draftGet().seen')===0,'the new army is the one just drafted');
 // the army line says who they are
 const set=o=>E(`localStorage.setItem(FALLEN_KEY,${JSON.stringify(JSON.stringify(o))})`);
 set({v:1,army:[{t:'N',n:'Spike'},{t:'B',n:'Raven'},{t:'P',n:'Ash'}]});

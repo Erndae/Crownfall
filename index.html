@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=364"></script>
-<script src="piece-designs.js?v=364"></script>
-<script src="character-style.js?v=364"></script>
-<script src="campaign-opponents.js?v=364"></script>
-<script src="campaign-dialogue.js?v=364"></script>
-<link rel="stylesheet" href="character-style.css?v=364">
+<script src="gameplay-polish.js?v=365"></script>
+<script src="piece-designs.js?v=365"></script>
+<script src="character-style.js?v=365"></script>
+<script src="campaign-opponents.js?v=365"></script>
+<script src="campaign-dialogue.js?v=365"></script>
+<link rel="stylesheet" href="character-style.css?v=365">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=364">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=364">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=364">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=365">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=365">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=365">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2217,37 +2217,30 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .lc-tap{align-self:center;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.lachap,.recintro,.ri-card{transition:none}.lachap img{transition:none;transform:none}}
 
-/* v155: Starting Army Draft */
-.draft{gap:10px}
-.dr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.dr-top h2{font-size:clamp(24px,7.4vw,30px);line-height:1.05;margin:0}
-.dr-top .btn{width:auto;padding:8px 12px;font-size:13px}
-.dr-meter{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}
-.dr-meter>span{display:flex;flex-direction:column;align-items:center;background:#1f1e21;border:2px solid var(--line);border-radius:8px;padding:5px 4px;min-width:0}
-.dr-meter small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#b9b1c9);white-space:nowrap}
-.dr-meter b{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.1;color:#fff}
-.dr-meter .dr-pts{border-color:#ffd23d}.dr-meter .dr-pts b{color:#ffd23d}.dr-meter .short b{color:#ff9a7a}
-.dr-bar{height:6px;border-radius:4px;background:#2a2830;overflow:hidden}.dr-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23d,#ff9d2e);transition:width .2s}
-.dr-list{display:flex;flex-direction:column;gap:5px}
-.dr-row{display:grid;grid-template-columns:40px 1fr 40px 28px 40px;align-items:center;gap:6px;background:#1a191d;border:2px solid #2c2a31;border-radius:10px;padding:3px 6px}
-.dr-row.has{border-color:#4d4632;background:#211f1a}
-.dr-pc{width:38px;height:38px;display:grid;place-items:center}.dr-pc svg{width:36px;height:36px}
-.dr-nm{display:flex;flex-direction:column;min-width:0}.dr-nm b{font-size:16px;color:#fff}.dr-nm small{font-size:12px;color:var(--muted,#b9b1c9)}
-.dr-b{width:40px;height:40px;border-radius:10px;background:#2d2b33;color:#fff;font-size:24px;font-weight:800;line-height:1;border:2px solid #45424d}
-.dr-b:disabled,.dr-b.no{opacity:.38}
-.dr-q{text-align:center;font-family:var(--display);font-size:22px;color:#ffd23d}
-.dr-pre{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.dr-pre small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#b9b1c9);margin-right:2px}
-.dr-chip{padding:6px 9px;border-radius:999px;background:#24222a;border:1.5px solid #4a4652;color:#efe9df;font-size:12.5px;font-weight:700}
-.dr-chip i{font-style:normal;color:#ffd23d;margin-left:2px}
-.dr-army{display:flex;flex-direction:column;align-items:center;gap:4px;background:#1f1e21;border:2px dashed var(--line);border-radius:8px;padding:6px}
-.dr-army small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#b9b1c9)}
-.dr-army>span{font-size:13px;text-align:center;color:#efe9df}
-.dr-form{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,264px);border-radius:4px;overflow:hidden}
-.dr-form i{aspect-ratio:1;display:grid;place-items:center}.dr-form i.lt{background:#cdbf9f}.dr-form i.dk{background:#8a7458}
+/* Campaign army selection */
+.draft{gap:9px}
+.dr-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.dr-top h2{font-size:clamp(20px,6vw,28px);line-height:1.1;margin:0}
+.dr-top .btn{width:auto;padding:8px 12px;font-size:14px}
+.dr-army{display:grid;justify-items:center;gap:6px;padding:9px 4px;border:1px solid var(--book-rule);border-radius:7px;background:linear-gradient(#16131aaa,#151216ee),var(--book-scene) center/cover}
+.dr-army span{font-size:13px;color:#fff1d3;text-align:center}
+.dr-form{display:grid;grid-template-columns:repeat(8,1fr);width:min(90%,264px);border:1px solid var(--book-gold)}
+.dr-form i{aspect-ratio:1;display:grid;place-items:center;background:var(--board-pale)}
+.dr-form i.dk{background:var(--board-deep)}
 .dr-form svg{width:88%;height:88%}
-.dr-msg{margin:0;min-height:2.6em;font-size:13px;line-height:1.3;text-align:center;color:#d9cfbd}
-.dr-msg.warn{color:#ffb39a}.dr-msg.low{color:#ffd27a}.dr-msg.ok{color:#9be7c4}
-#drok:disabled{opacity:.45;filter:grayscale(.6);box-shadow:none}
+.army-choices{display:grid;gap:6px}
+.army-choice{display:grid;grid-template-columns:36px 1fr 20px;gap:9px;align-items:center;border:1px solid #76634e;border-radius:6px;text-align:left;padding:7px 9px;background:var(--ink-panel);color:var(--vellum);font:13px/1.25 var(--body)}
+.army-choice svg.pc{width:36px;height:36px}
+.army-choice b,.army-perk b{display:block;color:var(--book-gold);font:700 16px/1.3 var(--display)}
+.army-choice i{justify-self:center;width:18px;height:18px;border:1px solid #ad9270;border-radius:50%;text-align:center;line-height:16px;font-style:normal}
+.army-choice[aria-pressed=true]{background:linear-gradient(115deg,#563926,#302320);border-color:#ffd995;box-shadow:inset 0 0 0 1px #c49756}
+.army-choice[aria-pressed=true] i{background:var(--gilt);color:#211609}
+.army-perk{margin:0;color:var(--vellum);font:14px/1.35 var(--body)}
+@media(max-height:720px){
+  #app .screen.draft{padding-block:6px;gap:6px}
+  .army-choices{gap:4px}.army-choice{padding:5px 7px}
+  .dr-form{width:192px}.dr-army{padding:5px 2px;gap:4px}
+}
 /* v155: Meet your army */
 .meet{gap:8px}
 .mt-head small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--lt-accent,#ffd23d)}
@@ -2265,11 +2258,8 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .mt-grid.many .mtc{padding:4px 5px 5px}
 .mt-hint{margin:0;text-align:center;font-size:12.5px}
 @keyframes mtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mtc{animation:none}.dr-bar i{transition:none}}
-@media (max-height:700px){.dr-row{padding:1px 6px}.dr-b{height:36px}.dr-pc,.mt-pc{width:32px;height:32px}.dr-pc svg,.mt-pc svg{width:30px;height:30px}.dr-form{width:min(100%,216px)}.draft,.meet{gap:6px}.dr-msg{min-height:1.3em}.dr-meter>span{padding:3px 4px}.dr-army{padding:4px 6px}}
-
-/* v156 */
-.dr-cap{font-style:normal;font-size:11.5px;line-height:1.3;color:var(--muted,#b9b1c9);text-align:center}
+@media (prefers-reduced-motion:reduce){.mtc{animation:none}}
+@media(max-height:740px){.mt-grid.many .mt-tx q{display:none}.mt-pc{width:32px;height:32px}.mt-pc svg{width:30px;height:30px}.meet{gap:6px}}
 .mt-grid.lots{grid-template-columns:1fr 1fr 1fr;gap:4px}
 .mt-grid.lots .mtc{flex-direction:column;align-items:center;text-align:center;padding:3px 3px 4px;gap:0}
 .mt-grid.lots .mt-pc{width:26px;height:26px}.mt-grid.lots .mt-pc svg{width:24px;height:24px}
@@ -2278,7 +2268,6 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .mt-grid.lots .mt-tx small,.mt-grid.lots .mt-tx i{font-size:11px;letter-spacing:.03em}
 .mt-grid.lots .mt-tx q{display:none}
 .meet .mt-grid.lots + .mt-hint{font-size:12px}
-@media (max-height:700px){.dr-meter small:last-child{display:none}.dr-pre small{display:none}.dr-chip{padding:4px 7px;font-size:12px}.dr-form{width:min(100%,184px)}.dr-cap{font-size:11px}.dr-top h2{font-size:24px}.dr-army{gap:2px}}
 </style>
 
 <style id="dock-crates">
@@ -2304,11 +2293,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=364">
-<link rel="stylesheet" href="ruler-style.css?v=364">
-<link rel="stylesheet" href="gameplay-polish.css?v=364">
-<link rel="stylesheet" href="storybook.css?v=364">
-<link rel="stylesheet" href="outfitter.css?v=364">
+<link rel="stylesheet" href="city-board.css?v=365">
+<link rel="stylesheet" href="ruler-style.css?v=365">
+<link rel="stylesheet" href="gameplay-polish.css?v=365">
+<link rel="stylesheet" href="storybook.css?v=365">
+<link rel="stylesheet" href="outfitter.css?v=365">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4096,8 +4085,8 @@ const ngTargetMult = (blitz = false) => 1 + ngTargetPct(ngLevel(), blitz) / 100;
    target: score target multiplier · blitz: extra Blitz moves · rating: enemy AI rating · rand: looseness of the enemy's
    move choice · money: each new army's starting $ · lives: a new army's lives */
 const CDIFF = {
-  easy: {name:'Easy', target:0.75, blitz:2,  rating:-150, rand:1.5, money:2,  lives:2,  desc:'Lower score targets, a weaker enemy AI, gentler Rulers, 5 lives, 22 points for your starting army, more starting money and 2 extra moves in Blitz fights.'},
-  hard: {name:'Hard', target:1.2,  blitz:-1, rating:150,  rand:0.6, money:-1, lives:-1, desc:'Higher score targets, a sharper enemy AI, 2 lives, 15 points for your starting army, less starting money and 1 fewer move in Blitz fights.'}};
+  easy: {name:'Easy', target:0.75, blitz:2,  rating:-150, rand:1.5, money:2,  lives:2,  desc:'Lower score targets, a weaker enemy AI, gentler Rulers, 5 lives, more starting money and 2 extra moves in Blitz fights.'},
+  hard: {name:'Hard', target:1.2,  blitz:-1, rating:150,  rand:0.6, money:-1, lives:-1, desc:'Higher score targets, a sharper enemy AI, 2 lives, less starting money and 1 fewer move in Blitz fights.'}};
 const cdiff = () => (CDIFF[ACH.cdiff] && !MATCH && !(RUN && RUN.gauntlet)) ? ACH.cdiff : 'normal';
 const DX = k => (CDIFF[cdiff()] || {})[k] || 0;
 const easyOn = () => cdiff() === 'easy';
@@ -4107,7 +4096,7 @@ const easyRating = () => EASY_RATING[RUN && land()] ?? CDIFF.easy.rating;
 function diffPick(then){
   const card = (id, name, desc) => `<button class="ed-card" data-d="${id}"><b>${name}</b><span>${desc}</span></button>`;
   const m = modal(`<div class="edicts dpickc"><small>For this whole campaign</small><h2>Choose difficulty</h2>
-    ${card('easy', 'Easy', CDIFF.easy.desc)}${card('normal', 'Normal', 'The full challenge, with 20 points for your starting army.')}${card('hard', 'Hard', CDIFF.hard.desc)}
+    ${card('easy', 'Easy', CDIFF.easy.desc)}${card('normal', 'Normal', 'Standard targets, 3 lives and a choice of five armies.')}${card('hard', 'Hard', CDIFF.hard.desc)}
     <p class="muted ed-held">Enemy armies are the same size on every difficulty. Your choice stays until you start a new campaign.</p></div>`);
   m.querySelectorAll('.ed-card').forEach(b => b.onclick = () => { m.remove(); ACH.cdiff_next = b.dataset.d; saveAch(); then(); });
 }
@@ -4236,51 +4225,47 @@ function newGameAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Cancel</button><button class="btn red" id="ngyes" style="flex:1">New game</button></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); startNewGame(); };
 }
-/* v155 · STARTING ARMY DRAFT
-   NEW CAMPAIGN opens "Assemble your army": 15 points, chess values (Pawn 1 · Knight 3 · Bishop 3 · Rook 5 · Queen 9),
-   the King free and automatic, 3-8 companions (4-9 pieces with the King), per-type maximums Q1 R2 B2 N2 P8 (the same
-   as the normal army type caps). Unused points are simply unused. Nothing is spent and nothing changes until CONFIRM:
-   only then is the old campaign replaced (after the usual "Start a new game?" question), the characters generated
-   once, and the roster saved (ACH.cdraft, a campaign key: it travels with this campaign's epoch and the cloud save)
-   BEFORE "Meet your army" is shown. A refresh during the draft starts nothing; a refresh during the introduction
-   shows the same characters again. These point values are used only here (capture scoring, Material, Training and
-   shop prices are untouched). The drafted army is this campaign's starting army: the first circuit, and any restart
-   that has no checkpoint army, raise exactly these characters. */
-// v156: the 15-point budget is the only limit: no per-type caps, 1-15 companions (16 pieces with the King), never a
-// second King. A drafted army keeps every character even above a Land's recruiting limit (that limit only governs NEW
-// recruits; the normal per-type recruit caps also only stop new recruits).
-const DRAFT_MIN = 1, DRAFT_MAX = 15, DRAFT_TOTAL = 16, DRAFT_LOW = 5;     // DRAFT_LOW: unused points that earn the "Challenging start" note
-// v271: the budget depends on the difficulty chosen for this campaign (Easy 22, Normal 20, Hard 15; it was 15 for all).
-// Playtest, Speedy Rico's Blitz on Normal, casual player: 15 points won 63%, an extra Rook (20) 81%, Queen + Rook (20) 88%.
-const DRAFT_BUDGETS = {easy:22, normal:20, hard:15};
-const draftDiff = () => ACH.cdiff_next !== undefined ? (CDIFF[ACH.cdiff_next] ? ACH.cdiff_next : 'normal') : cdiff();   // while drafting, the choice isn't applied yet
-const draftBudget = () => DRAFT_BUDGETS[draftDiff()] || 15;
-const DRAFT_COST = {Q:9, R:5, B:3, N:3, P:1}, DRAFT_ORDER = ['Q', 'R', 'B', 'N', 'P'];
-// v271: Quick picks spend the whole budget (at 15 they are exactly the old ones)
-const draftPresets = (b = draftBudget()) => [{id:'classic', name:'Classic', c:b >= 20 ? {R:2, B:1, N:1, P:b - 16} : {R:1, B:1, N:1, P:b - 11}}, {id:'heavy', name:'Heavy hitters', c:{Q:1, R:1, P:b - 14}},
-  {id:'minor', name:'Minor pieces', c:{N:2, B:2, P:b - 12}}, {id:'knights', name:'Four Knights', c:{N:4, P:b - 12}}, {id:'pawns', name:'All Pawns', c:{P:Math.min(b, DRAFT_MAX)}}];
-const draftCost = c => DRAFT_ORDER.reduce((a, t) => a + (c[t] | 0) * DRAFT_COST[t], 0);
-const draftN = c => DRAFT_ORDER.reduce((a, t) => a + (c[t] | 0), 0);
-const draftList = c => ['K', ...DRAFT_ORDER.flatMap(t => Array(Math.max(0, c[t] | 0)).fill(t))];
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-// why one more of type t can't be added ('' = it can)
-function draftWhyNot(c, t){
-  if(t === 'K') return 'Your King is already in the army. There is only ever one King.';
-  const nm = TYPE[t].name, left = draftBudget() - draftCost(c);
-  if(draftN(c) >= DRAFT_MAX) return `Your army is full: ${DRAFT_TOTAL} pieces with your King.`;
-  if(DRAFT_COST[t] > left) return `Not enough points: a ${nm} costs ${DRAFT_COST[t]} and you have ${left} left.`;
-  return '';
+// The saved roster remains the source of truth for campaigns started before v365.
+const DRAFT_TOTAL = 16, DRAFT_ORDER = ['Q','R','B','N','P'];
+const draftList = counts => ['K', ...DRAFT_ORDER.flatMap(t=>Array(counts[t] || 0).fill(t))];
+const ARMIES = [
+  {id:'cavalry',name:'The Cavalry',icon:'N',counts:{N:3,B:1,P:4},perk:'Knight captures score ×2.'},
+  {id:'merchants',name:'The Merchants',icon:'B',counts:{R:1,B:2,N:1,P:3},perk:'Earn $1 on every capture.'},
+  {id:'undead',name:'The Undead',icon:'Q',counts:{Q:1,N:1,P:5},perk:'Once per battle, a fallen piece returns to your back rank if there’s room.'},
+  {id:'outcasts',name:'The Outcasts',icon:'P',counts:{R:1,P:7},perk:'First Pawn capture each battle gives all Pawns +1 level, up to Lv. 6.'},
+  {id:'guard',name:'The Royal Guard',icon:'R',counts:{R:2,B:1,N:1,P:4},perk:'Capture next to your King for +3 Brilliance.'}
+];
+const armyById = id => ARMIES.find(x=>x.id===id);
+const campaignArmy = () => armyById(draftGet()?.army);
+const armyIs = id => campaignGearActive() && draftGet()?.army===id;
+function armyPerkText(){
+  const a=campaignArmy();
+  if(!a) return '';
+  const used=B && (a.id==='undead' && B.armyRevived || a.id==='outcasts' && B.armyTrained);
+  return `<p class="army-perk"><b>${a.name}</b>${a.perk}${used?' · Used this battle':''}</p>`;
 }
-// '' when the roster can start, otherwise the reason
-function draftInvalid(c){
-  if(c.K) return 'Your King is already in the army. There is only ever one King.';
-  for(const t in c) if(!DRAFT_ORDER.includes(t) && c[t]) return 'Unknown piece.';
-  for(const t of DRAFT_ORDER){ const v = c[t] == null ? 0 : +c[t]; if(!Number.isInteger(v) || v < 0) return 'Invalid count.'; }
-  const n = draftN(c), p = draftCost(c);
-  if(n < DRAFT_MIN) return 'Choose at least one companion. A King can’t start alone.';
-  if(n > DRAFT_MAX) return `At most ${DRAFT_MAX} companions (${DRAFT_TOTAL} pieces with your King).`;
-  if(p > draftBudget()) return `Over budget: ${p} of ${draftBudget()} points.`;
-  return '';
+// Resolve only committed rewards here. Score previews must never pay or train.
+function armyCaptureReward(type){
+  if(armyIs('merchants')) return 1;
+  if(type==='P' && armyIs('outcasts') && !B.armyTrained && effLv('P')<LV_MAX){
+    B.armyTrained=true;
+    RUN.lv.P=effLv('P')+1;
+    chalToast('The Outcasts', 'Pawns trained to Lv. '+RUN.lv.P);
+  }
+  return 0;
+}
+function armyRevive(lost){
+  if(!lost || lost.side!=='me' || lost.t==='K' || B.armyRevived || !armyIs('undead')) return -1;
+  // A returned piece may block check, but cannot leave the enemy King in check.
+  for(const sq of [59,61,58,62,57,63,56,60]){
+    if(B.board[sq]) continue;
+    B.board[sq]={...lost};
+    delete B.board[sq].co; // Returning to a corner cannot restore castling rights.
+    if(inCheck(B.board,'en')){ B.board[sq]=null; continue; }
+    B.armyRevived=true;
+    return sq;
+  }
+  return -1;
 }
 const draftNames = list => { const n = {}; list.forEach(t => n[t] = (n[t] || 0) + 1); return ['K', ...DRAFT_ORDER].filter(t => n[t]).map(t => n[t] > 1 ? `${n[t]} ${TYPE[t].name}s` : TYPE[t].name).join(' · '); };
 function draftGet(){ const d = MODE === 'campaign' && ACH && ACH.cdraft; return d && Array.isArray(d.r) && d.r[0] === 'K' && d.r.length >= 2 && d.r.length <= DRAFT_TOTAL ? d : null; }
@@ -4302,43 +4287,39 @@ function draftForm(list){
   return h;
 }
 function startNewGame(){ delete ACH.ng_next; diffPick(() => askName(() => draftScreen())); }   // v231: difficulty first   // v210: a name first; a plain New Campaign is cycle 0   // v155: the old campaign is only replaced when the new army is confirmed
-function draftScreen(init){
-  if(MODE !== 'campaign') return goMode('campaign', 'new');
-  sceneMusic('menu'); leaveBoard(); onTitle = false; setCircuitData(''); setLandBg(null); window.scrollTo(0, 0);
-  const c = Object.assign({Q:0, R:0, B:0, N:0, P:0}, init || {}); let msg = '', bad = false;
-  const draw = () => {
-    const pts = draftCost(c), n = draftN(c), why = draftInvalid(c), left = draftBudget() - pts, list = draftList(c); const BUD = draftBudget();
-    const note = msg ? msg : why ? why : left >= DRAFT_LOW ? `<b>Challenging start</b> — You are beginning with fewer resources than available.`
-      : left ? `Ready. ${plural(left, 'point')} unused (unused points don’t carry over).` : `Ready. All ${BUD} points spent.`;
-    app.innerHTML = `<section class="screen draft">
-      <div class="dr-top"><h2>Assemble your army</h2><button class="btn ghost" id="drback">Back</button></div>
-      <div class="dr-meter" aria-live="polite"><span class="dr-pts ${pts > BUD ? 'over' : ''}"><small>Points used</small><b>${pts} / ${BUD}</b><small>budget ${BUD}</small></span>
-        <span class="${n < DRAFT_MIN ? 'short' : ''}"><small>Companions</small><b>${n}</b><small>+ King (free)</small></span><span><small>Total army</small><b>${n + 1} / ${DRAFT_TOTAL}</b><small>pieces</small></span></div>
-      <div class="dr-bar" aria-hidden="true"><i style="width:${Math.min(100, pts / BUD * 100)}%"></i></div>
-      <div class="dr-list">${DRAFT_ORDER.map(t => { const no = draftWhyNot(c, t), nm = TYPE[t].name;
-        return `<div class="dr-row ${c[t] ? 'has' : ''}"><span class="dr-pc">${pieceSVG(t, 'me')}</span><span class="dr-nm"><b>${nm}</b><small>${plural(DRAFT_COST[t], 'point')}</small></span>
-          <button class="dr-b" data-m="${t}" aria-label="Remove a ${nm}" ${c[t] ? '' : 'disabled'}>−</button><b class="dr-q" aria-label="${c[t]} ${nm}${c[t] === 1 ? '' : 's'}">${c[t]}</b><button class="dr-b ${no ? 'no' : ''}" data-p="${t}" aria-label="Add a ${nm}" aria-disabled="${no ? 'true' : 'false'}">+</button></div>`; }).join('')}</div>
-      <div class="dr-pre"><small>Quick picks</small>${draftPresets().map(p => `<button class="dr-chip" data-pre="${p.id}">${p.name} <i>${draftCost(p.c)}</i></button>`).join('')}</div>
-      <div class="dr-army"><small>Your army · ${plural(list.length, 'piece')}</small><div class="dr-form" aria-hidden="true">${draftForm(list)}</div><span>${draftNames(list)}</span>
-        <em class="dr-cap">${list.length > 9 ? `Above Crown City’s limit of 9: every piece stays; no recruits until under a Land’s limit.` : `Crown City recruits up to 9 pieces, one recruit per Circuit.`}</em></div>
-      <p class="dr-msg ${msg || why ? 'warn' : left >= DRAFT_LOW ? 'low' : 'ok'}" role="status">${note}</p>
-      <button class="btn" id="drok" ${why ? 'disabled aria-disabled="true"' : ''}>Confirm army</button>
-    </section>`;
-    msg = '';
-    app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const t = b.dataset.p, no = draftWhyNot(c, t);
-      if(no){ msg = no; try{ sfx.bad(); }catch(e){} } else { c[t]++; try{ sfx.tick(); }catch(e){} } draw(); });
-    app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const t = b.dataset.m; if(c[t] > 0){ c[t]--; try{ sfx.tick(); }catch(e){} } draw(); });
-    app.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = draftPresets().find(x => x.id === b.dataset.pre); DRAFT_ORDER.forEach(t => c[t] = p.c[t] | 0); try{ sfx.ui(); }catch(e){} draw(); });
-    $('#drback').onclick = title;
-    $('#drok').onclick = () => { if(draftInvalid(c)){ msg = draftInvalid(c); try{ sfx.bad(); }catch(e){} return draw(); } draftConfirm(c); };
-  };
-  draw();
+function draftScreen(){
+  if(MODE !== 'campaign') return goMode('campaign','new');
+  sceneMusic('menu'); leaveBoard(); onTitle=false; setCircuitData(''); setLandBg(null); window.scrollTo(0,0);
+  let choice;
+  app.innerHTML=`<section class="screen draft">
+    <div class="dr-top"><h2>Choose your army</h2><button class="btn ghost" id="drback">Back</button></div>
+    <div class="dr-army" aria-live="polite"></div>
+    <div class="army-choices" role="group" aria-label="Campaign armies">${ARMIES.map(a=>
+      `<button class="army-choice" data-army="${a.id}">${pieceSVG(a.icon,'me')}<span><b>${a.name}</b>${a.perk}</span><i aria-hidden="true"></i></button>`).join('')}</div>
+    <button class="btn" id="drok">Confirm army</button>
+  </section>`;
+  const buttons=app.querySelectorAll('[data-army]');
+  function select(a){
+    choice=a;
+    const list=draftList(a.counts);
+    app.querySelector('.dr-army').innerHTML=`<div class="dr-form" aria-hidden="true">${draftForm(list)}</div><span>${draftNames(list)}</span>`;
+    buttons.forEach(b=>{
+      const active=b.dataset.army===a.id;
+      b.setAttribute('aria-pressed',String(active));
+      b.querySelector('i').textContent=active?'✓':'';
+    });
+  }
+  buttons.forEach(b=>b.onclick=()=>select(armyById(b.dataset.army)));
+  select(ARMIES[0]);
+  $('#drback').onclick=title;
+  $('#drok').onclick=()=>draftConfirm(choice.id);
 }
-function draftConfirm(c){
-  if(draftInvalid(c)) return false;
-  newCampaign();                                                            // the old campaign is replaced only now
-  ACH.cdraft = {r:draftMake(c), seen:0, at:Date.now()}; saveAch();          // characters saved before they are shown
-  teamIntro(); return true;
+function draftConfirm(id){
+  const army=armyById(id);
+  if(!army || MODE!=='campaign') return false;
+  newCampaign();
+  ACH.cdraft={army:id,r:draftMake(army.counts),seen:0,at:Date.now()};
+  saveAch(); teamIntro(); return true;
 }
 // "MEET YOUR ARMY": the whole starting team at once (new recruits keep their own v154 introductions)
 function teamIntro(){
@@ -4346,7 +4327,7 @@ function teamIntro(){
   sceneMusic('menu'); leaveBoard(); onTitle = false; setCircuitData(''); setLandBg(null); window.scrollTo(0, 0);
   const mates = d.r.map(s => ({x:parseR(s), ch:laParse(s)})).filter(o => o.ch);
   app.innerHTML = `<section class="screen meet">
-    <div class="mt-head"><small>Crown City · Starting Army</small><h2>Meet your army</h2></div>
+    <div class="mt-head"><small>Crown City · Starting Army</small><h2>Meet your army</h2></div>${armyPerkText()}
     <div class="mt-king"><span class="mt-pc">${pieceSVG('K', 'me')}</span><span><b>${bearerName() || 'You'} · King</b><small>Every piece here fights for you.</small></span></div>
     <div class="mt-grid ${mates.length > 10 ? 'lots' : mates.length > 6 ? 'many' : ''}">${mates.map((o, k) => `<button class="mtc" data-k="${k}" style="--d:${k * 70}ms" aria-label="${o.ch.n}, ${TYPE[o.x.t].name}, ${LA_P[o.ch.p]}">
       <span class="mt-pc">${pieceSVG(o.x.t, 'me', o.x.e)}</span><span class="mt-tx"><b>${o.ch.n}</b><small>${TYPE[o.x.t].name}</small><i>${LA_PI[o.ch.p]} ${LA_P[o.ch.p]}</i><q>${laJoinLine(o.ch)}</q></span></button>`).join('')}</div>
@@ -4716,7 +4697,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 364;
+const GAME_VERSION = 365;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6397,6 +6378,9 @@ function scoreCapture(from, to, pt){
   const [fr, fc] = rc(from), [trr, tcc] = rc(to);
   const ctx = {capture:!!victim, check, a, v, vv, dist: Math.max(Math.abs(fr-trr), Math.abs(fc-tcc)), fork, before:B.caps, money:RUN.money, left:B.moves-1, promo, lost:B.lost, mine:nb.filter(p => p && p.side === 'me' && p.t !== 'K').length,
     risky: attacksOn(nb, 'en').includes(to), lastOne: !!victim && nb.filter(p => p && p.side === 'en' && p.t !== 'K').length === 0, streak: B.streak > 0};
+  if(victim && b[from].side==='me' && armyIs('guard') && attackSquares(nb,kingIdx(nb,'me')).includes(to)){
+    mult+=3; steps.push({src:'army',name:'The Royal Guard',m:3});
+  }
   const outfit = victim && b[from].side==='me' && activeCampaignOutfit();
   if(outfit && outfit.piece===a && ctx.dist >= (outfit.range || 0)){
     const c = outfit.material || 0, m = outfit.brilliance || 0;
@@ -6429,6 +6413,9 @@ function scoreCapture(from, to, pt){
   if(victim && B.streak > 0){ const cx = comboX(B.streak); mult *= cx; steps.push({src:'combo', x:cx}); }
   if(!victim && B.checks > 0){ const f = Math.pow(0.5, Math.min(B.checks, 4)); mult *= f; steps.push({src:'fatigue', x:f}); }
   mult = Math.round(mult*10)/10;
+  if(victim && a==='N' && b[from].side==='me' && armyIs('cavalry')){
+    mult*=2; steps.push({src:'army',name:'The Cavalry',x:2});
+  }
   const label = victim ? `${T0.name} takes ${TYPE[v].name}${check ? ' + Check' : ''}` : `${T0.name} gives Check`;
   return {steps, chips, mult, total: Math.round(chips*mult), promo, check, label, fork};
 }
@@ -7345,7 +7332,7 @@ function circuitSelect(startLand, startCircuit){
       ${landHero(PACK)}
       <button class="lrow lruler" id="lruler" style="--lc:${R.gem}">${rulerFace(PACK, 'card') || landCrownImage(PACK, true)}<span class="lr-t"><small>Ruler</small><b>${R.short || R.name}</b></span>
         <span class="lr-side"><span class="conqpips">${CIRCUITS.map(c => `<i class="${circuitDone(PACK, c.id) ? 'on' : ''}${c.id === cur && !won ? ' cur' : ''}"></i>`).join('')}<i class="r ${won ? 'on' : rOpen ? 'cur' : ''}">♛</i></span><small>${won ? 'Conquered' : n >= CIRCUITS.length ? 'Ruler’s Road open' : `${n} / ${CIRCUITS.length} circuits`}</small></span></button>
-      ${(() => { const c = getCarry(); if(!c) return `<div class="lrow lcarry fresh"><span class="lr-t"><small>${draftGet() ? 'Your starting army' : 'Fresh army'}</small><b>${draftGet() ? draftNames(draftGet().r.map(x => parseR(x).t)) : 'King, Rook, Bishop, Knight, 4 Pawns'}</b></span></div>`;
+      ${(() => { const c = getCarry(); if(!c) return `<div class="lrow lcarry fresh"><span class="lr-t"><small>${campaignArmy()?.name || (draftGet() ? 'Your starting army' : 'Fresh army')}</small><b>${draftGet() ? draftNames(draftGet().r.map(x => parseR(x).t)) : 'King, Rook, Bishop, Knight, 4 Pawns'}</b></span></div>`;
         return `<div class="lrow lcarry"><span class="lr-t"><small>Your army ${hearts(c.lives)}</small><b>${c.roster.length} pieces · <span class="money">$${c.money}</span></b></span><button class="btn ghost lr-btn" id="trainc">${UI.training}</button></div>
           <button class="linkbtn lfresh" id="fresh">Start over with a fresh army</button>`; })()}
       <div class="lcirc">${CIRCUITS.map((c, k) => { const done = circuitDone(PACK, c.id), st = c.id === cur ? 'cur' : done ? 'done' : 'lock', on = c.id === pickC;
@@ -9133,7 +9120,7 @@ async function commitMovePreview(){
 function lossHTML(review){const esc=CrownfallPolish.escape;return `<div class="loss-review"><b>${esc(review.title)}</b><p>${esc(review.tip)}</p>${review.note?`<p class="last-turn">Last exchange: ${esc(review.note)}</p>`:''}</div>`;}
 function lossBoardHTML(log){const sn=log?.at(-1);if(!sn?.s)return '';let html='';for(let i=0;i<64;i++){const ch=sn.s[i],me=ch&&ch===ch.toUpperCase();html+=`<div class="sq ${(Math.floor(i/8)+i%8)%2?'d':'l'}${i===sn.t?' lastte':''}">${ch&&ch!=='.'?pieceSVG(ch.toUpperCase(),me?'me':'en'):''}</div>`;}return `<details><summary>Review final position</summary><div class="board loss-final">${html}</div></details>`;}
 function captureBonusText(score){
-  const sources = new Set(['ench','gear','circuit','card','relic','combo','charge','counter']);
+  const sources = new Set(['ench','gear','circuit','card','relic','combo','charge','counter','army']);
   const names = {circuit:'Rooftop bonus', combo:'Capture streak', charge:'Charge'};
   const steps = (score?.steps || []).filter(step => sources.has(step.src));
   return steps.map(step => {
@@ -9860,8 +9847,9 @@ async function doMove(from, to, pt){
     if(res.check && !res.rep) B.kingX = 0;   // v338: the Royal Decree is spent on the check it boosted
     showCombo();
     const dockPay = victim && B.caps===1 && activeCampaignOutfit()?.id==='dockhand' ? 1 : 0;
-    const gold = RUN.relics.reduce((s,id) => s + (R(id).onCapMoney||0), 0) + (victim && hasE(mover,'gold') ? 2 : 0) + dockPay;
-    if(gold && victim){ RUN.money += gold; pop(to, `+$${gold}${dockPay ? " · Oilskin" : ""}`, 'fxg'); sfx.coin(); }
+    const merchantPay = victim ? armyCaptureReward(mover.t) : 0;
+    const gold = merchantPay + RUN.relics.reduce((s,id) => s + (R(id).onCapMoney||0), 0) + (victim && hasE(mover,'gold') ? 2 : 0) + dockPay;
+    if(gold && victim){ RUN.money += gold; pop(to, `+$${gold}${dockPay ? " · Oilskin" : ""}${merchantPay ? " · Merchants" : ""}`, 'fxg'); sfx.coin(); }
     if(victim){
       B.nextX = 0; B.forkX = 0;
       B.capBy = B.capBy || []; B.capBy.push(mover.t);
@@ -10368,6 +10356,7 @@ function defensePosition(state, from, to, side, pt){
       if(side === 'en' && lost){
         B.score = Math.max(0,B.score-scoreDamageFor(lost)); B.lost++; B.streak = 0;
         if(hasE(lost,'thorn')) B.board[to] = null;
+        armyRevive(lost);
       }
       epAfter(side,from,to,p.t === 'P');
     }
@@ -10674,6 +10663,7 @@ async function enemyExec(plan, sub){
     B.board[to] = {...here, t:pt}; promoted = pt;
   } else if(promo) (window.__promoLost = window.__promoLost || []).push({to, why:thorns ? 'thorns' : trapped ? (here && here.side === 'me' ? 'trap-turned' : 'trap') : 'gone'});
   enTest('post'); try{ setTimeout(() => { try{ laEnemyDone(); }catch(e){} }, 650); }catch(e){}
+  const revived=armyRevive(lost);
   await enSafe('seen', () => { B.seenEn = B.seenEn || {}; B.seenEn[posKey(B.board)] = 1; });
   // 5. log and check
   await enSafe('log', () => { drawBoard();
@@ -10682,6 +10672,7 @@ async function enemyExec(plan, sub){
   if(lost){
     await enSafe('damage', () => { B.lost++; B.streak = 0; showCombo(); chalEnemyCapture(); try{ laLost(lost); }catch(e){}
       const scoreBefore = B.score, dmg = applyScoreDamage(lost);   // Score Damage: one capture = one penalty
+      if(revived>=0) pop(revived,TYPE[lost.t].name+' returns','fxg');
       if(dmg) scoreFly(to, dmg, 'loss');
       if(dmg && B.score < scoreBefore) coach('damage');
       sfx.bad(); pop(to, `Lost ${TYPE[lost.t].name}${dmg ? ` · −${dmg}` : ''}`, 'fxm'); });
@@ -11488,7 +11479,7 @@ function laArmyHtml(){
 function armyInfo(){
   const counts = {}; RUN.roster.filter(Boolean).forEach(s => { const t = parseR(s).t; counts[t] = (counts[t]||0) + 1; });
   const specials = RUN.roster.filter(s => s && parseR(s).e).map(parseR);
-  modal(`<h2>Your army</h2>
+  modal(`<h2>Your army</h2>${campaignGearActive()?armyPerkText():''}
     <div class="levels">${Object.keys(TYPE).map(k => k === 'K' ? kingLvCell() : `<div class="lv">${pieceSVG(k,'me')}<div><b>${TYPE[k].name} ×${counts[k]||0}</b><br>${lvLabel(k)} · <span class="fxc">${TYPE[k].chips + TYPE[k].lc*(effLv(k)-1)}</span>×<span class="fxm">${TYPE[k].mult + TYPE[k].lm*(effLv(k)-1)}</span></div></div>`).join('')}</div>
     ${specials.length ? `<p style="margin:0;font-family:var(--display)">Special pieces</p>${specials.map(x => `<div class="kv" style="align-items:center"><span style="display:flex;align-items:center;gap:6px"><span style="width:26px;display:inline-block">${pieceSVG(x.t,'me',x.e)}</span><b>${eNames(x.e)} ${TYPE[x.t].name}</b></span></div>${eList(x.e).map(z => `<p class="muted" style="font-size:12.5px;margin:-4px 0 4px 32px"><span style="color:${ENCH[z].col}">${ENCH[z].name}:</span> ${ENCH[z].desc}</p>`).join('')}`).join('')}` : ''}
     <p class="muted" style="font-size:13px">A capture scores the attacker's Material × Brilliance, plus the captured piece's value in Material: Pawn 10, Knight 30, Bishop 30, Rook 50, Queen 90. Giving check adds <span class="fxc">+25 Material</span> and <span class="fxm">+2 Brilliance</span>, or scores 25 × 2 on its own (halved for each extra check in a round, and nothing if the position repeats). Captures back to back build a Combo multiplier. Checkmate wins the round.</p>
@@ -13201,7 +13192,7 @@ const ORDER = ['K','Q','R','B','N','P'];
 function armyStrip(){
   const list = RUN.roster.map((s, ri) => s ? {...parseR(s), ri} : null).filter(Boolean).sort((a,b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));
   const counts = ORDER.map(t => [t, list.filter(x => x.t === t).length]).filter(x => x[1]);
-  return `<div class="armystrip"><div class="lab"><b>Your army · ${RUN && !MATCH ? armyCapTxt() : list.length + '/16'}</b>${onTitle === false && RUN.inShop ? '<em>Tap a piece to release it</em>' : ''}</div>
+  return `<div class="armystrip"><div class="lab"><b>${campaignGearActive() && campaignArmy() ? campaignArmy().name : 'Your army'} · ${RUN && !MATCH ? armyCapTxt() : list.length + '/16'}</b>${onTitle === false && RUN.inShop ? '<em>Tap a piece to release it</em>' : ''}</div>
     <div class="army" aria-label="${counts.map(([t,n]) => `${n} ${TYPE[t].name}${n>1?'s':''}`).join(', ')}">${list.map(x => `<button class="apc" data-ari="${x.ri}" aria-label="${(() => { const c = RUN && RUN.roster[x.ri] ? laParse(RUN.roster[x.ri]) : null; return c ? `${c.n}, ${TYPE[x.t].name}, ${LA_P[c.p]}` : TYPE[x.t].name; })()}">${pieceSVG(x.t,'me',x.e)}${eList(x.e).length > 1 ? `<span class="edots">${eList(x.e).map(z => `<i style="background:${ENCH[z].col}"></i>`).join('')}</span>` : ''}${(() => { const c = RUN && RUN.roster[x.ri] ? laParse(RUN.roster[x.ri]) : null; return c ? `<i class="apers" title="${LA_P[c.p]}">${LA_PI[c.p]}</i>` : ''; })()}</button>`).join('')}</div></div>`;
 }
 function releaseValue(x){ return Math.max(1, Math.floor(TYPE[x.t].cost/2)) + eList(x.e).length; }
