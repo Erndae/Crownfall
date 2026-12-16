@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=367"></script>
-<script src="piece-designs.js?v=367"></script>
-<script src="character-style.js?v=367"></script>
-<script src="campaign-opponents.js?v=367"></script>
-<script src="campaign-dialogue.js?v=367"></script>
-<link rel="stylesheet" href="character-style.css?v=367">
+<script src="gameplay-polish.js?v=368"></script>
+<script src="piece-designs.js?v=368"></script>
+<script src="character-style.js?v=368"></script>
+<script src="campaign-opponents.js?v=368"></script>
+<script src="campaign-dialogue.js?v=368"></script>
+<link rel="stylesheet" href="character-style.css?v=368">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=367">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=367">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=367">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=368">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=368">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=368">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2228,6 +2228,17 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .dr-form i{aspect-ratio:1;display:grid;place-items:center;background:var(--board-pale)}
 .dr-form i.dk{background:var(--board-deep)}
 .dr-form svg{width:88%;height:88%}
+.legacy-panel{display:block;text-align:left;line-height:1.4;font-size:14px;color:#ebdcc5;background:#1c1718ed;border:1px solid #856a46;border-radius:7px;padding:9px 11px;margin:6px 0;overflow-wrap:anywhere}
+.legacy-panel summary,.legacy-panel b,.legacy-panel strong{color:#f6d491}
+.legacy-panel summary{cursor:pointer;font-weight:700}
+.legacy-panel .btn,.legacy-panel select,.legacy-path{margin:5px 0;width:100%;height:auto;white-space:normal}
+.legacy-panel select{padding:9px;font-size:16px;background:#322722;color:#fff}
+.legacy-panel .btn{display:block;font-size:15px;padding:9px}
+.legacy-panel .btn small{display:block;font:13px/1.35 system-ui;text-transform:none}
+.legacy-panel [aria-pressed=true]{border-color:#ffd583;background:#674426}
+.legacy-path{grid-template-columns:50px 1fr!important}
+.legacy-path svg,.relic .army-banner{width:100%;height:auto;max-height:57px}
+.draft .legacy-panel{margin:0;padding:5px 10px}
 .army-choices{display:grid;gap:6px}
 .army-choice{display:grid;grid-template-columns:36px 1fr 20px;gap:9px;align-items:center;border:1px solid #76634e;border-radius:6px;text-align:left;padding:7px 9px;background:var(--ink-panel);color:var(--vellum);font:13px/1.25 var(--body)}
 .army-choice svg.pc{width:36px;height:36px}
@@ -2293,11 +2304,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=367">
-<link rel="stylesheet" href="ruler-style.css?v=367">
-<link rel="stylesheet" href="gameplay-polish.css?v=367">
-<link rel="stylesheet" href="storybook.css?v=367">
-<link rel="stylesheet" href="outfitter.css?v=367">
+<link rel="stylesheet" href="city-board.css?v=368">
+<link rel="stylesheet" href="ruler-style.css?v=368">
+<link rel="stylesheet" href="gameplay-polish.css?v=368">
+<link rel="stylesheet" href="storybook.css?v=368">
+<link rel="stylesheet" href="outfitter.css?v=368">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2957,7 +2968,7 @@ function bridgeChallenge(vex=false,id=null){
   reset();dialog.showModal();
 }
 
-const R = id => RELICS.find(r => r.id === id);
+const R = id => RELICS.find(r => r.id === id) || (String(id).startsWith('seal_') ? INSIGNIA[id] : undefined);
 /* v308 TILES WEAR OUT (every Land's tiles, campaign only): a tile lasts a number of fights set by its rarity (common 6,
    uncommon 8, rare 10). Every campaign fight you play with it, won or lost, uses one; at 0 it crumbles and frees its slot.
    Tiles cost 30% less, selling refunds by what is left, and the store can recharge one to full. The Daily Run, Crown
@@ -3028,6 +3039,7 @@ const RELIC_ART_ORDER = [
   'martyr','nerve','sweep','aegis','chain','trap'
 ];
 function relicIcon(r){
+  if(r.army)return armyBanner(armyById(r.army));
   const slot = RELIC_ART_ORDER.indexOf(r.id);
   if(slot >= 0){
     const x = (slot % 5) * 25, y = Math.floor(slot / 5) * 20;
@@ -4170,7 +4182,7 @@ function ngAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); ACH.ng_next = next; ACH.ng_story_next = st; saveAch(); edictPick(() => diffPick(() => wheelName(() => draftScreen()))); };   // v259   // v231: then the difficulty   // v226: choose an Edict first
 }
-const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('journal_') || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
+const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('journal_') || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats' || k === 'armyChronicle';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
 function mergeAch(local, cloud){
   const le = +local.campaign_epoch || 0, ce = +cloud.campaign_epoch || 0, out = {};
   for(const k in cloud) if(!isCampaignKey(k)) out[k] = cloud[k];
@@ -4192,6 +4204,7 @@ const recAdd = (s, k, n = 1) => { s[k] = (+s[k] || 0) + n; };
 function recFight(won){   // once per fight, at its win or its loss
   try{ if(!B || B.recDone || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH)) return; B.recDone = 1;
     const l = land(), ruler = rulerFight(), sc = Math.round(+B.score || 0), cap = +B.recCap || 0, mate = won && !!B.mate;
+    settleArmy(won);
     recBump(s => { recAdd(s, won ? 'w' : 'l'); recAdd(s, (won ? 'w_' : 'l_') + l); recAdd(s, 'cap', cap); if(mate) recAdd(s, 'mate');
       if(won && ruler) recAdd(s, 'rul'); if(won && sc > (+s.best || 0)){ s.best = sc; s.bestAt = l; } });
   }catch(e){} }
@@ -4208,6 +4221,7 @@ function campaignRecord(after){
   const lands = REC_LANDS.filter(l => (+C['w_' + l] || 0) + (+C['l_' + l] || 0) > 0 || won.includes(l));
   const cyc = ngLevel() ? ngLabel() : 'First campaign', diff = CDIFF[ACH.cdiff] ? CDIFF[ACH.cdiff].name : 'Normal';
   const m = modal(`<div class="jtop"><div><small>${runnerTitle()}</small><h2>Campaign Record</h2></div><button class="btn ghost backbtn" id="recdone">Done</button></div>
+    ${chronicleHTML()}
     <section class="rec-s"><h3>This campaign<span>${cyc} · ${diff}</span></h3>
       <div class="rec-g">${tile(num(C.w), 'Fights won', `${num(C.l)} lost · ${pct(C)} won`)}${tile(won.length, 'Rulers defeated', `${circ} / ${(REC_LANDS.length - 1) * CIRCUITS.length} circuits`)}
         ${tile(num(C.cap), 'Pieces captured', `${num(C.mate)} by checkmate win${+C.mate === 1 ? '' : 's'}`)}${tile(C.best ? num(C.best) : '—', 'Best fight score', C.bestAt ? name(C.bestAt) : '')}
@@ -4278,6 +4292,7 @@ function armyBanner(army){
     <path stroke="#f4d898" stroke-width="3" stroke-linecap="round" d="M2 4H62"/>
     <g transform="translate(7 9)"><path fill="#f8d998" fill-rule="evenodd" d="${a.charge}"/>
     ${a.lines?`<path fill="none" stroke="${a.ink||'#f8d998'}" stroke-width="2" d="${a.lines}"/>`:''}</g>
+    ${army.path===0?'<path fill="#381e12" stroke="#ffd57b" stroke-width="1.6" d="M16 48L24 52 32 44 40 52 48 48 42 59H22Z"/><circle cx="32" cy="53" r="3" fill="#d05138"/>':army.path===1?'<path fill="#b9e8f3" stroke="#253141" d="M32 60Q9 56 4 28L20 43 13 41 25 50 19 49 32 55 45 49 39 50 51 41 44 43 60 28Q55 56 32 60Z"/>':''}
     <path fill="#ffe6af" d="M32 56l3 3-3 3-3-3Z"/></svg>`;
 }
 function armyVictory(army){
@@ -4293,8 +4308,242 @@ function armySignal(text){
   el.innerHTML=armyBanner(a)+'<span><b>'+a.name+'</b>'+text+'</span>';
   host.appendChild(el); setTimeout(()=>el.remove(),1650);
 }
-const armyById = id => ARMIES.find(x=>x.id===id);
-const campaignArmy = () => armyById(draftGet()?.army);
+
+// Campaign legacies. Only small IDs go into saves, never callbacks or markup.
+const HIDDEN_ARMIES=[
+  {id:'falcons',name:'Dawn Falcons',icon:'B',counts:{B:3,N:1,P:4},perk:'Bishop captures from 3+ squares score ×2.',goal:'Win a battle with four captures in one streak.'},
+  {id:'wardens',name:'Stone Wardens',icon:'R',counts:{R:2,B:1,P:5},perk:'Rooks gain +60 Material while your army is intact.',goal:'Win Stage 3 or later without losing a piece.'},
+  {id:'embers',name:'Ember Court',icon:'Q',counts:{Q:1,B:1,P:5},perk:'Captures that give check score ×2.',goal:'Win a battle by checkmate.'}
+];
+Object.assign(ARMY_COLORS,{
+  falcons:{color:'#436c77',charge:'M25 15L31 9 29 17 48 5 43 19 30 27 35 43 25 37 15 43 20 27 7 19 2 5 21 17 20 10Z',notes:[330,494,659,988],line:['The wind turned in our favor.','We saw the opening from above.']},
+  wardens:{color:'#525166',charge:'M7 7H15V14H21V7H29V14H35V7H43V20L39 23V39H44V45H6V39H11V23L7 20ZM20 40H30V32Q25 23 20 32Z',notes:[147,220,294,440],line:['The wall held.','Another stone for the keep.']},
+  embers:{color:'#8b342d',charge:'M25 46Q3 42 9 17L17 24Q12 9 27 2Q25 12 34 21L40 13Q51 37 25 46ZM25 43Q36 37 25 24Q14 37 25 43Z',notes:[247,330,494,740],line:['The coals still glow.','Keep one flame for the road.']}
+});
+const allArmies=()=>ARMIES.concat(HIDDEN_ARMIES.filter(a=>ACH['muster_'+a.id]));
+// Each branch pairs an engraved charge with a combat rule.
+const BRANCHES={
+  cavalry:[['Royal Lancers','Knight captures gain another ×1.5.',c=>c.a==='N'&&{x:1.5}],['Shadow Riders','Once per battle, take an extra move after a non-checking Knight capture on a normal turn before reaching the target.']],
+  merchants:[['Goldsmiths','With $15 or more, captures gain +40 Material.',c=>c.money>=15&&{c:40}],['Privateers','Capturing a non-Pawn adds +4 Brilliance.',c=>c.v!=='P'&&{m:4}]],
+  undead:[['Grave Choir','After a loss on the board, captures gain +5 Brilliance.',c=>c.lost>0&&{m:5}],['Pale Court','Queen captures gain +60 Material.',c=>c.a==='Q'&&{c:60}]],
+  outcasts:[['Free March','Pawn captures gain +5 Brilliance.',c=>c.a==='P'&&{m:5}],['Uprising','Taking a more valuable piece doubles the score.',c=>c.vv>TYPE[c.a].val&&{x:2}]],
+  guard:[['Citadel','Rook captures gain +4 Brilliance.',c=>c.a==='R'&&{m:4}],['King’s Hand','King captures score ×3.',c=>c.a==='K'&&{x:3}]],
+  falcons:[['Highwing','Captures from 4+ squares gain +6 Brilliance.',c=>c.dist>=4&&{m:6}],['Nightwatch','Bishops gain +45 Material on captures.',c=>c.a==='B'&&{c:45}]],
+  wardens:[['Gatekeepers','First capture gains +80 Material.',c=>!c.before&&{c:80}],['Iron Line','After a loss on the board, Rook captures score ×2.',c=>c.lost&&c.a==='R'&&{x:2}]],
+  embers:[['Sun Court','Queen captures that give check score another ×2.',c=>c.a==='Q'&&c.check&&{x:2}],['Ashfall','Streak captures gain +4 Brilliance.',c=>c.streak&&{m:4}]]
+};
+function evolved(a,path){
+  const branch=a && BRANCHES[a.id]?.[path];
+  return branch?{...a,path,name:branch[0],perk:a.perk+' '+branch[1]}:a;
+}
+function evolveArmy(done){
+  const d=draftGet(), a=campaignArmy();
+  if(!a || a.path!=null || !worldCrowns()) return false;
+  const m=modal(`<h2>Raise a new banner</h2><p>${a.name} keeps its original perk. Choose one more for the rest of this campaign.</p>
+    ${BRANCHES[a.id].map(([name,perk],i)=>`<button class="army-choice legacy-path" data-path="${i}">${armyBanner(evolved(a,i))}<span><b>${name}</b>${perk}</span></button>`).join('')}
+    <button class="btn ghost" id="deferPath">Decide later</button>`);
+  m.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{
+    if(draftGet()!==d || d.path!=null)return;
+    d.path=Number(b.dataset.path);saveAch();m.remove();done();
+  });
+  m.querySelector('#deferPath').onclick=()=>{m.remove();done();};
+  return true;
+}
+const BONDS=[
+  ['cavalry','fork','Pincer','Knight captures attacking two enemies gain +6 Brilliance.',c=>c.a==='N'&&c.fork>=2&&{m:6}],
+  ['rooklift','longshot','Siege Line','Rook captures from 4+ squares score ×2.',c=>c.a==='R'&&c.dist>=4&&{x:2}],
+  ['opening','pawnstorm','First Light','Opening with a Pawn capture adds +80 Material.',c=>!c.before&&c.a==='P'&&{c:80}],
+  ['diagonal','longshot','Crossfire','Bishop captures from 3+ squares gain +5 Brilliance.',c=>c.a==='B'&&c.dist>=3&&{m:5}],
+  ['royalguard','fork','Queen’s Net','Queen captures threatening another piece add +70 Material.',c=>c.a==='Q'&&c.fork&&{c:70}],
+  ['momentum','opening','Rolling Thunder','Captures in a streak add +35 Material.',c=>c.streak&&{c:35}]
+];
+function legacyBonuses(ctx){
+  const a=campaignArmy(), branch=a&&BRANCHES[a.id][a.path], out=[];
+  const perk=branch?.[2]?.(ctx);
+  if(perk)out.push({src:'army',name:a.name,...perk});
+  if(armyIs('falcons')&&ctx.a==='B'&&ctx.dist>=3 || armyIs('embers')&&ctx.check)out.push({src:'army',name:armyById(a.id).name,x:2});
+  if(armyIs('wardens')&&!ctx.lost&&ctx.a==='R')out.push({src:'army',name:'Stone Wardens',c:60});
+  for(const [l,r,name,,trigger] of BONDS){
+    const effect=has(l)&&has(r)&&trigger(ctx);
+    if(effect)out.push({src:'synergy',name,...effect});
+  }
+  return out;
+}
+function bondsHTML(){
+  const active=BONDS.filter(([a,b])=>has(a)&&has(b)).length;
+  return `<details class="legacy-panel"><summary>Tile synergies · ${active} active</summary>${BONDS.map(([a,b,n,d])=>{
+    const live=has(a)&&has(b), known=live||ACH['bond_'+a+b];
+    return `<p><b>${live?'◆ ':''}${known?n:'Undiscovered'}</b><br>${[a,b].map(id=>has(id)?`<strong>${R(id).name}</strong>`:R(id).name).join(' + ')}${known?'<br>'+d:''}</p>`;
+  }).join('')}</details>`;
+}
+
+
+// A single commission each visit to stages two and four, independent of restocks.
+const COMMISSIONS={
+  cavalry:['Spur of Dawn','N','Outrider','travel 2+ squares',c=>c.dist>=2],
+  merchants:['Ledger Seal','B','Tithekeeper','have $10 or more',c=>c.money>=10],
+  undead:['Grave Lantern','P','Revenant','have lost a piece',c=>c.lost>0],
+  outcasts:['Free Banner','P','Defiant','take an equal or stronger piece',c=>c.vv>=TYPE[c.a].val],
+  guard:['Oathstone','R','Sentinel','have lost no pieces',c=>!c.lost],
+  falcons:['Sky Feather','B','Windrider','threaten another piece',c=>c.fork>0],
+  wardens:['Keystone','R','Bastion','move at most 3 squares',c=>c.dist<=3],
+  embers:['Heart Coal','Q','Kindled','continue a streak',c=>c.streak]
+};
+// Registered after ENCH_IDS is frozen for the ordinary forge and random rewards.
+for(const [id,[,,name,when,test]] of Object.entries(COMMISSIONS)){
+  const key='oath_'+id;
+  SHORT[key]='+40 Material and +2 Brilliance on captures when you '+when;
+  ENCH[key]={name,desc:SHORT[key]+'.',col:'#f5c879',test};
+  EGLYPH[key]='<path d="M4 4L12 2L20 4V12Q19 18 12 22Q5 18 4 12Z M8 10L12 6L16 10L12 15Z"/>';
+}
+const INSIGNIA=Object.fromEntries(Object.entries(COMMISSIONS).map(([army,[name,t]])=>{
+  const id='seal_'+army;
+  return [id,{id,name,army,r:'rare',cost:13,fx:'+5',fc:'m',icon:t,desc:`${TYPE[t].name} captures gain +5 Brilliance.`,on:c=>c.a===t?{m:5}:null}];
+}));
+function commission(){
+  if(!campaignGearActive()||RUN.won||RUN.circuit==='ruler'||![2,4].includes(RUN.ante)||RUN.commission===RUN.ante)return;
+  const a=campaignArmy();if(!a)return;
+  const tile=INSIGNIA['seal_'+a.id], e='oath_'+a.id;
+  const t=[tile.icon,...Object.keys(a.counts),'B','N','R','P'].find(betaCan)||tile.icon;
+  const targets=forgeTargets().filter(x=>!forgeFull(x.e)&&!eList(x.e).includes(e)&&(!ENCH[e].only||ENCH[e].only.includes(x.t)));
+  return {a,tile,t,e,targets};
+}
+function armyMarketHTML(){
+  const offer=commission();if(!offer)return '';
+  const {a,tile,t,e,targets}=offer;
+  const option=(key,label,price,ok)=>`<button class="btn ghost" data-order="${key}" ${ok&&RUN.money>=price?'':'disabled'}>${label} · $${price}</button>`;
+  return `<details class="legacy-panel"><summary>${a.name} · Army store</summary>
+    <p>One order this stage. ${tile.desc}</p>
+    ${option('tile',has(tile.id)?'Already equipped':RUN.relics.length>=5?'Tile slots full':tile.name,9,!has(tile.id)&&RUN.relics.length<5)}
+    <p>${eNames(e)} · ${ENCH[e].desc}</p>
+    ${option('recruit',betaCan(t)?`Recruit ${ENCH[e].name} ${TYPE[t].name}`:'Recruit limit reached',8,betaCan(t))}
+    ${targets.length?`<select aria-label="Piece to enhance" id="commissionTarget">${targets.map(x=>`<option value="${x.ri}">${TYPE[x.t].name} · ${laParse(RUN.roster[x.ri])?.n||x.ri+1}</option>`).join('')}</select>`:''}
+    ${option('forge',targets.length?'Apply '+ENCH[e].name:'No eligible piece',6,targets.length)}</details>`;
+}
+function buyOrder(kind,ri){
+  const offer=commission();if(!offer)return false;
+  const {tile,t,e,targets}=offer, price={tile:9,recruit:8,forge:6}[kind];
+  if(!Number.isFinite(price)||RUN.money<price)return false;
+  if(kind==='tile'){
+    if(has(tile.id)||RUN.relics.length>=5)return false;
+    RUN.relics.push(tile.id);if(RUN.rch)delete RUN.rch[tile.id];
+  }else if(kind==='recruit'){
+    if(!betaCan(t))return false;
+    recruitAdd(t+':'+e);checkSpell();
+  }else{
+    const x=targets.find(o=>o.ri===ri);if(!x)return false;
+    RUN.roster[ri]=laStr(x.t,[...eList(x.e),e].join('+'),laSeg(RUN.roster[ri]));checkSpell();
+  }
+  spend(price); RUN.commission=RUN.ante;save();return true;
+}
+const stakes=[
+  ['Standard',0,'Normal target and rewards'],
+  ['High stakes',25,'+$8 on victory'],
+  ['Treasure hunt',40,'Random rare Tile, or $12 if unavailable'],
+  ['Field training',50,'+1 level to your army’s specialty, or $12 at max']
+];
+function stakesAllowed(){return campaignGearActive()&&!RUN.won&&RUN.circuit!=='ruler'&&RUN.blind===2&&RUN.ante>1;}
+function wagerLevel(){return stakesAllowed()&&stakes[RUN.stake]?RUN.stake:0;}
+function stakesHTML(){
+  if(!stakesAllowed())return '';
+  const t=campaignArmy()?.icon||'P';
+  return `<details class="legacy-panel"><summary id="stakeLabel">${stakeLabel()}</summary><p>Choose one for this battle. A defeat ends the wager.</p>
+    ${stakes.map(([name,p,desc],i)=>`<button class="btn ghost" data-stake="${i}" aria-pressed="${wagerLevel()===i}">${name}${p?' · +'+p+'% target':''}<small>${desc.replace('your army’s specialty',TYPE[t].name+'s')}</small></button>`).join('')}</details>`;
+}
+function stakeLabel(){return (wagerLevel()?stakes[wagerLevel()][0]:'Optional stakes')+' · '+target().toLocaleString();}
+function bindStakes(root){
+  root.querySelectorAll('[data-stake]').forEach(b=>b.onclick=()=>{
+    if(!stakesAllowed()||B&&!B.done)return;
+    RUN.stake=Number(b.dataset.stake);save();
+    root.querySelectorAll('[data-stake]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+    root.querySelector('#stakeLabel').textContent=stakeLabel();
+    const goal=root.querySelector('#legacyGoal');if(goal)goal.textContent=target().toLocaleString();
+    b.closest('details').open=false;
+  });
+}
+function payStake(){
+  const level=wagerLevel();if(!level)return {cash:0,note:''};
+  delete RUN.stake;
+  if(level===2&&RUN.relics.length<5){
+    const pool=RELICS.filter(r=>r.r==='rare'&&!has(r.id));
+    if(pool.length){ const tile=pick(pool);RUN.relics.push(tile.id);if(RUN.rch)delete RUN.rch[tile.id];return {cash:0,note:'Rare Tile · '+tile.name}; }
+  }
+  const t=campaignArmy()?.icon||'P';
+  if(level===3&&effLv(t)<LV_MAX){RUN.lv[t]=effLv(t)+1;return {cash:0,note:TYPE[t].name+'s trained to Lv. '+effLv(t)};}
+  const cash=level===1?8:12;
+  return {cash,note:'Stakes +$'+cash};
+}
+
+
+// Save per-move totals with the board. Only commit the ledger when recFight settles it.
+function chronicleMove(mover,res){
+  if(!campaignGearActive()||!res.total)return;
+  const x=B.ledger??={pieces:{},tiles:{},streak:0};
+  const ch=laParse(RUN.roster[mover.ri]), name=(ch?.n?ch.n+' · ':'')+TYPE[mover.t].name;
+  const piece=x.pieces[ch?.id||mover.t]??={name,total:0};
+  piece.total+=res.total;
+  x.streak=Math.max(x.streak,B.streak);
+  if(res.total>(x.best?.total||0))x.best={total:res.total,t:mover.t,label:res.label,chain:res.steps.filter(s=>['army','synergy','mythic','relic','card','combo'].includes(s.src)).map(s=>s.name||'Streak ×'+s.x).join(' · ')};
+  let c=0,m=0;
+  for(const s of res.steps){
+    const before=c*m;c+=s.c||0;m=(m+(s.m||0))*(s.x??1);
+    if(s.src==='relic'||s.src==='mythic'){
+      const tile=x.tiles[s.name]??={name:s.name,total:0};tile.total+=Math.round(c*m-before);
+    }
+  }
+}
+function settleArmy(won){
+  if(!campaignGearActive())return;
+  if(!won)delete RUN.stake;
+  const record=ACH.armyChronicle??={pieces:{},tiles:{},streak:0}, x=B.ledger;
+  if(x){
+    record.streak=Math.max(record.streak,x.streak);
+    if(x.best?.total>(record.best?.total||0))record.best=x.best;
+    for(const key of ['pieces','tiles'])for(const [id,item] of Object.entries(x[key])){
+      const entry=record[key][id]??={name:item.name,total:0};entry.total+=item.total;
+    }
+  }
+  const a=campaignArmy();
+  if(a){const career=ACH['career_'+a.id]??={wins:0,fights:0};career.fights++;if(won)career.wins++;}
+  for(const [l,r,name,desc] of BONDS)if(has(l)&&has(r)&&!ACH['bond_'+l+r]){
+    ACH['bond_'+l+r]=1;achShow.q.push({name:'Synergy · '+name,desc});
+  }
+  if(!won)return;
+  for(const army of HIDDEN_ARMIES){
+    const key='muster_'+army.id;
+    if(!ACH[key]&&({falcons:Math.max(x?.streak||0,B.streak)>=4,wardens:RUN.ante>=3&&B.lost===0,embers:B.mate})[army.id]){
+      ACH[key]=1;achShow.q.push({name:army.name,desc:'New starting army · '+army.perk});
+    }
+  }
+  // One return per land. Leave circuit bosses and the scripted third stage intact.
+  if(RUN.ante===1&&RUN.blind===2&&RUN.circuit!=='ruler'&&bossAt(3)!=='crown'&&!record['rematch_'+land()]&&(B.mate||x?.streak>=2)){
+    const name=campaignOpponentName(RUN,1);if(!name||(!B.mate&&!x?.best?.t))return;
+    const t=x?.best?.t, close=B.mate||t==='N'||t==='P'||t==='K';
+    const defeat=B.mate?'checkmate':'your '+TYPE[t].name;
+    RUN.returning={name,defeat,style:close?'defensive':'aggressive',signature:close?'royalGuard':'knightRush',
+      tactic:close?'Layered guard':'Mounted counterattack',weakness:close?'Draw the guards out before attacking.':'Trade the advanced Knights before opening files.'};
+    record['rematch_'+land()]=true;
+  }
+}
+function rivalryHTML(){
+  const r=RUN?.returning;
+  if(!campaignGearActive()||!r||RUN.ante!==3)return '';
+  return `<p class="legacy-panel"><b>${r.name} returns</b> after losing to ${r.defeat}. ${r.tactic} · ${r.weakness}</p>`;
+}
+function chronicleHTML(){
+  const rec=ACH.armyChronicle||{}, top=obj=>Object.values(obj||{}).sort((a,b)=>b.total-a.total)[0];
+  const best=allArmies().map(a=>({name:a.name,...ACH['career_'+a.id]})).filter(a=>a.fights).sort((a,b)=>b.wins/b.fights-a.wins/a.fights||b.wins-a.wins)[0];
+  const line=o=>o?`${o.name} · ${o.total.toLocaleString()}`:'—';
+  return `<section class="rec-s"><h3>Army records</h3>
+    <p>Strongest combo · ${rec.best?rec.best.total.toLocaleString()+' · '+rec.best.label+'<br>'+rec.best.chain:'—'}</p>
+    <p>Top piece · ${line(top(rec.pieces))}</p><p>Most valuable Tile · ${line(top(rec.tiles))}</p>
+    <small>Tile points count the increase when each Tile triggers.</small>
+    <p>Longest capture streak · ${rec.streak||0}</p><p>Best career win rate · ${best?best.name+' · '+best.wins+'/'+best.fights:'—'}</p></section>`;
+}
+
+
+const armyById = id => allArmies().find(x=>x.id===id);
+const campaignArmy = () => evolved(armyById(draftGet()?.army),draftGet()?.path);
 const armyIs = id => campaignGearActive() && draftGet()?.army===id;
 function armyPerkText(){
   const a=campaignArmy();
@@ -4352,8 +4601,9 @@ function draftScreen(){
   app.innerHTML=`<section class="screen draft">
     <div class="dr-top"><h2>Choose your army</h2><button class="btn ghost" id="drback">Back</button></div>
     <div class="dr-army" aria-live="polite"></div>
-    <div class="army-choices" role="group" aria-label="Campaign armies">${ARMIES.map(a=>
+    <div class="army-choices" role="group" aria-label="Campaign armies">${allArmies().map(a=>
       `<button class="army-choice" data-army="${a.id}">${armyBanner(a)}<span><b>${a.name}</b>${a.perk}</span><i aria-hidden="true"></i></button>`).join('')}</div>
+    <details class="legacy-panel"><summary>Secret armies · ${allArmies().length-ARMIES.length}/3</summary>${HIDDEN_ARMIES.map(a=>'<p>'+(ACH['muster_'+a.id]?'✓ '+a.name:a.goal)+'</p>').join('')}</details>
     <button class="btn" id="drok">Confirm army</button>
   </section>`;
   const buttons=app.querySelectorAll('[data-army]');
@@ -4755,7 +5005,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 367;
+const GAME_VERSION = 368;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -4880,6 +5130,10 @@ function targetParts(i){
 }
 // a fight's target is fixed the first time it is shown or played, so Training bought afterwards never changes it
 function targetFor(i){
+  const base=baseTargetFor(i), level=i===RUN?.blind?wagerLevel():0;
+  return level?Math.ceil(base*(100+stakes[level][1])/100):base;
+}
+function baseTargetFor(i){
   if(RUN && RUN.gauntlet && !MATCH){ const key = 'g|' + RUN.gId + '|' + RUN.gWave; if(RUN.fightTarget && RUN.fightTarget.key === key) return RUN.fightTarget.t;   // v151: fixed for the wave (retries too)
     const t = gTarget(); if(i === RUN.blind) RUN.fightTarget = {key, t}; return t; }
   const key = [RUN.land, RUN.circuit, RUN.ante, i].join('|');
@@ -5431,7 +5685,7 @@ function aiRating(){
   if(MATCH) return matchDiff().rating;
   if(RUN.gauntlet) return gRating();   // v151
   const lad = AI_LADDER[land()] || AI_LADDER.street, st = RUN.circuit === 'ruler' ? 0 : STAGE_AI[clamp(RUN.ante, 1, 4) - 1];
-  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (cdiff() === 'easy' ? easyRating() : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + NG_WEIGHT_AI * ngWeight() + (easyRuler() ? EASY_RULER_AI : 0)));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
+  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (RUN.returning&&RUN.ante===3?80:0) + (cdiff() === 'easy' ? easyRating() : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + NG_WEIGHT_AI * ngWeight() + (easyRuler() ? EASY_RULER_AI : 0)));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
 }
 function armySize(){
   if(RUN && RUN.gauntlet) return gEnemyN();   // v151
@@ -6448,6 +6702,9 @@ function scoreCapture(from, to, pt){
     steps.push({src:'outfit',name:outfit.name,c,m});
   }
   const me = b[from];
+  if(victim && me.side==='me' && campaignGearActive())for(const id of eList(me.e)){
+    if(ENCH[id].test?.(ctx)){ chips+=40;mult+=2;steps.push({src:'ench',name:ENCH[id].name,c:40,m:2}); }
+  }
   if(victim && hasE(me,'iron')){ mult += 4; steps.push({src:'ench', name:ENCH.iron.name, m:4}); }
   if(victim && hasE(me,'fire')){ chips += 50; steps.push({src:'ench', name:ENCH.fire.name, c:50}); }
   if(victim && hasE(me,'royal')){ chips += 25; mult += 2; steps.push({src:'ench', name:ENCH.royal.name, c:25, m:2}); }
@@ -6465,6 +6722,9 @@ function scoreCapture(from, to, pt){
     if(e.c){ chips += e.c; steps.push({src:'relic', name:rel.name, k, c:e.c}); }
     if(e.m){ mult += e.m; steps.push({src:'relic', name:rel.name, k, m:e.m}); }
     if(e.x){ mult *= e.x; steps.push({src:'relic', name:rel.name, k, x:e.x}); } });
+  if(victim && b[from].side==='me' && campaignGearActive())for(const step of legacyBonuses(ctx)){
+    chips+=step.c||0;mult=(mult+(step.m||0))*(step.x||1);steps.push(step);
+  }
   const mythic=victim && b[from].side==='me' && mythicTile();
   if(mythic && mythic.triggers(ctx)){
     mult*=3;steps.push({src:'mythic',name:mythic.name,x:3});
@@ -7367,7 +7627,8 @@ function leaveBoard(dialogs = false){
   if(!B || B.done || dialogs) busy = false;
   window.scrollTo(0, 0);
 }
-function circuitSelect(startLand, startCircuit){
+function circuitSelect(startLand, startCircuit, offered=false){
+  if(!offered && !RUN && !MATCH && evolveArmy(()=>circuitSelect(startLand,startCircuit,true))) return;
   setTimeout(backupNudge, 900);   // v285
   sceneMusic('menu');
   leaveBoard();
@@ -7844,16 +8105,18 @@ function blindSelect(){
       ${i===2 && !boss.ruler && oppFace(bossName(boss.id)) ? `<i class="bface">${oppFace(bossName(boss.id))}</i>` : ''}
       <div class="chip" style="background:${bl.col}">${i === 2 && boss.ruler ? 'RULER' : i === 2 && boss.mini ? 'CIRCUIT BOSS' : i === 2 ? (['INTRO', 'RIVAL', 'ELITE'][RUN.ante - 1] || LV().chips[i]) : LV().chips[i]}</div>
       <span style="font-family:var(--display)">${i===2 ? bossName(boss.id) : roundName(i)}</span>
-      <small>Score at least</small><b>${t(i).toLocaleString()}</b>
+      <small>Score at least</small><b ${i===RUN.blind?'id="legacyGoal"':''}>${t(i).toLocaleString()}</b>
       <small>Reward $${bl.reward}</small>
       ${i===2 ? `<div class="bchips">${bossChips(boss.id).map(c => `<small class="bsig rule">${c}</small>`).join('')}${(() => { const a = SIG_BOSS[bossRuleName(boss.id)], t = a && ARCHE[sigBase(a)] && ARCHE[sigBase(a)].tag; return t ? `<small class="bsig">${t}</small>${DOUBLE_MARCH.has(sigBase(a)) ? '<small class="bsig dm">Double March</small>' : ''}` : ''; })()}</div>` : ''}
       ${i===2 && personaOf(boss.id) && personaOf(boss.id).style ? `<small class="bstyle">${STYLE_TXT[personaOf(boss.id).style].replace(/: (.)/, (m, c) => ' · ' + c.toUpperCase())}</small>` : ''}
       ${i===2 ? '<small class="bmore">Rules</small>' : ''}
       ${i===2 && boss.ruler ? `<span class="prize">${landCrownImage(land(), true)}<small>${landWon(land()) ? 'Defend' : 'Win'} ${/^The /.test(landCrownName(land())) ? landCrownName(land()) : 'the ' + landCrownName(land())}</small></span>` : ''}
     </div>`).join('')}</div>
+    ${rivalryHTML()}${stakesHTML()}
     <button class="btn" id="play">${RUN.blind===2 ? `Face ${bossName(boss.id)}` : `Play the ${roundName(RUN.blind)}`}</button>
     <div class="stagerow"><button class="btn ghost" id="stageShop" aria-label="Store: buy and upgrade">Store</button>
     <button class="btn ghost" id="trainbtn" aria-label="${UI.training}: you have $${RUN.money}">${UI.training}</button></div>
+    ${campaignGearActive()?bondsHTML():''}
     <!-- v303: piece levels live in the Barracks -->
     ${(RUN.cards||[]).length ? `<p class="muted" style="font-size:13px;text-align:center">${UI.card}s: ${(RUN.cards||[]).map(id => `<b style="color:${C(id).col}">${C(id).name}</b>`).join(', ')}</p>` : ''}
     ${armyStrip()}
@@ -7870,6 +8133,7 @@ function blindSelect(){
     outfitButton.onclick=()=>characterScreen(false,refresh);
     turn.onclick=()=>{savePortraitFacing(!portraitFront());refresh();};
   }
+  bindStakes(app);
   $('#stageShop').onclick = () => shop();
   $('#trainbtn').onclick = () => trainingModal(blindSelect);
   if(musicOn && !window.navigator?.connection?.saveData) musicFetch(battleMusic());
@@ -9185,7 +9449,7 @@ async function commitMovePreview(){
 function lossHTML(review){const esc=CrownfallPolish.escape;return `<div class="loss-review"><b>${esc(review.title)}</b><p>${esc(review.tip)}</p>${review.note?`<p class="last-turn">Last exchange: ${esc(review.note)}</p>`:''}</div>`;}
 function lossBoardHTML(log){const sn=log?.at(-1);if(!sn?.s)return '';let html='';for(let i=0;i<64;i++){const ch=sn.s[i],me=ch&&ch===ch.toUpperCase();html+=`<div class="sq ${(Math.floor(i/8)+i%8)%2?'d':'l'}${i===sn.t?' lastte':''}">${ch&&ch!=='.'?pieceSVG(ch.toUpperCase(),me?'me':'en'):''}</div>`;}return `<details><summary>Review final position</summary><div class="board loss-final">${html}</div></details>`;}
 function captureBonusText(score){
-  const sources = new Set(['ench','gear','circuit','card','relic','combo','charge','counter','army']);
+  const sources = new Set(['ench','gear','circuit','card','relic','combo','charge','counter','army','synergy','mythic']);
   const names = {circuit:'Rooftop bonus', combo:'Capture streak', charge:'Charge'};
   const steps = (score?.steps || []).filter(step => sources.has(step.src));
   return steps.map(step => {
@@ -9909,6 +10173,7 @@ async function doMove(from, to, pt){
     if(victim) coach('brilliance');
     if(victim){ B.streak++; if(B.streak >= 5) packAch('combo'); B.vic = B.vic || []; B.vic.push(victim.t); if(B.vic.includes('R') && B.vic.includes('Q')) packAch('siege'); }
     else if(res.check) B.streak = 0;
+    chronicleMove(mover,res);
     if(res.check && !res.rep) B.kingX = 0;   // v338: the Royal Decree is spent on the check it boosted
     showCombo();
     const dockPay = victim && B.caps===1 && activeCampaignOutfit()?.id==='dockhand' ? 1 : 0;
@@ -9953,6 +10218,9 @@ async function doMove(from, to, pt){
     else { if(victim && score0 < B.target && B.score > score0) B.captureFinish = B.score - score0; busy = false; if(isCrownless()) (window.__ck = window.__ck || {}).final = {type:'score', move:B.moveCount, score:B.score}; return winBlind(); }
   }
   if(loneKing()){ busy = false; return loneKingDefeat(); }
+  if(victim && mover.t==='N' && armyIs('cavalry') && draftGet().path===1 && !bonusMove && !B.shadowRide && !B.pendingWin && !res.check && B.score<B.target && initiativeLegal(to)){
+    B.shadowRide=true; B.initPhase=true; B.initFrom=to; B.enemyOwes=false; busy=false; save(); updateHud(); drawBoard(); armySignal('One extra move'); return;
+  }
   if(strike && !B.pendingWin){ busy = false; save(); drawBoard(); $('#hand').innerHTML = '<span class="money">Strike</span> Still your move'; return; }   // (a winning capture still waits for the enemy's reply)
   return endTurn(to);
 }
@@ -10854,7 +11122,7 @@ async function playScore(res, at, capture = false){
     sequence.classList.remove('army-step');
     if(rushed){
       const perk=res.steps.find(s=>s.src==='army');
-      if(perk) armySignal(perk.x?'×'+perk.x+' Brilliance':'+'+perk.m+' Brilliance');
+      if(perk) armySignal(perk.c?'+'+perk.c+' Material':perk.x?'×'+perk.x+' Brilliance':'+'+perk.m+' Brilliance');
     }
     const total = res.total;
     const record = capture && !MATCH && recordRunCapture(total);
@@ -12068,11 +12336,13 @@ function campaignResult({army,stage,opponent,score,extras,total,gift,finish,log,
     ${line?`<p class="army-line">“${line}”</p>`:''}
     <div class="result-next"><small>Up next · Stage ${run.ante}</small><b>${next}</b></div>
     ${offer?`<p>Store offer · ${offer}${mandatory?'':'. Next Battle passes on it.'}</p>`:''}
+    ${rivalryHTML()}${stakesHTML()}
     ${mandatory?'<p>A choice awaits you in the store.</p>':'<button class="btn" id="nextBattle">Next Battle</button>'}
     <button class="btn ghost" id="visitStore">Visit Store</button>
     <div class="result-links"><button id="peek">Review</button><button id="receipt">Details</button></div>
     <div hidden class="result-more">${receipt}</div>`);
   m.classList.add('vicm','result-screen');
+  bindStakes(m);
   achShow.q=achShow.q.filter(a=>a.story);
   addPeek(m,log);
   const more=m.querySelector('.result-more'), details=m.querySelector('#receipt');
@@ -12136,7 +12406,8 @@ function winBlind(){
   evWin();   // v139/v140: a wager bound to this fight settles (first try + its Challenge)
   const wagerPay=RUN.money-beforeWager;
   const pactCash = B.pact && B.pact.k === 'greed' ? B.pact.cash || 0 : 0;   // v223
-  const total = reward + movesBonus + interest + piggy + mateBonus + chal.cash + pactCash;
+  const stake=payStake();
+  const total = stake.cash + reward + movesBonus + interest + piggy + mateBonus + chal.cash + pactCash;
   const bossWin = RUN.blind === 2, finalWin = bossWin && RUN.ante === nStages() && !RUN.won;
   const bp = bossWin && !RUN.gauntlet ? personaOf(bossId()) : null;
   // presentation facts, captured before the commit below moves the run on
@@ -12154,6 +12425,7 @@ function winBlind(){
       ${piggy ? `<div class="kv"><span>Piggy Bank</span><b class="money">$${piggy}</b></div>` : ''}
       ${mateBonus ? `<div class="kv"><span>Checkmate bonus</span><b class="money">$${mateBonus}</b></div>` : ''}
       ${wagerPay ? `<div class="kv"><span>Wager</span><b class="money">$${wagerPay}</b></div>` : ''}
+      ${stake.note?'<p>'+stake.note+'</p>':''}
       ${pactCash ? `<div class="kv"><span>The Hunger's bargain</span><b class="money">$${pactCash}</b></div>` : ''}
       ${chal.cash ? `<div class="kv"><span>Challenge · ${chal.name}${chal.swap ? ' · +1 Swap next round' : ''}</span><b class="money">$${chal.cash}</b></div>` : ''}
       <div class="kv" style="border-top:1px solid var(--line);padding-top:6px"><span>Total</span><b class="money" style="font-size:20px">$${total+wagerPay}</b></div>
@@ -12196,6 +12468,7 @@ function winBlind(){
     const extras=[['Stage',reward],['Moves',movesBonus],['Savings',interest],['Piggy Bank',piggy],
       ['Checkmate',mateBonus],['Challenge',chal.cash],['Bargain',pactCash],['Wager',wagerPay]]
       .filter(([,value])=>value).map(([label,value])=>label+' $'+value);
+    if(stake.note) extras.push(stake.note);
     if(wager && !evW() && !wagerPay) extras.push('Wager lost');
     if(chal.swap) extras.push('+1 Swap');
     if(debtNote) extras.push('Stage reward repaid debt');
@@ -13536,6 +13809,7 @@ function shop(){ purseSpill();   // v209
     </div>
     <div class="stall" style="--stall-art:url('assets/intro/bg-${land()}.webp')">   <!-- v344 market stall: your things on the Land's art, no boxes -->
     ${winReceiptHTML()}${tileLowHTML()}${evStallHTML()}
+    ${armyMarketHTML()}${campaignGearActive()?bondsHTML():''}
     <div class="inv">
       <div class="invlab"><b>${UI.tiles} · ${RUN.relics.length}/5</b>${RUN.relics.length ? '<em>Tap a regular tile to sell it</em>' : ''}</div>
       ${relicRow(true)}
@@ -13611,6 +13885,9 @@ function shop(){ purseSpill();   // v209
   $('#reroll').onclick = () => { const c = restockCost(); if(RUN.money < c) return; RUN.money -= c; RUN.restocks = (RUN.restocks || 0) + 1; genShop(); sfx.coin(); shop(); };
   $('#buylife').onclick = () => { if(RUN.money < lifeCost() || lives() >= maxLives() || lifeBoughtHere()) return; spend(lifeCost()); RUN.lives = lives() + 1; RUN.livesBought = (RUN.livesBought || 0) + 1; RUN.lifeLand = land(); sfx.win(); save(); shop(); showTip(`<b>+1 life</b><br>You now have ${RUN.lives}.`); };
   $('#sback').onclick = () => { save(); title(); };
+  app.querySelectorAll('[data-order]').forEach(btn=>btn.onclick=()=>{
+    if(buyOrder(btn.dataset.order,Number(app.querySelector('#commissionTarget')?.value))){sfx.coin();shop();}
+  });
   evStallBind();   // v346
   tileLowBind();   // v367
   { const wr = $('#winrcpt'); if(wr) wr.onclick = () => { const w = lastWin; if(!w) return; const m = modal(`${w.html}${w.gift ? `<p class="laline"><b style="color:${w.gift.col}">New card · ${w.gift.name}</b> ${w.gift.desc}</p>` : ''}<button class="btn" id="wrok">Close</button>`, '#wrok'); m.classList.add('vicm'); }; }

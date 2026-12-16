@@ -114,6 +114,7 @@ const CAMPAIGN_OPPONENTS = {
 };
 function campaignOpponentName(run,stage=run?.ante){
  if(!run||run.gauntlet||run.circuit==='ruler')return null;
+ if(run.returning&&Number(stage)===3)return run.returning.name;
  const circuit=['downtown','rooftop','harbor','midnight'].indexOf(run.circuit);
  return CAMPAIGN_OPPONENTS[run.land]?.[circuit]?.[Number(stage)-1]||null;
 }
