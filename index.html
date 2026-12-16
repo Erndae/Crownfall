@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=371"></script>
-<script src="piece-designs.js?v=371"></script>
-<script src="character-style.js?v=371"></script>
-<script src="campaign-opponents.js?v=371"></script>
-<script src="campaign-dialogue.js?v=371"></script>
-<link rel="stylesheet" href="character-style.css?v=371">
+<script src="gameplay-polish.js?v=372"></script>
+<script src="piece-designs.js?v=372"></script>
+<script src="character-style.js?v=372"></script>
+<script src="campaign-opponents.js?v=372"></script>
+<script src="campaign-dialogue.js?v=372"></script>
+<link rel="stylesheet" href="character-style.css?v=372">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=371">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=371">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=371">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=372">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=372">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=372">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2327,11 +2327,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=371">
-<link rel="stylesheet" href="ruler-style.css?v=371">
-<link rel="stylesheet" href="gameplay-polish.css?v=371">
-<link rel="stylesheet" href="storybook.css?v=371">
-<link rel="stylesheet" href="outfitter.css?v=371">
+<link rel="stylesheet" href="city-board.css?v=372">
+<link rel="stylesheet" href="ruler-style.css?v=372">
+<link rel="stylesheet" href="gameplay-polish.css?v=372">
+<link rel="stylesheet" href="storybook.css?v=372">
+<link rel="stylesheet" href="outfitter.css?v=372">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3840,7 +3840,7 @@ const NAMES = {
   medieval: {
     ui:{shop:'Market Square', recruit:'Men-at-Arms', special:'Knighted recruit', training:'Barracks', drill:'training', forge:'The Blacksmith', forgeAct:'Temper a piece', restock:'New wares', powers:'blessings'},
     ench:{gold:'Gilded', iron:'Forged', fire:'Burning', crystal:'Glass', thorn:'Briar'},
-    circ:{downtown:['The King’s Road','Forced March'], rooftop:['The Warrior King','Crown Jewel'], harbor:['Cavalry Charge','Royal Stables'], midnight:['Merchant Guild','Guild Prices']},
+    circ:{downtown:['The King’s Road','Forced March'], rooftop:['The Warrior King','Iron Crown'], harbor:['The Grand Tourney','Royal Stables'], midnight:['Merchant Guild','Guild Prices']},
     card:{blunder:'The False Messenger', strategist:'The War Council', sacrificer:'The Assassin', attacker:'The Berserker', fortress:'The Portcullis', shuffler:'The Jester', wizard:'The Coronation', alchemist:'The Alchemist', mentor:'The Master-at-Arms', banker:'The Treasurer',
       sprinter:'The Messenger', hustler:'The Quartermaster', blitzer:'The Raider', bodyguard:'The Shield Wall', defector:'The Traitor', decree:'The Royal Decree', stampede:'The Cavalry Charge', forkcard:'The Tactician', recruiter:'The Squire', pawnbroker:'The Moneylender', loanshark:'The Usurer', appraiser:'The Tax Collector'},
     relic:{cavalry:'Knight’s Stable', pawnstorm:'Peasant Levy', diagonal:'Cathedral Path', rooklift:'Siege Tower', royalguard:'Royal Guard', fork:'Master Tactician', longshot:'Longbow', momentum:'War Drums', opening:'Opening Gambit', tempo:'Hourglass', shuffle:'Castling Rights', piggy:'Treasury',
@@ -3848,19 +3848,19 @@ const NAMES = {
   greek: {
     ui:{shop:'The Agora Stalls', recruit:'Heroes for Hire', special:'Demigod recruit', training:'Gymnasium', drill:'trials', forge:'Forge of Hephaestus', forgeAct:'Ask for a divine gift', restock:'New offerings', powers:'gifts'},
     ench:{gold:'Midas', iron:'Bronze', fire:'Promethean', crystal:'Aether', thorn:'Medusa'},
-    circ:{downtown:['The Marathon','Swift as Hermes'], rooftop:['Throne of Olympus','Divine King'], harbor:['The Trojan Horse','Horse of Troy'], midnight:['The Golden Fleece','Traders of Colchis']},
+    circ:{downtown:['The Marathon','Swift as Hermes'], rooftop:['Hall of Heroes','Divine King'], harbor:['The Trojan Horse','Horse of Troy'], midnight:['The Golden Fleece','Traders of Colchis']},
     card:{blunder:'Eris’s Golden Apple', strategist:'Athena’s Plan', sacrificer:'Artemis’s Arrow', attacker:'Ares’s Fury', fortress:'The Walls of Troy', shuffler:'Pandora’s Box', wizard:'Apotheosis', alchemist:'Hephaestus’s Gift', mentor:'Chiron’s Lesson', banker:'Midas’s Touch',
       sprinter:'Hermes’s Sandals', hustler:'The Merchant of Athens', blitzer:'The Spartan Charge', bodyguard:'The Aegis', defector:'The Siren’s Song', decree:'Zeus’s Thunderbolt', stampede:'The Centaurs', forkcard:'Odysseus’s Cunning', recruiter:'Pegasus', pawnbroker:'The Drachma Changer', loanshark:'Charon’s Toll', appraiser:'The Oracle’s Tithe'},
     relic:{cavalry:'Pegasus Stable', pawnstorm:'Hoplite Phalanx', diagonal:'Temple Priests', rooklift:'The Colossus', royalguard:'Myrmidons', fork:'Trident of Poseidon', longshot:'Bow of Apollo', momentum:'Olympic Torch', opening:'Oracle’s Prophecy', tempo:'Sundial', shuffle:'Castor and Pollux', piggy:'Drachma Jar',
-      hoarder:'Midas Hoard', regicide:'Titanomachy', harass:'The Furies', underdog:'Cyclops Slayer', laststand:'Thermopylae', trophy:'Laurel Trophy', promo:'Ascension', gold:'Golden Fleece', martyr:'Hero’s Sacrifice', nerve:'Spartan Courage', sweep:'Hydra’s Last Head', chain:'Chains of Prometheus', aegis:'Aegis of Athena', trap:'Hephaestus’s Snare'}},
+      hoarder:'Midas Hoard', regicide:'Titanomachy', harass:'The Furies', underdog:'Cyclops Slayer', laststand:'Thermopylae', trophy:'Laurel Trophy', promo:'Ascension', gold:'Gilded Laurel', martyr:'Hero’s Sacrifice', nerve:'Spartan Courage', sweep:'Hydra’s Last Head', chain:'Chains of Prometheus', aegis:'Aegis of Athena', trap:'Hephaestus’s Snare'}},
   fantasy: {
     ui:{shop:'Wizard’s Bazaar', recruit:'Summon', special:'Enchanted summon', training:'Spell Lessons', drill:'lessons', forge:'The Enchanter', forgeAct:'Cast an enchantment', restock:'Conjure new wares', powers:'enchantments'},
     ench:{gold:'Hoard-gold', iron:'Runesteel', fire:'Emberfire', crystal:'Starglass', thorn:'Thornwood'},
-    circ:{downtown:['Wind Walk','Haste'], rooftop:['The Sorcerer King','Crown of Power'], harbor:['Griffin Riders','Griffin Roost'], midnight:['Goblin Bazaar','Goblin Deals']},
+    circ:{downtown:['Wind Walk','Tailwind'], rooftop:['The Sorcerer King','Crown of Power'], harbor:['Griffin Riders','Griffin Eyrie'], midnight:['Goblin Bazaar','Goblin Deals']},
     card:{blunder:'Confusion Hex', strategist:'Time Warp', sacrificer:'Banish', attacker:'Battle Rage', fortress:'Frost Prison', shuffler:'Chaos Storm', wizard:'Transmute', alchemist:'Enchant', mentor:'Wisdom of the Ancients', banker:'Dragon’s Hoard',
       sprinter:'Haste', hustler:'Gold Rush', blitzer:'Fireball', bodyguard:'Arcane Shield', defector:'Mind Control', decree:'Royal Blessing', stampede:'Unicorn Stampede', forkcard:'Chain Lightning', recruiter:'Summon Steed', pawnbroker:'Goblin Trade', loanshark:'Troll’s Bargain', appraiser:'Treasure Hunt'},
     relic:{cavalry:'Griffin Roost', pawnstorm:'Goblin Horde', diagonal:'Wizard’s Path', rooklift:'Wizard Tower', royalguard:'Elven Guard', fork:'Hydra Strike', longshot:'Elven Bow', momentum:'Rising Magic', opening:'Spellbook', tempo:'Time Crystal', shuffle:'Blink', piggy:'Treasure Chest',
-      hoarder:'Dragon Hoard', regicide:'Kingslayer', harass:'Banshee Wail', underdog:'Giant Slayer', laststand:'Final Spell', trophy:'Monster Trophies', promo:'Ascension Rune', gold:'Midas Rune', martyr:'Phoenix Ashes', nerve:'Dragon Heart', sweep:'Purge', chain:'Arcane Cascade', aegis:'Warding Rune', trap:'Glyph of Binding'}},
+      hoarder:'Wyrm’s Trove', regicide:'Kingslayer', harass:'Banshee Wail', underdog:'Giant Slayer', laststand:'Final Spell', trophy:'Monster Trophies', promo:'Ascension Rune', gold:'Midas Rune', martyr:'Phoenix Ashes', nerve:'Dragon Heart', sweep:'Purge', chain:'Arcane Cascade', aegis:'Warding Rune', trap:'Glyph of Binding'}},
 };
 CIRCUITS.forEach(c => { c.abText = c.ability.replace(/^<b>[^<]*<\/b>\s*/, ''); });
 const tileLabels = {tile:'Tile', tiles:'Tiles', card:'Playbook Tile', cardShort:'Playbook'};
@@ -3874,10 +3874,10 @@ function applyNames(l){
 NAMES.throne = {
   ui:{shop:'The Black Market of Kings', recruit:'The Oathsworn', special:'Crowned recruit', training:'Trial of Kings', drill:'trials', forge:'The Crownsmith', forgeAct:'Reforge a piece', restock:'New tributes', powers:'marks'},
   ench:{gold:'Crowned', iron:'Obsidian', fire:'Ashfire', crystal:'Shardglass', thorn:'Thorncrown'},
-  circ:{downtown:['The Ashen Road','Relentless'], rooftop:['The King Unbound','Crown Jewel'], harbor:['Knights of Ruin','Black Stables'], midnight:['The Tribute Hall','Royal Tribute']},
+  circ:{downtown:['The Ashen Road','Relentless'], rooftop:['The King Unbound','Crown of Ruin'], harbor:['Knights of Ruin','Black Stables'], midnight:['The Tribute Hall','Royal Tribute']},
   card:{blunder:'The Whisper of Doubt', strategist:'The Last Council', sacrificer:'The Executioner', attacker:'The Wrath of Kings', fortress:'The Black Gate', shuffler:'The Shattering', wizard:'The Crowning', alchemist:'The Crownsmith’s Mark', mentor:'The Old King', banker:'The Royal Vault',
     sprinter:'The Usurper’s Dash', hustler:'The Tribute', blitzer:'The Onslaught', bodyguard:'The Kingsguard', defector:'The Oathbreaker', decree:'The Final Decree', stampede:'The Pale Riders', forkcard:'The Grand Design', recruiter:'The Black Knight', pawnbroker:'The Crown Broker', loanshark:'The Blood Debt', appraiser:'The Crown Assessor'},
-  relic:{cavalry:'Ruined Stables', pawnstorm:'Army of Ash', diagonal:'Bishop’s Shadow', rooklift:'Fallen Tower', royalguard:'Kingsguard', fork:'Twin Blades', longshot:'Far Strike', momentum:'Rising Tide', opening:'First Blood', tempo:'Stolen Time', shuffle:'Throne Swap', piggy:'Tribute Chest',
+  relic:{cavalry:'Ruined Stables', pawnstorm:'Army of Ash', diagonal:'Bishop’s Shadow', rooklift:'Fallen Tower', royalguard:'Throne Guard', fork:'Twin Blades', longshot:'Far Strike', momentum:'Rising Tide', opening:'First Blood', tempo:'Stolen Time', shuffle:'Throne Swap', piggy:'Tribute Chest',
     hoarder:'Crown Vault', regicide:'Crownbreaker', harass:'War Horn', underdog:'Kingslayer’s Oath', laststand:'Last Rites', trophy:'Crown Trophies', promo:'Coronation', gold:'Crowned Coin', martyr:'Fallen Kings', nerve:'Iron Will', sweep:'Crownfall', chain:'Shattering Chain', aegis:'Unbroken Guard', trap:'Black Snare'}};
 const cardLabel = c => c.name.replace(/^The /, '');
 const LEVELS = {
@@ -3895,13 +3895,13 @@ const LEVELS = {
     bosses:{clock:'The Timewarden', wall:'The Stone Golem', thief:'The Unicorn Warden', march:'The Two-Headed Ogre', tax:'The Dragon Hoarder', crown:'The Archmage'}},
 };
 const RULERS = {
-  street:   {name:'Kingpin Vex', title:'Ruler of the Streets', rules:['tax'], moveLimit:null, desc:'Every move that doesn’t capture costs $1.',
+  street:   {name:'Kingpin Vex', title:'Ruler of Crown City', rules:['tax'], moveLimit:null, desc:'Every move that doesn’t capture costs $1.',
              crowns:{easy:'Spray-Paint Crown', medium:'Chrome Crown', hard:'Diamond Crown'}, gem:'#ff3d9a'},
-  medieval: {name:'King Aldric the Iron-Handed', title:'Ruler of the Realm', rules:['wall','crown'], moveLimit:null, desc:'Enemy pawns are worth 0 Material, and the target is 40% higher.',
+  medieval: {name:'King Aldric the Iron-Handed', title:'Ruler of the Iron Kingdom', rules:['wall','crown'], moveLimit:null, desc:'Enemy pawns are worth 0 Material, and the target is 40% higher.',
              crowns:{easy:'Iron Circlet', medium:'Silver Diadem', hard:'Golden Crown of Aldric'}, gem:'#c8322a'},
-  greek:    {name:'Athena, Queen of Olympus', short:'Athena', title:'Ruler of the Heavens', rules:[], moveLimit:null, desc:'Outplay Athena’s army using standard chess moves.',
+  greek:    {name:'Athena, Queen of Olympus', short:'Athena', title:'Ruler of the Olympian Court', rules:[], moveLimit:null, desc:'Outplay Athena’s army using standard chess moves.',
              crowns:{easy:'Olive Wreath', medium:'Laurel of Victory', hard:'Crown of Olympus'}, gem:'#3d7bff'},
-  fantasy:  {name:'Morwen the Shadow Queen', title:'Ruler of the Enchanted Realm', rules:['shadow'], moveLimit:null, desc:'Shadow Step: once per battle, Morwen may move twice before you can respond. She cannot use it before her third turn.',
+  fantasy:  {name:'Morwen the Shadow Queen', title:'Ruler of the Shattered Realm', rules:['shadow'], moveLimit:null, desc:'Shadow Step: once per battle, Morwen may move twice before you can respond. She cannot use it before her third turn.',
              crowns:{easy:'Moonstone Tiara', medium:'Starlight Circlet', hard:'Crown of Shadows'}, gem:'#b36bff'},
   throne:   {name:'The Crownless King', title:'Ruler of the Fallen Throne', rules:['crown','tax'], moveLimit:null, desc:'The target is 40% higher and every move that doesn’t capture costs $1.',
              crowns:{easy:'Shard Crown', medium:'Obsidian Crown', hard:'The Crown of Crowns'}, gem:'#e0263f'},
@@ -5201,7 +5201,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 371;
+const GAME_VERSION = 372;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
