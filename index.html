@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=368"></script>
-<script src="piece-designs.js?v=368"></script>
-<script src="character-style.js?v=368"></script>
-<script src="campaign-opponents.js?v=368"></script>
-<script src="campaign-dialogue.js?v=368"></script>
-<link rel="stylesheet" href="character-style.css?v=368">
+<script src="gameplay-polish.js?v=369"></script>
+<script src="piece-designs.js?v=369"></script>
+<script src="character-style.js?v=369"></script>
+<script src="campaign-opponents.js?v=369"></script>
+<script src="campaign-dialogue.js?v=369"></script>
+<link rel="stylesheet" href="character-style.css?v=369">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=368">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=368">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=368">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=369">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=369">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=369">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -1715,6 +1715,7 @@ body[data-cscene] .circname{display:inline-block;padding:1px 8px 1px 6px;border-
 .cc-art svg{width:100%;height:100%;display:block}.cc-art .ink{fill:var(--cs-ink,#000)}.cc-art .ln{fill:none;stroke:var(--cs-ink,#000);stroke-width:1.8}.cc-art .lt{fill:var(--c2);opacity:.85}.cc-art .water{fill:var(--c2);opacity:.2}.cc-art .beam{fill:var(--c2);opacity:.15}
 .ccmodal .cc-art{background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--c2) 26%,transparent) 60%,transparent)}
 .ccmodal .clearbadge{position:relative;z-index:1}
+.ccmodal .ceremony{flex:none} @media(max-height:760px){.ccmodal .ceremony .clearbadge{width:44px;height:44px;font-size:24px;border-width:2px}}
 .ccmodal .cctitle .cic{font-style:normal;color:var(--c2);margin-right:6px}
 /* Journey: the current Land's circuit dots use each Circuit's accent */
 .jpips i[style]{border-color:var(--pc)}.jpips i.on[style]{background:var(--pc)}
@@ -2235,7 +2236,19 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .legacy-panel select{padding:9px;font-size:16px;background:#322722;color:#fff}
 .legacy-panel .btn{display:block;font-size:15px;padding:9px}
 .legacy-panel .btn small{display:block;font:13px/1.35 system-ui;text-transform:none}
-.legacy-panel [aria-pressed=true]{border-color:#ffd583;background:#674426}
+
+.stake-picker #stakeLabel{font-size:15px;line-height:1.35}
+.stake-picker #stakeLabel span,.stake-picker #stakeLabel small,.stake-slip>*{display:block}
+.stake-picker #stakeLabel span{font-weight:600;color:#ffedc9}
+.stake-picker small,.stake-slip span{font:13px/1.35 system-ui;color:#e2ded5}
+.stake-picker .stake-choice{width:100%;display:grid;align-items:center;grid-template-columns:20px 1fr auto;gap:3px 6px;font:600 14px/1.3 system-ui;text-align:left;padding:9px 7px;margin:6px 0;color:#fff4da;background:#20202a;border:1px solid #746344;border-radius:6px}
+.stake-choice:before{content:'○';font:18px/1 system-ui;color:#dbbd81}
+.stake-picker .stake-choice[aria-pressed=true]{border:2px solid #ffd57e;background:linear-gradient(115deg,#593a1f,#312321);padding:8px 6px}
+.stake-choice[aria-pressed=true]:before{content:'✓';font-weight:bold;color:#ffe29a}
+.stake-choice small{grid-column:2/-1}
+.stake-slip{padding:9px 12px;border:1px solid #907343;border-radius:6px;background:#16191ff5;color:#f7d593;font:600 15px/1.4 system-ui;text-align:left;overflow-wrap:anywhere}
+.stake-slip strong{color:#ffeca8;font-size:14px}
+.pbar .stake-live{position:absolute;left:5px;top:50%;transform:translateY(-50%);font:700 11px/1.2 system-ui;color:#ffe29e;background:#261e19;border-radius:3px;padding:1px 3px;white-space:nowrap}
 .legacy-path{grid-template-columns:50px 1fr!important}
 .legacy-path svg,.relic .army-banner{width:100%;height:auto;max-height:57px}
 .draft .legacy-panel{margin:0;padding:5px 10px}
@@ -2304,11 +2317,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=368">
-<link rel="stylesheet" href="ruler-style.css?v=368">
-<link rel="stylesheet" href="gameplay-polish.css?v=368">
-<link rel="stylesheet" href="storybook.css?v=368">
-<link rel="stylesheet" href="outfitter.css?v=368">
+<link rel="stylesheet" href="city-board.css?v=369">
+<link rel="stylesheet" href="ruler-style.css?v=369">
+<link rel="stylesheet" href="gameplay-polish.css?v=369">
+<link rel="stylesheet" href="storybook.css?v=369">
+<link rel="stylesheet" href="outfitter.css?v=369">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4182,7 +4195,7 @@ function ngAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); ACH.ng_next = next; ACH.ng_story_next = st; saveAch(); edictPick(() => diffPick(() => wheelName(() => draftScreen()))); };   // v259   // v231: then the difficulty   // v226: choose an Edict first
 }
-const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('journal_') || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats' || k === 'armyChronicle';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
+const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('journal_') || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats' || k === 'armyChronicle' || k === 'lastStake';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
 function mergeAch(local, cloud){
   const le = +local.campaign_epoch || 0, ce = +cloud.campaign_epoch || 0, out = {};
   for(const k in cloud) if(!isCampaignKey(k)) out[k] = cloud[k];
@@ -4436,44 +4449,80 @@ function buyOrder(kind,ri){
   }
   spend(price); RUN.commission=RUN.ante;save();return true;
 }
-const stakes=[
-  ['Standard',0,'Normal target and rewards'],
-  ['High stakes',25,'+$8 on victory'],
-  ['Treasure hunt',40,'Random rare Tile, or $12 if unavailable'],
-  ['Field training',50,'+1 level to your army’s specialty, or $12 at max']
-];
+
+const stakes=[['Standard',0],['High stakes',25],['Treasure hunt',40],['Field training',50]];
 function stakesAllowed(){return campaignGearActive()&&!RUN.won&&RUN.circuit!=='ruler'&&RUN.blind===2&&RUN.ante>1;}
 function wagerLevel(){return stakesAllowed()&&stakes[RUN.stake]?RUN.stake:0;}
+function stakeTarget(base,i){return Math.ceil(base*(100+stakes[i][1])/100);}
+function stakeReward(i,preview=true){
+  if(!i)return {text:'Normal rewards'};
+  if(i===1)return {cash:8,text:'+$8 bonus'};
+  if(i===2){
+    // Equipped Tiles wear before victory rewards. A last-use Tile frees its slot.
+    const equipped=RUN.relics.filter(id=>!preview||!tileWears()||tileLeft(id)>1);
+    const pool=RELICS.filter(r=>r.r==='rare'&&!equipped.includes(r.id));
+    if(equipped.length>=5)return {cash:12,text:'+$12 instead · all 5 Tile slots full'};
+    if(!pool.length)return {cash:12,text:'+$12 instead · no new rare Tile available'};
+    return {pool,text:'Random rare Tile'+(equipped.length<RUN.relics.length?' after Tile wear':'')};
+  }
+  const t=campaignArmy()?.icon||'P', lv=effLv(t), name=TYPE[t].name+'s';
+  if(lv>=LV_MAX)return {cash:12,text:`+$12 instead · ${name} at max level`};
+  return {t,lv,text:`${name} · Lv. ${lv} → ${lv+1}`};
+}
+function stakeLabel(){
+  const i=wagerLevel(),base=baseTargetFor(RUN.blind),[name,p]=stakes[i];
+  return `<b>✓ ${name}${i?' · +'+p+'%':''}</b><span>Target ${base.toLocaleString()}${i?' → '+stakeTarget(base,i).toLocaleString():''}</span><small>${i?'Win bonus · '+stakeReward(i).text:'Choose optional stakes'}</small>`;
+}
 function stakesHTML(){
   if(!stakesAllowed())return '';
-  const t=campaignArmy()?.icon||'P';
-  return `<details class="legacy-panel"><summary id="stakeLabel">${stakeLabel()}</summary><p>Choose one for this battle. A defeat ends the wager.</p>
-    ${stakes.map(([name,p,desc],i)=>`<button class="btn ghost" data-stake="${i}" aria-pressed="${wagerLevel()===i}">${name}${p?' · +'+p+'% target':''}<small>${desc.replace('your army’s specialty',TYPE[t].name+'s')}</small></button>`).join('')}</details>`;
+  const base=baseTargetFor(RUN.blind);
+  return `<details class="legacy-panel stake-picker"><summary id="stakeLabel" aria-live="polite">${stakeLabel()}</summary>
+    <p>Stage ${RUN.ante} only. Win by score or checkmate. Lose and the bonus expires.</p>
+    ${stakes.map(([name,p],i)=>`<button type="button" class="stake-choice" data-stake="${i}" aria-pressed="${wagerLevel()===i}"><span>${name}${p?' +'+p+'%':''}</span><b>${stakeTarget(base,i).toLocaleString()}</b><small>${stakeReward(i).text}</small></button>`).join('')}
+    <small>Store purchases and Tile wear can change your reward. A full rack or max level pays $12 instead.</small></details>`;
 }
-function stakeLabel(){return (wagerLevel()?stakes[wagerLevel()][0]:'Optional stakes')+' · '+target().toLocaleString();}
 function bindStakes(root){
   root.querySelectorAll('[data-stake]').forEach(b=>b.onclick=()=>{
     if(!stakesAllowed()||B&&!B.done)return;
     RUN.stake=Number(b.dataset.stake);save();
     root.querySelectorAll('[data-stake]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
-    root.querySelector('#stakeLabel').textContent=stakeLabel();
+    const label=root.querySelector('#stakeLabel');label.innerHTML=stakeLabel();
     const goal=root.querySelector('#legacyGoal');if(goal)goal.textContent=target().toLocaleString();
     b.closest('details').open=false;
+    label.focus({preventScroll:true});label.scrollIntoView?.({block:'nearest'});
   });
+}
+function stakeStatus(){
+  const i=wagerLevel();if(!i)return '';
+  const base=baseTargetFor(RUN.blind),raised=stakeTarget(base,i),actual=B&&!B.done?B.target:raised;
+  return `<div class="stake-slip"><b>${stakes[i][0]} active · +${stakes[i][1]}%</b>
+    <span>Target ${base.toLocaleString()} → ${raised.toLocaleString()}${actual===raised?'':' · After other effects '+actual.toLocaleString()}</span>
+    <span>On victory · ${stakeReward(i).text}</span></div>`;
+}
+function stakeOutcome(i,note,won){
+  const base=baseTargetFor(RUN.blind);
+  return {i,note,won,stage:RUN.ante,base,target:B?.target||stakeTarget(base,i),score:B?.score||0,mate:!!B?.mate};
+}
+function stakeReceipt(entry){
+  if(!entry||!stakes[entry.i])return '';
+  const {i,stage,base,target,score,mate,won,note}=entry,raised=stakeTarget(base,i);
+  return `<div class="stake-slip"><b>${won?'✓ ':''}${stakes[i][0]} ${won?'won':'lost'} · Stage ${stage}</b>
+    <span>Target ${base.toLocaleString()} → ${raised.toLocaleString()} (+${stakes[i][1]}%)${target===raised?'':' · Final '+target.toLocaleString()}</span>
+    <span>${mate?'Checkmate · ':''}Score ${score.toLocaleString()}</span><strong>${note}</strong></div>`;
 }
 function payStake(){
   const level=wagerLevel();if(!level)return {cash:0,note:''};
-  delete RUN.stake;
-  if(level===2&&RUN.relics.length<5){
-    const pool=RELICS.filter(r=>r.r==='rare'&&!has(r.id));
-    if(pool.length){ const tile=pick(pool);RUN.relics.push(tile.id);if(RUN.rch)delete RUN.rch[tile.id];return {cash:0,note:'Rare Tile · '+tile.name}; }
+  const reward=stakeReward(level,false);
+  let note=reward.text;
+  if(reward.pool){
+    const tile=pick(reward.pool);RUN.relics.push(tile.id);if(RUN.rch)delete RUN.rch[tile.id];
+    note='Rare Tile equipped · '+tile.name;
   }
-  const t=campaignArmy()?.icon||'P';
-  if(level===3&&effLv(t)<LV_MAX){RUN.lv[t]=effLv(t)+1;return {cash:0,note:TYPE[t].name+'s trained to Lv. '+effLv(t)};}
-  const cash=level===1?8:12;
-  return {cash,note:'Stakes +$'+cash};
+  if(reward.t)RUN.lv[reward.t]=reward.lv+1;
+  const entry=stakeOutcome(level,note,true);
+  delete RUN.stake;
+  return {cash:reward.cash||0,note,entry};
 }
-
 
 // Save per-move totals with the board. Only commit the ledger when recFight settles it.
 function chronicleMove(mover,res){
@@ -4494,7 +4543,10 @@ function chronicleMove(mover,res){
 }
 function settleArmy(won){
   if(!campaignGearActive())return;
-  if(!won)delete RUN.stake;
+  if(!won&&wagerLevel()){
+    ACH.lastStake=stakeOutcome(wagerLevel(),'No bonus · stakes reset to Standard',false);
+    delete RUN.stake;
+  }
   const record=ACH.armyChronicle??={pieces:{},tiles:{},streak:0}, x=B.ledger;
   if(x){
     record.streak=Math.max(record.streak,x.streak);
@@ -4534,7 +4586,7 @@ function chronicleHTML(){
   const rec=ACH.armyChronicle||{}, top=obj=>Object.values(obj||{}).sort((a,b)=>b.total-a.total)[0];
   const best=allArmies().map(a=>({name:a.name,...ACH['career_'+a.id]})).filter(a=>a.fights).sort((a,b)=>b.wins/b.fights-a.wins/a.fights||b.wins-a.wins)[0];
   const line=o=>o?`${o.name} · ${o.total.toLocaleString()}`:'—';
-  return `<section class="rec-s"><h3>Army records</h3>
+  return `<section class="rec-s"><h3>Army records</h3>${ACH.lastStake?'<small>Last stakes result</small>'+stakeReceipt(ACH.lastStake):''}
     <p>Strongest combo · ${rec.best?rec.best.total.toLocaleString()+' · '+rec.best.label+'<br>'+rec.best.chain:'—'}</p>
     <p>Top piece · ${line(top(rec.pieces))}</p><p>Most valuable Tile · ${line(top(rec.tiles))}</p>
     <small>Tile points count the increase when each Tile triggers.</small>
@@ -5005,7 +5057,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 368;
+const GAME_VERSION = 369;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5131,7 +5183,7 @@ function targetParts(i){
 // a fight's target is fixed the first time it is shown or played, so Training bought afterwards never changes it
 function targetFor(i){
   const base=baseTargetFor(i), level=i===RUN?.blind?wagerLevel():0;
-  return level?Math.ceil(base*(100+stakes[level][1])/100):base;
+  return level?stakeTarget(base,level):base;
 }
 function baseTargetFor(i){
   if(RUN && RUN.gauntlet && !MATCH){ const key = 'g|' + RUN.gId + '|' + RUN.gWave; if(RUN.fightTarget && RUN.fightTarget.key === key) return RUN.fightTarget.t;   // v151: fixed for the wave (retries too)
@@ -8520,7 +8572,7 @@ function playBlind(resumed){
       <div class="sc"><small>Score</small><b id="score">${B.score.toLocaleString()}</b></div>
       <button class="cbox chips" id="expC"><small>Material</small><span id="cc">0</span></button><span class="x">×</span><button class="cbox mult" id="expM"><small>Brilliance</small><span id="cm">×0</span><em class="combo" id="combo"></em></button>
     </div>
-    <button type="button" class="pbar goal-button" id="goalInfo" aria-label="Win conditions and move preview settings"><i id="pbar" style="width:${Math.min(100,B.score/B.target*100)}%"></i><span class="ptgt" id="goalLabel">${goalText()}</span></button>
+    <button type="button" class="pbar goal-button" id="goalInfo" aria-label="${wagerLevel()?stakes[wagerLevel()][0]+' active. ':''}Win conditions and move preview settings"><i id="pbar" style="width:${Math.min(100,B.score/B.target*100)}%"></i>${wagerLevel()?'<strong class="stake-live">'+stakes[wagerLevel()][0]+' +'+stakes[wagerLevel()][1]+'%</strong>':''}<span class="ptgt" id="goalLabel">${goalText()}</span></button>
     ${duel ? `<div class="duelfoe" id="duelFoe">${portrait(duel)}<div class="dfo"><b>${duel.name}</b>${duelStyle(duel) ? `<small>${duelStyle(duel)}</small>` : ''}</div><span class="mood" id="mood"><i></i><span id="moodTxt">Enemy waiting</span></span>${duel.oldgame ? '<div class="ogcap foe" id="ogCapFoe" aria-label="Your pieces taken"></div>' : ''}</div>` : `<div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">Tap a piece, then a target</span><span class="mood" id="mood"><i></i><span id="moodTxt">Enemy waiting</span></span></div>
     ${MATCH ? '' : relicRow()}`}
     <div class="boardArea"><div class="boardWrap" id="bw"><div class="bdecor" id="bdecor"></div><div class="board" id="board"></div><div class="fxl" id="fxl"></div></div></div>
@@ -8531,6 +8583,7 @@ function playBlind(resumed){
   bindRelicTips(app);
   $('#expC').onclick = $('#expM').onclick = () => explainScore();
   $('#goalInfo').onclick = battleInfo;
+  fitStakeLabel();
   finalPhaseHud();   // a saved Final Phase comes back as it was
   if(resumed && B.ckFinal && B.ckRiseShown === false) later(() => ckRiseRecap(), 500);   // v212
   chalHud();         // and so does an active challenge
@@ -9423,7 +9476,17 @@ function bannerHTML(short=false){if(!B?.banner?.length)return '';return short?`<
 function bountyHTML(short=false){if(!B?.bounty)return bannerHTML(short);return short?`<p class="hazard-brief">Bounty: one enemy piece wears a <b>$</b> tag. Capture it for <b>double score</b> and +$${B.bounty.pay}. Each time it captures one of yours, you lose 1 swap.</p>`:`<div class="hazard-explain"><b>Bounty · $${B.bounty.pay}</b>The enemy piece with the $ tag has a price on it. Capturing it scores <b>double</b> and pays +$${B.bounty.pay}. Every time it captures one of your pieces, you lose 1 swap (if you have one).</div>`;}
 function lightsHTML(short=false){if(!B?.lights?.length)return vantageHTML(short);return short?`<p class="hazard-brief">${B.lights.length} green lights: reach one for +1 move. If an enemy gets there first, you lose 1 move. Each works once.</p>`:`<div class="hazard-explain"><b>${B.lights.length} green lights</b>Move a piece onto a green light and get 1 move back on the Blitz clock. If an enemy piece lands there first, you lose 1 move instead (never your last one). Each light works once; no piece is removed.</div>`;}
 function hazardHTML(short=false){if(!B?.crates?.length)return lightsHTML(short);return short?`<p class="hazard-brief">${B.crates.length} supply crates: break one open with any piece <b>except a pawn</b> for supplies. If an enemy piece gets there first, it gains Armor.</p>`:`<div class="hazard-explain"><b>${B.crates.length} supply crates</b>Move any of your pieces except a pawn onto a crate to break it open: the first gives +1 Tactic, the second $${crateCash()}, the third +1 swap. If an enemy piece (not a pawn) reaches one first, it loots it and gains 1 Armor. Each crate opens once.</div>`;}
-function battleInfo(){if(!B)return;const m=modal(`<h2>Win this fight</h2><p><b>${finalPhase()&&!B.ckFinal?'Final phase: checkmate the enemy King.':`Checkmate the enemy King, or reach ${B.target.toLocaleString()} points.`}</b></p><p>Score ${B.score.toLocaleString()} / ${B.target.toLocaleString()} · ${Math.max(0,B.target-B.score).toLocaleString()} still needed.</p><p>A capture that first reaches the target must survive the enemy’s reply. Checkmate wins immediately.${B.ckFinal?' In the Fallen Throne’s final phase, its hold turn must finish too.':''}</p><p>Hold a capture square to see its projected score and bonuses.</p>${B.moveLimit?`<p>Blitz: ${Math.max(0,B.moves)} moves remaining.</p>`:''}${encounterHTML()}${hazardHTML()}<button class="btn" id="goalClose">Back to fight</button>`,'#goalClose');}
+function fitStakeLabel(){
+  if(!wagerLevel())return;
+  const tag=$('.stake-live'),goal=$('#goalLabel'),bar=$('#goalInfo');if(!tag||!goal||!bar)return;
+  const [name,p]=stakes[wagerLevel()];
+  const room=bar.clientWidth-goal.offsetWidth-16;
+  tag.hidden=false;
+  tag.textContent=name+' +'+p+'%';
+  if(tag.offsetWidth>room)tag.textContent='+'+p+'%';
+  tag.hidden=room<36;
+}
+function battleInfo(){if(!B)return;const m=modal(`<h2>Win this fight</h2>${stakeStatus()}<p><b>${finalPhase()&&!B.ckFinal?'Final phase: checkmate the enemy King.':`Checkmate the enemy King, or reach ${B.target.toLocaleString()} points.`}</b></p><p>Score ${B.score.toLocaleString()} / ${B.target.toLocaleString()} · ${Math.max(0,B.target-B.score).toLocaleString()} still needed.</p><p>A capture that first reaches the target must survive the enemy’s reply. Checkmate wins immediately.${B.ckFinal?' In the Fallen Throne’s final phase, its hold turn must finish too.':''}</p><p>Hold a capture square to see its projected score and bonuses.</p>${B.moveLimit?`<p>Blitz: ${Math.max(0,B.moves)} moves remaining.</p>`:''}${encounterHTML()}${hazardHTML()}<button class="btn" id="goalClose">Back to fight</button>`,'#goalClose');}
 function previewMove(from,to){
   if(!B||busy||!legalMoves(from).includes(to))return;
   const p=B.board[from],victim=B.board[to]||epVictim(B.board,from,to),after=applyMove(B.board,from,to),sc=projectedMoveScore(from,to),risk=attacksOn(after,'en').includes(to),crate=(B.crates||[]).includes(to),light=(B.lights||[]).includes(to),vant=(B.vantage||[]).includes(to)&&p&&p.t!=='P',bnty=bountyOn(B.board[to]),bann=(B.banner||[]).includes(to)&&p&&p.t!=='P';
@@ -9596,7 +9659,7 @@ function updateHud(){ try{ purseSpill(); }catch(e){}   // v209
   $('#pbar').style.width = Math.min(100, B.score/B.target*100) + '%';
   if(finalPhase()) finalPhaseHud();
   chalHud();
-  const goal=$('#goalLabel');if(goal)goal.textContent=goalText();
+  const goal=$('#goalLabel');if(goal){goal.textContent=goalText();fitStakeLabel();}
 }
 function toggleTrap(){
   if(busy || !B || B.done) return;
@@ -12315,7 +12378,7 @@ function captureFinishHTML(points){
   return points > 0 ? `<p class="money">Winning capture · +${points.toLocaleString()} points</p>` : '';
 }
 // The run is already committed and the next store rolled. Both buttons use that same save.
-function campaignResult({army,stage,opponent,score,extras,total,gift,finish,log,receipt,view}){
+function campaignResult({army,stage,opponent,score,extras,total,gift,finish,log,receipt,view,stakeResult}){
   const run=RUN, e=run.ev?.pend;
   const mandatory=run.pendingGift;
   const offer=e && e.a!=='echo' ? EV_TXT[e.a]?.[e.li]?.[0] : '';
@@ -12328,6 +12391,7 @@ function campaignResult({army,stage,opponent,score,extras,total,gift,finish,log,
     <small>${army?.name || 'Victory'} · Stage ${stage}</small><h2>${finish?'Winning capture':'Battle won'}</h2>
     <span>${opponent} defeated</span></div></header>
     <div class="result-figures"><div>Score<b>${score.toLocaleString()}</b></div><div>Earned<b>+$${total}</b></div><div>Wallet<b>$${run.money}</b></div></div>
+    ${stakeReceipt(stakeResult)}
     ${extras.length?`<p class="result-pay">${extras.join(' · ')}</p>`:''}
     ${finish?`<p>Final move · +${finish.toLocaleString()} points</p>`:''}
     ${gift?`<details class="gift-info"><summary>New Playbook Tile · ${gift.name}</summary>${gift.desc}</details>`:run.cards?.length>=2?'<p>Playbook full · no new Tile</p>':''}
@@ -12425,7 +12489,7 @@ function winBlind(){
       ${piggy ? `<div class="kv"><span>Piggy Bank</span><b class="money">$${piggy}</b></div>` : ''}
       ${mateBonus ? `<div class="kv"><span>Checkmate bonus</span><b class="money">$${mateBonus}</b></div>` : ''}
       ${wagerPay ? `<div class="kv"><span>Wager</span><b class="money">$${wagerPay}</b></div>` : ''}
-      ${stake.note?'<p>'+stake.note+'</p>':''}
+      ${stakeReceipt(stake.entry)}
       ${pactCash ? `<div class="kv"><span>The Hunger's bargain</span><b class="money">$${pactCash}</b></div>` : ''}
       ${chal.cash ? `<div class="kv"><span>Challenge · ${chal.name}${chal.swap ? ' · +1 Swap next round' : ''}</span><b class="money">$${chal.cash}</b></div>` : ''}
       <div class="kv" style="border-top:1px solid var(--line);padding-top:6px"><span>Total</span><b class="money" style="font-size:20px">$${total+wagerPay}</b></div>
@@ -12435,7 +12499,13 @@ function winBlind(){
   B.done = true;
   if(RUN.gauntlet){ achShow.hold = 0; return gWin(vScore, vLog, laRes, chal, piggy, blitzLeft, mateBonus, captureFinish); }   // the Daily Run (committed in dailyWin)
   // commit the win right away, so closing the app or going back never loses it
+  const beforeSpill=hoardNow();
   RUN.money += total; purseSpill();   // v209
+  if(stake.entry){
+    const overflow=hoardNow()-beforeSpill;
+    if(overflow&&stake.cash)stake.entry.note+=' · $'+overflow+' of total winnings went to the Hoard';
+    ACH.lastStake=stake.entry;saveAch();
+  }
   let giftCard = null, fin = null;
   if(bossWin){ RUN.ante++; RUN.blind = 2; RUN.armyStages = (RUN.armyStages || 0) + 1; if(RUN.ante - 1 > BEST.ante){ BEST.ante = RUN.ante - 1; saveBest(); }
     RUN.cards = RUN.cards || []; if(RUN.cards.length < 2){ giftCard = pick(CARDS.filter(c => !c.circuit || c.circuit === RUN.circuit)); RUN.cards.push(giftCard.id); }
@@ -12448,7 +12518,7 @@ function winBlind(){
       if(cc === REBUILD_CIRCUIT && cp.mid && cp.mid.land === l && cp.mid.circuit === cc) cp.rulerMid = clone(cp.mid);   // beta 2
       cp.mid = null;
       if(cp.replay === l && cc === REBUILD_CIRCUIT) cp.replay = null; cp.cur = null; setCheckpoint(cp);
-      if(!rebuilt) unlockAch(cc + '_conq'); const k = conqKey(l, cc), fresh = !ACH[k]; ACH[k] = ACH[k] || Date.now(); saveAch(); fin = () => circuitCleared(l, cc, fresh, rebuilt); }
+      if(!rebuilt) unlockAch(cc + '_conq'); const k = conqKey(l, cc), fresh = !ACH[k]; ACH[k] = ACH[k] || Date.now(); saveAch(); fin = () => circuitCleared(l, cc, fresh, rebuilt, stake.entry); }
     else { const cid = landCrownId(l), fresh = !ACH[cid]; if(l === 'throne'){ endingPending('standard', 'crown'); fallenRemember(); treasuryBank(campaignScore()); }   // v190: remembered here, while the run still exists
       { const cp = cpGet(); if(cp.ruler && cp.ruler.land === l) cp.ruler = null; if(cp.rulerMid && cp.rulerMid.land === l) cp.rulerMid = null; cp.mid = null; if(cp.replay === l) cp.replay = null; cp.cur = null; setCheckpoint(cp); }   // the Ruler fell: this Land's checkpoints end
       CIRCUITS.forEach(c => { ACH[conqKey(l, c.id)] = ACH[conqKey(l, c.id)] || Date.now(); });
@@ -12468,7 +12538,6 @@ function winBlind(){
     const extras=[['Stage',reward],['Moves',movesBonus],['Savings',interest],['Piggy Bank',piggy],
       ['Checkmate',mateBonus],['Challenge',chal.cash],['Bargain',pactCash],['Wager',wagerPay]]
       .filter(([,value])=>value).map(([label,value])=>label+' $'+value);
-    if(stake.note) extras.push(stake.note);
     if(wager && !evW() && !wagerPay) extras.push('Wager lost');
     if(chal.swap) extras.push('+1 Swap');
     if(debtNote) extras.push('Stage reward repaid debt');
@@ -12476,10 +12545,10 @@ function winBlind(){
     // Keep the battle track if the player moves straight into the next fight.
     setTimeout(()=>{ if(battleView===rewardView && document.querySelector('.result-screen')) sceneMusic('land'); },900);
     return campaignResult({army,stage,opponent:vOpp?.name||vName,score:vScore,extras,total:lastWin.total,gift:giftCard,
-      finish:captureFinish,log:vLog,receipt,view:rewardView});
+      finish:captureFinish,log:vLog,receipt,view:rewardView,stakeResult:stake.entry});
   }
   const intro = vRuler && vLand === 'throne' ? Promise.resolve()                       // the Crownless King keeps his own story flow
-    : vRuler ? rulerDefeatIntro(vLand, rulerShort(vLand)) : stageWinIntro(vLand, vScore, vName, vOpp, captureFinish, {cash:total, quote:bp && bp.lose});
+    : vRuler ? rulerDefeatIntro(vLand, rulerShort(vLand)) : stageWinIntro(vLand, vScore, vName, vOpp, captureFinish, {cash:total, quote:stake.entry ? stakes[stake.entry.i][0]+' won · '+stake.note : bp && bp.lose});
   intro.catch(vRescue).then(how => {   // v265: a broken animation still reaches the rewards
   achShow.hold = 0;
   if(rewardView !== battleView) return;
@@ -12801,7 +12870,7 @@ const CIRCUIT_STORY = {
             'The last stair is short. Whatever sits on the throne has not moved in all the time you have been climbing.'],
 };
 const circuitStory = (l, n, fresh, won, rebuilt) => (fresh && !won && !rebuilt && CIRCUIT_STORY[l] && CIRCUIT_STORY[l][n - 1]) || '';
-function circuitCleared(l, cid, fresh, rebuilt){
+function circuitCleared(l, cid, fresh, rebuilt, stakeResult){
   if(rebuilt && !landWon(l)){ clearRun(); sfx.win(); return circuitSelect(l, nextStep(l)); }   // v349: winning back the way to the Ruler goes straight to the map (no repeat of the circuit card)
   const c = CIRCUITS.find(x => x.id === cid), n = conqCount(l), R = RULERS[l], boss = (MINIS[l] || MINIS.street)[cid], won = landWon(l), nx = nextStep(l);
   if(fresh && !(+bkGet().at)) backupDue('You conquered a circuit');   // v285: until the first backup
@@ -12814,6 +12883,7 @@ function circuitCleared(l, cid, fresh, rebuilt){
   const ccm = modal(`<div class="ceremony" style="height:112px;--c2:${csd.c2 || c.col};--cs-ink:${CS_INK[l] || '#000'}"><div class="cc-art">${csSVG(l, cid, 'bot')}</div><div class="cglow"></div><span class="clearbadge" style="--cc:${c.col}">✓</span></div>
     <p class="cckick">${boss} has fallen · ${fresh ? 'Circuit conquered!' : 'Circuit cleared!'}</p>
     <h2 class="cctitle" style="--cc:${c.col};--c2:${csd.c2 || c.col}">${csd.ic ? `<i class="cic">${csd.ic}&#xFE0E;</i>` : ''}${c.name}<span>Cleared</span></h2>
+    ${stakeReceipt(stakeResult)}
     <div class="ccprog" style="--lc:${R.gem}"><span class="ccpips">${pips}</span><b>${n} of ${CIRCUITS.length} ${pk} Circuits Complete</b></div>
     ${storyMode()!=='Minimal' && circuitStory(l, n, fresh, won, rebuilt) ? `<p class="ccstory">${circuitStory(l, n, fresh, won, rebuilt)}</p>` : ''}
     ${rebuilt ? `<p class="rbnote"><b>Circuit 4 is cleared again.</b><br>Return to the Ruler.</p>` : ''}
@@ -13385,7 +13455,7 @@ function midCheckpoint(){
   if(!RUN || MATCH || RUN.circuit === 'ruler' || RUN.won || RUN.ante !== 3 || !RUN.att) return;
   const cp = cpGet(), l = RUN.land || land();
   if(cp.mid && cp.mid.land === l && cp.mid.circuit === RUN.circuit && cp.mid.att === RUN.att) return;   // already taken (retries, refreshes)
-  const run = clone(RUN); delete run.fightTarget; run.inShop = false;
+  const run = clone(RUN); delete run.stake; delete run.fightTarget; run.inShop = false;
   cp.mid = {land:l, circuit:RUN.circuit, att:RUN.att, run, at:Date.now()};
   setCheckpoint(cp);
   (window.__cpLog = window.__cpLog || []).push({k:'mid-taken', land:l, circuit:RUN.circuit, money:RUN.money, roster:RUN.roster.length});
@@ -13402,6 +13472,7 @@ function gameOver(why){ try{ laClear(); }catch(e){}
   if(RUN && RUN.gauntlet && !MATCH && /^Stalemate/.test(why || '')) return gDraw('enemy', why);   // v152: you have no legal move and aren't in check: a draw
   enSnap = null; enCommitted = false;
   if(defeatLock) return; defeatLock = true;
+  if(wagerLevel())why+=' '+stakes[wagerLevel()][0]+' lost. No bonus. Stakes reset to Standard.';
   ptelFlush('loss'); recFight(false); tileWear();   // v281 · v308
   if(RUN && RUN.gauntlet){ gFight(false); if(lives() > 1) return loseLife(why); return gEnd(why); }   // v151
   if(MATCH) return matchEnd(false, why === 'CONCEDED' ? 'CONCEDED' : /^Checkmate/.test(why) ? 'MATED' : /^Stalemate/.test(why) ? 'STALEMATE' : /army is gone/.test(why) ? 'LONEKING' : why);
@@ -13442,7 +13513,7 @@ function gameOver(why){ try{ laClear(); }catch(e){}
 
 function midGameOver(why, quote, log, reached, rulerFall, gl, cp, mid, tip = ''){
   const LIFE_FLOOR = 3;                                      // same recovery rule as a Circuit restart
-  const run = clone(mid.run); run.lives = Math.max(LIFE_FLOOR, run.lives || 0); run.won = false; run.inShop = false; run.shop = run.shop || [];
+  const run = clone(mid.run); delete run.stake; run.lives = Math.max(LIFE_FLOOR, run.lives || 0); run.won = false; run.inShop = false; run.shop = run.shop || [];
   run.midRestores = (run.midRestores || 0) + 1;
   { const d = cpDef(run.land, run.circuit), keep = run.land === 'throne' && run.circuit === 'midnight', was = run.bosses && run.bosses[2];   // a fresh Stage 3 opponent, as a Circuit restart would give
     if(run.bosses && run.bosses.length === 4 && !keep){ let nb = was, tries = 0;
@@ -13809,6 +13880,7 @@ function shop(){ purseSpill();   // v209
     </div>
     <div class="stall" style="--stall-art:url('assets/intro/bg-${land()}.webp')">   <!-- v344 market stall: your things on the Land's art, no boxes -->
     ${winReceiptHTML()}${tileLowHTML()}${evStallHTML()}
+    ${stakeStatus()}
     ${armyMarketHTML()}${campaignGearActive()?bondsHTML():''}
     <div class="inv">
       <div class="invlab"><b>${UI.tiles} · ${RUN.relics.length}/5</b>${RUN.relics.length ? '<em>Tap a regular tile to sell it</em>' : ''}</div>
