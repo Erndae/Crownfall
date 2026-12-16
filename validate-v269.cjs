@@ -37,7 +37,7 @@ assert.equal(E(`whyNot(${sq('e2')},${sq('a5')})`),null,'squares it could never r
 assert(src.includes("c.addEventListener('pointerdown', close);")&&src.includes("c.addEventListener('click', close);"),'closes on the touch');
 assert(src.includes("'#speech,.lachat,.laring,.oppin,.carrive,.reinf,.vict,.coach,.initbar,.toastcatch'"),'leaving the board clears it');
 assert(src.includes("if(c && ![...document.querySelectorAll('#bw .chaltoast')].some(t => t.classList.contains('on') || !t._dying)) c.remove(); }"),'an empty one is removed');
-assert(src.includes("el.addEventListener('pointerdown', el._gone); tapTimer(el._gone, 3200);"),'an achievement banner closes when tapped');
+assert(src.includes("el.addEventListener('pointerdown', el._gone);"),'story achievement banners close when tapped');
 assert(src.includes("document.querySelectorAll('.achtoast:not(.out)').forEach(x => { if(!x.contains(e.target)) msgDismiss(x); }); return; }"),'and when you tap inside a window');
 assert(src.includes("await sleep(calm ? 1000 : T(850));   // (v271: back to the v268 timing"),'v271: the Who moves first result closes by itself again');
 console.log('PASS: v269 Armored checker knocked back (straight away, else nearest square that ends the check; yours only; preview + refused-tap reasons); banner tap-catcher never lingers; achievement banners wait for a tap and close on it');

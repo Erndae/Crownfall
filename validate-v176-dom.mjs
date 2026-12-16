@@ -12,7 +12,8 @@ const html=fs.readFileSync('index.html','utf8');window.document.write(html.repla
 for(const file of ['gameplay-polish.js','piece-designs.js','character-style.js','campaign-opponents.js','campaign-dialogue.js'])window.eval(fs.readFileSync(file,'utf8')+(file==='campaign-opponents.js'?';window.campaignOpponentName=campaignOpponentName;':''));
 const bridge = `
 window.__guards={
- setup(l){soundOn=false;musicOn=false;MATCH=null;PACK=l;newRun('harbor');RUN.ante=3;window.__noRoll=true;startBlind();ACH.oppSeen={};oppEntrance(bossObj(bossId()),'boss');},   /* v345: the card shows when its rules are new to you */
+ setup(l){soundOn=false;musicOn=false;MATCH=null;PACK=l;newRun('harbor');RUN.ante=3;window.__noRoll=true;startBlind();ACH.oppSeen={};oppEntrance(bossObj(bossId()),'boss');},
+ inspect(){oppEntrance(bossObj(bossId()),'boss',true);},
  state:()=>JSON.stringify({ids:B.guardIds,left:guardsLeft(),score:B.score,target:B.target,goal:goalText()}),
  reload(){save();loadRun();playBlind(true);},
  old(){delete B.guardIds;save();loadRun();playBlind(true);},
@@ -22,6 +23,8 @@ const api=window.__guards;
 for(const land of ['greek','fantasy','throne']){
  api.setup(land);
  assert.equal(window.document.querySelectorAll('.guard-mark').length,2,'Two visible board markers');
+ assert(!window.document.querySelector('.oppin'),'The guard encounter opens without a blocking card');
+ api.inspect();
  assert(window.document.querySelector('.guard-brief').textContent.includes('Remove both'));
  assert(window.document.querySelector('#goalInfo').textContent.includes('DEFENDERS'));
  const before=api.state();api.reload();assert.equal(api.state(),before,'Reload preserves objective and identities');

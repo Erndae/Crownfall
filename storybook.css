@@ -321,3 +321,60 @@ body[data-pack] :is(.lw-skip,.ending .en-skip,.en-cont) {
   background:#19151ddd;border-color:var(--book-rule);color:var(--vellum);box-shadow:var(--edge);
 }
 body[data-pack] .en-panel p.red {color:var(--rose)}
+
+/* Army insignia, campaign result and non-blocking battle feedback */
+.army-banner{display:block;flex:none;width:40px;height:50px;filter:drop-shadow(0 2px 2px #100c0b99)}
+.army-choice .army-banner{width:35px;height:44px}
+.mt-head .army-banner{float:right}
+.dme-fig>.army-banner{position:absolute;right:0;bottom:0;width:21px;height:26px;z-index:3}
+.duelslim .dme-fig>.army-banner{width:14px;height:18px}
+body[data-pack] .result-screen .box{
+  width:min(100%,400px);max-height:calc(100dvh - 36px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:14px;
+  border:1px solid var(--book-rule)!important;color:var(--vellum);background:var(--ink-panel);
+}
+.result-screen .box>*{flex-shrink:0;min-width:0}
+.result-screen .box p,.result-screen .box h2{margin:0}
+.result-screen .box p,.result-screen .box details{font:14px/1.35 var(--body)}
+.result-hero{background:linear-gradient(95deg,#100e14eb,#16131ba3),var(--book-scene) center 40%/cover;
+  display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--book-rule);margin:-14px -14px 0;padding:16px;text-shadow:0 1px 3px #080405}
+.result-hero .army-banner{width:55px;height:70px}
+.result-hero h2{font:700 clamp(21px,6.5vw,28px)/1.2 var(--display);color:var(--vellum)}
+.result-hero small,.result-next small{color:var(--book-gold);font:700 11px/1.3 var(--body);letter-spacing:.09em;text-transform:uppercase}
+.result-hero span{font:14px/1.3 var(--body)}
+.result-figures{display:grid;grid-template-columns:1.25fr 1fr 1fr;text-align:center;padding:6px 0}
+.result-figures>div{font:12px var(--body);color:#e3d5c1;min-width:0}
+.result-figures>div+div{border-left:1px solid #baa07e66}
+.result-figures b{display:block;font:700 clamp(18px,5vw,24px)/1.2 var(--num,var(--body));color:var(--vellum);overflow-wrap:anywhere}
+.result-figures>div:nth-child(2) b{color:#ffe0a1}
+.result-screen .box .result-pay{text-align:center;color:#e6d6be;font-size:13px}
+.gift-info,.result-next{padding:9px 11px;border-radius:5px;background:#14111a96}
+.gift-info summary{cursor:pointer;color:var(--book-gold);font-weight:600}
+.result-screen .box .army-line{font:italic 16px/1.28 Georgia,serif;color:#efdec3;text-align:center}
+.result-next b{font:700 18px var(--display);display:block}
+.result-links{display:flex;justify-content:space-evenly}
+.result-links button{color:#ead6ad;min-height:40px;font:600 14px var(--body);text-decoration:underline;text-underline-offset:4px}
+.result-more:not([hidden]){display:grid;gap:8px}
+.result-screen .box .btn{width:100%;margin:0;min-height:44px}
+@media(max-height:710px){
+  .result-screen .box{gap:7px!important}.result-hero{padding:10px 14px}
+  .result-hero .army-banner{height:56px;width:45px}.result-figures{padding:2px 0}
+}
+#bw .score-rush{position:absolute;inset:0;z-index:22;background:none;display:flex;justify-content:center;align-items:flex-end;
+  padding-bottom:9px;font:600 12px var(--body);color:white;text-shadow:0 1px 3px black,0 0 4px #000;touch-action:manipulation}
+#bw .army-signal{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);z-index:17;width:max-content;max-width:90%;
+  display:flex;gap:8px;align-items:center;padding:6px 14px;background:#17141ef5;color:var(--vellum);border:1px solid var(--book-gold);
+  border-radius:6px;pointer-events:none;font:13px/1.25 var(--body)}
+.army-signal b{display:block;color:var(--book-gold);font:700 15px var(--display)}
+.army-signal .army-banner{width:30px;height:38px}
+body[data-pack] #app.play .scoring-sequence.army-step{border-color:#f5c879;box-shadow:0 0 12px #dfae5e88}
+body[data-pack] #app.play .scoring-sequence.army-step small{color:#ffe0a1;font-weight:700}
+body[data-pack] .achtoast.minor-ach{pointer-events:none;max-width:88vw;padding:6px 12px;border-width:1px;background:var(--book-shadow)}
+.achtoast.minor-ach b{font-size:15px}.achtoast.minor-ach span{display:none}
+#bw .speech:not(.ruler){left:3%;right:auto;width:fit-content;max-width:86%;border:1px solid var(--book-rule);background:#17131df5;padding:6px 9px}
+#bw .speech:not(.ruler) .spk-body span,.lachat span{font-size:14px;line-height:1.25}
+body[data-pack] .vicm.result-screen .box{box-shadow:0 4px 20px #08060ac9,inset 0 0 0 2px #dfbb7a33!important}
+.result-hero h2{text-shadow:0 2px 4px #100905}
+.result-awards summary{color:#efd29b;cursor:pointer;font-size:13px}
+.result-awards p{padding-top:5px;color:#eadcc9}
+#bw .scoring-sequence em{color:#e3d6be;font:12px var(--body)}

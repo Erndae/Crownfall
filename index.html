@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=365"></script>
-<script src="piece-designs.js?v=365"></script>
-<script src="character-style.js?v=365"></script>
-<script src="campaign-opponents.js?v=365"></script>
-<script src="campaign-dialogue.js?v=365"></script>
-<link rel="stylesheet" href="character-style.css?v=365">
+<script src="gameplay-polish.js?v=366"></script>
+<script src="piece-designs.js?v=366"></script>
+<script src="character-style.js?v=366"></script>
+<script src="campaign-opponents.js?v=366"></script>
+<script src="campaign-dialogue.js?v=366"></script>
+<link rel="stylesheet" href="character-style.css?v=366">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=365">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=365">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=365">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=366">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=366">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=366">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2293,11 +2293,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=365">
-<link rel="stylesheet" href="ruler-style.css?v=365">
-<link rel="stylesheet" href="gameplay-polish.css?v=365">
-<link rel="stylesheet" href="storybook.css?v=365">
-<link rel="stylesheet" href="outfitter.css?v=365">
+<link rel="stylesheet" href="city-board.css?v=366">
+<link rel="stylesheet" href="ruler-style.css?v=366">
+<link rel="stylesheet" href="gameplay-polish.css?v=366">
+<link rel="stylesheet" href="storybook.css?v=366">
+<link rel="stylesheet" href="outfitter.css?v=366">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2529,13 +2529,16 @@ function unlockAch(id, needCircuit){
 const ACH_WAIT = '.vict,.ckrise,.ending,.landintro,.carrive,.lwalk,.endhold,.vicm';
 function achShow(){
   if(achShow.t || document.querySelector('.achtoast:not(.out)') || !achShow.q.length) return;
+  if(document.querySelector('.coach,.rollmodal,.result-screen')){ achShow.t=setTimeout(()=>{achShow.t=0;achShow();},400); return; }
   if(document.querySelector(ACH_WAIT) || (achShow.hold && Date.now() - achShow.hold < 12000)){ achShow.t = setTimeout(() => { achShow.t = 0; achShow(); }, 400); return; }
   const a = achShow.q.shift();
   const el = document.createElement('div'); el.className = 'achtoast';
   el.innerHTML = `<small>Achievement unlocked</small><b>${a.name}</b><span>${a.desc}</span>`;
   el.style.setProperty('--ac', (CIRCUITS.find(c => c.id === a.c) || {}).col || (a.pk ? PACK_COL[a.pk] : '') || (a.story ? '#d9707a' : '') || '#ffe14d');
-  document.body.appendChild(el); let gone = false; el._gone = () => { if(gone) return; gone = true; el.classList.add('out'); setTimeout(() => { el.remove(); achShow(); }, 500); }; el.addEventListener('pointerdown', el._gone); tapTimer(el._gone, 3200);   // v269: a tap on it closes it   // v265: until tapped
-  try{ kit.horn(0, 0.3); kit.kick(0); }catch(e){}
+  document.body.appendChild(el); let gone = false; el._gone = () => { if(gone) return; gone = true; el.classList.add('out'); setTimeout(() => { el.remove(); achShow(); }, 500); }; el.addEventListener('pointerdown', el._gone);
+  if(a.story) tapTimer(el._gone,3200);
+  else { el.classList.add('minor-ach'); el.setAttribute('role','status'); setTimeout(el._gone,2600); }   // v269: a tap on it closes it   // v265: until tapped
+  try{ if(a.story){kit.horn(0,.3); kit.kick(0);} else tone({f:784,dur:.19,vol:.08}); }catch(e){}
 }
 achShow.q = []; achShow.t = 0; achShow.hold = 0;
 const PACK_COL = {street:'#ffe14d', medieval:'#d9a441', greek:'#7fb2ff', fantasy:'#b18cff', throne:'#e0263f'};
@@ -4235,6 +4238,45 @@ const ARMIES = [
   {id:'outcasts',name:'The Outcasts',icon:'P',counts:{R:1,P:7},perk:'First Pawn capture each battle gives all Pawns +1 level, up to Lv. 6.'},
   {id:'guard',name:'The Royal Guard',icon:'R',counts:{R:2,B:1,N:1,P:4},perk:'Capture next to your King for +3 Brilliance.'}
 ];
+// Painted enamel fields and engraved charges share one shield silhouette.
+const ARMY_COLORS = {
+  cavalry:{color:'#274c68',notes:[196,294,392,587],line:['Ride while the road is clear.','We caught their flank before they could turn.'],
+    charge:'M10 46Q10 36 23 28L13 31 7 25 20 12 19 5 27 10 32 7 32 13Q47 21 40 46ZM23 18a2 2 0 1 0 .01 0M29 16Q40 23 35 39Q37 23 29 16Z'},
+  merchants:{color:'#215448',notes:[523,659,784,1047],line:['Count the coin. Then count who came home.','Leave a little silver for the next town.'],
+    charge:'M23 10h4v31h8v4H15v-4h8ZM6 15l19-4 19 4v3l-19-3-19 3ZM3 30h17q-8 14-17 0M30 30h17q-8 14-17 0M25 4l4 4-4 4-4-4Z',lines:'M4 30l7-13 8 13M31 30l8-13 7 13'},
+  undead:{color:'#492e5b',notes:[147,175,220,294],line:['There’s still a place for us at the fire.','The roll call is longer than they expected.'],
+    charge:'M15 36Q6 32 8 20Q9 6 25 6Q41 6 42 20Q44 32 35 36L34 44H16ZM13 22Q11 33 21 29L22 25ZM37 22Q39 33 29 29L28 25ZM25 29L21 36H29Z',lines:'M21 40v6m8-6v6',ink:'#492e5b'},
+  outcasts:{color:'#854128',notes:[220,330,440,494,659],line:['They called us pawns. Look how far we’ve come.','One square at a time. We’ll get there.'],
+    charge:'M25 8a8 8 0 1 0 .01 0M15 24H35V28H15ZM20 29H30L36 40H14ZM11 41H39V45H11Z',lines:'M12 10L8 6M10 18H4M38 10L42 6M40 18H46M25 4V1'},
+  guard:{color:'#742936',notes:[196,247,294,392,494],line:['The line held. The King stands.','Close ranks. The next road is narrow.'],
+    charge:'M7 10H13V16H20V10H30V16H37V10H43V22H7ZM11 24H39L41 44H30V35A5 5 0 0 0 20 35V44H9ZM16 27H19V32H16ZM31 27H34V32H31Z'}
+};
+function armyBanner(army){
+  if(!army) return '';
+  const a=ARMY_COLORS[army.id];
+  return `<svg class="army-banner" viewBox="0 0 64 80" aria-hidden="true" style="--silk:${a.color}">
+    <path fill="var(--silk)" stroke="#b68c4e" stroke-width="2" d="M5 6H59V73L32 60 5 73Z"/>
+    <path fill="#1a1113" opacity=".35" d="M7 8H57V71L32 58 7 71Z"/>
+    <path fill="var(--silk)" stroke="#e5c584" stroke-width="2" d="M4 8Q32 2 60 8L57 39Q54 54 32 66Q10 54 7 39Z"/>
+    <path fill="#fff" opacity=".07" d="M6 9Q18 6 32 6V64Q10 51 9 38Z"/>
+    <path stroke="#f4d898" stroke-width="3" stroke-linecap="round" d="M2 4H62"/>
+    <g transform="translate(7 9)"><path fill="#f8d998" fill-rule="evenodd" d="${a.charge}"/>
+    ${a.lines?`<path fill="none" stroke="${a.ink||'#f8d998'}" stroke-width="2" d="${a.lines}"/>`:''}</g>
+    <path fill="#ffe6af" d="M32 56l3 3-3 3-3-3Z"/></svg>`;
+}
+function armyVictory(army){
+  kit.kick(0,.42);
+  ARMY_COLORS[army.id].notes.forEach((f,i)=>tone({f,type:'triangle',at:i*.105,dur:.38,vol:.13}));
+}
+function armySignal(text){
+  const a=campaignArmy(), host=$('#bw');
+  if(!a || !host) return;
+  host.querySelector('.army-signal')?.remove();
+  const el=document.createElement('div');
+  el.className='army-signal'; el.setAttribute('role','status');
+  el.innerHTML=armyBanner(a)+'<span><b>'+a.name+'</b>'+text+'</span>';
+  host.appendChild(el); setTimeout(()=>el.remove(),1650);
+}
 const armyById = id => ARMIES.find(x=>x.id===id);
 const campaignArmy = () => armyById(draftGet()?.army);
 const armyIs = id => campaignGearActive() && draftGet()?.army===id;
@@ -4250,7 +4292,7 @@ function armyCaptureReward(type){
   if(type==='P' && armyIs('outcasts') && !B.armyTrained && effLv('P')<LV_MAX){
     B.armyTrained=true;
     RUN.lv.P=effLv('P')+1;
-    chalToast('The Outcasts', 'Pawns trained to Lv. '+RUN.lv.P);
+    armySignal('Pawns trained to Lv. '+RUN.lv.P);
   }
   return 0;
 }
@@ -4295,7 +4337,7 @@ function draftScreen(){
     <div class="dr-top"><h2>Choose your army</h2><button class="btn ghost" id="drback">Back</button></div>
     <div class="dr-army" aria-live="polite"></div>
     <div class="army-choices" role="group" aria-label="Campaign armies">${ARMIES.map(a=>
-      `<button class="army-choice" data-army="${a.id}">${pieceSVG(a.icon,'me')}<span><b>${a.name}</b>${a.perk}</span><i aria-hidden="true"></i></button>`).join('')}</div>
+      `<button class="army-choice" data-army="${a.id}">${armyBanner(a)}<span><b>${a.name}</b>${a.perk}</span><i aria-hidden="true"></i></button>`).join('')}</div>
     <button class="btn" id="drok">Confirm army</button>
   </section>`;
   const buttons=app.querySelectorAll('[data-army]');
@@ -4327,7 +4369,7 @@ function teamIntro(){
   sceneMusic('menu'); leaveBoard(); onTitle = false; setCircuitData(''); setLandBg(null); window.scrollTo(0, 0);
   const mates = d.r.map(s => ({x:parseR(s), ch:laParse(s)})).filter(o => o.ch);
   app.innerHTML = `<section class="screen meet">
-    <div class="mt-head"><small>Crown City · Starting Army</small><h2>Meet your army</h2></div>${armyPerkText()}
+    <div class="mt-head">${armyBanner(campaignArmy())}<small>Crown City · Starting Army</small><h2>Meet your army</h2></div>${armyPerkText()}
     <div class="mt-king"><span class="mt-pc">${pieceSVG('K', 'me')}</span><span><b>${bearerName() || 'You'} · King</b><small>Every piece here fights for you.</small></span></div>
     <div class="mt-grid ${mates.length > 10 ? 'lots' : mates.length > 6 ? 'many' : ''}">${mates.map((o, k) => `<button class="mtc" data-k="${k}" style="--d:${k * 70}ms" aria-label="${o.ch.n}, ${TYPE[o.x.t].name}, ${LA_P[o.ch.p]}">
       <span class="mt-pc">${pieceSVG(o.x.t, 'me', o.x.e)}</span><span class="mt-tx"><b>${o.ch.n}</b><small>${TYPE[o.x.t].name}</small><i>${LA_PI[o.ch.p]} ${LA_P[o.ch.p]}</i><q>${laJoinLine(o.ch)}</q></span></button>`).join('')}</div>
@@ -4697,7 +4739,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 365;
+const GAME_VERSION = 366;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6334,7 +6376,9 @@ function say(kind, force, custom){   // v287: custom = a line of its own (a Rule
   try{ tone({f: pp.ruler ? 150 : 220, f2: pp.ruler ? 110 : 180, type:'sawtooth', dur:0.18, vol:0.05}); tone({f: pp.ruler ? 225 : 330, f2: pp.ruler ? 160 : 260, type:'triangle', dur:0.22, vol:0.04, at:0.08}); }catch(e){}
   el.onclick = () => el.remove();
   const fade = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); };
-  clearTimeout(say.t); say.t = B && B.quickTalk && (kind === 'intro' || kind === 'army') ? setTimeout(fade, 4500) : tapTimer(fade, kind === 'intro' ? MSG_INTRO_MS : MSG_MS);   // v345: the opening lines fade by themselves   // v154, v265: until tapped
+  clearTimeout(say.t);
+  if(pp.ruler) say.t=tapTimer(fade,MSG_MS);
+  else say.t=setTimeout(fade,kind==='intro'||kind==='army'?2300:2800);
 }
 // play-style adjustments to how the boss picks moves
 function styleBonus(from, to){
@@ -7740,7 +7784,7 @@ document.addEventListener('pointerdown', e => {
   if(soundOn && !e.target.closest('button, a') && e.target.closest(MSG_P3+', '+MSG_P4)) sfx.tick();
   const p3 = [...document.querySelectorAll(MSG_P3)].filter(x => !x.classList.contains('out'));
   if(p3.length){ if(!e.target.closest('button, a')) msgSwallow = performance.now() + 700; p3.forEach(x => { if(!x.contains(e.target)) msgDismiss(x); else if(x._gone && !x._ownTap) setTimeout(() => { if(x.isConnected && !x.classList.contains('out')) x._gone(); }, 0); }); return; }   // v268: a card that can close itself always does on a tap
-  const p4 = [...document.querySelectorAll(MSG_P4)].filter(x => !x.classList.contains('out'));
+  const p4 = [...document.querySelectorAll(MSG_P4)].filter(x => !x.classList.contains('out') && !x.classList.contains('minor-ach'));
   const tip = document.getElementById('tip'); if(tip && !tip.contains(e.target)) hideTip();
   if(!p4.length) return;
   const onBanner = p4.some(x => x.contains(e.target)), onPlay = !!e.target.closest('#board, .actions, .pstats, .pscore, #pinfo, button, a');
@@ -7812,6 +7856,7 @@ function blindSelect(){
   }
   $('#stageShop').onclick = () => shop();
   $('#trainbtn').onclick = () => trainingModal(blindSelect);
+  if(musicOn && !window.navigator?.connection?.saveData) musicFetch(battleMusic());
   $('#play').onclick = () => hungerAsk(startBlind);   // v223: the Hunger may offer a bargain first
   { const bc = app.querySelectorAll('.blinds .bcard')[app.querySelectorAll('.blinds .bcard').length - 1]; if(bc){ bc.classList.add('tapme'); bc.onclick = () => bossDetails(boss); } }
   const sk = $('#skip'); if(sk) sk.onclick = e => {
@@ -7914,21 +7959,22 @@ const sigChip = () => { const sg = B && B.ai && B.ai.sig, A = sg && ARCHE[sg]; r
 function oppEntrance(boss, tier, view){
   const host = document.querySelector('.boardArea'); if(!host || !boss) return;
   if(RUN && RUN.gauntlet && !MATCH) return gEntrance();   // v152: wave · formation (no names)
-  if(!view && !oppNews(boss)){ B.quickTalk = 1; return oppQuick(boss); }   // v345: nothing new on the card: the opponent just talks
-  if(view) document.querySelectorAll('.oppin').forEach(x => x.remove());
+  if(!view){
+    const fresh=oppNews(boss);
+    B.quickTalk=1;
+    return oppQuick(boss,fresh);
+  }
+  document.querySelectorAll('.oppin').forEach(x => x.remove());
   const mech = bossChips(boss.id)[0];
   const el = document.createElement('div'); el.className = `oppin ${tier}`; el.setAttribute('aria-hidden', 'true');
-  const pp = curPersona(), line = view ? (B.introLine || '') : pp ? ((Array.isArray(pp.intro) ? pick(pp.intro) : pp.intro) || repLine(pp)) : '';   // v154: the opening line lives on the card
-  if(line && !view){ B.introSaid = 1; B.introLine = line; }
-  el.innerHTML = `<small class="oland">${PACKS.find(x => x.id === land()).name} · ${CIR().name}</small>${oppFace(bossName(boss.id), 'big')}<b>${bossName(boss.id)}</b><span class="otags"><i class="otag">${opponentRole(boss)}</i>${sigChip()}${mech ? `<small class="mchip">${mech}</small>` : ''}</span>${line ? `<q class="oline">${line}</q>` : ''}${encounterHTML()}${hazardHTML(true)}<small class="otap">${view ? 'Tap to close' : 'Tap to continue'}</small>`;
+  const line=B.introLine || '';
+  el.innerHTML = `<small class="oland">${PACKS.find(x => x.id === land()).name} · ${CIR().name}</small>${oppFace(bossName(boss.id), 'big')}<b>${bossName(boss.id)}</b><span class="otags"><i class="otag">${opponentRole(boss)}</i>${sigChip()}${mech ? `<small class="mchip">${mech}</small>` : ''}</span>${line ? `<q class="oline">${line}</q>` : ''}${encounterHTML()}${hazardHTML(true)}<small class="otap">Tap to close</small>`;
   host.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
   const gone = () => { if(!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 260); };
   tapCue(el); el.addEventListener('pointerdown', gone); tapTimer(gone, MSG_INTRO_MS);   // v154
 }
-/* v345 FEWER CARDS: the Rival and Boss card shows only when something on it is new to you (a formation, a boss rule or a
-   board feature you have never met: ACH.oppSeen, kept for good). Otherwise the opponent says the opening line and a line
-   about their army in speech bubbles that fade by themselves (the one exception to "text waits for a tap"), and the board
-   rules show as a short note under the board. Tap the opponent's portrait to see the full card any time. */
+/* v366: New rules appear as timed notes. The full opponent card is available on tap.
+   Full story mode also includes a second line about the opponent's formation. */
 const ARMY_TALK = {   // v346: they show off their army; they never tell you how to beat it
   pawnWave:'Count my Pawns. Then count them again.',
   promotionHorde:'Every one of my Pawns dreams of a crown. Some of them will get one.',
@@ -7958,12 +8004,12 @@ function oppNews(boss){   // true (and remembered) when the card has something y
   if(!fresh.length) return false;
   ks.forEach(k => seen[k] = 1); ACH.oppSeen = seen; saveAch(); return true;
 }
-function oppQuick(boss){
+function oppQuick(boss,fresh){
   const sg = sigBase(B && B.ai && B.ai.sig), fight = B;
-  const rules = [plainTxt(hazardHTML(true)), B && B.guardIds ? `Remove the ${guardsLeft()} shield-marked defenders and reach the target, or checkmate.` : '', sg && DOUBLE_MARCH.has(sg) ? 'Double March: their Pawns can step two squares from any row.' : ''].filter(Boolean);
+  const rules = [fresh ? plainTxt(bossChips(boss.id)[0]||'') : '',plainTxt(hazardHTML(true)), B && B.guardIds ? `Remove the ${guardsLeft()} shield-marked defenders and reach the target, or checkmate.` : '', sg && DOUBLE_MARCH.has(sg) ? 'Double March: their Pawns can step two squares from any row.' : ''].filter(Boolean);
   let tries = 0, waits = 0;
   if(rules.length) setTimeout(function n(){ if(B !== fight || B.done) return; if((document.querySelector('.modal, .oppin, .rpsmodal') || (B.roll && B.roll.state === 'pending')) && waits++ < 40) return setTimeout(n, 500); boardNote(rules.join(' ')); }, 900);   // after the dice
-  if(ARMY_TALK[sg]) setTimeout(function t(){ if(B !== fight || B.done) return; if((document.getElementById('speech') || document.querySelector('.modal, .oppin, .rpsmodal')) && tries++ < 40) return setTimeout(t, 600); say('army', true, ARMY_TALK[sg]); }, 2600);
+  if(ARMY_TALK[sg] && storyMode()==='Full') setTimeout(function t(){ if(B !== fight || B.done) return; if((document.getElementById('speech') || document.querySelector('.modal, .oppin, .rpsmodal')) && tries++ < 40) return setTimeout(t, 600); say('army', true, ARMY_TALK[sg]); }, 2600);
 }
 function boardNote(text, html){   // v346: notes queue up on the board, one after another, instead of stopping the game with a card
   const host = document.querySelector('.boardArea'); if(!host) return;
@@ -7975,7 +8021,7 @@ boardNote.next = () => {
   const el = document.createElement('button'); el.type = 'button'; el.className = 'oppnote'; if(n.html) el.innerHTML = n.html.replace(/<\/b>\s*<br>/, '</b>'); else el.textContent = n.text;
   host.appendChild(el); boardNote.on = el; requestAnimationFrame(() => el.classList.add('in'));
   const gone = () => { if(!el.isConnected || el.dataset.gone) return; el.dataset.gone = 1; el.classList.remove('in'); setTimeout(() => { el.remove(); if(boardNote.on === el) boardNote.next(); }, 300); };
-  el.onclick = gone; setTimeout(gone, 7000);
+  el.onclick = gone; setTimeout(gone, 3300);
 };
 function fightNote(html){   // v346: during a fight, news goes on the board as a note; elsewhere it stays a card
   try{ if(B && !B.done && app.classList.contains('play') && document.querySelector('.boardArea')) return boardNote('', html); }catch(e){}
@@ -8184,6 +8230,7 @@ function playBlind(resumed){
   app.classList.add('play');
   const duel = duelOn() ? curPersona() : oldGame() ? oldGameFace() : null;   // v309: face to face (the opponent above the board, your Crownrunner below) · v340: and the old game's guide
   sceneMusic('battle');
+  if(!resumed && !calm && campaignGearActive()) app.animate?.([{opacity:.45},{opacity:1}],{duration:210,easing:'ease-out'});
   app.innerHTML = `
     <div class="phud">
       <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
@@ -8197,7 +8244,7 @@ function playBlind(resumed){
     ${duel ? `<div class="duelfoe" id="duelFoe">${portrait(duel)}<div class="dfo"><b>${duel.name}</b>${duelStyle(duel) ? `<small>${duelStyle(duel)}</small>` : ''}</div><span class="mood" id="mood"><i></i><span id="moodTxt">Enemy waiting</span></span>${duel.oldgame ? '<div class="ogcap foe" id="ogCapFoe" aria-label="Your pieces taken"></div>' : ''}</div>` : `<div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">Tap a piece, then a target</span><span class="mood" id="mood"><i></i><span id="moodTxt">Enemy waiting</span></span></div>
     ${MATCH ? '' : relicRow()}`}
     <div class="boardArea"><div class="boardWrap" id="bw"><div class="bdecor" id="bdecor"></div><div class="board" id="board"></div><div class="fxl" id="fxl"></div></div></div>
-    ${duel ? `<div class="duelme" id="duelMe"><span class="fit-mini dme-fig" aria-hidden="true">${runnerPortrait()}</span><div class="dmo"><div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">Tap a piece, then a target</span></div>${duel.oldgame ? '<div class="ogcap" id="ogCapMe" aria-label="Pieces you took"></div>' : relicRow()}</div></div>` : ''}
+    ${duel ? `<div class="duelme" id="duelMe"><span class="fit-mini dme-fig" aria-hidden="true">${runnerPortrait()}${campaignGearActive()?armyBanner(campaignArmy()):''}</span><div class="dmo"><div class="handrow"><span id="chariotCall" role="status" hidden></span><span class="hand" id="hand">Tap a piece, then a target</span></div>${duel.oldgame ? '<div class="ogcap" id="ogCapMe" aria-label="Pieces you took"></div>' : relicRow()}</div></div>` : ''}
     <div class="pinfo" id="pinfo"></div>
     <div class="actions ${MATCH ? 'mact' : 'four'} ${RUN.relics.includes('trap') ? 'five' : ''}"><button class="btn blue" id="swapBtn">Swap (${B.swaps})</button>${RUN.relics.includes('trap') ? `<button class="btn trapbtn" id="trapBtn">Trap (${B.trapsLeft || 0})</button>` : ''}<span id="cardSlots" style="display:contents"></span><button class="btn ghost" id="quit">Menu</button></div>`;
   duelFit();   // v310
@@ -8218,7 +8265,9 @@ function playBlind(resumed){
     if(!sv.move) coach('move'); if(blitzOn() && !sv.blitz) coach('blitz'); if(!sv.lives && !(RUN && RUN.gauntlet) && $('.pblind .hearts')) coach('lives'); }, 1100);
   if(!resumed && !coachSeen().marks && boardMarks().some(m => ['light', 'crate', 'vantage', 'bounty'].includes(m.k))) later(() => { if(B && !B.done && app.classList.contains('play')) coach('marks'); }, 1600);   // v227: the first fight with board marks
   else {
-    if(!resumed && curPersona()) later(() => { if(!(B && B.introSaid)) say('intro', true); }, boss && !boss.ruler ? 1750 : 1300);   // v132: after the name card (v154: the card already carries the line)
+    if(!resumed && curPersona()) later(() => { if(B.introSaid) return;
+      if(B.quickTalk && (storyMode()==='Minimal' || B.roll?.state==='pending')) return;
+      say('intro', true); }, boss && !boss.ruler ? 1750 : 1300);   // v132: after the name card (v154: the card already carries the line)
     if(resumed && B.promoPending) later(() => { if(B && B.promoPending && !busy) resumePromo(); }, 500);   // a promotion choice was open
     if(!resumed && !(boss && !boss.ruler && !MATCH)) later(() => brilliant(MATCH ? (MATCH.ruler ? 'Rematch' : 'Crown Match') : rulerRoad() ? 'The Ruler’s Road' : stageName(RUN.ante)), 250);   // (Rivals/Bosses get their name card instead)
     if(resumed) later(() => { if(B && B.pendingWin && !B.done && !busy && !document.querySelector('.modal')){ busy = true; return enemyPhase(-1); } if(B && !B.done && !busy && !document.querySelector('.modal') && loneKing()) return loneKingDefeat(); if(B && !B.done && !busy && !document.querySelector('.modal') && !canPlay()) gameOver(inCheck(B.board, 'me') ? 'Checkmate. Your King is trapped.' : 'Stalemate. You have no legal moves left.'); }, 700);   // a saved dead position
@@ -8265,10 +8314,10 @@ function rpsOpp(me){
   return RPS[Math.floor(Math.random() * 3)];
 }
 function rollWait(){
-  // after the intro: wait until speech, the Ruler intro, coach cards and other popups are gone
+  // Routine speech can overlap initiative. Ruler entrances and coach cards take priority.
   const t0 = Date.now(), view = battleView, fight = B;
   const tick = () => { if(view !== battleView || B !== fight || !B || !B.roll || B.roll.state !== 'pending' || !app.classList.contains('play')) return;
-    if(document.getElementById('speech') || document.querySelector('.modal, .coach, .landintro, .vict, .oppin') || (curPersona() && Date.now() - t0 < 1600)) return setTimeout(tick, 200);
+    if((!B.quickTalk && document.getElementById('speech')) || document.querySelector('.modal, .coach, .landintro, .vict, .oppin') || (curPersona() && !B.quickTalk && Date.now() - t0 < 1600)) return setTimeout(tick, 200);
     rollPanel(); };
   setTimeout(tick, 500);
 }
@@ -9848,6 +9897,7 @@ async function doMove(from, to, pt){
     showCombo();
     const dockPay = victim && B.caps===1 && activeCampaignOutfit()?.id==='dockhand' ? 1 : 0;
     const merchantPay = victim ? armyCaptureReward(mover.t) : 0;
+    if(merchantPay) armySignal('+$1 for the capture');
     const gold = merchantPay + RUN.relics.reduce((s,id) => s + (R(id).onCapMoney||0), 0) + (victim && hasE(mover,'gold') ? 2 : 0) + dockPay;
     if(gold && victim){ RUN.money += gold; pop(to, `+$${gold}${dockPay ? " · Oilskin" : ""}${merchantPay ? " · Merchants" : ""}`, 'fxg'); sfx.coin(); }
     if(victim){
@@ -10672,7 +10722,7 @@ async function enemyExec(plan, sub){
   if(lost){
     await enSafe('damage', () => { B.lost++; B.streak = 0; showCombo(); chalEnemyCapture(); try{ laLost(lost); }catch(e){}
       const scoreBefore = B.score, dmg = applyScoreDamage(lost);   // Score Damage: one capture = one penalty
-      if(revived>=0) pop(revived,TYPE[lost.t].name+' returns','fxg');
+      if(revived>=0) armySignal(TYPE[lost.t].name+' returns on '+sqName(revived));
       if(dmg) scoreFly(to, dmg, 'loss');
       if(dmg && B.score < scoreBefore) coach('damage');
       sfx.bad(); pop(to, `Lost ${TYPE[lost.t].name}${dmg ? ` · −${dmg}` : ''}`, 'fxm'); });
@@ -10755,11 +10805,21 @@ async function playScore(res, at, capture = false){
   const number = n => n.toLocaleString(undefined, {maximumFractionDigits:3});
   const names = {check:'Check', promo:'Promotion', circuit:'Rooftop bonus', combo:'Capture streak', fatigue:'Repeat check', charge:'Charge'};
   const stepMs = Math.min(330, Math.max(125, 2200 / Math.max(1, res.steps.length)));
-  const beat = ms => sleep(fast ? ms * .45 : ms);
-  if(res.steps.length) $('#bw')?.appendChild(sequence);
+  let rushed=false, wake;
+  const beat=ms=>rushed ? Promise.resolve() : new Promise(resolve=>{
+    const timer=setTimeout(resolve,fast?ms*.45:ms);
+    wake=()=>{ clearTimeout(timer); resolve(); };
+  });
+  const skip=document.createElement('button');
+  skip.className='score-rush'; skip.type='button'; skip.setAttribute('aria-label','Finish scoring');
+  sequence.insertAdjacentHTML('beforeend','<em>Tap to finish</em>');
+  skip.onclick=e=>{ e.stopPropagation(); rushed=true; wake?.(); };
+  if(res.steps.length){ $('#bw')?.appendChild(sequence); $('#bw')?.appendChild(skip); }
   try {
     const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
     for(const s of res.steps){
+      if(rushed) break;
+      sequence.classList.toggle('army-step',s.src==='army');
       if(s.src === 'relic' || s.src==='mythic'){ const r = document.querySelector(s.src==='mythic'?'[data-mythic]':`[data-rk="${s.k}"]`); if(r){ r.classList.remove('fire'); void r.offsetWidth; r.classList.add('fire'); } }
       const tile = s.src === 'relic' || s.src === 'mythic' || s.src === 'card';
       if(tile) sfx.combo(streak + ++tiles);
@@ -10774,6 +10834,11 @@ async function playScore(res, at, capture = false){
       amount.innerHTML = changes.join(' · ');
       bump(sequence);
       i++; await beat(stepMs);
+    }
+    sequence.classList.remove('army-step');
+    if(rushed){
+      const perk=res.steps.find(s=>s.src==='army');
+      if(perk) armySignal(perk.x?'×'+perk.x+' Brilliance':'+'+perk.m+' Brilliance');
     }
     const total = res.total;
     const record = capture && !MATCH && recordRunCapture(total);
@@ -10816,7 +10881,7 @@ async function playScore(res, at, capture = false){
     B.score = end;
     await new Promise(resolve => {
       function frame(){
-        const k = calm ? 1 : Math.min(1, (performance.now()-t0)/dur);
+        const k = calm || rushed ? 1 : Math.min(1, (performance.now()-t0)/dur);
         const gain = Math.round(total * (legendary ? 1-(1-k)**3 : k));
         sc.textContent = (start + gain).toLocaleString();
         if(legendary) amount.textContent = 'Legendary · +' + number(gain);
@@ -10828,7 +10893,7 @@ async function playScore(res, at, capture = false){
     bump(sc); updateHud();
     await beat(record ? 480 : 260);
     cc.textContent = '0'; cm.textContent = '×0';
-  } finally { pulse?.remove(); sequence.remove(); }
+  } finally { skip.remove(); pulse?.remove(); sequence.remove(); }
 }
 const MOVES_TXT = {P:'Moves forward, captures diagonally', N:'Jumps in an L shape', B:'Slides diagonally', R:'Slides straight', Q:'Slides any direction', K:'One square any direction'};
 function pieceInfo(p){
@@ -11026,7 +11091,7 @@ function chalWinReward(){
   if(c.id !== 'hustler' && c.id !== 'strategist') return none;
   c.done = true; c.paid = true;
   if(R0.swap) RUN.bonusSwaps = (RUN.bonusSwaps || 0) + R0.swap;
-  setTimeout(() => chalToast('Challenge complete', R0.reward, 'ok'), 60);
+  const finished=B; setTimeout(() => { if(B===finished) chalToast('Challenge complete', R0.reward, 'ok'); },60);
   return {cash:R0.cash || 0, swap:R0.swap || 0, name:C(c.id).name};
 }
 function chalHud(){
@@ -11066,6 +11131,7 @@ function chalInfo(){
 // v142: Challenge / wager messages stay up long enough to read (4 s, 5 s for longer ones). A tap anywhere dismisses
 // them; that tap lands on a transparent catcher, so it can never also select or move a piece on the board.
 function chalToast(title, sub, kind){
+  if(document.querySelector('.result-screen')) return;
   const bw = $('#bw'); if(!bw) return;
   const n = bw.querySelectorAll('.chaltoast').length;
   const el = document.createElement('div'); el.className = 'chaltoast ' + (kind || '');
@@ -11356,7 +11422,7 @@ function laBubble(ch, line, ri, pri){
   const gone = () => { if(!el.isConnected) return; el.classList.remove('on'); if(ring) ring.remove(); setTimeout(() => el.remove(), 200); if(laCur && laCur.el === el) laCur = null; };
   const eat = e => { e.stopPropagation(); e.preventDefault(); gone(); };
   el.addEventListener('pointerdown', eat); el.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
-  tapTimer(gone, MSG_MS);   // v154, v265: until tapped
+  setTimeout(gone,2700);   // Piece chatter never requires another tap.
   const q = el.getBoundingClientRect(); return q.height > 0 && q.bottom <= innerHeight + 1 && q.top >= -1;
 }
 // your move resolved (after its capture effects): the mover is the speaker
@@ -11964,6 +12030,61 @@ async function landConquered(l){
 function captureFinishHTML(points){
   return points > 0 ? `<p class="money">Winning capture · +${points.toLocaleString()} points</p>` : '';
 }
+// The run is already committed and the next store rolled. Both buttons use that same save.
+function campaignResult({army,stage,opponent,score,extras,total,gift,finish,log,receipt,view}){
+  const run=RUN, e=run.ev?.pend;
+  const mandatory=run.pendingGift;
+  const offer=e && e.a!=='echo' ? EV_TXT[e.a]?.[e.li]?.[0] : '';
+  const awards=achShow.q.filter(a=>!a.story);
+  const line=army && laOn() && storyMode()!=='Minimal' ? ARMY_COLORS[army.id].line[(run.stats.wins-1)%2] : '';
+  const worn=(run.crumbled||[]).join(', ');
+  const next=run.blind===2 ? bossName(bossAt(run.ante)) : roundName(run.blind);
+  document.querySelectorAll('.toastcatch,#bw .chaltoast,#speech,.oppnote,.oppin').forEach(el=>el.remove());
+  const m=modal(`<header class="result-hero">${armyBanner(army)}<div>
+    <small>${army?.name || 'Victory'} · Stage ${stage}</small><h2>${finish?'Winning capture':'Battle won'}</h2>
+    <span>${opponent} defeated</span></div></header>
+    <div class="result-figures"><div>Score<b>${score.toLocaleString()}</b></div><div>Earned<b>+$${total}</b></div><div>Wallet<b>$${run.money}</b></div></div>
+    ${extras.length?`<p class="result-pay">${extras.join(' · ')}</p>`:''}
+    ${finish?`<p>Final move · +${finish.toLocaleString()} points</p>`:''}
+    ${gift?`<details class="gift-info"><summary>New Playbook Tile · ${gift.name}</summary>${gift.desc}</details>`:run.cards?.length>=2?'<p>Playbook full · no new Tile</p>':''}
+    ${worn?`<p>Worn out · ${worn}</p>`:''}
+    ${awards.length?`<details class="result-awards"><summary>Unlocked · ${awards.map(a=>a.name).join(' · ')}</summary>${awards.map(a=>`<p>${a.desc}</p>`).join('')}</details>`:''}
+    ${line?`<p class="army-line">“${line}”</p>`:''}
+    <div class="result-next"><small>Up next · Stage ${run.ante}</small><b>${next}</b></div>
+    ${offer?`<p>Store offer · ${offer}${mandatory?'':'. Next Battle passes on it.'}</p>`:''}
+    ${mandatory?'<p>A choice awaits you in the store.</p>':'<button class="btn" id="nextBattle">Next Battle</button>'}
+    <button class="btn ghost" id="visitStore">Visit Store</button>
+    <div class="result-links"><button id="peek">Review</button><button id="receipt">Details</button></div>
+    <div hidden class="result-more">${receipt}</div>`);
+  m.classList.add('vicm','result-screen');
+  achShow.q=achShow.q.filter(a=>a.story);
+  addPeek(m,log);
+  const more=m.querySelector('.result-more'), details=m.querySelector('#receipt');
+  details.setAttribute('aria-expanded','false');
+  details.onclick=()=>{ more.hidden=!more.hidden; details.setAttribute('aria-expanded',String(!more.hidden)); if(!more.hidden) more.scrollIntoView?.({block:'nearest'}); };
+  let left=false;
+  function proceed(store){
+    if(left || RUN!==run || battleView!==view || !m.isConnected) return;
+    left=true; m.remove(); sfx.coin();
+    if(store || mandatory){
+      shop();
+      if(run.pendingGift){ const id=run.pendingGift; run.pendingGift=null; replaceCard(id,null,shop); }
+      return;
+    }
+    evLeave();
+    function advance(){
+      if(RUN!==run || battleView!==view) return;
+      leaveBoard(); run.inShop=false; roadStart(); save();
+      hungerAsk(startBlind);
+    }
+    if(run.ev?.pend?.a==='echo'){ save(); evShow(advance); }
+    else advance();
+  }
+  m.querySelector('#visitStore').onclick=()=>proceed(true);
+  const play=m.querySelector('#nextBattle'); if(play) play.onclick=()=>proceed(false);
+  if(worn){ run.crumbled=[]; save(); }
+  busy=false; achShow.hold=0;
+}
 function winBlind(){
   if(!B || (!B.mate && guardsLeft() > 0)) return;
   achShow.hold = Date.now();   // v350: achievements earned by this win wait for its banner
@@ -11977,7 +12098,8 @@ function winBlind(){
   B.won = true;
   const endingWin = RUN.blind === 2 && RUN.ante === nStages() && !RUN.won && RUN.circuit === 'ruler' && land() === 'throne';
   if(MM.want === 'crownless' && !endingWin) setMusicContext('silence');   // from here on nothing (including Score Damage) can undo the win
-  if(!endingWin) sfx.win();   // the Crownless King's fall is not a triumph
+  const army=campaignGearActive()?campaignArmy():null, stage=RUN.ante;
+  if(!endingWin){ if(army && RUN.circuit!=='ruler') armyVictory(army); else sfx.win(); }   // the Crownless King's fall is not a triumph
   if(endingWin && B.fallenArmy) unlockAch('sa_mirror', false);   // v228
   const bl = BLINDS[RUN.blind], reward = RUN.debt ? 0 : bl.reward, blitzLeft = blitzOn() ? Math.max(0, B.moves) : 0, movesBonus = blitzLeft * (B.hustle ? 2 : 1), interest = CrownfallPolish.savings(RUN.money,RUN.circuit,land()), piggy = RUN.relics.reduce((s,id)=>s+(R(id).endMoney||0),0);
   const debtNote = RUN.debt; RUN.debt = false;
@@ -11994,7 +12116,9 @@ function winBlind(){
   const mateBonus = B.mate ? 5 : 0;
   const laRes = (() => { try{ return laWin(RUN.blind === 2, RUN.blind === 2 && bossId() === 'ruler'); }catch(e){ return null; } })();   // v147: before the rewards window
   const chal = chalWinReward();
+  const beforeWager=RUN.money, wager=evW();
   evWin();   // v139/v140: a wager bound to this fight settles (first try + its Challenge)
+  const wagerPay=RUN.money-beforeWager;
   const pactCash = B.pact && B.pact.k === 'greed' ? B.pact.cash || 0 : 0;   // v223
   const total = reward + movesBonus + interest + piggy + mateBonus + chal.cash + pactCash;
   const bossWin = RUN.blind === 2, finalWin = bossWin && RUN.ante === nStages() && !RUN.won;
@@ -12003,7 +12127,7 @@ function winBlind(){
   const captureFinish = B.captureFinish;
   const vLand = land(), vRuler = bossWin && bossId() === 'ruler', vName = roundName(RUN.blind), vScore = B.score, vLog = B.log;
   const vOpp = bossWin && !vRuler ? {tier: bossObj(bossId()).mini ? 'rival' : 'boss', name: bossName(bossId()), tag:RUN.gauntlet ? undefined : opponentRole(bossObj(bossId()))} : null;   // v132
-  const html = (`${bp ? `<div class="quote">${portrait(bp)}<span>“${bp.lose}”<small>${bp.name}</small></span></div>` : ''}<p class="muted">${bossWin ? bossName(bossId()) : roundName(RUN.blind)} beaten</p><h2 style="color:var(--brass)">${B.mate ? (B.kingFell ? 'The King falls!' : 'Checkmate!') : RUN.circuit === 'ruler' ? 'Ruler defeated!' : `Stage ${RUN.ante} cleared!`}</h2>
+  const receipt = (`${bp ? `<div class="quote">${portrait(bp)}<span>“${bp.lose}”<small>${bp.name}</small></span></div>` : ''}<p class="muted">${bossWin ? bossName(bossId()) : roundName(RUN.blind)} beaten</p><h2 style="color:var(--brass)">${B.mate ? (B.kingFell ? 'The King falls!' : 'Checkmate!') : RUN.circuit === 'ruler' ? 'Ruler defeated!' : `Stage ${RUN.ante} cleared!`}</h2>
     ${captureFinishHTML(captureFinish)}<div class="kv"><span>Score</span><b>${B.score.toLocaleString()} / ${B.target.toLocaleString()}</b></div>
     ${B.mateBonus ? `<div class="kv"><span>Checkmate score bonus</span><b style="color:var(--brass)">+${B.mateBonus.toLocaleString()}</b></div>` : ''}
     ${blitzOn() ? '' : `<div class="kv"><span>Moves used</span><b>${B.moveCount != null ? B.moveCount : B.movesStart - B.moves}</b></div>`}
@@ -12013,12 +12137,13 @@ function winBlind(){
       <div class="kv"><span>Savings <small class="muted">$1 per $5, max $${savingsCap()}</small></span><b class="money">$${interest}</b></div>
       ${piggy ? `<div class="kv"><span>Piggy Bank</span><b class="money">$${piggy}</b></div>` : ''}
       ${mateBonus ? `<div class="kv"><span>Checkmate bonus</span><b class="money">$${mateBonus}</b></div>` : ''}
+      ${wagerPay ? `<div class="kv"><span>Wager</span><b class="money">$${wagerPay}</b></div>` : ''}
       ${pactCash ? `<div class="kv"><span>The Hunger's bargain</span><b class="money">$${pactCash}</b></div>` : ''}
       ${chal.cash ? `<div class="kv"><span>Challenge · ${chal.name}${chal.swap ? ' · +1 Swap next round' : ''}</span><b class="money">$${chal.cash}</b></div>` : ''}
-      <div class="kv" style="border-top:1px solid var(--line);padding-top:6px"><span>Total</span><b class="money" style="font-size:20px">$${total}</b></div>
+      <div class="kv" style="border-top:1px solid var(--line);padding-top:6px"><span>Total</span><b class="money" style="font-size:20px">$${total+wagerPay}</b></div>
     </div>${bossWin && (RUN.cards || []).length >= 2 ? '<p class="handfull">Hand full · no card reward this time</p>' : ''}
     
-    ${RUN.circuit !== 'ruler' && bossWin ? `<p class="stnext">Stage ${RUN.ante} · ${STAGE_ROLE[RUN.ante - 1] || ''} · ${RUN.ante < CIRCUIT_STAGES ? `next: Stage ${RUN.ante + 1} · ${STAGE_ROLE[RUN.ante]}` : `${CIR().name} conquered`}</p>` : ''}${laWinHtml(laRes)}<button class="btn" id="cash">Collect winnings</button><button class="btn ghost" id="peek">View the board</button>`);
+    ${RUN.circuit !== 'ruler' && bossWin ? `<p class="stnext">Stage ${RUN.ante} · ${STAGE_ROLE[RUN.ante - 1] || ''} · ${RUN.ante < CIRCUIT_STAGES ? `next: Stage ${RUN.ante + 1} · ${STAGE_ROLE[RUN.ante]}` : `${CIR().name} conquered`}</p>` : ''}${laWinHtml(laRes)}`);
   B.done = true;
   if(RUN.gauntlet){ achShow.hold = 0; return gWin(vScore, vLog, laRes, chal, piggy, blitzLeft, mateBonus, captureFinish); }   // the Daily Run (committed in dailyWin)
   // commit the win right away, so closing the app or going back never loses it
@@ -12047,12 +12172,25 @@ function winBlind(){
     busy = true; const hold = document.createElement('div'); hold.className = 'endhold'; document.body.appendChild(hold);
     setTimeout(fin, 1000); return;
   }
-  // presentation → the existing rewards window
+  // Regular fights have one result. Circuit finales and ruler scenes keep their own transitions.
   const rewardView = battleView;
+  const quick = !vRuler;
+  if(quick && !fin){
+    // Keep the detailed breakdown available here and in the store.
+    const extras=[['Stage',reward],['Moves',movesBonus],['Savings',interest],['Piggy Bank',piggy],
+      ['Checkmate',mateBonus],['Challenge',chal.cash],['Bargain',pactCash],['Wager',wagerPay]]
+      .filter(([,value])=>value).map(([label,value])=>label+' $'+value);
+    if(wager && !evW() && !wagerPay) extras.push('Wager lost');
+    if(chal.swap) extras.push('+1 Swap');
+    if(debtNote) extras.push('Stage reward repaid debt');
+    lastWin={html:receipt,total:total+wagerPay,gift:giftCard};
+    // Keep the battle track if the player moves straight into the next fight.
+    setTimeout(()=>{ if(battleView===rewardView && document.querySelector('.result-screen')) sceneMusic('land'); },900);
+    return campaignResult({army,stage,opponent:vOpp?.name||vName,score:vScore,extras,total:lastWin.total,gift:giftCard,
+      finish:captureFinish,log:vLog,receipt,view:rewardView});
+  }
   const intro = vRuler && vLand === 'throne' ? Promise.resolve()                       // the Crownless King keeps his own story flow
     : vRuler ? rulerDefeatIntro(vLand, rulerShort(vLand)) : stageWinIntro(vLand, vScore, vName, vOpp, captureFinish, {cash:total, quote:bp && bp.lose});
-  const quick = !vRuler;   // v346: an ordinary win pays out on its banner; the full breakdown waits in the shop (tap Winnings)
-  if(quick && !fin) lastWin = {html:html.replace(/<button class="btn" id="cash">[\s\S]*$/, ''), total, gift:giftCard};
   intro.catch(vRescue).then(how => {   // v265: a broken animation still reaches the rewards
   achShow.hold = 0;
   if(rewardView !== battleView) return;
@@ -12063,7 +12201,8 @@ function winBlind(){
     if(RUN.pendingGift){ const g = RUN.pendingGift; RUN.pendingGift = null; setTimeout(() => replaceCard(g, null, shop), 350); }
   };
   if(quick && how !== 'review'){ sfx.coin(); return after(); }
-  const m = modal(html, null); m.classList.add('vicm'); addPeek(m, vLog);
+  const m = modal(receipt+'<button class="btn" id="cash">Continue</button><button class="btn ghost" id="peek">View the board</button>', null);
+  m.classList.add('vicm'); addPeek(m, vLog);
   if(how === 'review'){ const pk = m.querySelector('#peek'); if(pk) pk.click(); }
   let paid = false;
   m.querySelector('#cash').onclick = () => {
@@ -12197,16 +12336,16 @@ function evOpts(e){
   }
   return [{k:'pass', b:'Continue', d:''}];
 }
-function evShow(){
+function evShow(afterEcho){
   const e = RUN && RUN.ev && RUN.ev.pend; if(!e || !RUN.inShop) return;
   if(document.querySelector('.evmodal')) return;
-  if(document.querySelector('.modal, .vict, .landintro')) return setTimeout(evShow, 400);         // after the rewards window / a card gift
+  if(document.querySelector('.modal, .vict, .landintro')) return setTimeout(()=>evShow(afterEcho),400);         // after the rewards window / a card gift
   if(e.a !== 'echo') return;   // v346: encounters are offers on the market stall (evStallHTML), not cards
   if(e.sel) return e.sel.c ? evWagerConfirm(e) : evWagerChoose(e);   // v141: a wager being set up (saved step)
   const l = land(), c = RUN.circuit, csd = csDef(l, c) || {}, col = (CIR() || {}).col;
   const [title, text] = e.a === 'echo' ? EV_ECHO[l] : EV_TXT[e.a][e.li];
   rememberStory(l,'echo',title,text,[LAND_ART[l]]);
-  if(storyMode()==='Minimal') return evChoose(e,evOpts(e)[0]);
+  if(storyMode()==='Minimal') return evChoose(e,evOpts(e)[0],afterEcho);
   const first = !coachSeen().event && e.a !== 'echo';   // v315: a Crown Echo has no choice to make
   const opts = evOpts(e);
   const situ = e.a === 'brief' ? `${text} The Stage boss is <b>${e.v.boss}</b>${e.v.rule ? `: ${e.v.rule}` : '.'}` : Array.isArray(text) ? text.map(x => `<span>${x}</span>`).join('') : text;
@@ -12220,9 +12359,9 @@ function evShow(){
   if(window.__eLog) window.__eLog.push({k:'evshow', a:e.a, land:RUN.land, circuit:RUN.circuit, stage:e.stage, mode:e.mode || null});
   m.querySelectorAll('.evopt').forEach(b => b.onclick = () => { if(b.disabled || m.dataset.done) return; m.dataset.done = 1; const o = opts[+b.dataset.i]; m.remove();
     if(o.k === 'bet' || o.k === 'stake'){ e.sel = {k:o.k}; save(); return evWagerChoose(e); }   // v141: choose the Challenge, then confirm (nothing charged yet)
-    evChoose(e, o); });
+    evChoose(e, o, afterEcho); });
 }
-function evChoose(e, o){
+function evChoose(e, o, afterEcho){
   if(!RUN || !RUN.ev || RUN.ev.pend !== e) return;
   const fx = RUN.evFx = RUN.evFx || {}; let note = '', cash = 0;
   switch(o.k){
@@ -12243,7 +12382,9 @@ function evChoose(e, o){
   if(RUN.ev.next){ RUN.ev.pend = RUN.ev.next; RUN.ev.next = null; }   // v144: a Crown Echo that had to share this transition comes next
   if(window.__eLog) window.__eLog.push({k:'event', a:e.a, land:RUN.land, circuit:RUN.circuit, stage:e.stage, pick:o.k, cash, chal:o.c || null});
   if(e.a !== 'echo') evDone = {title:(EV_TXT[e.a] && EV_TXT[e.a][e.li] || [''])[0], b:o.b, note:o.k === 'pass' ? '' : note};   // v346: the stall says what you took
-  checkMoneyAch(); save(); shop();
+  checkMoneyAch(); save();
+  if(e.a==='echo' && typeof afterEcho==='function') return afterEcho();
+  shop();
 }
 // v141 wager steps: choose how to prove it (Play fast · Blitzer / Play clean · Strategist), then confirm. Nothing is
 // charged before ACCEPT; each step is saved in the pending event, so a refresh comes back to the same step.
@@ -13454,7 +13595,9 @@ function shop(){ purseSpill();   // v209
   $('#sback').onclick = () => { save(); title(); };
   evStallBind();   // v346
   { const wr = $('#winrcpt'); if(wr) wr.onclick = () => { const w = lastWin; if(!w) return; const m = modal(`${w.html}${w.gift ? `<p class="laline"><b style="color:${w.gift.col}">New card · ${w.gift.name}</b> ${w.gift.desc}</p>` : ''}<button class="btn" id="wrok">Close</button>`, '#wrok'); m.classList.add('vicm'); }; }
-  $('#next').onclick = () => { evLeave(); RUN.inShop = false; if(RUN.gauntlet){ RUN.shop = null; save(); return gNextWave(); } blindSelect(); };
+  $('#next').onclick = () => { evLeave();
+    if(RUN.ev?.pend?.a==='echo'){ save(); evShow(); return; }
+    RUN.inShop = false; if(RUN.gauntlet){ RUN.shop = null; save(); return gNextWave(); } blindSelect(); };
   coach('shop');
   restoreShopScroll(shopPosition);
 }
