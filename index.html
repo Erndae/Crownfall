@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=366"></script>
-<script src="piece-designs.js?v=366"></script>
-<script src="character-style.js?v=366"></script>
-<script src="campaign-opponents.js?v=366"></script>
-<script src="campaign-dialogue.js?v=366"></script>
-<link rel="stylesheet" href="character-style.css?v=366">
+<script src="gameplay-polish.js?v=367"></script>
+<script src="piece-designs.js?v=367"></script>
+<script src="character-style.js?v=367"></script>
+<script src="campaign-opponents.js?v=367"></script>
+<script src="campaign-dialogue.js?v=367"></script>
+<link rel="stylesheet" href="character-style.css?v=367">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=366">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=366">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=366">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=367">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=367">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=367">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2293,11 +2293,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=366">
-<link rel="stylesheet" href="ruler-style.css?v=366">
-<link rel="stylesheet" href="gameplay-polish.css?v=366">
-<link rel="stylesheet" href="storybook.css?v=366">
-<link rel="stylesheet" href="outfitter.css?v=366">
+<link rel="stylesheet" href="city-board.css?v=367">
+<link rel="stylesheet" href="ruler-style.css?v=367">
+<link rel="stylesheet" href="gameplay-polish.css?v=367">
+<link rel="stylesheet" href="storybook.css?v=367">
+<link rel="stylesheet" href="outfitter.css?v=367">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2536,7 +2536,7 @@ function achShow(){
   el.innerHTML = `<small>Achievement unlocked</small><b>${a.name}</b><span>${a.desc}</span>`;
   el.style.setProperty('--ac', (CIRCUITS.find(c => c.id === a.c) || {}).col || (a.pk ? PACK_COL[a.pk] : '') || (a.story ? '#d9707a' : '') || '#ffe14d');
   document.body.appendChild(el); let gone = false; el._gone = () => { if(gone) return; gone = true; el.classList.add('out'); setTimeout(() => { el.remove(); achShow(); }, 500); }; el.addEventListener('pointerdown', el._gone);
-  if(a.story) tapTimer(el._gone,3200);
+  if(a.story) setTimeout(el._gone,5000);   // v367: story achievements fade too (a little later); a tap still closes them
   else { el.classList.add('minor-ach'); el.setAttribute('role','status'); setTimeout(el._gone,2600); }   // v269: a tap on it closes it   // v265: until tapped
   try{ if(a.story){kit.horn(0,.3); kit.kick(0);} else tone({f:784,dur:.19,vol:.08}); }catch(e){}
 }
@@ -2975,6 +2975,22 @@ function tileWear(){   // once per campaign fight (from recFight)
   for(const id of RUN.relics.slice()){ const n = tileLeft(id) - 1;
     if(n <= 0){ RUN.relics.splice(RUN.relics.indexOf(id), 1); delete RUN.rch[id]; gone.push(R(id).name); } else RUN.rch[id] = n; }
   if(gone.length) RUN.crumbled = (RUN.crumbled || []).concat(gone);
+}
+/* v367 RUNNING-LOW WARNINGS: tiles with 2 fights or fewer left are named in the shop (with a one-tap Recharge) and
+   on the board when a fight starts on a tile's last fight, so nothing crumbles by surprise. */
+const tilesLow = () => tileWears() ? (RUN.relics || []).filter(id => R(id) && tileLeft(id) <= 2) : [];
+function tileLowHTML(){
+  const low = tilesLow(); if(!low.length) return '';
+  return `<div class="tilelow" role="status"><p><b>Tiles running low</b></p>${low.map(id => { const n = tileLeft(id), c = tileRechargeFor(id);
+    return `<div class="tl-row${n <= 1 ? ' last' : ''}"><span><b>${R(id).name}</b><em>${n <= 1 ? 'Last fight' : `${n} fights left`}</em></span>${c ? `<button class="btn tl-charge" data-tlc="${id}" ${RUN.money < c ? 'disabled' : ''}>Recharge · $${c}</button>` : ''}</div>`; }).join('')}</div>`;
+}
+function tileLowBind(){
+  app.querySelectorAll('[data-tlc]').forEach(b => b.onclick = () => { const id = b.dataset.tlc, c = tileRechargeFor(id); if(!c || RUN.money < c) return;
+    RUN.money -= c; RUN.rch = RUN.rch || {}; RUN.rch[id] = tileMax(id); sfx.coin(); save(); shop(); });
+}
+function tileLastNote(){   // a fight starts on a tile's last fight: say so on the board
+  if(!RUN || !tileWears()) return; const last = (RUN.relics || []).filter(id => R(id) && tileLeft(id) <= 1); if(!last.length) return;
+  setTimeout(() => fightNote(`<b>Last fight for ${last.map(id => R(id).name).join(' and ')}</b><br>${last.length > 1 ? 'They crumble' : 'It crumbles'} after this fight unless you recharge in the shop.`), 900);
 }
 function tileNews(){   // the next calm screen says which tiles wore out
   if(!RUN || !(RUN.crumbled || []).length) return; const g = RUN.crumbled; RUN.crumbled = []; save();
@@ -4739,7 +4755,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 366;
+const GAME_VERSION = 367;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7642,7 +7658,7 @@ function relicRow(inShop=false){
     const r = R(id), lw = tileWears(), left = lw ? tileLeft(id) : 0;
     const remaining=lw ? `<i class="tleft">${left}</i>` : '';
     const label=inShop ? '' : `<span class="rn">${r.name}</span>`;
-    const button=`<button class="relic ${r.r}${lw && left <= 1 ? ' tlast' : ''}" data-rk="${i}" ${inShop?`id="shop-tile-${i}"`:''} aria-label="${r.name}${lw ? `, ${left} ${left === 1 ? 'fight' : 'fights'} left` : ''}">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span>${label}${remaining}</button>`;
+    const button=`<button class="relic ${r.r}${lw && left <= 1 ? ' tlast' : lw && left === 2 ? ' tlow' : ''}" data-rk="${i}" ${inShop?`id="shop-tile-${i}"`:''} aria-label="${r.name}${lw ? `, ${left} ${left === 1 ? 'fight' : 'fights'} left` : ''}">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span>${label}${remaining}</button>`;
     h+=inShop ? `<div class="shop-tile-cell">${button}<label for="shop-tile-${i}">${r.name}</label></div>` : button;
   }   // v308: fights left
   if(!campaignGearActive()) return `<div class="relics" id="relics">${h}</div>`;
@@ -8156,7 +8172,7 @@ function rulerHungerFx(x){ const parts = [];
 function rulerHungerTip(){ const x = B && B.rh; if(!x) return ''; const nm = rulerShort(land());
   return x.k === 'starved' ? `<b>You starved the Hunger in this Land</b><br>${nm} is weaker for it: score target −${x.pct}%.`
     : `<b>${nm} grew strong on what you fed the Hunger here</b><br>${(s => s[0].toUpperCase() + s.slice(1))(rulerHungerFx(x))}.`; }
-function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote.q = []; lastWin = null; evDone = null;   // v237
+function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote.q = []; tileLastNote(); lastWin = null; evDone = null;   // v237
   if(RUN && RUN.lostTo && RUN.lostTo.k !== rematchKey()) delete RUN.lostTo;   // v343: a different fight: the grudge is over
   migrateIntroRule(RUN, B);
   if(RUN && !RUN.gauntlet && !RUN.match && !MATCH && RUN.circuit !== 'ruler' && RUN.ante === 1) RUN.introStarted = true;
@@ -11385,8 +11401,8 @@ function laSay(ri, ev, a3, a4){
   if(campaignGearActive() && !opts.force && (storyMode()==='Minimal' || (storyMode()==='Balanced' && !big && F.said>=1))) return false;
   if(!opts.retry){ F.st.tried++; }
   if(B.done && !opts.force) return false;
-  if(!big && (F.said >= 3 || (F.said > 0 && mv - F.at < 2))){ laStat('cool', ev, ch.p); return false; }
-  if(big && F.big >= 4){ laStat('cool', ev, ch.p); return false; }
+  if(!big && (F.said >= 1 || (F.said > 0 && mv - F.at < 2))){ laStat('cool', ev, ch.p); return false; }   // v367: about one line a fight (was 3)
+  if(big && (F.big >= 2 || (F.said > 0 && mv - F.at < 3))){ laStat('cool', ev, ch.p); return false; }   // v367: big moments: 2 at most, spaced out (was 4)
   if(laCur && laCur.el.isConnected && laCur.pri >= pri && !opts.force){ laStat('chat', ev, ch.p); return false; }
   if(laBusyUI() && !opts.force){                                            // an important message is up: wait briefly, else skip
     const n = opts.retry || 0, max = big ? 4 : 1;
@@ -13029,7 +13045,7 @@ function addPeek(m, log){
   const b = m && (m.querySelector('#peek')||m.querySelector('#mpeek')); if(!b) return;
   const L = log && log.length > 1 ? log : null;
   const review=m.dataset.lossReason?CrownfallPolish.loss(m.dataset.lossReason,L||[]):null;
-  if(review){const heading=m.querySelector('h2');if(heading)heading.insertAdjacentHTML('afterend',lossHTML(review));}
+  if(review){const more=m.querySelector('.lb-more summary');const heading=m.querySelector('h2');if(more)more.insertAdjacentHTML('afterend',lossHTML(review));else if(heading)heading.insertAdjacentHTML('afterend',lossHTML(review));}   // v367: in the loss banner the lesson sits under “Why, and what happens now”
   b.textContent = L ? review&&review.index>=0?'Review the last exchange':'Review the round' : 'View the board';
   b.onclick = () => {
     m.style.display = 'none'; document.body.classList.add('peeking');
@@ -13076,9 +13092,11 @@ function loseLife(why){
   const bp = RUN.gauntlet ? null : curPersona(); const quote = bp ? `<div class="quote">${portrait(bp)}<span>“${bp.win}”<small>${bp.name}</small></span></div>` : '';
   const log = B && B.log;
   B = null; save();
-  const m = modal(`${quote}<h2 style="color:var(--mult)">You lost a life</h2><p>${why}</p>
-    <div class="lifebox">${hearts(RUN.lives, true)}<span>${evNote ? evNote + ' ' : ''}${RUN.lives} ${RUN.lives === 1 ? 'life' : 'lives'} left. ${RUN.gauntlet ? 'Your army and rewards are safe.' : `Your army, ${UI.tiles.toLowerCase()} and money are safe.`} Lose them all and ${RUN.gauntlet ? 'the Gauntlet run ends' : `you return to ${RUN.ante >= 3 && RUN.circuit !== 'ruler' ? 'this circuit’s halfway checkpoint (Stage 3)' : RUN.circuit === 'ruler' ? 'Stage 3 of the last circuit' : 'the start of this circuit'}`}.</span></div>
-    <button class="btn" id="retry">Try the round again</button><button class="btn ghost" id="peek">Review the round</button><button class="btn ghost" id="home">Save and go to title screen</button>`, null);
+  // v367: a banner over the board (the board stays in view) instead of a full card; one big Retry
+  const m = modal(`<div class="lb-head">${hearts(RUN.lives, true)}<h2>You lost a life</h2></div><p class="lb-why">${why}${evNote ? ' ' + evNote : ''}${bp ? ` <i>“${bp.win}”</i>` : ''}</p>
+    <details class="lb-more"><summary>Why, and what happens now</summary><div class="lifebox"><span>${RUN.lives} ${RUN.lives === 1 ? 'life' : 'lives'} left. ${RUN.gauntlet ? 'Your army and rewards are safe.' : `Your army, ${UI.tiles.toLowerCase()} and money are safe.`} Lose them all and ${RUN.gauntlet ? 'the Gauntlet run ends' : `you return to ${RUN.ante >= 3 && RUN.circuit !== 'ruler' ? 'this circuit’s halfway checkpoint (Stage 3)' : RUN.circuit === 'ruler' ? 'Stage 3 of the last circuit' : 'the start of this circuit'}`}.</span></div></details>
+    <button class="btn" id="retry">Try again</button><div class="lb-row"><button class="btn ghost" id="peek">Review the round</button><button class="btn ghost" id="home">Save and quit</button></div>`, null);
+  m.classList.add('lossbar');
   m.dataset.lossReason=why;
   addPeek(m, log);
   m.querySelector('#retry').onclick = () => { m.remove(); startBlind(); };
@@ -13517,7 +13535,7 @@ function shop(){ purseSpill();   // v209
       <div class="shoptitle"><h2>${UI.shop}</h2><span class="shopcash"><span class="money">$${RUN.money}</span>${hearts(L)}${purseCapped() ? `<small class="hoardline">${RUN.money >= PURSE_CAP ? 'Purse full · ' : ''}Hoard $${hoardNow().toLocaleString('en-US')}</small>` : ''}</span></div>
     </div>
     <div class="stall" style="--stall-art:url('assets/intro/bg-${land()}.webp')">   <!-- v344 market stall: your things on the Land's art, no boxes -->
-    ${winReceiptHTML()}${evStallHTML()}
+    ${winReceiptHTML()}${tileLowHTML()}${evStallHTML()}
     <div class="inv">
       <div class="invlab"><b>${UI.tiles} · ${RUN.relics.length}/5</b>${RUN.relics.length ? '<em>Tap a regular tile to sell it</em>' : ''}</div>
       ${relicRow(true)}
@@ -13594,6 +13612,7 @@ function shop(){ purseSpill();   // v209
   $('#buylife').onclick = () => { if(RUN.money < lifeCost() || lives() >= maxLives() || lifeBoughtHere()) return; spend(lifeCost()); RUN.lives = lives() + 1; RUN.livesBought = (RUN.livesBought || 0) + 1; RUN.lifeLand = land(); sfx.win(); save(); shop(); showTip(`<b>+1 life</b><br>You now have ${RUN.lives}.`); };
   $('#sback').onclick = () => { save(); title(); };
   evStallBind();   // v346
+  tileLowBind();   // v367
   { const wr = $('#winrcpt'); if(wr) wr.onclick = () => { const w = lastWin; if(!w) return; const m = modal(`${w.html}${w.gift ? `<p class="laline"><b style="color:${w.gift.col}">New card · ${w.gift.name}</b> ${w.gift.desc}</p>` : ''}<button class="btn" id="wrok">Close</button>`, '#wrok'); m.classList.add('vicm'); }; }
   $('#next').onclick = () => { evLeave();
     if(RUN.ev?.pend?.a==='echo'){ save(); evShow(); return; }
