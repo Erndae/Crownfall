@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=369"></script>
-<script src="piece-designs.js?v=369"></script>
-<script src="character-style.js?v=369"></script>
-<script src="campaign-opponents.js?v=369"></script>
-<script src="campaign-dialogue.js?v=369"></script>
-<link rel="stylesheet" href="character-style.css?v=369">
+<script src="gameplay-polish.js?v=370"></script>
+<script src="piece-designs.js?v=370"></script>
+<script src="character-style.js?v=370"></script>
+<script src="campaign-opponents.js?v=370"></script>
+<script src="campaign-dialogue.js?v=370"></script>
+<link rel="stylesheet" href="character-style.css?v=370">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=369">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=369">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=369">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=370">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=370">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=370">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2252,6 +2252,16 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .legacy-path{grid-template-columns:50px 1fr!important}
 .legacy-path svg,.relic .army-banner{width:100%;height:auto;max-height:57px}
 .draft .legacy-panel{margin:0;padding:5px 10px}
+.army-progress .box>*{flex-shrink:0}
+.army-progress #armyClose{position:sticky;bottom:0;z-index:1;margin-top:5px;box-shadow:0 0 0 5px #18151b}
+.sq .legend-star{position:absolute;top:1px;right:1px;z-index:4;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;border:1px solid #f6c370;color:#ffdc81;font:10px/1 system-ui;background:#2e1d10;pointer-events:none}
+.growth-pick{display:block;text-align:left;white-space:normal;width:100%;margin-top:7px;background:linear-gradient(125deg,#3a2e22,#1b1a20);border:1px solid #b8945d;border-radius:6px;padding:10px;color:#fff2d7;font:14px/1.35 system-ui}
+.growth-pick b{font:700 16px var(--display);display:block;margin-bottom:3px}
+.growth-pick:focus-visible,.growth-pick:active{outline:2px solid #ffe1a0}
+#growthBtn b{color:#f4cd79;font-size:17px;line-height:1.1}
+.combo-tally{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 7px;color:#f6d699;font:600 14px var(--body);background:linear-gradient(90deg,#dba349,#fff4bf) left bottom/var(--fill) 2px no-repeat;font-variant-numeric:tabular-nums}
+.combo-tally strong{color:#fff1b7;font-size:17px}
+.combo-spark{position:absolute;left:50%;top:50%;width:4px;height:6px;background:#ffdc8a;box-shadow:0 0 5px #ff9b27;pointer-events:none}
 .army-choices{display:grid;gap:6px}
 .army-choice{display:grid;grid-template-columns:36px 1fr 20px;gap:9px;align-items:center;border:1px solid #76634e;border-radius:6px;text-align:left;padding:7px 9px;background:var(--ink-panel);color:var(--vellum);font:13px/1.25 var(--body)}
 .army-choice svg.pc{width:36px;height:36px}
@@ -2317,11 +2327,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=369">
-<link rel="stylesheet" href="ruler-style.css?v=369">
-<link rel="stylesheet" href="gameplay-polish.css?v=369">
-<link rel="stylesheet" href="storybook.css?v=369">
-<link rel="stylesheet" href="outfitter.css?v=369">
+<link rel="stylesheet" href="city-board.css?v=370">
+<link rel="stylesheet" href="ruler-style.css?v=370">
+<link rel="stylesheet" href="gameplay-polish.css?v=370">
+<link rel="stylesheet" href="storybook.css?v=370">
+<link rel="stylesheet" href="outfitter.css?v=370">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2402,14 +2412,14 @@ const ENCH = {
   // v137 additions (passive; reuse Armor, Tactic and capture scoring)
   steel:  {name:'Reinforced', col:'#9fb6cf', only:'RBNP', desc:'Starts every fight <b>Armored</b>: it blocks the first capture made against it.'},
   edge:   {name:'Sharpened', col:'#ff5a72', desc:'<b class="fxm">+3 Brilliance</b> when it captures a piece worth as much as itself or more.'},
-  tact:   {name:'Tactical', col:'#ffd23d', desc:'Its first capture in each fight builds <b>+1 Tactic</b> (the normal Tactic limit still applies).'},
+  tact:   {name:'Tactical', col:'#ffd23d', get desc(){return campaignGearActive()?'Its first capture adds +10 Material to subsequent captures this battle (max +30).':'Its first capture in each fight builds <b>+1 Tactic</b> (the normal Tactic limit still applies).'}},
   royal:  {name:'Royal', col:'#c79bff', desc:'<b class="fxc">+25 Material</b> and <b class="fxm">+2 Brilliance</b> on its captures.'},
   rise:   {name:'Ascendant', col:'#7dffb0', only:'P', desc:'<b class="fxc">+40 Material</b> on its captures. When this Pawn promotes, the new piece is <b>Armored</b> for the rest of that fight.'},
 };
 const GLASS_BREAK = 0.125;   // v137: was 0.25 (1 in 4); same trigger: after each capture this piece makes
 const ENCH_IDS = Object.keys(ENCH);
 const SHORT = {gold:'$2 per capture', iron:'+4 Brilliance', fire:'+50 Material', crystal:'×2 Brilliance · 12.5% break', thorn:'takes its attacker down',
-  steel:'Armored each fight', edge:'+3 Brilliance vs bigger', tact:'+1 Tactic on 1st capture', royal:'+25 Material +2 Brilliance', rise:'+40 Material · Armor on promotion'};
+  steel:'Armored each fight', edge:'+3 Brilliance vs bigger', get tact(){return campaignGearActive()?'+10 Material after first capture':'+1 Tactic on 1st capture'}, royal:'+25 Material +2 Brilliance', rise:'+40 Material · Armor on promotion'};
 const MAX_POWERS = 2;   // v137: a piece holds up to 2 enhancements (older saves keep any 3rd one they already have)
 const EGLYPH = {gold:'<circle cx="12" cy="12" r="8"/><path d="M15 9c-1-1.2-5-1.6-5 .8s5 1.4 5 4-4 2.4-5.4 1M12 5.5v13"/>', iron:'<path d="M5 5h14v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9z"/><path d="M9 9h6M9 13h6"/>',
   fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1.5-2 2-5 2-8z"/>', crystal:'<path d="M12 3l6 6-6 12-6-12z"/><path d="M6 9h12M10 9l2 12M14 9l-2 12M9 4.5l1.5 2M15 4.5l-1.5 2"/>',
@@ -2456,9 +2466,9 @@ CARDS.push(
 );
 // v185: identities for the wager-only Challenges. circuit:'wager' matches no Circuit, so shops, gifts and the Gauntlet never offer them.
 CARDS.push(
-  {id:'streak',  circuit:'wager', name:'The One-Two',     cost:0, col:'#ffb15c', challenge:true, desc:'<b>Challenge:</b> make 2 captures on back-to-back moves. Reward: <b>+1 Tactic</b>.'},
-  {id:'kingcap', circuit:'wager', name:'The King’s Hand', cost:0, col:'#ffe14d', challenge:true, desc:'<b>Challenge:</b> give check 2 times. Reward: <b>+1 Tactic</b>.'},   /* v338: was a King capture */
-  {id:'pawncap', circuit:'wager', name:'The Front Line',  cost:0, col:'#5fe08a', challenge:true, desc:'<b>Challenge:</b> make 2 captures with Pawns. Reward: <b>+1 Tactic</b>.'},
+  {id:'streak',  circuit:'wager', name:'The One-Two',     cost:0, col:'#ffb15c', challenge:true, get desc(){return bonusWords('<b>Challenge:</b> make 2 captures on back-to-back moves. Reward: <b>+1 Tactic</b>.')}},
+  {id:'kingcap', circuit:'wager', name:'The King’s Hand', cost:0, col:'#ffe14d', challenge:true, get desc(){return bonusWords('<b>Challenge:</b> give check 2 times. Reward: <b>+1 Tactic</b>.')}},   /* v338: was a King capture */
+  {id:'pawncap', circuit:'wager', name:'The Front Line',  cost:0, col:'#5fe08a', challenge:true, get desc(){return bonusWords('<b>Challenge:</b> make 2 captures with Pawns. Reward: <b>+1 Tactic</b>.')}},
 );
 // v352: identities for the dare-only Challenges (circuit:'dare' matches no Circuit, so shops and gifts never offer them)
 CARDS.push(
@@ -3307,7 +3317,7 @@ const OUTFIT = {
     {id:'copperwing',name:'Copperwing Mantle',cost:42,frontArt:'front-copperwing',ability:'Knight captures gain +2 Brilliance in campaign fights.',piece:'N',brilliance:2}   /* v338: was +16 Material */,
     {id:'ironwatch',name:'Ironwatch Coat',cost:54,frontArt:'front-ironwatch',ability:'Rook captures from 3 or more squares away gain +2 Brilliance in campaign fights.',piece:'R',range:3,brilliance:2}   /* v338: was +1 */,
     {id:'grandmaster',name:'Royal Grandmaster',cost:0,gift:true,frontArt:'front-grandmaster',ability:'Bishop captures gain +2 Brilliance in campaign fights.',piece:'B',brilliance:2},
-    {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true,frontArt:'front-regalia',ability:'Begin each campaign fight with one extra Tactic.',tactic:1}   /* v338: was +2 Brilliance on King captures */
+    {id:'regalia',name:'Thronewalker Regalia',cost:80,requiresEnding:true,frontArt:'front-regalia',ability:'+10 Material on captures throughout each fight (battle bonus capped at +30).',tactic:1}   /* v338: was +2 Brilliance on King captures */
   ],
   bag: [
     {id:'russet',name:'Russet satchel',cost:0}, {id:'courier',name:'Winged courier',cost:18},
@@ -3318,7 +3328,7 @@ const OUTFIT = {
     {id:'ledgerquill',name:'Ada’s ledger quill',gift:true,ability:'Save $2 on each shop restock, down to $1.'},
     {id:'oakmark',name:'Bridgekeeper’s mark',gift:true,ability:'Begin each campaign fight with one extra swap.'},
     {id:'sprig',name:'Thalia’s laurel pin',gift:true,ability:'Save $1 on each tile recharge, down to $1.'},
-    {id:'emberglass',name:'Wayfinder’s amber',gift:true,ability:'Begin each campaign fight with one extra Tactic.'}],
+    {id:'emberglass',name:'Wayfinder’s amber',gift:true,ability:'+10 Material on captures throughout each fight (battle bonus capped at +30).'}],
   glove: leatherOptions('glove'),
   boot: leatherOptions('boot'),
   belt: [
@@ -4195,7 +4205,7 @@ function ngAsk(){
     <div style="display:flex;gap:10px"><button class="btn ghost" id="ngno" style="flex:1">Not yet</button><button class="btn red" id="ngyes" style="flex:1">Begin</button></div></div>`, '#ngno');
   m.querySelector('#ngyes').onclick = () => { m.remove(); ACH.ng_next = next; ACH.ng_story_next = st; saveAch(); edictPick(() => diffPick(() => wheelName(() => draftScreen()))); };   // v259   // v231: then the difficulty   // v226: choose an Edict first
 }
-const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('journal_') || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats' || k === 'armyChronicle' || k === 'lastStake';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
+const isCampaignKey = k => /^(crown_|conq_|clr_|kxp_|cpow_|arrival_)/.test(k) || k.startsWith('journal_') || k.startsWith('mythicOwned_') || k.startsWith('studyWon_') || k === 'vexCornerWon' || k === 'mythicSlot' || k === 'cdiff' || k === 'ng_story' || k === 'prog_v' || k === 'campaign_epoch' || k === 'kxv' || k === 'cdraft' || k === 'ada_reply' || k === 'rico_beat' || k === 'cstats' || k === 'armyChronicle' || k === 'lastStake' || k === 'legends' || k === 'armyGrowth';   // v155 cdraft: this campaign's drafted starting army   // kxp_: King XP first clears
 function mergeAch(local, cloud){
   const le = +local.campaign_epoch || 0, ce = +cloud.campaign_epoch || 0, out = {};
   for(const k in cloud) if(!isCampaignKey(k)) out[k] = cloud[k];
@@ -4218,6 +4228,7 @@ function recFight(won){   // once per fight, at its win or its loss
   try{ if(!B || B.recDone || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH)) return; B.recDone = 1;
     const l = land(), ruler = rulerFight(), sc = Math.round(+B.score || 0), cap = +B.recCap || 0, mate = won && !!B.mate;
     settleArmy(won);
+    settleLegends(won);
     recBump(s => { recAdd(s, won ? 'w' : 'l'); recAdd(s, (won ? 'w_' : 'l_') + l); recAdd(s, 'cap', cap); if(mate) recAdd(s, 'mate');
       if(won && ruler) recAdd(s, 'rul'); if(won && sc > (+s.best || 0)){ s.best = sc; s.bestAt = l; } });
   }catch(e){} }
@@ -4450,6 +4461,138 @@ function buyOrder(kind,ri){
   spend(price); RUN.commission=RUN.ante;save();return true;
 }
 
+
+// A land's first Elite victory fixes the draw, even when the player defers it.
+const MUTATIONS={
+  charge:['Breakthrough','Your first capture in each battle scores ×1.5.',c=>!c.before&&{x:1.5}],
+  pursuit:['Relentless','Streak captures gain +25 Material.',c=>c.streak&&{c:25}],
+  throne:['Royal Hunt','Captures that give check gain +4 Brilliance.',c=>c.check&&{m:4}],
+  flank:['Long March','Captures from at least three squares away gain +35 Material.',c=>c.dist>=3&&{c:35}],
+  courage:['Giant Killer','Taking a more valuable piece gains +5 Brilliance.',c=>c.vv>TYPE[c.a].val&&{m:5}],
+  vanguard:['Front Line','Pawn captures gain +3 Brilliance.',c=>c.a==='P'&&{m:3}],
+  fork:['Crossroads','Captures threatening two or more enemies score ×1.5.',c=>c.fork>=2&&{x:1.5}],
+  blood:['Reckoning','After losing a piece, captures gain +20 Material.',c=>c.lost>0&&{c:20}],
+  resolve:['Last Stand','With three or fewer non-King pieces, captures score ×1.5.',c=>c.mine<=3&&{x:1.5}],
+  trap:['Danger Pay','Capturing on an attacked square gains +3 Brilliance.',c=>c.risky&&{m:3}]
+};
+const LEGENDS={
+  mate:['Kingslayer','Deliver three checkmates','Captures that check score ×2.',3],
+  survived:['The Survivor','Survive ten victories','Starts each fight with 1 Armor.',10],
+  best:['The Unstoppable','Capture five pieces in one battle','Captures gain +3 Brilliance.',5]
+};
+const mutations=()=>ACH.armyGrowth?.chosen||[];
+const mutationDraw=()=>ACH.armyGrowth?.draws?.[0];
+function eliteDraw(){
+  if(!campaignGearActive()||RUN.circuit==='ruler'||RUN.ante!==3||RUN.blind!==2)return;
+  const g=ACH.armyGrowth??={chosen:[],draws:[],lands:{}};
+  if(g.lands[land()])return;
+  g.lands[land()]=true;
+  g.draws.push({land:land(),cards:drawMutations()});
+}
+function drawMutations(){
+  const pool=Object.keys(MUTATIONS).filter(id=>!mutations().includes(id)), out=[];
+  while(pool.length&&out.length<3)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  return out;
+}
+function pickMutation(draw,id){
+  if(!campaignGearActive()||!draw||draw!==mutationDraw()||!draw.cards.includes(id)||mutations().includes(id)||B&&!B.done)return false;
+  mutations().push(id);ACH.armyGrowth.draws.shift();
+  for(const d of ACH.armyGrowth.draws)if(d.cards.includes(id))d.cards=drawMutations();
+  saveAch();return true;
+}
+function mutationHTML(){
+  const draw=mutationDraw();
+  if(!campaignGearActive()||!draw)return '';
+  return `<details class="legacy-panel growth"><summary>Choose an army mutation · 1 of 3</summary>
+    <p>Elite defeated in ${PACKS.find(p=>p.id===draw.land)?.name||'this land'}. Choose one permanent bonus for this campaign. You can decide later.</p>
+    ${draw.cards.map(id=>`<button type="button" class="growth-pick" data-growth="${id}"><b>${MUTATIONS[id][0]}</b><span>${MUTATIONS[id][1]}</span></button>`).join('')}</details>`;
+}
+function bindGrowth(root){
+  const draw=mutationDraw();
+  root.querySelectorAll('[data-growth]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.growth;
+    if(!pickMutation(draw,id))return;
+    sfx.coin();
+    const panel=b.closest('.growth');
+    panel.innerHTML=`<summary>✓ ${MUTATIONS[id][0]} active</summary>${MUTATIONS[id][1]}`;
+    panel.open=true;
+    if(mutationDraw()){panel.insertAdjacentHTML('afterend',mutationHTML());bindGrowth(root);}
+  });
+}
+function soldierRecord(ch){return ch&&ACH.legends?.[ch.id]||{};}
+function titles(ch){
+  if(!campaignGearActive()||!ch)return [];
+  const r=soldierRecord(ch);
+  return Object.keys(LEGENDS).filter(k=>r[k]>=LEGENDS[k][3]);
+}
+function honorPiece(ch,k,n){
+  if(!n)return;
+  const r=(ACH.legends??={})[ch.id]??={};
+  const old=r[k]||0, [title,,,need]=LEGENDS[k];
+  r[k]=k==='best'?Math.max(old,n):old+n;
+  if(old<need&&r[k]>=need){
+    const label=ch.n+' · '+title;
+    achShow.q.push({name:label,desc:LEGENDS[k][2]});
+  }
+}
+function settleLegends(won){
+  if(!campaignGearActive())return;
+  if(won)eliteDraw();
+  const F=laFight(), board=new Set(B.board.filter(p=>p?.side==='me').map(p=>p.ri));
+  RUN.roster.forEach((s,ri)=>{
+    const ch=laParse(s);if(!ch)return;
+    honorPiece(ch,'best',F.cap[ri]||0);
+    if(won&&board.has(ri)&&!F.dead.includes(ri))honorPiece(ch,'survived',1);
+    if(won&&B.mate&&B.matingSoldier===ch.id)honorPiece(ch,'mate',1);
+  });
+}
+// Discovered mate belongs to the checker. Prefer the moving checker on a double check.
+function matingSoldier(){
+  const king=kingIdx(B.board,'en');
+  const checks=B.board.filter((q,i)=>q?.side==='me'&&attackSquares(B.board,i).includes(king));
+  const p=checks.find(q=>q.id===B.lastSoldierMove)||checks[0];
+  return laOfRi(p?.ri)?.id;
+}
+function legacyScore(ctx,me){
+  const out=[],earned=titles(laOfRi(me.ri));
+  if(B.tac?.n)out.push({src:'army',name:'Battle bonus',c:10*B.tac.n});
+  for(const id of mutations()){
+    const [name,,rule]=MUTATIONS[id],bonus=rule(ctx);
+    if(bonus)out.push({src:'mutation',name,...bonus});
+  }
+  if(earned.includes('best'))out.push({src:'legend',name:'The Unstoppable',m:3});
+  if(earned.includes('mate')&&ctx.check)out.push({src:'legend',name:'Kingslayer',x:2});
+  return out;
+}
+function growthOverview(){
+  if(!campaignGearActive())return '';
+  return `<div class="legacy-panel"><b>Army mutations · ${mutations().length}</b>
+    ${mutations().map(id=>`<p><strong>${MUTATIONS[id][0]}</strong> · ${MUTATIONS[id][1]}</p>`).join('')||'<p>Defeat the first Elite in each land to draw three bonuses. Keep one for this campaign.</p>'}
+    ${B&&!B.done?`<p>Battle bonus · +${(B.tac?.n||0)*10} Material on each capture. Maximum +30.</p>`:''}</div>`;
+}
+function legendRoster(){
+  const F=B?.la;
+  return `<h3>Legendary pieces</h3><p>Titles stay with each soldier after promotion. New abilities begin next battle.</p>
+   ${Object.values(LEGENDS).map(([name,goal,perk])=>`<p><b>${name}</b> · ${goal}. ${perk}</p>`).join('')}
+   ${RUN.roster.map((s,ri)=>{
+     const ch=laParse(s);if(!ch)return '';
+     const r=soldierRecord(ch),won=titles(ch);
+     return `<div class="legacy-panel"><b>${ch.n} · ${TYPE[ch.t].name}</b>
+      ${won.map(k=>`<br><strong>★ ${LEGENDS[k][0]}</strong>`).join('')}
+      <br>Checkmates ${Math.min(r.mate||0,3)}/3 · Survived ${Math.min(r.survived||0,10)}/10
+      <br>Best battle · ${Math.max(r.best||0,F?.cap[ri]||0)} captures (goal 5)</div>`;
+   }).join('')}`;
+}
+function showArmyProgress(){
+  if(!campaignGearActive()||!B||B.done||busy)return;
+  const panel=modal(`<h2>Army progress</h2>${armyPerkText()}${growthOverview()}${mutationDraw()?'<p>Mutation available between battles.</p>':''}${legendRoster()}<button class="btn" id="armyClose">Back to battle</button>`,'#armyClose');
+  panel.classList.add('army-progress');
+}
+
+
+function bonusWords(text){
+  return campaignGearActive()?text.replace(/1 Tactic\b/g,'10 Material per capture').replace(/your Tactics are full/g,'the +30 bonus is full').replace(/no Tactic/g,'no battle bonus'):text;
+}
 const stakes=[['Standard',0],['High stakes',25],['Treasure hunt',40],['Field training',50]];
 function stakesAllowed(){return campaignGearActive()&&!RUN.won&&RUN.circuit!=='ruler'&&RUN.blind===2&&RUN.ante>1;}
 function wagerLevel(){return stakesAllowed()&&stakes[RUN.stake]?RUN.stake:0;}
@@ -4482,6 +4625,7 @@ function stakesHTML(){
     <small>Store purchases and Tile wear can change your reward. A full rack or max level pays $12 instead.</small></details>`;
 }
 function bindStakes(root){
+  bindGrowth(root);
   root.querySelectorAll('[data-stake]').forEach(b=>b.onclick=()=>{
     if(!stakesAllowed()||B&&!B.done)return;
     RUN.stake=Number(b.dataset.stake);save();
@@ -4532,7 +4676,7 @@ function chronicleMove(mover,res){
   const piece=x.pieces[ch?.id||mover.t]??={name,total:0};
   piece.total+=res.total;
   x.streak=Math.max(x.streak,B.streak);
-  if(res.total>(x.best?.total||0))x.best={total:res.total,t:mover.t,label:res.label,chain:res.steps.filter(s=>['army','synergy','mythic','relic','card','combo'].includes(s.src)).map(s=>s.name||'Streak ×'+s.x).join(' · ')};
+  if(res.total>(x.best?.total||0))x.best={total:res.total,t:mover.t,label:res.label,chain:res.steps.filter(s=>['army','mutation','legend','synergy','mythic','relic','card','combo'].includes(s.src)).map(s=>s.name||'Streak ×'+s.x).join(' · ')};
   let c=0,m=0;
   for(const s of res.steps){
     const before=c*m;c+=s.c||0;m=(m+(s.m||0))*(s.x??1);
@@ -5057,7 +5201,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 369;
+const GAME_VERSION = 370;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6774,7 +6918,7 @@ function scoreCapture(from, to, pt){
     if(e.c){ chips += e.c; steps.push({src:'relic', name:rel.name, k, c:e.c}); }
     if(e.m){ mult += e.m; steps.push({src:'relic', name:rel.name, k, m:e.m}); }
     if(e.x){ mult *= e.x; steps.push({src:'relic', name:rel.name, k, x:e.x}); } });
-  if(victim && b[from].side==='me' && campaignGearActive())for(const step of legacyBonuses(ctx)){
+  if(victim && b[from].side==='me' && campaignGearActive())for(const step of [...legacyBonuses(ctx),...legacyScore(ctx,me)]){
     chips+=step.c||0;mult=(mult+(step.m||0))*(step.x||1);steps.push(step);
   }
   const mythic=victim && b[from].side==='me' && mythicTile();
@@ -7826,7 +7970,7 @@ function fullGuide(){
     ${sec(`${UI.card}s`, `
       <p><b>${UI.card}s</b> are one-use powers you play during a round. Buy them in the shop, and beating a Stage boss gives you one free. Hold up to 2. Each circuit has its own exclusive ${UI.card}s.</p>
       <p>Some are <b>Challenges</b>: play one, then meet its goal (for example, win within 5 moves) to earn the reward shown on the card. Missing it only costs the card. One challenge at a time.</p>`)}
-    ${sec('Tactic', `
+    ${MODE==='campaign'&&!MATCH&&!RUN?.gauntlet ? sec('Army growth',`<p>Defeat your first Elite in each land to choose one of three army mutations. Each lasts for this campaign.</p><p>Tap Army during combat to track individual titles. Deliver three checkmates, survive ten victories or make five captures in one battle with the same piece.</p><p>Crowns, gear, challenges and board rewards add Material automatically on captures, up to +30 per battle. Regular swaps are still available.</p>`):sec('Tactic', `
       <p>Make strong plays to earn Tactic (up to 3 per battle): a capture or check your piece survives, a promotion, or a Challenge. Tap the <b>TACTIC</b> box at the top of the battle screen to spend it.</p>
       <div class="tacrules"><b>Scout · 1</b><span>Reveal the enemy’s likely threat.</span><b>Swap · 2</b><span>Swap two of your non-King pieces.</span><b>Momentum · 3</b><span>Make two consecutive moves before your opponent responds. Once per battle.</span><b>Gambit · +1</b><span>Sacrifice a piece to gain Tactic.</span></div>`)}
     ${sec('Initiative Roll', `
@@ -7835,7 +7979,7 @@ function fullGuide(){
       <p><b>Castling:</b> if your King and a Rook have not moved, the squares between them are empty, and the King is not in check and doesn’t move through or into check, the King may castle: it moves two squares toward the Rook, and the Rook jumps to its other side. Only a King and Rook that start the fight on their home squares can castle.</p>
       <p><b>En passant:</b> if an opposing Pawn advances two squares past a square your Pawn attacks, you may capture it on your very next turn as though it had moved only one square.</p>`)}
     ${sec('World Crowns', `
-      <p>Each Land you conquer gives you its <b>World Crown</b>. World Crowns start every fight with <b>Tactics ready</b>: 1 Tactic from your first Crown, 2 from your third. Crown City is played without them.</p>
+      <p>Each Land you conquer gives you its <b>World Crown</b>. Campaign captures gain +10 Material with your first Crown and +20 total with your third. Crown City is played without them.</p>
       <p>Four World Crowns open the road to the Fallen Throne.</p>`)}
     ${sec('Crowns', `
       <p>Each of the four Lands has one <b>World Crown</b>. Conquer the Land’s four circuits in order, then defeat its <b>Ruler</b> to claim it. That conquers the Land and opens the next one.</p>
@@ -7897,7 +8041,7 @@ const COACH = {
   swap:       {pri:3,  target:'#swapBtn',           text:() => ['Swap', `Trade places with two of your touching pieces. It's free: no move used and the enemy doesn't reply. You get 1 per round.`]},
   shop:       {pri:2,  target:null,                 text:() => [UI.shop, `Spend your cash here. <b>${UI.tiles}</b> bend the rules for your whole army (hold up to 5). You can also recruit pieces, train a piece type and buy extra lives.`]},
   promo:      {pri:2,  target:null,                 text:() => ['Promotion', `Get a Pawn to the far side and promote it to a <b>Queen</b>, Rook, Bishop or Knight. It stays in your army after the round.`]},
-  banner:     {pri:3,  target:'.banner-mark',       text:() => ['The Royal Banner', `Land a piece on the marked square, not a Pawn, for +1 Tactic and 1 Armor. If the enemy gets there first, you lose 1 Tactic.`]},
+  banner:     {pri:3,  target:'.banner-mark',       text:() => ['The Royal Banner', bonusWords(`Land a piece on the marked square, not a Pawn, for +1 Tactic and 1 Armor. If the enemy gets there first, you lose 1 Tactic.`)]},
   armor:      {pri:2,  target:null,                 text:() => ['Armored', `The number on this piece is its armor. It can survive that many extra captures before it falls.`]},
   trap:       {pri:2,  target:'#trapBtn',           text:() => ['Traps', `Tap <b>Trap</b>, then an empty square or one of your pieces to hide a trap there. The first enemy to land on it gets caught.`]},
   marks:      {pri:3,  target:'#keyBtn',            text:() => ['Board marks', `Some squares and pieces carry a mark that helps or hurts you. <b>Tap a marked square</b> to see what it does, or open the <b>Board key</b> for the full list.`]},   // v227
@@ -8164,7 +8308,7 @@ function blindSelect(){
       ${i===2 ? '<small class="bmore">Rules</small>' : ''}
       ${i===2 && boss.ruler ? `<span class="prize">${landCrownImage(land(), true)}<small>${landWon(land()) ? 'Defend' : 'Win'} ${/^The /.test(landCrownName(land())) ? landCrownName(land()) : 'the ' + landCrownName(land())}</small></span>` : ''}
     </div>`).join('')}</div>
-    ${rivalryHTML()}${stakesHTML()}
+    ${mutationHTML()}${rivalryHTML()}${stakesHTML()}
     <button class="btn" id="play">${RUN.blind===2 ? `Face ${bossName(boss.id)}` : `Play the ${roundName(RUN.blind)}`}</button>
     <div class="stagerow"><button class="btn ghost" id="stageShop" aria-label="Store: buy and upgrade">Store</button>
     <button class="btn ghost" id="trainbtn" aria-label="${UI.training}: you have $${RUN.money}">${UI.training}</button></div>
@@ -8408,7 +8552,7 @@ function hungerOffer(){
   if(k === 'reach' && (RUN.money || 0) < 3 * n) k = 'power';
   const bt = hungerBloodType(); if(k === 'blood' && (!bt || hungerPawnAt() < 0)) k = 'power';
   const s = x => x > 1 ? 's' : '', sw = n >= 3 ? 3 : 2;
-  const O = {power:{boon:`Start with ${2 * n} extra Tactics`, cost:`Score target +${10 * n}%`},
+  const O = {power:{boon:`Start with +${Math.min(30,20*n)} Material per capture (excess becomes swaps)`, cost:`Score target +${10 * n}%`},
     greed:{boon:`Winning pays +$${5 * n}`, cost:'Your strongest piece sits out this battle'},
     fury:{boon:`Every capture gets +${2 * n} Brilliance`, cost:`${n + 1} enemy pieces start Armored`},
     reach:{boon:`Start with ${sw} extra swaps`, cost:`Pay $${3 * n} now`},
@@ -8536,6 +8680,9 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote
   if(has('aegis')){ const bi = aegisIdx(B.board); if(bi >= 0) B.board[bi].sh = Math.max(B.board[bi].sh || 0, 2); }   // (the same piece the Fallen Throne opening check armed)
   if(!MATCH && RUN.evFx && RUN.evFx.armor){ const ei = evArmorIdx(B.board, RUN.evFx.armor); if(ei >= 0) B.board[ei].sh = Math.max(B.board[ei].sh || 0, 1); delete RUN.evFx.armor; }   // v139 event Armor: next fight only, no stacking
   if(land() === 'throne') B.openCheck = {rejects:openGate.rejects, fallback:openGate.fallback, failed:openGate.failed};   // saved with the accepted board (v119)
+  if(campaignGearActive())for(const p of B.board){
+    if(p?.side==='me'&&titles(laOfRi(p.ri)).includes('survived'))p.sh=(p.sh||0)+1;
+  }
   initGuards();
   B.openDone = true;
   logPos('Start of the round', -1, -1, 'fx');
@@ -8566,7 +8713,7 @@ function playBlind(resumed){
   app.innerHTML = `
     <div class="phud">
       <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
-      <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div><button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
+      <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div>${campaignGearActive()?'<button class="tacbtn" id="growthBtn" aria-label="Army bonuses and legendary pieces"><small>Army</small><b>♛</b></button>':`<button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>`}${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
     </div>
     <div class="pscore">
       <div class="sc"><small>Score</small><b id="score">${B.score.toLocaleString()}</b></div>
@@ -8606,7 +8753,9 @@ function playBlind(resumed){
     if(resumed) later(() => { if(B && B.pendingWin && !B.done && !busy && !document.querySelector('.modal')){ busy = true; return enemyPhase(-1); } if(B && !B.done && !busy && !document.querySelector('.modal') && loneKing()) return loneKingDefeat(); if(B && !B.done && !busy && !document.querySelector('.modal') && !canPlay()) gameOver(inCheck(B.board, 'me') ? 'Checkmate. Your King is trapped.' : 'Stalemate. You have no legal moves left.'); }, 700);   // a saved dead position
   }
   $('#swapBtn').onclick = toggleSwap;
-  $('#tacBtn').onclick = () => { clearTimeout(tacSpotT); $('#tacBtn').classList.remove('tachl'); tacMenu(); };
+  if(campaignGearActive())$('#growthBtn').onclick=showArmyProgress;
+  else $('#tacBtn').onclick = () => { clearTimeout(tacSpotT); $('#tacBtn').classList.remove('tachl'); tacMenu(); };
+  if(resumed && campaignGearActive() && B.initOffer){delete B.initOffer;B.enemyOwes=true;}
   if(resumed && B.enemyOwes && !B.initOffer && !B.pendingWin && !B.promoPending && !B.done) later(() => { if(B && B.enemyOwes && !B.done && !busy && !document.querySelector('.modal') && !enemyMated()){ busy = true; enemyPhase(-1); } }, 700);   // refreshed before the enemy replied: the reply still comes
   if(resumed && enemyMated()) later(() => { if(B && !B.done) mateNow(); }, 300);   // v156: refreshed during a mate
   if(B.initOffer && !B.done) later(() => { if(B && B.initOffer && !busy && !enemyMated()){ busy = true; const to = B.initOffer.to; delete B.initOffer; endTurn(to); } }, 400);   // a refresh during the Momentum offer asks again
@@ -9471,11 +9620,11 @@ function encounterHTML(planned=false){
   const dm=sg&&DOUBLE_MARCH.has(sg)?'<br><b>Double March:</b> their Pawns can step two squares from any row.':'';
   return `<p class="encounter-brief"><b>${tag||f.title}</b> · ${f.tip}${dm}</p>${guardBrief(planned)}`;
 }
-function vantageHTML(short=false){if(!B?.vantage?.length)return bountyHTML(short);return short?`<p class="hazard-brief">${B.vantage.length} vantage points: move any piece <b>except a pawn</b> onto one for +1 Tactic. If an enemy piece gets there first, you lose 1 swap.</p>`:`<div class="hazard-explain"><b>${B.vantage.length} vantage points</b>Any of your pieces except a pawn can claim one: move it there for +1 Tactic (or +1 swap when your Tactics are full). If an enemy piece (not a pawn) lands on one first, you lose 1 swap. Each works once. They sit in the middle of the board, so you have to push forward to take them.</div>`;}
-function bannerHTML(short=false){if(!B?.banner?.length)return '';return short?`<p class="hazard-brief">Royal banner: land a piece (not a Pawn) on it for +1 Tactic and 1 Armor. If an enemy gets there first, you lose 1 Tactic.</p>`:`<div class="hazard-explain"><b>The Royal Banner</b>One marked square. The first piece to land on it raises the banner; Pawns cannot. Yours: +1 Tactic (+1 swap when your Tactics are full) and that piece gains 1 Armor. Theirs: you lose 1 Tactic, or 1 swap if you have no Tactic.</div>`;}
+function vantageHTML(short=false){if(!B?.vantage?.length)return bountyHTML(short);return bonusWords(short?`<p class="hazard-brief">${B.vantage.length} vantage points: move any piece <b>except a pawn</b> onto one for +1 Tactic. If an enemy piece gets there first, you lose 1 swap.</p>`:`<div class="hazard-explain"><b>${B.vantage.length} vantage points</b>Any of your pieces except a pawn can claim one: move it there for +1 Tactic (or +1 swap when your Tactics are full). If an enemy piece (not a pawn) lands on one first, you lose 1 swap. Each works once. They sit in the middle of the board, so you have to push forward to take them.</div>`);}
+function bannerHTML(short=false){if(!B?.banner?.length)return '';return bonusWords(short?`<p class="hazard-brief">Royal banner: land a piece (not a Pawn) on it for +1 Tactic and 1 Armor. If an enemy gets there first, you lose 1 Tactic.</p>`:`<div class="hazard-explain"><b>The Royal Banner</b>One marked square. The first piece to land on it raises the banner; Pawns cannot. Yours: +1 Tactic (+1 swap when your Tactics are full) and that piece gains 1 Armor. Theirs: you lose 1 Tactic, or 1 swap if you have no Tactic.</div>`);}
 function bountyHTML(short=false){if(!B?.bounty)return bannerHTML(short);return short?`<p class="hazard-brief">Bounty: one enemy piece wears a <b>$</b> tag. Capture it for <b>double score</b> and +$${B.bounty.pay}. Each time it captures one of yours, you lose 1 swap.</p>`:`<div class="hazard-explain"><b>Bounty · $${B.bounty.pay}</b>The enemy piece with the $ tag has a price on it. Capturing it scores <b>double</b> and pays +$${B.bounty.pay}. Every time it captures one of your pieces, you lose 1 swap (if you have one).</div>`;}
 function lightsHTML(short=false){if(!B?.lights?.length)return vantageHTML(short);return short?`<p class="hazard-brief">${B.lights.length} green lights: reach one for +1 move. If an enemy gets there first, you lose 1 move. Each works once.</p>`:`<div class="hazard-explain"><b>${B.lights.length} green lights</b>Move a piece onto a green light and get 1 move back on the Blitz clock. If an enemy piece lands there first, you lose 1 move instead (never your last one). Each light works once; no piece is removed.</div>`;}
-function hazardHTML(short=false){if(!B?.crates?.length)return lightsHTML(short);return short?`<p class="hazard-brief">${B.crates.length} supply crates: break one open with any piece <b>except a pawn</b> for supplies. If an enemy piece gets there first, it gains Armor.</p>`:`<div class="hazard-explain"><b>${B.crates.length} supply crates</b>Move any of your pieces except a pawn onto a crate to break it open: the first gives +1 Tactic, the second $${crateCash()}, the third +1 swap. If an enemy piece (not a pawn) reaches one first, it loots it and gains 1 Armor. Each crate opens once.</div>`;}
+function hazardHTML(short=false){if(!B?.crates?.length)return lightsHTML(short);return bonusWords(short?`<p class="hazard-brief">${B.crates.length} supply crates: break one open with any piece <b>except a pawn</b> for supplies. If an enemy piece gets there first, it gains Armor.</p>`:`<div class="hazard-explain"><b>${B.crates.length} supply crates</b>Move any of your pieces except a pawn onto a crate to break it open: the first gives +1 Tactic, the second $${crateCash()}, the third +1 swap. If an enemy piece (not a pawn) reaches one first, it loots it and gains 1 Armor. Each crate opens once.</div>`);}
 function fitStakeLabel(){
   if(!wagerLevel())return;
   const tag=$('.stake-live'),goal=$('#goalLabel'),bar=$('#goalInfo');if(!tag||!goal||!bar)return;
@@ -9498,7 +9647,7 @@ function previewMove(from,to){
   const blocked=armorBlockSq(from,to)>=0;   // v254
   const knock=blocked&&inCheck(B.board,'me')?ckbSquare(B.board,from,to):null;   // v269
   const scoreText=knock!=null?`Armor holds, one layer breaks, and the checking piece is knocked back to ${sqName(knock)}`:blocked?'Enemy Armor blocks this attack · no capture, one layer breaks':sc?.rep?'Repeated check · no points':points?`Estimated +${points.toLocaleString()} points`:'Quiet move · no points';
-  const detail=`${scoreText}${promotion}. ${risk?'Enemy attacks this destination':'No enemy attacks this destination'}${crate&&p&&p.t!=='P'?' · supply crate':''}${light?' · green light: +1 move':''}${vant?' · vantage point: +1 Tactic':''}${bnty?` · bounty: double score, +$${B.bounty.pay}`:''}${bann?' · banner: +1 Tactic':''}${!victim&&RULE('tax')?' · quiet move costs $1':''}${victim&&B.score+points>=B.target?' · Target capture must survive the reply.':''}`;
+  const detail=bonusWords(`${scoreText}${promotion}. ${risk?'Enemy attacks this destination':'No enemy attacks this destination'}${crate&&p&&p.t!=='P'?' · supply crate':''}${light?' · green light: +1 move':''}${vant?' · vantage point: +1 Tactic':''}${bnty?` · bounty: double score, +$${B.bounty.pay}`:''}${bann?' · banner: +1 Tactic':''}${!victim&&RULE('tax')?' · quiet move costs $1':''}${victim&&B.score+points>=B.target?' · Target capture must survive the reply.':''}`);
   el.innerHTML=`<div class="preview-copy" aria-live="polite" title="${CrownfallPolish.escape(detail)}"><b>${sqName(from)} → ${sqName(to)}</b><span>${knock!=null?`−1 layer · knocked to ${sqName(knock)}`:blocked?'Armor blocks · −1 layer':points?'+'+points.toLocaleString()+' points':'Confirm move'}${risk?' · attacked':''}${crate&&p&&p.t!=='P'?' · supplies':''}${!victim&&RULE('tax')?' · −$1':''}</span>${bonuses||promotion ? `<small class="preview-effects">${CrownfallPolish.escape([bonuses,promotion.slice(3)].filter(Boolean).join(' · '))}</small>` : ''}<span class="sr-only">${CrownfallPolish.escape(detail)}</span></div><button type="button" class="move-confirm" id="cancelPreview" aria-label="Cancel move" title="Cancel move">✕</button><button type="button" class="move-confirm accept" id="commitPreview" aria-label="Confirm move" title="Confirm move">✓</button>`;
   el.querySelector('#commitPreview').onclick=commitMovePreview;
   el.querySelector('#cancelPreview').onclick=cancelMovePreview;
@@ -9512,7 +9661,7 @@ async function commitMovePreview(){
 function lossHTML(review){const esc=CrownfallPolish.escape;return `<div class="loss-review"><b>${esc(review.title)}</b><p>${esc(review.tip)}</p>${review.note?`<p class="last-turn">Last exchange: ${esc(review.note)}</p>`:''}</div>`;}
 function lossBoardHTML(log){const sn=log?.at(-1);if(!sn?.s)return '';let html='';for(let i=0;i<64;i++){const ch=sn.s[i],me=ch&&ch===ch.toUpperCase();html+=`<div class="sq ${(Math.floor(i/8)+i%8)%2?'d':'l'}${i===sn.t?' lastte':''}">${ch&&ch!=='.'?pieceSVG(ch.toUpperCase(),me?'me':'en'):''}</div>`;}return `<details><summary>Review final position</summary><div class="board loss-final">${html}</div></details>`;}
 function captureBonusText(score){
-  const sources = new Set(['ench','gear','circuit','card','relic','combo','charge','counter','army','synergy','mythic']);
+  const sources = new Set(['ench','gear','circuit','card','relic','combo','charge','counter','army','synergy','mythic','mutation','legend']);
   const names = {circuit:'Rooftop bonus', combo:'Capture streak', charge:'Charge'};
   const steps = (score?.steps || []).filter(step => sources.has(step.src));
   return steps.map(step => {
@@ -9576,6 +9725,10 @@ function drawBoard(){
     if(p && p.side === 'me' && threats.has(i)) cls.push('threat');
     if(p && p.t === 'K' && inCheck(displayBoard, p.side)) cls.push('threat', 'chk');
     let inner = p && !(REINF_HIDE && REINF_HIDE.has(i)) ? pieceSVG(p.t, p.side, p.e) : '';
+    if(inner&&p?.side==='me'&&campaignGearActive()){
+      const earned=titles(laOfRi(p.ri));
+      if(earned.length)inner+=`<span class="legend-star" role="img" aria-label="${earned.map(k=>LEGENDS[k][0]).join(', ')}">★</span>`;
+    }
     if(charge && onSignaturePath(charge,signature,i)){
       cls.push('chariot-lane');
       if(i === charge.to) inner += `<span class="chariot-wheel" aria-label="${signature.label} target" role="img">${signature.mark}</span>`;
@@ -9583,8 +9736,8 @@ function drawBoard(){
     if(p?.thrall && p.side === 'en'){ cls.push('thrall'); inner += '<span class="thrall-mark" role="img" aria-label="Thrall: raised by the Hunger. Worth no points. Take it again and it stays down" title="Thrall"></span>'; }   // v282
     if(p?.side === 'en' && B.guardIds?.includes(p.id)) inner += '<span class="guard-mark" role="img" aria-label="Marked defender: remove to unlock score victory" title="Marked defender">⛨</span>';
     if(p && p.sh > 0){ const off = p.t !== 'K' && checksKing(displayBoard, i) && !armorHolds(displayBoard, i); inner += `<span class="shd${off ? ' off' : ''}"${off ? ' title="Capturing this piece is the only way out of check, so its Armor can’t hold"' : ''}>${p.sh}</span>`; }   // beta 4
-    if((B.banner || []).includes(i)) inner += '<span class="banner-mark" role="img" aria-label="Royal banner: your piece gains 1 Tactic and 1 Armor; enemy entry costs you 1 Tactic. Pawns cannot raise it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#2a2208" stroke="#0d0d0d" stroke-width="2"/><path d="M14 30V10" stroke="#f3e6c0" stroke-width="2.4" stroke-linecap="round"/><path d="M15 11H28L24.5 15.5L28 20H15Z" fill="#ffd23d" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/></svg></span>';
-    if((B.vantage || []).includes(i)) inner += '<span class="vantage-mark" role="img" aria-label="Vantage point: any of your pieces except a pawn gains 1 Tactic; an enemy piece there first costs you 1 swap"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#0c2a2a" stroke="#0d0d0d" stroke-width="2"/><path d="M12 26L11 15L16 19L20 12L24 19L29 15L28 26Z" fill="#19e3c9" stroke="#06201d" stroke-width="1.6" stroke-linejoin="round"/></svg></span>';
+    if((B.banner || []).includes(i)) inner += bonusWords('<span class="banner-mark" role="img" aria-label="Royal banner: your piece gains 1 Tactic and 1 Armor; enemy entry costs you 1 Tactic. Pawns cannot raise it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#2a2208" stroke="#0d0d0d" stroke-width="2"/><path d="M14 30V10" stroke="#f3e6c0" stroke-width="2.4" stroke-linecap="round"/><path d="M15 11H28L24.5 15.5L28 20H15Z" fill="#ffd23d" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/></svg></span>');
+    if((B.vantage || []).includes(i)) inner += bonusWords('<span class="vantage-mark" role="img" aria-label="Vantage point: any of your pieces except a pawn gains 1 Tactic; an enemy piece there first costs you 1 swap"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#0c2a2a" stroke="#0d0d0d" stroke-width="2"/><path d="M12 26L11 15L16 19L20 12L24 19L29 15L28 26Z" fill="#19e3c9" stroke="#06201d" stroke-width="1.6" stroke-linejoin="round"/></svg></span>');
     if(bountyOn(p)) inner += '<span class="bounty-mark" role="img" aria-label="Bounty: capture it for double score and cash; its captures cost you 1 swap">$</span>';
     if((B.lights || []).includes(i)) inner += '<span class="green-light" role="img" aria-label="Green light: you gain 1 move; enemy entry costs you 1 move" title="Green light · you +1 move / enemy −1 move to you"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#0f2a1c" stroke="#0d0d0d" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="#3ddc84"/><path d="M15 21L20 14L25 21M20 14.500V27" fill="none" stroke="#0d2a1a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     if((B.crates || []).includes(i)) inner += '<span class="dock-crate" role="img" aria-label="Supply crate: any piece except a pawn opens it for supplies; an enemy piece there first gains Armor" title="Supply crate"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10L28 7L35 12V32L12 35L6 29Z" fill="#9e713e" stroke="#30271e" stroke-width="2"/><path d="M6 10L12 15L35 12M12 15V35M15 18L31 30M31 16L15 31" fill="none" stroke="#dfb777" stroke-width="2"/><path d="M24 17L30 28H18Z" fill="#221d1b"/><path d="M24 21V24M24 25V26" stroke="#f4c361" stroke-width="1.5"/></svg></span>';
@@ -9693,9 +9846,9 @@ function boardMarks(){
   if(!B || !Array.isArray(B.board)) return [];
   const out = [], n = k => (B[k] || []).length, g = guardsLeft();
   if(n('lights')) out.push({k:'light', name:`Green light${n('lights') > 1 ? 's' : ''} · ${n('lights')} left`, text:'Move one of your pieces onto it and get <b>1 move back</b> on the Blitz clock. If an enemy piece gets there first, you <b>lose 1 move</b> (never your last one). Each works once.'});
-  if(n('crates')) out.push({k:'crate', name:`Supply crate${n('crates') > 1 ? 's' : ''} · ${n('crates')} left`, text:`Any piece <b>except a pawn</b> opens it: <b>+1 Tactic</b> first, then <b>$${crateCash()}</b>, then <b>+1 swap</b>. An enemy piece (not a pawn) there first <b>gains 1 Armor</b>. Each opens once.`});
-  if(n('vantage')) out.push({k:'vantage', name:`Vantage point${n('vantage') > 1 ? 's' : ''} · ${n('vantage')} left`, text:'Any piece <b>except a pawn</b> can claim one: move onto it for <b>+1 Tactic</b> (+1 swap if your Tactics are full). If an enemy piece (not a pawn) lands there first, you <b>lose 1 swap</b>. Each works once.'});
-  if(n('banner')) out.push({k:'banner', name:'Royal banner', text:'The first piece to land here raises it; <b>Pawns cannot</b>. Yours: <b>+1 Tactic</b> (+1 swap if your Tactics are full) and that piece gains <b>1 Armor</b>. Theirs: you <b>lose 1 Tactic</b>, or 1 swap if you have none.'});
+  if(n('crates')) out.push({k:'crate', name:`Supply crate${n('crates') > 1 ? 's' : ''} · ${n('crates')} left`, text:bonusWords(`Any piece <b>except a pawn</b> opens it: <b>+1 Tactic</b> first, then <b>$${crateCash()}</b>, then <b>+1 swap</b>. An enemy piece (not a pawn) there first <b>gains 1 Armor</b>. Each opens once.`)});
+  if(n('vantage')) out.push({k:'vantage', name:`Vantage point${n('vantage') > 1 ? 's' : ''} · ${n('vantage')} left`, text:bonusWords('Any piece <b>except a pawn</b> can claim one: move onto it for <b>+1 Tactic</b> (+1 swap if your Tactics are full). If an enemy piece (not a pawn) lands there first, you <b>lose 1 swap</b>. Each works once.')});
+  if(n('banner')) out.push({k:'banner', name:'Royal banner', text:bonusWords('The first piece to land here raises it; <b>Pawns cannot</b>. Yours: <b>+1 Tactic</b> (+1 swap if your Tactics are full) and that piece gains <b>1 Armor</b>. Theirs: you <b>lose 1 Tactic</b>, or 1 swap if you have none.')});
   if(B.bounty && B.board.some(p => bountyOn(p))) out.push({k:'bounty', name:`Bounty · $${B.bounty.pay}`, text:`The enemy piece with the $ tag. Capturing it scores <b>double</b> and pays <b>+$${B.bounty.pay}</b>. Every time it captures one of your pieces, you <b>lose 1 swap</b>.`});
   if(g) out.push({k:'guard', name:`Marked defender${g > 1 ? 's' : ''} · ${g} left`, text:'Enemy pieces with a shield mark. <b>Capture them all</b>, then reach the score target to win. Checkmate still wins at once.'});
   if(n('trapSq')) out.push({k:'trap', name:`Your ${R('trap').name}`, text:'Hidden by you. The first enemy piece to land there (not the King) is either <b>destroyed</b> for 3× its value or <b>turns to your side</b> for the round.'});
@@ -10105,8 +10258,8 @@ function runVantage(at){
     return true;
   }
   const t = tacState(), tac = t.n < TAC_MAX; if(tac) t.n++; else B.swaps++;
-  pop(at, tac ? 'Vantage · +1 Tactic' : 'Vantage · +1 swap', 'fxg'); sfx.coin();
-  logPos(`Your ${TYPE[q.t].name} holds the vantage point on ${sqName(at)}: ${tac ? '+1 Tactic' : '+1 swap'}.`, at, at, 'fx');
+  pop(at, bonusWords(tac ? 'Vantage · +1 Tactic' : 'Vantage · +1 swap'), 'fxg'); sfx.coin();
+  logPos(bonusWords(`Your ${TYPE[q.t].name} holds the vantage point on ${sqName(at)}: ${tac ? '+1 Tactic' : '+1 swap'}.`), at, at, 'fx');
   try{ updateHud(); }catch(e){}
   return true;
 }
@@ -10156,15 +10309,15 @@ function runBanner(at){
   B.banner = [];
   if(q.side === 'en'){
     const t = tacState(), tac = t.n > 0, sw = !tac && B.swaps > 0; if(tac) t.n--; else if(sw) B.swaps--;
-    pop(at, tac ? 'Banner lost · −1 Tactic' : sw ? 'Banner lost · −1 swap' : 'Banner lost', 'fxm'); sfx.ambush();
-    logPos(`The enemy raised the banner on ${sqName(at)}.${tac ? ' You lost 1 Tactic.' : sw ? ' You lost 1 swap.' : ''}`, at, at, 'fx');
+    pop(at, bonusWords(tac ? 'Banner lost · −1 Tactic' : sw ? 'Banner lost · −1 swap' : 'Banner lost'), 'fxm'); sfx.ambush();
+    logPos(bonusWords(`The enemy raised the banner on ${sqName(at)}.${tac ? ' You lost 1 Tactic.' : sw ? ' You lost 1 swap.' : ''}`), at, at, 'fx');
     try{ updateHud(); }catch(e){}
     return true;
   }
   const t = tacState(), tac = t.n < TAC_MAX; if(tac) t.n++; else B.swaps++;
   const armor = q.t !== 'K'; if(armor) q.sh = (q.sh || 0) + 1;
-  pop(at, `Banner taken · +1 ${tac ? 'Tactic' : 'swap'}${armor ? ' · +1 Armor' : ''}`, 'fxg'); sfx.coin();
-  logPos(`You took the banner on ${sqName(at)}: +1 ${tac ? 'Tactic' : 'swap'}${armor ? `, and your ${TYPE[q.t].name} gains 1 Armor` : ''}.`, at, at, 'fx');
+  pop(at, bonusWords(`Banner taken · +1 ${tac ? 'Tactic' : 'swap'}${armor ? ' · +1 Armor' : ''}`), 'fxg'); sfx.coin();
+  logPos(bonusWords(`You took the banner on ${sqName(at)}: +1 ${tac ? 'Tactic' : 'swap'}${armor ? `, and your ${TYPE[q.t].name} gains 1 Armor` : ''}.`), at, at, 'fx');
   try{ updateHud(); }catch(e){}
   return true;
 }
@@ -10179,7 +10332,7 @@ function springDockCrate(at){
   }
   const k = ['tac', 'cash', 'swap'][(B.cratesOpened = (B.cratesOpened || 0) + 1) - 1] || 'swap';
   let got;
-  if(k === 'tac'){ const t = tacState(); if(t.n < TAC_MAX){ t.n++; got = '+1 Tactic'; } else { B.swaps++; got = '+1 swap'; } }
+  if(k === 'tac'){ const t = tacState(); if(t.n < TAC_MAX){ t.n++; got = bonusWords('+1 Tactic'); } else { B.swaps++; got = '+1 swap'; } }
   else if(k === 'cash'){ const c = crateCash(); RUN.money += c; got = `+$${c}`; }
   else { B.swaps++; got = '+1 swap'; }
   pop(at, `Supplies · ${got}`, 'fxg'); sfx.coin();
@@ -10197,6 +10350,7 @@ async function doMove(from, to, pt){
   const strike = B.cmdMove === 'strike'; B.cmdMove = null; delete B.decreeNow;   // Strike: an extra capture that doesn't use your move (or Momentum's)
   const bonusMove = !!B.initPhase || strike; if(!strike){ B.initPhase = false; B.initFrom = null; } B.scout = null; B.wisdom = null; tacState();
   { const asq = armorBlockSq(from, to); if(asq >= 0) return armorBounce(from, to, asq, mover, victim, bonusMove, strike); }   // v254
+  if(campaignGearActive())B.lastSoldierMove=mover.id;
   const res = projectedMoveScore(from, to, pt);
   const counter = counterAfterMove(from,to,pt);
   if(victim && victim.side === 'en') B.recCap = (B.recCap || 0) + 1;   // v281 Campaign Record
@@ -10216,12 +10370,12 @@ async function doMove(from, to, pt){
   armorBreakOnCheck('me');   // v154 (was: the Beta 4 warning)
   if(!strike) B.enemyOwes = true;                                          // from here the enemy owes a reply (saved: a refresh can't skip it)
   if(mover.t === 'P' && B.board[to] && B.board[to].t !== 'P'){ keepPromotion(B.board[to], to); tacGain(1, 'promotion', to); }
-  if(victim && victim.mark){ tacGain(1, 'focus', to); pop(to, 'Focus Fire! +1 Tactic', 'fxg'); }
+  if(victim && victim.mark){ tacGain(1, 'focus', to); pop(to, bonusWords('Focus Fire! +1 Tactic'), 'fxg'); }
   if(B.moveCount == null) B.moveCount = Math.max(0, (B.movesStart || 0) - B.moves);   // older saves: count the moves already made
   if(!bonusMove) B.moves--; B.moveCount++; if(B.ckFinal) B.ckMoves = (B.ckMoves || 0) + 1;   // Final Throne Phase: your moves only (Momentum's extra move costs no Blitz move)
   B.seen = B.seen || {}; B.seen[posKey(B.board)] = 1;
   if(res && res.check && !victim && !res.rep) B.checks = (B.checks || 0) + 1;
-  { const t = tacState(), me = B.board[to];                 // Tactic: waits for the enemy's whole response
+  if(!campaignGearActive()){ const t = tacState(), me = B.board[to];                 // Tactic: waits for the enemy's whole response
     if(me && me.side === 'me' && me.id != null){
       if(victim) t.pend.push({kind:'capture', id:me.id});
       else if(res && res.check && !res.rep && !t.ckPaid){ const key = posKey(B.board); if(!t.ckSeen[key] && t.lastCk !== me.id) t.pend.push({kind:'check', id:me.id, key}); } } }   // a secured check pays once per fight
@@ -10322,7 +10476,13 @@ const TAC_MAX = 3;
 function tacState(){ if(!B.tac) B.tac = {n:0, earned:0, init:false, gambit:false, gambitT:null, used:{scout:0, swap:0, init:0, gambit:0}, ckSeen:{}, lastCk:null, pend:[]}; return B.tac; }
 function glassBreaks(){ const hit = Math.random() < GLASS_BREAK; if(window.__glass) window.__glass.push(hit); return hit; }   // one roll per Glass capture
 function tacGain(k, why, at){
-  if(oldGame()) return;   // v339: no Tactics in the old game
+  if(oldGame()) return;
+  if(campaignGearActive()){
+    const t=tacState(),before=t.n;
+    t.n=Math.min(TAC_MAX,t.n+k);
+    if(t.n>before){pop(at??kingIdx(B.board,'me'),'+'+(t.n-before)*10+' Material per capture','fxg');updateHud();save();}
+    return;
+  }
   const t = tacState(), before = t.n; t.n = Math.min(TAC_MAX, t.n + k); const got = t.n - before;
   (window.__tac = window.__tac || []).push({why, got, n:t.n});
   if(!got) return;
@@ -10352,6 +10512,7 @@ function scoutThreat(){
   return {from:r.from, to:r.to, kind, label:dbl ? 'Double move threat' : 'Likely threat'};
 }
 function tacMenu(){
+  if(campaignGearActive())return showArmyProgress();
   if(busy || !B || B.done || pending !== null) return;
   if(swapMode || gambitMode){ swapMode = false; gambitMode = false; tacSwap = false; swapA = null; drawBoard(); $('#hand').textContent = 'Tap a piece, then a target'; return; }
   const t = tacState(), n = t.n;
@@ -10457,7 +10618,7 @@ function kingTrainMigrate(){
 const kingLvCell = () => `<div class="lv">${pieceSVG('K','me')}<div><b>King</b><br><span class="muted">World Crowns</span></div></div>`;   // v142: no King XP / Level
 /* v196: Crown Command was retired; v228 removed its code. World Crowns start each fight with Tactics ready instead. */
 const crownTactics = () => MATCH ? 0 : Math.min(TAC_MAX, Math.ceil(baseCrowns() / 2));   // 1 Tactic with the first World Crown, 2 with the third
-const crownTacticsText = n => n ? `Fights start with ${n} Tactic${n > 1 ? 's' : ''} ready` : 'World Crowns start your fights with Tactics ready';
+const crownTacticsText = n => MODE==='campaign'&&!MATCH&&!RUN?.gauntlet ? (n?'Crown bonus · +'+(10*n)+' Material per capture':'World Crowns add Material on captures') : n ? `Fights start with ${n} Tactic${n > 1 ? 's' : ''} ready` : 'World Crowns start your fights with Tactics ready';
 /* promotion piece by evaluation: every option's position is searched for the other side's best reply
    (deterministic, no randomness). A mate wins outright; leaving the opponent no move at all is next best. */
 function promoPick(from, to, side, board){
@@ -10517,7 +10678,7 @@ function initiativeOffer(to){
 async function endTurn(to){
   if(mateNow()) return;                                                     // v156
   const t = tacState();
-  if(!t.init && t.n >= TAC_MAX && !B.pendingWin && !B.initPhase && initiativeLegal(to)){
+  if(!campaignGearActive() && !t.init && t.n >= TAC_MAX && !B.pendingWin && !B.initPhase && initiativeLegal(to)){
     const use = t.initArmed ? true : await initiativeOffer(to);
     t.initArmed = false;
     if(use){ t.n -= 3; t.init = true; t.used.init++; B.initPhase = true; B.initFrom = to; B.enemyOwes = false; save(); updateHud();
@@ -10578,7 +10739,7 @@ async function enemyPhaseRun(to){
   B.enemyOwes = false;                                                      // the reply is complete
   B.board.forEach(q => { if(q && q.mark) delete q.mark; });
   B.ep = (B.ep || []).filter(e => e.by !== 'me');                          // the enemy's en passant chances end with its response   // the whole reply is over: a new turn for Crown abilities; Focus Fire marks expire
-  tacResolve();
+  if(!campaignGearActive())tacResolve();
   // Winning capture resolved: the scoring piece survived the whole reply (both moves for Morwen), or it was taken back
   let guardCaptureFailed = false;
   if(B.pendingWin){ const pw = B.pendingWin; B.pendingWin = null;
@@ -11151,6 +11312,14 @@ async function playScore(res, at, capture = false){
   const source = sequence.querySelector('small'), amount = sequence.querySelector('b');
   const number = n => n.toLocaleString(undefined, {maximumFractionDigits:3});
   const names = {check:'Check', promo:'Promotion', circuit:'Rooftop bonus', combo:'Capture streak', fatigue:'Repeat check', charge:'Charge'};
+  const cascade=capture&&campaignGearActive()&&res.steps.length>2;
+  const motion=cascade&&!calm&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  const tally=document.createElement('div');
+  if(cascade){
+    tally.className='combo-tally';
+    tally.innerHTML='<span></span><strong></strong>';
+    sequence.appendChild(tally);
+  }
   const stepMs = Math.min(330, Math.max(125, 2200 / Math.max(1, res.steps.length)));
   let rushed=false, wake;
   const beat=ms=>rushed ? Promise.resolve() : new Promise(resolve=>{
@@ -11166,19 +11335,34 @@ async function playScore(res, at, capture = false){
     const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
     for(const s of res.steps){
       if(rushed) break;
-      sequence.classList.toggle('army-step',s.src==='army');
+      sequence.classList.toggle('army-step',['army','mutation','legend','synergy'].includes(s.src));
+      if(motion && (s.src==='relic'||s.src==='mythic')){
+        const tileEl=document.querySelector(s.src==='mythic'?'[data-mythic]':`[data-rk="${s.k}"]`);
+        tileEl?.animate?.([{filter:'none'},{filter:'brightness(1.6) drop-shadow(0 0 7px #ffbc47)',offset:.28},{filter:'none'}],{duration:fast?230:460});
+      }
       if(s.src === 'relic' || s.src==='mythic'){ const r = document.querySelector(s.src==='mythic'?'[data-mythic]':`[data-rk="${s.k}"]`); if(r){ r.classList.remove('fire'); void r.offsetWidth; r.classList.add('fire'); } }
       const tile = s.src === 'relic' || s.src === 'mythic' || s.src === 'card';
-      if(tile) sfx.combo(streak + ++tiles);
-      if(s.c){ chips += s.c; cc.textContent = number(chips); bump(cc); if(!tile) sfx.chip(i); }
-      if(s.m){ mult += s.m; cm.textContent = '×' + number(mult); bump(cm); if(!tile) sfx.mult(i); }
-      if(s.x){ mult *= s.x; cm.textContent = '×' + number(mult); bump(cm); if(!tile) sfx.xm(i); }
+      const resonant=cascade&&['legend','mutation','synergy','combo','army'].includes(s.src);
+      if(tile||resonant) sfx.combo(streak + ++tiles);
+      if(s.c){ chips += s.c; cc.textContent = number(chips); bump(cc); if(!tile&&!resonant) sfx.chip(i); }
+      if(s.m){ mult += s.m; cm.textContent = '×' + number(mult); bump(cm); if(!tile&&!resonant) sfx.mult(i); }
+      if(s.x){ mult *= s.x; cm.textContent = '×' + number(mult); bump(cm); if(!tile&&!resonant) sfx.xm(i); }
       source.textContent = `${i + 1}/${res.steps.length} · ${s.name || names[s.src] || 'Scoring bonus'}`;
       const changes = [];
       if(s.c) changes.push(`<span class="fxc">+${number(s.c)} Material</span>`);
       if(s.m) changes.push(`<span class="fxm">+${number(s.m)} Brilliance</span>`);
       if(s.x) changes.push(`<span class="fxx">×${number(s.x)} Brilliance</span>`);
       amount.innerHTML = changes.join(' · ');
+      if(cascade){
+        const subtotal=Math.round(chips*mult);
+        tally.firstChild.textContent=number(chips)+' × '+number(mult);
+        tally.lastChild.textContent=number(subtotal)+' pts';
+        tally.style.setProperty('--fill',((i+1)*100/res.steps.length)+'%');
+        if(motion){
+          tally.lastChild.animate?.([{transform:'translateY(5px)',opacity:.45},{transform:s.x?'scale(1.12)':'none',opacity:1},{transform:'none'}],{duration:fast?80:160});
+          if(s.x)amount.animate?.([{transform:'scale(.86)'},{transform:'scale(1.13)'},{transform:'none'}],{duration:fast?95:190});
+        }
+      }
       bump(sequence);
       i++; await beat(stepMs);
     }
@@ -11193,7 +11377,15 @@ async function playScore(res, at, capture = false){
     if(sequence.isConnected){
       cc.textContent = number(res.chips);
       cm.textContent = '×' + number(res.mult);
+      tally.remove();
       sequence.classList.add('scoring-total');
+      if(motion&&record&&!rushed){
+        for(let j=0;j<12;j++){
+          const ray=document.createElement('i'),a=j*Math.PI/6;
+          ray.className='combo-spark';sequence.appendChild(ray);
+          ray.animate?.([{opacity:0},{opacity:1,offset:.24},{opacity:0,transform:`translate(${Math.cos(a)*100}px,${Math.sin(a)*55}px) rotate(180deg)`}],{duration:fast?215:420,fill:'forwards'});
+        }
+      }
       source.textContent = `${number(res.chips)} Material × ${number(res.mult)} Brilliance`;
       amount.textContent = `+${number(total)} points`;
       if(record){
@@ -11263,7 +11455,7 @@ function pieceInfo(p){
     const ab = L.length ? L.map(x => `<span class="pw" style="--ec:${ENCH[x].col}">${eGlyph(x)}<b>${ENCH[x].name}</b> ${SHORT[x]}</span>`).join('') : MOVES_TXT[p.t];
     el.className = 'pinfo'; el.style.setProperty('--pc', e ? e.col : 'var(--line)');
     const lc = MATCH ? null : laOfRi(p.ri);
-    el.innerHTML = `<span class="pi">${pieceSVG(p.t,'me',p.e)}</span><div class="pt"><b${lc ? ' class="laname"' : ''}>${lc ? `${lc.n} · ` : ''}${T0.name} <span class="lvtag">Lv.${lv}</span>${lc ? ` <span class="lvtag lap">${LA_P[lc.p]}</span>` : ''}</b>
+    el.innerHTML = `<span class="pi">${pieceSVG(p.t,'me',p.e)}</span><div class="pt"><b${lc ? ' class="laname"' : ''}>${lc ? `${lc.n} · ` : ''}${T0.name} <span class="lvtag">Lv.${lv}</span>${lc ? ` <span class="lvtag lap">${titles(lc).length?'★ '+LEGENDS[titles(lc)[0]][0]:LA_P[lc.p]}</span>` : ''}</b>
       <span class="cs">${p.sh > 0 ? (p.side === 'me' && p.t !== 'K' && B && B.board.indexOf(p) >= 0 && checksKing(B.board, B.board.indexOf(p)) && !armorHolds(B.board, B.board.indexOf(p)) ? `<b class="fxx">Only way out of check · Armor can’t hold</b> · ` : `<b class="fxg">Armored · blocks ${p.sh}</b> · `) : ''}Captures score <b class="fxc">${ch}</b> × <b class="fxm">${mu}</b>${p.t === 'K' ? ' · can’t be captured' : ''}</span>
       ${lc && !L.length ? `<span class="ab lacar">${lc.b} battles · ${lc.c} captures · ${lc.ko} KOs<i class="lahint"> · tap name for profile</i></span>` : `<span class="ab ${L.length ? 'pws' : ''}">${ab}</span>`}</div>`;
     const lnm = el.querySelector('.laname'); if(lnm && lc) lnm.onclick = e => { e.stopPropagation(); laProfile(lc, p.t); };   // v150: the character's profile
@@ -11380,9 +11572,9 @@ const CHALLENGES = {
   blitzer:    {moves:5, captures:3,     goal:'3 captures in 5 moves',     reward:'+150 Material',          material:150},
   recruiter:  {knightCaps:2,            goal:'2 Knight captures',         reward:'A Knight joins your army'},
   // v185 wager-only Challenges (never sold or dealt as cards): a capture counter, optionally by piece type or in a row
-  streak:     {need:2, streak:true,     goal:'2 captures in a row',       reward:'+1 Tactic', label:'Captures in a row'},
-  kingcap:    {need:2, check:true,      goal:'Give check 2 times',        reward:'+1 Tactic', label:'Checks'},   // v338: was 1 King capture
-  pawncap:    {need:2, by:'P',          goal:'2 captures with Pawns',     reward:'+1 Tactic', label:'Pawn captures'},
+  streak:     {need:2, streak:true,     goal:'2 captures in a row',       get reward(){return bonusWords('+1 Tactic')}, label:'Captures in a row'},
+  kingcap:    {need:2, check:true,      goal:'Give check 2 times',        get reward(){return bonusWords('+1 Tactic')}, label:'Checks'},   // v338: was 1 King capture
+  pawncap:    {need:2, by:'P',          goal:'2 captures with Pawns',     get reward(){return bonusWords('+1 Tactic')}, label:'Pawn captures'},
   // v352 dare-only Challenges (Street Challenge and its kin): more variety; they pay cash with the win
   stablehand: {need:2, by:'N',          goal:'2 captures with Knights',   reward:'+$7', cash:7, label:'Knight captures'},
   longdiag:   {need:2, by:'B',          goal:'2 captures with Bishops',   reward:'+$7', cash:7, label:'Bishop captures'},
@@ -11873,12 +12065,13 @@ function laIntroShow(){
   }catch(e){}
 }
 function laProfile(ch, t){ const acc = laAccText(ch.acc);
-  showTip(`<b>${ch.n} · ${TYPE[t].name}</b><br><span style="color:var(--lt-accent,#ffd23d)">${LA_PI[ch.p]} ${LA_P[ch.p]}</span> · ${LA_PD[ch.p]}<br>${ch.b} battles · ${ch.c} captures · ${ch.ko} knockouts<br><q class="lamotto">${laJoinLine(ch)}</q><br>${laBornText(ch.born)}${acc.length ? `<br><i style="font-style:normal;color:#ffd23d">${acc.join(' · ')}</i>` : ''}`); }
+  showTip(`<b>${ch.n} · ${TYPE[t].name}</b><br>${titles(ch).map(k=>'<strong>★ '+LEGENDS[k][0]+'</strong> · '+LEGENDS[k][2]+'<br>').join('')}<span style="color:var(--lt-accent,#ffd23d)">${LA_PI[ch.p]} ${LA_P[ch.p]}</span> · ${LA_PD[ch.p]}<br>${ch.b} battles · ${ch.c} captures · ${ch.ko} knockouts<br><q class="lamotto">${laJoinLine(ch)}</q><br>${laBornText(ch.born)}${acc.length ? `<br><i style="font-style:normal;color:#ffd23d">${acc.join(' · ')}</i>` : ''}`); }
 function laAccText(a){ return LA_ACC.filter(([b]) => a & b).map(([, t]) => t); }
 function laArmyHtml(){
   if(!RUN || MATCH) return ''; laEnsure();
   const list = RUN.roster.map((s, ri) => s ? {s, ri, x:parseR(s), ch:laParse(s)} : null).filter(Boolean).filter(o => o.ch);
   const card = o => `<div class="lacard"><span class="lapc">${pieceSVG(o.x.t, 'me', o.x.e)}</span><div><b>${o.ch.n} · ${TYPE[o.x.t].name} · <em class="lapers">${LA_P[o.ch.p]}</em> <small>Lv.${effLv(o.x.t)}</small></b>
+    ${titles(o.ch).map(k=>'<span class="las">★ '+LEGENDS[k][0]+' · '+LEGENDS[k][2]+'</span>').join('')}
     <span class="lap">${LA_PI[o.ch.p]} ${LA_PD[o.ch.p]}</span><q class="lamotto">${laJoinLine(o.ch)}</q><span class="las">${o.ch.b} battle${o.ch.b === 1 ? '' : 's'} · ${o.ch.c} capture${o.ch.c === 1 ? '' : 's'} · ${o.ch.ko} knockout${o.ch.ko === 1 ? '' : 's'}</span><span class="las">${laBornText(o.ch.born)}</span>
     ${laAccText(o.ch.acc).length ? `<span class="laacc">${laAccText(o.ch.acc).map(t => `<i>${t}</i>`).join('')}</span>` : ''}</div></div>`;
   const fl = (RUN.fallen || []).slice().reverse();
@@ -11896,7 +12089,7 @@ function armyInfo(){
     <div class="levels">${Object.keys(TYPE).map(k => k === 'K' ? kingLvCell() : `<div class="lv">${pieceSVG(k,'me')}<div><b>${TYPE[k].name} ×${counts[k]||0}</b><br>${lvLabel(k)} · <span class="fxc">${TYPE[k].chips + TYPE[k].lc*(effLv(k)-1)}</span>×<span class="fxm">${TYPE[k].mult + TYPE[k].lm*(effLv(k)-1)}</span></div></div>`).join('')}</div>
     ${specials.length ? `<p style="margin:0;font-family:var(--display)">Special pieces</p>${specials.map(x => `<div class="kv" style="align-items:center"><span style="display:flex;align-items:center;gap:6px"><span style="width:26px;display:inline-block">${pieceSVG(x.t,'me',x.e)}</span><b>${eNames(x.e)} ${TYPE[x.t].name}</b></span></div>${eList(x.e).map(z => `<p class="muted" style="font-size:12.5px;margin:-4px 0 4px 32px"><span style="color:${ENCH[z].col}">${ENCH[z].name}:</span> ${ENCH[z].desc}</p>`).join('')}`).join('')}` : ''}
     <p class="muted" style="font-size:13px">A capture scores the attacker's Material × Brilliance, plus the captured piece's value in Material: Pawn 10, Knight 30, Bishop 30, Rook 50, Queen 90. Giving check adds <span class="fxc">+25 Material</span> and <span class="fxm">+2 Brilliance</span>, or scores 25 × 2 on its own (halved for each extra check in a round, and nothing if the position repeats). Captures back to back build a Combo multiplier. Checkmate wins the round.</p>
-    ${laArmyHtml()}
+    ${growthOverview()}${laArmyHtml()}
     <button class="btn" id="ok">Close</button>`, '#ok');
 }
 
@@ -12094,6 +12287,7 @@ async function checkmateWin(){
   { const tb = $('#initBar'); if(tb) tb.remove(); if(B){ delete B.initOffer; B.initPhase = false; delete B.pendingWin; } try{ tacState().initArmed = false; }catch(e){} }   // nothing pending survives a mate
   if(isCrownless() && !B.ckFinal) return crownlessRise();                   // his first checkmate is not the end
   busy = true; B.mate = true;
+  if(campaignGearActive())B.matingSoldier=matingSoldier();
   if(isCrownless()) (window.__ck = window.__ck || {}).final = {type:'checkmate', move:B.moveCount, score:B.score};
   { const k = kingIdx(B.board, 'en'), sq = k >= 0 && document.querySelector(`.sq[data-i="${k}"]`), bw = $('#bw');
     if(sq){ sq.classList.add('mated'); if(bw) bw.classList.add('matebeat'); }
@@ -12399,6 +12593,7 @@ function campaignResult({army,stage,opponent,score,extras,total,gift,finish,log,
     ${awards.length?`<details class="result-awards"><summary>Unlocked · ${awards.map(a=>a.name).join(' · ')}</summary>${awards.map(a=>`<p>${a.desc}</p>`).join('')}</details>`:''}
     ${line?`<p class="army-line">“${line}”</p>`:''}
     <div class="result-next"><small>Up next · Stage ${run.ante}</small><b>${next}</b></div>
+    ${mutationHTML()}
     ${offer?`<p>Store offer · ${offer}${mandatory?'':'. Next Battle passes on it.'}</p>`:''}
     ${rivalryHTML()}${stakesHTML()}
     ${mandatory?'<p>A choice awaits you in the store.</p>':'<button class="btn" id="nextBattle">Next Battle</button>'}
@@ -12683,7 +12878,7 @@ function evOpts(e){
     case 'wager': return [{k:'bet', b:`Take the wager · $${v.stake || 0}`, d:`Stake $${v.stake || 0}<br>Win the next fight on your first attempt<br>Choose how you prove it: a Challenge<br>Success: <b>+$${v.pay}</b> · Failure: lose the $${v.stake || 0} stake`, tag:'Next fight', dis:poor(v.stake || 0)}, {k:'pass', b:'Pass', d:'Keep moving.'}];
     case 'double': return [{k:'stake', b:`Double down · $${v.stake}`, d:`Stake $${v.stake}<br>Win your next 2 fights on the first attempt<br>Complete your chosen Challenge once<br>Success: receive <b>$${v.stake * 3}</b> · Failure: lose the $${v.stake} stake`, tag:'Next 2 fights', dis:poor(v.stake)}, {k:'pass', b:'Pass', d:'Keep your money.'}];
     case 'armor': return [{k:'armor', b:`Armor up · $${v.cost}`, d:`Your ${T(v.t)} starts the next fight Armored: it blocks 1 capture (normal Armor rules).`, tag:'Next fight', dis:poor(v.cost)}, {k:'cash', n:2, b:'Sell the scrap', d:'+$2 now.'}, {k:'pass', b:'Pass', d:'Keep moving.'}];
-    case 'brief': return [{k:'tac', b:'+1 Tactic', d:'Start the next fight with 1 Tactic charge (max 3 as always).', tag:'Next fight'}, {k:'swap', b:'+1 Swap', d:'One extra Swap in the next fight.', tag:'Next fight'}, {k:'pass', b:'Pass', d:'Keep moving.'}];
+    case 'brief': return [{k:'tac', b:bonusWords('+1 Tactic'), d:campaignGearActive()?'Next battle, captures give +10 Material (max +30).':'Start the next fight with 1 Tactic charge (max 3 as always).', tag:'Next fight'}, {k:'swap', b:'+1 Swap', d:'One extra Swap in the next fight.', tag:'Next fight'}, {k:'pass', b:'Pass', d:'Keep moving.'}];
     case 'smith': return [{k:'fdisc', b:'Forge deal', d:'Your next Forge action (Enhance or Reforge) costs $5 less.', tag:'Next Forge · this Circuit'}, {k:'cash', n:3, b:'Quick cash', d:'+$3 now.'}, {k:'pass', b:'Pass', d:'Keep moving.'}];
     case 'train': return [{k:'tdisc', b:'Training deal', d:'Your next Training purchase costs $5 less.', tag:'Next Training · this Circuit'}, {k:'cash', n:3, b:'Quick cash', d:'+$3 now.'}, {k:'pass', b:'Pass', d:'Keep moving.'}];
     case 'heal': return [{k:'life', b:`Recover · $${v.cost}`, d:`+1 Life (max ${maxLives()}). Does not use up the shop’s Extra Life.`, tag:'Permanent', dis:lives() >= maxLives() ? 'Lives full' : poor(v.cost)}, {k:'pass', b:'Pass', d:'Keep moving.'}];
@@ -12727,7 +12922,7 @@ function evChoose(e, o, afterEcho){
     case 'stake': if(RUN.money < e.v.stake) return evShow(); spend(e.v.stake); cash -= e.v.stake; fx.wager = {kind:'double', pay:e.v.stake * 3, left:2, n:2, stake:e.v.stake, chal:o.c || e.v.c || 'blitzer', done:0}; note = `Stake placed: two first-try wins and 1 Challenge pay $${e.v.stake * 3}.`; break;
     case 'armor': if(RUN.money < e.v.cost) return evShow(); spend(e.v.cost); cash -= e.v.cost; fx.armor = e.v.t; note = `Your ${TYPE[e.v.t].name} will start the next fight Armored.`; break;
     case 'cash': RUN.money += o.n; cash += o.n; note = `+$${o.n}.`; break;
-    case 'tac': fx.tac = 1; note = 'You start the next fight with +1 Tactic.'; break;
+    case 'tac': fx.tac = 1; note = campaignGearActive()?'Next battle · +10 Material on captures.':'You start the next fight with +1 Tactic.'; break;
     case 'swap': fx.swap = 1; note = 'One extra Swap in the next fight.'; break;
     case 'fdisc': fx.forgeOff = 5; note = 'Your next Forge action this Circuit is $5 cheaper.'; break;
     case 'tdisc': fx.trainOff = 5; note = 'Your next Training this Circuit is $5 cheaper.'; break;
@@ -13881,7 +14076,7 @@ function shop(){ purseSpill();   // v209
     <div class="stall" style="--stall-art:url('assets/intro/bg-${land()}.webp')">   <!-- v344 market stall: your things on the Land's art, no boxes -->
     ${winReceiptHTML()}${tileLowHTML()}${evStallHTML()}
     ${stakeStatus()}
-    ${armyMarketHTML()}${campaignGearActive()?bondsHTML():''}
+    ${mutationHTML()}${armyMarketHTML()}${campaignGearActive()?bondsHTML():''}
     <div class="inv">
       <div class="invlab"><b>${UI.tiles} · ${RUN.relics.length}/5</b>${RUN.relics.length ? '<em>Tap a regular tile to sell it</em>' : ''}</div>
       ${relicRow(true)}
@@ -13960,6 +14155,7 @@ function shop(){ purseSpill();   // v209
   app.querySelectorAll('[data-order]').forEach(btn=>btn.onclick=()=>{
     if(buyOrder(btn.dataset.order,Number(app.querySelector('#commissionTarget')?.value))){sfx.coin();shop();}
   });
+  bindGrowth(app);
   evStallBind();   // v346
   tileLowBind();   // v367
   { const wr = $('#winrcpt'); if(wr) wr.onclick = () => { const w = lastWin; if(!w) return; const m = modal(`${w.html}${w.gift ? `<p class="laline"><b style="color:${w.gift.col}">New card · ${w.gift.name}</b> ${w.gift.desc}</p>` : ''}<button class="btn" id="wrok">Close</button>`, '#wrok'); m.classList.add('vicm'); }; }
