@@ -3,7 +3,9 @@
 const {Window}=await import(process.env.CROWNFALL_DOM_MODULE||'happy-dom');
 import fs from 'node:fs';import assert from 'node:assert/strict';
 const window=new Window({url:'http://localhost:8018/',settings:{disableCSSFileLoading:true,disableJavaScriptFileLoading:true,disableJavaScriptEvaluation:true}});
-window.matchMedia=()=>({matches:true,addEventListener(){}});window.fetch=async()=>{throw Error('offline test');};
+// Full motion runs only the scoring fixture. Other fixtures disable animation timers.
+const reduced=process.env.CF_MOTION!=="full";
+window.matchMedia=q=>({matches:reduced || !q.includes("reduced-motion"),addEventListener(){}});window.fetch=async()=>{throw Error('offline test');};
 window.HTMLElement.prototype.animate=()=>({finished:Promise.resolve(),cancel(){}});
 const html=fs.readFileSync('index.html','utf8');window.document.write(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''));
 for(const file of ['gameplay-polish.js','piece-designs.js','character-style.js','campaign-opponents.js','campaign-dialogue.js'])window.eval(fs.readFileSync(file,'utf8')+(file==='campaign-opponents.js'?';window.campaignOpponentName=campaignOpponentName;':''));
@@ -47,7 +49,18 @@ window.__polishTest={
     try {await enemyPhaseRun(42);return {won,finish:B.captureFinish,score:B.score};}
     finally {enemyMove=originalEnemy;winBlind=originalWin;}
   },
+  legendaryCapture,
+  muted:()=>!soundOn && ac()===null,
+  pitches(){
+    const old=tone, notes=[];
+    try {
+      tone=n=>notes.push(n);
+      for(let i=0;i<5;i++) sfx.combo(i);
+      return notes;
+    } finally { tone=old; }
+  },
   scoringSequence(){
+    B.target=6000;
     RUN.relics=['cavalry'];
     B.streak=1;
     B.board[42].e='iron';
@@ -66,6 +79,7 @@ window.__polishTest={
 for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=/.test(m[1])){let s=m[2];if(s.includes('const GAME_VERSION')){const at=s.lastIndexOf('})();');s=s.slice(0,at)+bridge+s.slice(at);}window.eval(s);}
 window.setTimeout=()=>0;
 const api=window.__polishTest,$=s=>window.document.querySelector(s);
+if(reduced){
 api.setup();const wallBase=api.wallFixture();
 await api.tap(32);
 assert.match($('#board [data-i="16"]').dataset.captureBonus,/Break the Line ×2/);
@@ -144,13 +158,23 @@ assert.match($('#pinfo .preview-effects').textContent,/Knight’s Spur \+4 Brill
 assert.equal(api.state().score,0);
 await $('#commitPreview').onclick();
 assert.equal(api.state().score,720);
+}
 api.setup();
 api.record(250);
 const beats=[];
-let recordStamp=false;
+assert(api.muted());
+const notes=api.pitches();
+assert(notes.every((n,i)=>!i || (n.f>notes[i-1].f && n.vol>notes[i-1].vol)));
+assert(!api.legendaryCapture(false,3000,6000));
+assert(!api.legendaryCapture(true,999,1000));
+assert(!api.legendaryCapture(true,2699,6000));
+assert(api.legendaryCapture(true,2700,6000));
+let recordStamp=false, legendaryLabel='', pulse=false;
 window.setTimeout=(fn,ms)=>{
   const step=$('.scoring-sequence');
   if(step&&ms<=480){
+    pulse ||= !!$('.legendary-pulse');
+    if(step.classList.contains('scoring-total')) legendaryLabel=step.querySelector('b').textContent;
     recordStamp ||= !!step.querySelector('.scoring-record-label');
     const label=step.querySelector('small').textContent;
     if(beats.at(-1)!==label)beats.push(label);
@@ -163,12 +187,16 @@ assert.deepEqual(beats.slice(0,-1).map(label=>label.split(' · ')[1]),[
  'Knight base','Rook captured','Chrome','Knight’s Spur','Decisive Blow','Capture streak',
 ]);
 assert.equal(api.state().score,3000);
+assert.equal(legendaryLabel,'Legendary · +'+(3000).toLocaleString());
+assert.equal(pulse,!reduced);
+assert.equal($('.legendary-pulse'),null);
 assert(recordStamp,'A higher capture gets the run-record stamp');
 assert.match(beats.at(-1),/80 Material × 37.5 Brilliance/);
 assert.equal($('.scoring-sequence'),null);
 assert.equal($('#cc').textContent,'0');
 assert.equal($('#cm').textContent,'×0');
 console.log('PASS: scoring sequence names each effect in order, shows final totals, awards points once, and clears the overlay.');
+if(reduced){
 api.setup();
 window.setTimeout=(fn,ms)=>ms<=330?globalThis.setTimeout(fn,0):0;
 const secured=await api.resolveFinish(false);
@@ -180,4 +208,5 @@ assert.equal(recaptured.won,false);
 assert.equal(recaptured.finish,undefined);
 assert.equal(recaptured.score,800);
 console.log('PASS: capture inspection cannot play the move, records carry forward, and only secured winning captures get the payoff.');
+}
 await window.happyDOM.abort();window.close();

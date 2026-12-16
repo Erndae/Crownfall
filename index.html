@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=361"></script>
-<script src="piece-designs.js?v=361"></script>
-<script src="character-style.js?v=361"></script>
-<script src="campaign-opponents.js?v=361"></script>
-<script src="campaign-dialogue.js?v=361"></script>
-<link rel="stylesheet" href="character-style.css?v=361">
+<script src="gameplay-polish.js?v=363"></script>
+<script src="piece-designs.js?v=363"></script>
+<script src="character-style.js?v=363"></script>
+<script src="campaign-opponents.js?v=363"></script>
+<script src="campaign-dialogue.js?v=363"></script>
+<link rel="stylesheet" href="character-style.css?v=363">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=361">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=361">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=361">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=363">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=363">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=363">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2294,6 +2294,9 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-sequence{position:absolute;z-index:13;inset:10% 7% auto;pointer-events:none;display:grid;gap:4px;padding:8px;text-align:center;background:#14101c;color:#fff;border:2px solid #8f68be;border-radius:9px;box-shadow:0 3px 12px #0009;font-family:var(--display)}
 .scoring-sequence small{color:#e8d5ff;font-family:var(--body);font-size:11px;line-height:1.2}
 .scoring-sequence b{font-size:clamp(13px,3.6vw,19px);line-height:1.15}
+@keyframes legendaryGlow{0%,100%{opacity:0}22%{opacity:1}}
+.legendary-pulse{position:absolute;inset:0;z-index:12;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 3px #ffe598,inset 0 0 32px 5px #ffbc33ac;animation:legendaryGlow var(--pulse) ease-out both}
+@media(prefers-reduced-motion:reduce){.legendary-pulse{display:none}}
 .scoring-sequence.scoring-total{border-color:var(--brass)}
 .capture-bonus-mark{position:absolute;inset:3px;border:2px dashed #6ff3ff;border-radius:5px;box-shadow:inset 0 0 8px #6ff3ff99;z-index:3;pointer-events:none}
 .scoring-sequence.scoring-record{border-color:#ffe14d;box-shadow:0 0 14px #ffe14d66}
@@ -2301,11 +2304,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=361">
-<link rel="stylesheet" href="ruler-style.css?v=361">
-<link rel="stylesheet" href="gameplay-polish.css?v=361">
-<link rel="stylesheet" href="storybook.css?v=361">
-<link rel="stylesheet" href="outfitter.css?v=361">
+<link rel="stylesheet" href="city-board.css?v=363">
+<link rel="stylesheet" href="ruler-style.css?v=363">
+<link rel="stylesheet" href="gameplay-polish.css?v=363">
+<link rel="stylesheet" href="storybook.css?v=363">
+<link rel="stylesheet" href="outfitter.css?v=363">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2892,7 +2895,13 @@ function bridgeChallenge(vex=false,id=null){
     panel.innerHTML=`<p>${study?study.goal:vex?'Checkmate Vex in three moves or fewer.':'Bring your rook safely to the marked square, <b>e3</b>, in three moves.'}</p><div class="bridge-board" role="group" aria-label="Puzzle board">${cells}</div><div class="bridge-status" role="status"><strong>${done?'Result':'Move '+Math.min(limit,turn+1)+' of '+limit}</strong> ${note}</div>`;
   }
   // v361: moves slide like on the fight board, and the reply comes a beat later as its own move
-  function slide(from,to){
+  async function slide(from,to){
+    if(!dialog.open) return;
+    const capture=!!board[to];
+    try{ await animatePiece(from,to); }catch{} // A cancelled animation still resolves the move.
+    if(dialog.open && soundOn) capture ? sfx.cap() : sfx.move();
+  }
+  function animatePiece(from,to){
     const a=panel.querySelector(`[data-i="${from}"]`), b=panel.querySelector(`[data-i="${to}"]`), pc=a&&a.querySelector('.pc');
     if(!a||!b||!pc||calm||matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
     const ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect(), dx=rb.left-ra.left, dy=rb.top-ra.top; pc.style.zIndex=6;
@@ -2914,6 +2923,9 @@ function bridgeChallenge(vex=false,id=null){
     try{
       const tile=navigator.locks?.request ? await navigator.locks.request('crownfall-bridge-reward',()=>bridgeReward(epoch,vex,id)) : bridgeReward(epoch,vex,id);
       if(!dialog.open) return;
+      setTimeout(()=>{
+        if(dialog.open && soundOn) tile ? sfx.record() : sfx.coin();
+      },260);
       const progress=!hadOutfit && ACH.outfit_owned_grandmaster ?
         '<div class="master-goal"><img src="'+outfitArt('front-grandmaster')+'" alt=""><div><b>Royal Grandmaster unlocked</b><p>10/10 complete. Equip it in Outfits for +2 Brilliance on bishop captures.</p></div></div>' :
         '<p class="master-progress">'+studyCount()+'/10 challenges complete'+(nextMaster?'<br>Master Challenge unlocked · '+rulerStudies[nextMaster].title:'')+'</p>';
@@ -2928,11 +2940,16 @@ function bridgeChallenge(vex=false,id=null){
     const cell=e.target.closest('[data-square]');if(!cell || done || moving) return;
     const sq=Number(cell.dataset.square);
     if(board[sq]?.side==='me'){
+      if(soundOn) selected===sq ? sfx.tick() : sfx.pick();
       selected=selected===sq?null:sq;draw(selected===null?'Select one of your pieces.':'Choose a highlighted square.');return;
     }
-    if(selected===null) return;
+    if(selected===null){
+      if(soundOn) board[sq] ? sfx.enemyTap() : sfx.tick();
+      return;
+    }
     const from=selected;
     const result=study?studyTurn(id,board,from,sq,turn+1):(vex?vexTurn:bridgeTurn)(board,from,sq,turn+1);
+    if(!result && soundOn) sfx.tick();
     if(!result){ selected=null; draw('Select one of your pieces.'); return; }   // like the fight board: a tap elsewhere lets go
     moving=true; selected=null;
     try{
@@ -3031,13 +3048,13 @@ let AC = null, soundOn = true, fast = false;
 try{ soundOn = localStorage.getItem('gambit-sound') !== 'off'; fast = localStorage.getItem('gambit-fast') === 'on'; }catch(e){}
 function beep(f, d=0.08, type='square', v=0.045){
   if(!soundOn) return;
-  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended' || AC.state==='interrupted') AC.resume().catch(()=>{});
     const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime; o.type = type; o.frequency.value = f;
     g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(0.0001, n+d); o.connect(g).connect(AC.destination); o.start(n); o.stop(n+d+0.02); }catch(e){}
 }
 function wood(freq, vol, len){
   if(!soundOn) return;
-  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended' || AC.state==='interrupted') AC.resume().catch(()=>{});
     const n = AC.currentTime, dur = len || 0.07;
     const buf = AC.createBuffer(1, Math.floor(AC.sampleRate*dur), AC.sampleRate), d = buf.getChannelData(0);
     for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/d.length, 4);
@@ -3050,7 +3067,7 @@ function wood(freq, vol, len){
   }catch(e){}
 }
 /* ---------- street sound kit (synthesized) ---------- */
-function ac(){ if(!soundOn) return null; try{ if(navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; }catch(e){} try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC; }catch(e){ return null; } }
+function ac(){ if(!soundOn) return null; try{ if(navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; }catch(e){} try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended' || AC.state==='interrupted') AC.resume().catch(()=>{}); return AC; }catch(e){ return null; } }
 let NOISE = null;
 function noiseBuf(a){ if(NOISE) return NOISE; const len = a.sampleRate; NOISE = a.createBuffer(1, len, a.sampleRate); const d = NOISE.getChannelData(0); for(let i=0;i<len;i++) d[i] = Math.random()*2-1; return NOISE; }
 function noise({type='highpass', f=3000, q=1, dur=0.1, vol=0.3, at=0, f2=null}={}){
@@ -3081,7 +3098,18 @@ const kit = {
   siren: (at=0) => { tone({f:650, f2:1250, type:'triangle', dur:0.22, vol:0.12, at}); tone({f:1250, f2:650, type:'triangle', dur:0.22, vol:0.12, at:at+0.22}); },
   vinyl: () => { tone({f:392, f2:90, type:'sawtooth', dur:1.1, vol:0.08}); tone({f:311, f2:70, type:'sawtooth', dur:1.1, vol:0.06}); },
 };
+const comboNotes = [261.63,329.63,392,440,523.25,659.25,784,880,1046.5,1318.51];
 const sfx = {
+  combo: (level, at=0) => {
+    const i = Math.min(level, comboNotes.length-1);
+    tone({f:comboNotes[i], type:'triangle', dur:.18, vol:.075+.012*i, at});
+  },
+  legendary: () => {
+    kit.kick(0,.75);
+    kit.snare(.025,.24);
+    tone({f:98,f2:49,dur:.42,vol:.28});
+    [392,523.25,784,1046.5].forEach((f,i)=>tone({f,type:'triangle',at:.04*i,dur:.38,vol:.105}));
+  },
   move: () => { const P = viewPack(); return P === 'street' ? kit.slap() : wood(P === 'fantasy' ? 1100 : P === 'greek' ? 750 : P === 'throne' ? 380 : P === 'arena' ? 640 : 520, 0.55); },
   pick: () => kit.peel(),
   enemyTap: () => { tone({f:110, f2:80, dur:0.1, vol:0.3}); kit.hat(0.02, 0.08); },
@@ -4687,7 +4715,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 361;
+const GAME_VERSION = 363;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6690,7 +6718,7 @@ function oldGameMenu(){
     <button class="btn" id="back">Back to the game</button>
     <button class="btn ghost" id="ogLeave">Leave the game</button>`, '#back');
   m.querySelector('#mus2').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
-  m.querySelector('#snd2').onclick = e => { soundOn = !soundOn; try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
+  m.querySelector('#snd2').onclick = e => { soundOn = !soundOn; if(soundOn) sfx.ui(); try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
   bindConfirmMoves(m);
   m.querySelector('#ogLeave').onclick = async () => { m.remove(); for(let k = 0; busy && k < 60; k++) await sleep(100); oldGameLeave(); };
 }
@@ -6810,7 +6838,7 @@ function matchMenu(){
   m.querySelector('#mus2').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
   bindMusicControls(m, 'mvol2');
   bindConfirmMoves(m);
-  m.querySelector('#snd2').onclick = e => { soundOn = !soundOn; try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
+  m.querySelector('#snd2').onclick = e => { soundOn = !soundOn; if(soundOn) sfx.ui(); try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
   m.querySelector('#expl').onclick = () => { m.remove(); explainScore(); };
   m.querySelector('#ttl').onclick = e => saveAndTitle(e.currentTarget);
   const cq = m.querySelector('#concede'); if(cq) cq.onclick = () => { m.remove();
@@ -7224,7 +7252,7 @@ function titleSettings(){
   const q = x => m.querySelector(x);
   q('#mus').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
   bindMusicControls(m, 'mvol');
-  q('#snd').onclick = e => { soundOn = !soundOn; try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
+  q('#snd').onclick = e => { soundOn = !soundOn; if(soundOn) sfx.ui(); try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
   q('#spd').onclick = e => { fast = !fast; try{ localStorage.setItem('gambit-fast', fast?'on':'off'); }catch(_){} e.target.textContent = 'Speed: ' + (fast?'Fast':'Normal'); };
   q('#savecode').onclick = () => { m.remove(); saveCodeScreen(); };   // v262
 }
@@ -7271,6 +7299,7 @@ function saveCodeScreen(){
 let swallowClick = 0;
 document.addEventListener('pointerdown', e => {
   const sp = document.getElementById('speech'); if(!sp || document.querySelector('.modal')) return;
+  if(soundOn) sfx.tick();
   e.preventDefault(); e.stopImmediatePropagation(); sp.remove(); swallowClick = Date.now();
 }, true);
 document.addEventListener('click', e => { if(swallowClick && Date.now() - swallowClick < 700){ swallowClick = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
@@ -7719,6 +7748,7 @@ function msgDismiss(el){ msgInner = true; try{ if(el._wake) el._wake(); else if(
 document.addEventListener('pointerdown', e => {
   if(msgInner || !e.isTrusted) return;                                            // (our own dismiss signals, or scripted events)
   if(e.target.closest && e.target.closest('.modal, .tip')){ document.querySelectorAll('.achtoast:not(.out)').forEach(x => { if(!x.contains(e.target)) msgDismiss(x); }); return; }   // P1 choices and tips handle their own taps (v269: an achievement banner over a window still goes away)
+  if(soundOn && !e.target.closest('button, a') && e.target.closest(MSG_P3+', '+MSG_P4)) sfx.tick();
   const p3 = [...document.querySelectorAll(MSG_P3)].filter(x => !x.classList.contains('out'));
   if(p3.length){ if(!e.target.closest('button, a')) msgSwallow = performance.now() + 700; p3.forEach(x => { if(!x.contains(e.target)) msgDismiss(x); else if(x._gone && !x._ownTap) setTimeout(() => { if(x.isConnected && !x.classList.contains('out')) x._gone(); }, 0); }); return; }   // v268: a card that can close itself always does on a tap
   const p4 = [...document.querySelectorAll(MSG_P4)].filter(x => !x.classList.contains('out'));
@@ -9819,7 +9849,7 @@ async function doMove(from, to, pt){
   if(res && res.check){ pop(kingIdx(B.board,'en'), 'Check!', 'fxx'); sfx.check(); }
   if(victim || (res && res.check)) duelReact('foe', victim ? 'hit' : 'check', !!victim && TYPE[victim.t].val >= 30);   // v312
   if(res){
-    if(victim){ sfx.cap(); B.caps++; }
+    if(victim){ sfx.cap(); sfx.combo(B.streak || 0, .025); B.caps++; }
     await playScore(res, to, !!victim);
     if(victim && victim.t !== 'K' && Math.random() < 0.45) setTimeout(() => say('hurt'), 250);
     if(victim) coach('brilliance');
@@ -10714,7 +10744,13 @@ function recordRunCapture(points){
   RUN.bestCapture = points;
   return previous > 0;
 }
+function legendaryCapture(capture, total, target){
+  return capture && total >= Math.max(1000, target * .45);
+}
 async function playScore(res, at, capture = false){
+  const legendary = legendaryCapture(capture, res.total, B.target);
+  const streak = capture ? B.streak || 0 : 0;
+  let tiles = 0, pulse;
   const hand = $('#hand'), cc = $('#cc'), cm = $('#cm');
   let chips = 0, mult = 0, i = 0;
   hand.textContent = res.label;
@@ -10732,9 +10768,11 @@ async function playScore(res, at, capture = false){
     const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
     for(const s of res.steps){
       if(s.src === 'relic' || s.src==='mythic'){ const r = document.querySelector(s.src==='mythic'?'[data-mythic]':`[data-rk="${s.k}"]`); if(r){ r.classList.remove('fire'); void r.offsetWidth; r.classList.add('fire'); } }
-      if(s.c){ chips += s.c; cc.textContent = number(chips); bump(cc); sfx.chip(i); }
-      if(s.m){ mult += s.m; cm.textContent = '×' + number(mult); bump(cm); sfx.mult(i); }
-      if(s.x){ mult *= s.x; cm.textContent = '×' + number(mult); bump(cm); sfx.xm(i); }
+      const tile = s.src === 'relic' || s.src === 'mythic' || s.src === 'card';
+      if(tile) sfx.combo(streak + ++tiles);
+      if(s.c){ chips += s.c; cc.textContent = number(chips); bump(cc); if(!tile) sfx.chip(i); }
+      if(s.m){ mult += s.m; cm.textContent = '×' + number(mult); bump(cm); if(!tile) sfx.mult(i); }
+      if(s.x){ mult *= s.x; cm.textContent = '×' + number(mult); bump(cm); if(!tile) sfx.xm(i); }
       source.textContent = `${i + 1}/${res.steps.length} · ${s.name || names[s.src] || 'Scoring bonus'}`;
       const changes = [];
       if(s.c) changes.push(`<span class="fxc">+${number(s.c)} Material</span>`);
@@ -10764,16 +10802,40 @@ async function playScore(res, at, capture = false){
     }
     scoreFly(at, total, 'gain');
     if(total >= Math.max(400, B.target*0.45)) brilliant(total >= B.target ? 'Brilliant!!' : 'Great move!');
-    if(record) sfx.record(); else sfx.total();
+    if(legendary){
+      sfx.legendary();
+      amount.style.color = '#ffe598';
+      if(!calm){
+        pulse = document.createElement('div');
+        pulse.className = 'legendary-pulse';
+        pulse.style.setProperty('--pulse', T(500)+'ms');
+        $('#bw')?.appendChild(pulse);
+      }
+    } else if(record) sfx.record();
+    else if(tiles >= 2){
+      kit.kick(0,.5);
+      sfx.combo(streak + tiles + 1);
+      sfx.combo(streak + tiles + 2,.065);
+    } else sfx.total();
     if(!MATCH && total > BEST.hand){ BEST.hand = total; saveBest(); }
     if(total >= 2000) packAch('dragon');
     const start = B.score, end = B.score + total, sc = $('#score'), t0 = performance.now(), dur = T(500);
     B.score = end;
-    await new Promise(res2 => { (function f(){ const k = Math.min(1, (performance.now()-t0)/dur); sc.textContent = Math.round(start + (end-start)*k).toLocaleString(); if(k < 1) requestAnimationFrame(f); else res2(); })(); });
+    await new Promise(resolve => {
+      function frame(){
+        const k = calm ? 1 : Math.min(1, (performance.now()-t0)/dur);
+        const gain = Math.round(total * (legendary ? 1-(1-k)**3 : k));
+        sc.textContent = (start + gain).toLocaleString();
+        if(legendary) amount.textContent = 'Legendary · +' + number(gain);
+        if(k < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      frame();
+    });
     bump(sc); updateHud();
     await beat(record ? 480 : 260);
     cc.textContent = '0'; cm.textContent = '×0';
-  } finally { sequence.remove(); }
+  } finally { pulse?.remove(); sequence.remove(); }
 }
 const MOVES_TXT = {P:'Moves forward, captures diagonally', N:'Jumps in an L shape', B:'Slides diagonally', R:'Slides straight', Q:'Slides any direction', K:'One square any direction'};
 function pieceInfo(p){
@@ -11126,7 +11188,7 @@ function gameMenu(){
   bindConfirmMoves(m);
   { const sj = m.querySelector('#sty2'); if(sj) sj.onclick = () => { m.remove(); landsScreen(); }; }
   m.querySelector('#expl').onclick = () => { m.remove(); explainScore(); };
-  m.querySelector('#snd2').onclick = e => { soundOn = !soundOn; try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
+  m.querySelector('#snd2').onclick = e => { soundOn = !soundOn; if(soundOn) sfx.ui(); try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
   m.querySelector('#ttl').onclick = e => saveAndTitle(e.currentTarget);
   m.querySelector('#savenow').onclick = async e => { save(); const b = e.target; b.disabled = true; b.textContent = 'Saving…';
     const ok = CLOUD.doc ? await cloudPush() : true;
@@ -13417,7 +13479,17 @@ document.addEventListener('error', e => {
   if(img.classList.contains('brandimg')) return brandFallback(img);
   img.alt = ''; img.classList.add('img-fail');
 }, true);
-document.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if(b && !b.disabled) sfx.ui(); }, true);
+// Use activation so scrolling past a button stays quiet and keyboard activation also works.
+document.addEventListener('click', e => {
+  const control=e.target.closest?.('button, summary, a[href], [role="button"], [role="switch"], input[type="checkbox"], select');
+  if(!control){
+    if(soundOn && e.target.closest?.('.lwalk:not(.talking), .passage, [tabindex="0"]')) sfx.tick();
+    return;
+  }
+  if(control.matches(':disabled,[aria-disabled="true"],.sq,[data-pre],.dr-b')) return;
+  if(control.matches('#snd,#snd2')) return;
+  if(soundOn) sfx.ui();
+}, true);
 // Each startup chooses an illustrated backdrop independently of Campaign/Gauntlet saves.
 const SPLASH_SCENES = [
   {id:'crown-city-night',src:'assets/splash/crown-city-night.webp'},
