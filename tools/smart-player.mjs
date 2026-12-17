@@ -79,7 +79,7 @@ const STATE = `JSON.stringify((() => {
 })())`;
 
 const DISMISS = `[...document.querySelectorAll(MSG_P3 + ',' + MSG_P4 + ',.coach,#tip,.toastcatch,.ckrise,.mvflash,.recintro')].filter(x => x.classList.contains('vict') || !x.classList.contains('out')).forEach(x => { try{ if(x.id === 'tip') hideTip(); else if(x.classList.contains('vict')) x.dispatchEvent(new Event('pointerdown')); else msgDismiss(x); }catch(e){} })`;
-const PRIORITY = ['hg', 'recapGo', 'cash', 'retry', 'drok', 'mtgo', 'nameKeep', 'next', 'cont', 'go', 'ok', 'vgo', 'again', 'stallgo'];
+const PRIORITY = ['hg', 'recapGo', 'visitStore', 'nextBattle', 'cash', 'retry', 'drok', 'mtgo', 'nameKeep', 'next', 'cont', 'go', 'ok', 'vgo', 'again', 'stallgo'];
 const STARTS = ['Continue', 'Face ', 'Fight', 'Next rou', 'Collect', 'Claim', 'Begin', 'Onward', 'Enter', 'Take', 'Choose', 'Accept', 'Start', 'Keep the name', 'Yes', 'New Game'];
 const AVOID = ['Board key', 'View the board', 'Review', '‹', '«', '»', '›', 'Store', 'Training', 'Swap', 'Menu', '?', '+', '−', 'Journey', 'Main menu', 'Quit', 'Back', 'Done', 'Customize', 'How to play', 'Achievements', 'Records', 'Music', 'Sound', 'Speed', 'Play today', 'Sell', 'Skip', 'Save code', 'Restock', 'Train', 'Undo', 'Meet', 'Speak', 'Ask', 'Show', 'Edit'];
 

@@ -5893,7 +5893,8 @@ const CFAI = (() => {
         const v = sign * (me ? S.ab(d - 1, -INF, -lo, nm, nsub, 1, 0) : S.ab(d - 1, lo, INF, nm, nsub, 1, 0));
         S.um(m, 0);
         if(S.stopped() && d > 1) break;
-        res.push([m, v]); if(v > best) best = v; }
+        const rb = (m >> 15 & 1) ? sign * (ctx.spec[(m & 63) * 64 + ((m >> 6) & 63)].bonus || 0) : 0;   // v378: a root move can carry a small preference (the King knocking a shield off)
+        res.push([m, v + rb]); if(v + rb > best) best = v + rb; }
       if(S.stopped() && d > 1) break;
       if(opts.debug) opts.debug(d, res.map(([m, v]) => [m & 63, (m >> 6) & 63, Math.round(v)]));
       scored = res; depthDone = d; order = res.slice().sort((a, b) => b[1] - a[1]).map(x => x[0]);
@@ -6557,11 +6558,12 @@ function epAfter(side, from, to, wasPawn){
   crSync();
 }
 // castling / en passant root moves for the engine (it searches them at the root; deeper plies use normal moves)
+const KING_STRIKE_BONUS = 150;   // v378: about a Pawn and a half: a safe King strike on an undefended Armored piece is a good move
 function specialMoves(side){
   const out = [];
   B.board.forEach((p, i) => { if(!p || p.side !== side) return;
     if(p.t === 'K') castleMoves(B.board, i).forEach(t => { if(!inCheck(applyMove(B.board, i, t), side)) out.push({from:i, to:t, rf:t > i ? (i & ~7) + 7 : i & ~7, rt:t > i ? t - 1 : t + 1}); });
-    if(p.t === 'K' && side === 'en') legalFor(B.board, i).forEach(t => { const v = B.board[t]; if(v && v.side === 'me' && armorHolds(B.board, t)){ const kb = kbPick(i, t); if(kb != null) out.push({from:i, to:t, kb}); } });   // King vs Armor: knocked back
+    if(p.t === 'K' && side === 'en') legalFor(B.board, i).forEach(t => { const v = B.board[t]; if(v && v.side === 'me' && armorHolds(B.board, t)){ const kb = kbPick(i, t); if(kb != null) out.push({from:i, to:t, kb, bonus:KING_STRIKE_BONUS}); } });   // King vs Armor: knocked back · v378: the enemy King likes knocking a shield off when it is safe
     if(p.t !== 'K' && side === 'en' && inCheck(B.board, 'en')) legalFor(B.board, i).forEach(t => { const v = B.board[t]; if(v && v.side === 'me' && armorHolds(B.board, t)){ const ckb = ckbSquare(B.board, i, t); if(ckb != null) out.push({from:i, to:t, ckb}); } });   // v377: knock your Armored checker back
     if(p.t === 'P') epMoves(B.board, i).forEach(t => { const cap = (i & ~7) | (t & 7); if(!inCheck(applyMove(B.board, i, t), side) && !(side === 'en' && armorHolds(B.board, cap))) out.push({from:i, to:t, cap}); }); });
   return out;
