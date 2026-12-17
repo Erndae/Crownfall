@@ -302,7 +302,7 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .opening-traveler .outfit-figure{margin:auto;height:100%;width:auto;filter:brightness(.83) sepia(.12)}
 .illustrated-opening.b2:not(.b3) .vland{align-self:flex-end}
 .sovereign-shot{position:absolute;inset:0;overflow:hidden;background:#211b1a var(--room) center/cover}
-.sovereign-actor{position:absolute;bottom:-5%;left:69%;height:88%;aspect-ratio:2/3;transform:translateX(-50%);filter:sepia(.18) drop-shadow(2px 4px 3px #1b151a65)}
+.sovereign-actor{position:absolute;bottom:-5%;left:58%;height:88%;aspect-ratio:2/3;transform:translateX(-50%);filter:sepia(.18) drop-shadow(2px 4px 3px #1b151a65)}
 .sovereign-actor .outfit-figure{height:100%}
 .sovereign-jewel{position:absolute;left:59%;top:54%;width:25%;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 2px 2px #35240a)}
 [data-pose=reign] .sovereign-jewel{left:36%;top:-1%;width:23%;transform:none}
@@ -314,4 +314,10 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .ending [data-s=film].shards-detail video{display:block;width:min(92vw,870px);margin:auto}
 .sovereign-shot[data-pose=lift]{background-size:contain;background-repeat:no-repeat;background-color:#201814}
 
-[data-pose=reign] .sovereign-actor{height:104%;left:72%;bottom:-19%;filter:sepia(.14) brightness(.93) drop-shadow(-1px 0 1px #d5ab77)}
+[data-pose=reign] .sovereign-actor{height:104%;left:62%;bottom:-19%;filter:sepia(.14) brightness(.93) drop-shadow(-1px 0 1px #d5ab77)}
+
+/* Hold the equipped figure over the film until its painted successor appears. */
+.ending .sovereign-shot[data-pose=change]{z-index:1;pointer-events:none;animation:ending-costume-dissolve 4.2s ease-in-out both}
+[data-pose=change] .sovereign-actor{height:125%;bottom:-34%;left:48%}
+@keyframes ending-costume-dissolve{0%,32%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ending .sovereign-shot[data-pose=change]{animation:none;opacity:0}}

@@ -1,6 +1,6 @@
 // Crownfall offline cache. Bump VERSION when you upload a new index.html.
 // Music in soundtrack/ is cached on demand.
-const VERSION = 'crownfall-v377';
+const VERSION = 'crownfall-v378';
 // v229: the first visit downloads only what the first session needs (the page once, scripts, icons, land and crown art,
 // portraits, Crown City's walk-in). Later art (the other Lands' walk-ins, the ending paintings) is cached the first time
 // it is shown, and topped up quietly a little after launch on a good connection, so the game still works offline.
@@ -19,21 +19,22 @@ const FILES = [
   './assets/intro/outfit/oak.webp',
   './assets/intro/outfit/raven.webp',
   './assets/intro/outfit/slate.webp',
-  './outfitter.css?v=377', './storybook.css?v=377', './assets/cards/commonwealth.webp', './assets/relics/mythic.webp',
+  './outfitter.css?v=378', './storybook.css?v=378', './assets/cards/commonwealth.webp', './assets/relics/mythic.webp',
   './assets/relics/commonwealth.webp', './assets/relics/medieval.webp', './assets/relics/greek.webp',
   './assets/relics/fantasy.webp', './assets/relics/throne.webp',
   './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/road-opponents.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp', './assets/intro/bg-street.webp',
   './assets/intro/fig-city.webp', './assets/splash/crown-city-night.webp', './assets/splash/royal-courtyard.webp', './assets/splash/road-to-the-crown.webp',
-  './gameplay-polish.js?v=377', './gameplay-polish.css?v=377', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
-  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=377',
-  './character-style.js?v=377', './character-style.css?v=377', './campaign-opponents.js?v=377', './campaign-dialogue.js?v=377',
-  './city-board.css?v=377', './ruler-style.css?v=377', './downtown-journey.webp', './index.html',
-  './manifest.webmanifest?v=5', './cf-icon-192.png?v=377', './cf-icon-512.png?v=377', './cf-touch-180.png?v=377',
-  './cf-favicon-32.png?v=377', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
+  './gameplay-polish.js?v=378', './gameplay-polish.css?v=378', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
+  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=378',
+  './character-style.js?v=378', './character-style.css?v=378', './campaign-opponents.js?v=378', './campaign-dialogue.js?v=378',
+  './city-board.css?v=378', './ruler-style.css?v=378', './downtown-journey.webp', './index.html',
+  './manifest.webmanifest?v=5', './cf-icon-192.png?v=378', './cf-icon-512.png?v=378', './cf-touch-180.png?v=378',
+  './cf-favicon-32.png?v=378', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
   './olympian-court.webp', './shattered-realm.webp', './fallen-throne.webp', './spray-paint-crown.webp',
   './iron-circlet.webp', './olive-wreath.webp', './moonstone-tiara.webp'
 ];
 const LATER = [
+  './assets/arenas/pit.webp', './assets/arenas/grand.webp', './assets/arenas/eternal.webp',
   './assets/story/crownless-vigil.webp', './assets/story/balcony-overlook.webp',
   './assets/story/circuit-street-1.webp', './assets/story/circuit-street-2.webp', './assets/story/circuit-street-3.webp', './assets/story/circuit-street-4.webp',
   './assets/story/circuit-medieval-1.webp', './assets/story/circuit-medieval-2.webp', './assets/story/circuit-medieval-3.webp', './assets/story/circuit-medieval-4.webp',
@@ -176,6 +177,9 @@ const cacheAll = list => Promise.allSettled(list.map(f => caches.open(pick(f)).t
 self.addEventListener('message', e => { if(e.data && e.data.type === 'topup') e.waitUntil(cacheAll(LATER)); });
 // Replace the old illustrated faces and crown profiles before this build takes control of an existing installation.
 const redrawnArt = [
+  ...['crown-city','iron-kingdom','olympian-court','shattered-realm','fallen-throne','downtown-journey'].map(n => './'+n+'.webp'),
+  ...['crown-city-night','royal-courtyard','road-to-the-crown'].map(n => './assets/splash/'+n+'.webp'),
+  ...['street','medieval','greek','fantasy','throne'].map(n => './assets/intro/bg-'+n+'.webp'),
   ...['street','medieval','greek','fantasy','throne','commonwealth'].map(n => './assets/cards/'+n+'.webp'),
   ...['commonwealth','mythic','street','greek','fantasy','throne'].map(n => './assets/relics/'+n+'.webp'),
   ...['street','medieval','greek','fantasy'].map(n => './assets/intro/outfit/charm-'+n+'.webp')

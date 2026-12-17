@@ -208,7 +208,10 @@ body[data-pack] #app .btn small{font-family:var(--body);font-variant:normal}
 .logoimg[data-logo-land="throne"] .brandimg{filter:hue-rotate(-19deg) saturate(.88)}
 .runner-portrait{
   flex:0 0 29px;height:29px;border:1px solid #99805e;border-radius:50%;
-  background:#25232a url("assets/intro/fig-city.webp") 48% 33% / 220% auto no-repeat;
+  display:inline-block;position:relative;overflow:hidden;background:#25232a;
+}
+.runner-portrait .outfit-figure{
+  position:absolute;top:-8%;left:50%;width:260%;transform:translateX(-50%);
 }
 body[data-pack] #app .titlemotto{white-space:normal;text-wrap:balance;font-size:clamp(14px,4vw,19px)}
 
