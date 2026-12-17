@@ -21,3 +21,6 @@
 
 /* Restore the original light/dark outlines and pale rims for readable silhouettes. */
 body #board .pc:not(.ench),body #pinfo .pc:not(.ench){filter:var(--pcf)!important}
+/* v380 outline swatches: a ring in the outline color; "Banner trim" shows a split ring */
+.character-colors .outline-swatch{background:transparent;box-shadow:inset 0 0 0 4px var(--trim)}
+.character-colors .outline-swatch.auto{box-shadow:none;background:conic-gradient(#e8484f 0 25%,#4f86f7 0 50%,#38c486 0 75%,#f0c24a 0);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}

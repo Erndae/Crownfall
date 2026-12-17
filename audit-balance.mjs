@@ -17,7 +17,8 @@ for(const build of builds)for(let li=0;li<lands.length;li++){
  for(let ci=0;ci<=4;ci++)for(let stage=1;stage<=(ci===4?1:4);stage++){
   const circuit=ci===4?'ruler':circuits[ci],ante=ci===4?6:stage;
   c.RUN={land:lands[li],circuit,ante,blind:2,journeys:build.fresh?1:li*5+ci+1,armyStages:build.fresh?0:li*16+ci*4+stage-1,lv:Object.fromEntries('PNBRQ'.split('').map(t=>[t,build.level])),roster:['K',...Array.from({length:build.n-1},(_,i)=>'PNBRQ'[i%5])],relics:[],bosses:ci===4?Array(6).fill('ruler'):['clock','march','tax','mini']};
-  const t=vm.runInContext('targetParts(2)',c);assert(Number.isFinite(t.final)&&t.final>=10);assert(t.final<=t.prog+10);assert(t.final<=t.cap+10);if(t.fresh!==null)assert(t.final<=t.fresh+10);if(t.blitz!==null)assert(t.final<=t.blitz+10);range.push(t.final);count++;
+  const t=vm.runInContext('targetParts(2)',c),up=vm.runInContext('LAND_TARGET_UP[land()]||1',c);   // v380: Land climb sits on top of the guards
+  for(const k of ['prog','cap','fresh','blitz'])if(t[k]!=null)t[k]*=up;assert(Number.isFinite(t.final)&&t.final>=10);assert(t.final<=t.prog+10);assert(t.final<=t.cap+10);if(t.fresh!==null)assert(t.final<=t.fresh+10);if(t.blitz!==null)assert(t.final<=t.blitz+10);range.push(t.final);count++;
  }
  ranges[build.name+'|'+lands[li]]=[Math.min(...range),Math.max(...range)];
 }

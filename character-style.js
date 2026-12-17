@@ -14,9 +14,11 @@
  const designs=window.CrownfallPieceDesigns;
  const sizes={compact:{name:'Compact',scale:.82},balanced:{name:'Balanced',scale:.94},large:{name:'Large',scale:1.04},grand:{name:'Grand',scale:1.12}};
  const finishes={matte:{name:'Matte'},polished:{name:'Polished'},duo:{name:'Two-tone'}};
+ // v380 outline: its own color, or follow the banner's trim (auto)
+ const outlines={auto:{name:'Banner trim',ink:''},black:{name:'Black',ink:'#111111'},white:{name:'White',ink:'#f6f2ea'},gold:{name:'Gold',ink:'#f0c24a'},silver:{name:'Silver',ink:'#cdd6e0'},crimson:{name:'Crimson',ink:'#e8484f'},cobalt:{name:'Cobalt',ink:'#4f86f7'},emerald:{name:'Emerald',ink:'#38c486'},violet:{name:'Violet',ink:'#a173f2'},rose:{name:'Rose',ink:'#f57fae'}};
  const types={K:'King',Q:'Queen',R:'Rook',B:'Bishop',N:'Knight',P:'Pawn'};
- const defaults={name:'Crownrunner',palette:'gold',crown:'classic',crest:'none',pieceSet:'classic',size:'large',finish:'polished',pieces:{}};
- const clean=value=>{const v=value&&typeof value==='object'?value:{},pieces={};for(const t of Object.keys(types))if(v.pieces&&Object.hasOwn(designs.sets,v.pieces[t]))pieces[t]=v.pieces[t];return {styleVersion:162,name:typeof v.name==='string'?v.name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,20)||defaults.name:defaults.name,palette:Object.hasOwn(palettes,v.palette)?v.palette:defaults.palette,crown:Object.hasOwn(crowns,v.crown)?v.crown:defaults.crown,crest:Object.hasOwn(crests,v.crest)?v.crest:defaults.crest,pieceSet:Object.hasOwn(designs.sets,v.pieceSet)?v.pieceSet:defaults.pieceSet,size:Object.hasOwn(sizes,v.size)?v.size:defaults.size,finish:Object.hasOwn(finishes,v.finish)?v.finish:defaults.finish,pieces};};
+ const defaults={name:'Crownrunner',palette:'gold',outline:'auto',crown:'classic',crest:'none',pieceSet:'classic',size:'large',finish:'polished',pieces:{}};
+ const clean=value=>{const v=value&&typeof value==='object'?value:{},pieces={};for(const t of Object.keys(types))if(v.pieces&&Object.hasOwn(designs.sets,v.pieces[t]))pieces[t]=v.pieces[t];return {styleVersion:162,name:typeof v.name==='string'?v.name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,20)||defaults.name:defaults.name,palette:Object.hasOwn(palettes,v.palette)?v.palette:defaults.palette,outline:Object.hasOwn(outlines,v.outline)?v.outline:defaults.outline,crown:Object.hasOwn(crowns,v.crown)?v.crown:defaults.crown,crest:Object.hasOwn(crests,v.crest)?v.crest:defaults.crest,pieceSet:Object.hasOwn(designs.sets,v.pieceSet)?v.pieceSet:defaults.pieceSet,size:Object.hasOwn(sizes,v.size)?v.size:defaults.size,finish:Object.hasOwn(finishes,v.finish)?v.finish:defaults.finish,pieces};};
  // Existing Comic ink/Sculpted profiles return to the readable original set once.
  // A later explicit style selection is kept, along with colors and King details.
  const get=()=>{try{const raw=JSON.parse(localStorage.getItem(KEY)||'null'),p=clean(raw);if(raw&&raw.styleVersion!==162){if(!raw.pieceSet||raw.pieceSet==='sculpted')p.pieceSet='classic';for(const t in p.pieces)if(p.pieces[t]==='sculpted')p.pieces[t]='classic';}return p;}catch{return clean(null);}};
@@ -29,13 +31,13 @@
  function art(t,side='me',value=get(),material={}){
   const me=side!=='en',p=clean(me?value:{...defaults,pieceSet:'classic',size:'balanced',finish:'matte'}),id=designId(t,p),color=palettes[p.palette],fill=material.fill||(me?color.fill:'#7964b5'),stroke='#16111e',scale=sizes[p.size].scale;
   if(id==='classic'){
-   const ink=material.stroke||(me?(color.trim||'#111'):'#ff3d9a'),paint=material.fill||(me?color.fill:'#161616');
+   const ink=material.stroke||(me?(outlines[p.outline].ink||color.trim||'#111'):'#ff3d9a'),paint=material.fill||(me?color.fill:'#161616');
    const silhouette=t==='K'&&me&&p.crown!=='classic'?crowns[p.crown].shape+designs.kingBody('classic'):designs.original(t);
    const shape=silhouette.replace('class="cut"',`style="stroke:${ink};fill:none"`).replace('class="eye"',`style="fill:${ink};stroke:none"`);
    return `<g class="piece-sculpture original-pieces" transform="translate(20 20) scale(${scale}) translate(-20 -20)" data-piece-design="classic" data-piece-render="original"><g style="fill:${paint};stroke:${ink}" stroke-width="2.1" stroke-linejoin="round">${shape}<rect x="9" y="30.5" width="22" height="5" rx="2"/></g>${t==='K'&&me?crest(p):''}</g>`;
   }
   const outline=t==='K'?(me?crowns[p.crown].shape:crowns.classic.shape)+designs.kingBody(id):designs.outline(id,t),base=designs.base(id);
-  const key=['comic',me?'me':'en',id,t,p.palette,p.crown,p.crest,p.finish,fill].join('-').replace(/[^a-z0-9-]/gi,'');
+  const key=['comic',me?'me':'en',id,t,p.palette,p.outline,p.crown,p.crest,p.finish,fill].join('-').replace(/[^a-z0-9-]/gi,'');
   const shade=me?color.accent:'#403266',shine=me?'#fff0b0':'#c9abe8',baseFill=p.finish==='duo'?shade:fill;
   const shadow=`<path d="M25 0H40V40H8L12 33H27L23 28L25 24L24 19L28 16L24 14Z" fill="${shade}"/>`;
   const highlight=p.finish==='matte'?'':`<path d="M15 12L17 10M16 25L17.5 22M12 33H24" fill="none" stroke="${shine}" stroke-width="1.7" stroke-linecap="round"/>`;
@@ -55,6 +57,7 @@
    ${field('armyStyle','Piece style',designs.sets,draft.pieceSet)}
    <p class="mixed-look-note" hidden>Individual piece styles are active. Choosing a set applies it to your whole army.</p>
    <fieldset class="look-colors"><legend>Banner colors</legend><div class="character-colors">${Object.entries(palettes).map(([id,color])=>`<button type="button" class="character-option" data-color="${id}" aria-label="${color.name}" title="${color.name}" style="--swatch:${color.fill};--trim:${color.trim||'transparent'}"><i class="character-swatch" aria-hidden="true"></i><span>${color.name}</span></button>`).join('')}</div></fieldset>
+   <fieldset class="look-colors look-outline"><legend>Outline</legend><div class="character-colors">${Object.entries(outlines).map(([id,o])=>`<button type="button" class="character-option" data-outline="${id}" aria-label="${o.name}" title="${o.name}" style="--swatch:transparent;--trim:${o.ink||'#888'}"><i class="character-swatch outline-swatch${id==='auto'?' auto':''}" aria-hidden="true"></i><span>${o.name}</span></button>`).join('')}</div></fieldset>
    ${field('armySize','Piece size',sizes,draft.size)}
    <details class="look-more"><summary>More options</summary>
     ${field('armyFinish','Finish',finishes,draft.finish)}
@@ -66,6 +69,7 @@
   const preview=()=>{
    dialog.querySelector('.army-style-preview').innerHTML=Object.entries(types).map(([t,name])=>`<span class="army-preview-piece">${piece(t,draft)}<span>${name}</span></span>`).join('');
    dialog.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===draft.palette)));
+   dialog.querySelectorAll('[data-outline]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.outline===draft.outline)));
    dialog.querySelector('.mixed-look-note').hidden=!Object.keys(draft.pieces).length;
   };
   const close=()=>{dialog.close();dialog.remove();before?.focus({preventScroll:true});};
@@ -73,12 +77,13 @@
   dialog.querySelector('#armyStyle').onchange=e=>{draft.pieceSet=e.target.value;draft.pieces={};dialog.querySelectorAll('[data-piece]').forEach(select=>select.value='');preview();};
   for(const [id,key]of [['armySize','size'],['armyFinish','finish'],['kingCrown','crown'],['kingCrest','crest']])dialog.querySelector('#'+id).onchange=e=>{draft[key]=e.target.value;preview();};
   dialog.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{draft.palette=b.dataset.color;preview();});
+  dialog.querySelectorAll('[data-outline]').forEach(b=>b.onclick=()=>{draft.outline=b.dataset.outline;preview();});
   dialog.querySelector('#characterName').oninput=e=>{draft.name=e.target.value;};
   dialog.querySelectorAll('[data-piece]').forEach(select=>{select.value=draft.pieces[select.dataset.piece]||'';select.onchange=e=>{const t=e.target.dataset.piece;if(e.target.value)draft.pieces[t]=e.target.value;else delete draft.pieces[t];preview();};});
   dialog.querySelector('form').onsubmit=e=>{e.preventDefault();if(!save(draft)){const status=dialog.querySelector('.character-status');status.hidden=false;status.textContent='Your browser could not save this look. Try again.';return;}close();};
   document.body.append(dialog);preview();dialog.showModal();dialog.querySelector('.character-close').focus();
  }
- window.CrownfallCharacter={get,save,shape,crest,svg,piece,art,designId,palette:()=>palettes[get().palette],open};
+ window.CrownfallCharacter={get,save,shape,crest,svg,piece,art,designId,palette:()=>palettes[get().palette],outline:()=>outlines[get().outline].ink,open};
  window.addEventListener('storage',e=>{if(!e.key||e.key.endsWith(KEY)){refresh();window.dispatchEvent(new CustomEvent('crownfall-character-changed'));}});
  document.addEventListener('DOMContentLoaded',refresh);
 })();

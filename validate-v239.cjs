@@ -7,13 +7,13 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=239&&sw.includes("'c
 const at=(land,circ,ante,blind,d)=>JSON.parse(E(`(()=>{MATCH=null;B=null;ACH.cdiff=${d?`'${d}'`:'undefined'};ACH.ngplus=0;ACH.edicts=[];setPack('${land}');newRun('${circ}');RUN.ante=${ante};RUN.blind=${blind};RUN.fightTarget=null;
   return JSON.stringify({boss:lateBoss(),ease:lateEase(${blind===2&&circ==='downtown'&&ante===4?'7':'null'}),r:aiRating(),lad:AI_LADDER['${land}'][aiSlot().ci]+STAGE_AI[${ante}-1]})})()`));
 for(const land of ['greek','fantasy','throne'])for(const circ of ['rooftop','midnight']){
-  const b=at(land,circ,4,2);assert(b.boss,`${land} ${circ} boss`);assert.equal(b.ease,0.85);assert.equal(b.r,Math.min(1700,b.lad-75),`${land} ${circ}: one Circuit step weaker`);
+  const b=at(land,circ,4,2);assert(b.boss,`${land} ${circ} boss`);assert.equal(b.ease,1,'v380: the late break is off');assert.equal(b.r,Math.min(1700,b.lad),`${land} ${circ}: v380 full strength`);
   const s=at(land,circ,3,2);assert(!s.boss&&s.ease===1,'only the Stage-4 fights');
 }
 for(const land of ['street','medieval'])for(const circ of ['rooftop','midnight']){const b=at(land,circ,4,2);assert(!b.boss&&b.ease===1,`${land} unchanged`);}
 for(const land of ['harbor'])for(const l of ['greek','throne']){const b=at(l,land,4,2);assert(!b.boss,'Harbor unchanged');}
 // Blitz ×0.80 in every Land after Crown City (the Iron Kingdom through ikEase)
-for(const land of ['greek','fantasy','throne'])assert.equal(at(land,'downtown',4,2).ease,0.8);
+for(const land of ['greek','fantasy','throne'])assert.equal(at(land,'downtown',4,2).ease,1);   // v380: no late Blitz break
 assert.equal(at('street','downtown',4,2).ease,1);
 // Easy's enemy: −150, −150, −200, −250, −300
 const ez={street:-150,medieval:-150,greek:-200,fantasy:-250,throne:-300};
