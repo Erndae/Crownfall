@@ -1,6 +1,6 @@
 // Crownfall offline cache. Bump VERSION when you upload a new index.html.
 // Music in soundtrack/ is cached on demand.
-const VERSION = 'crownfall-v374';
+const VERSION = 'crownfall-v376';
 // v229: the first visit downloads only what the first session needs (the page once, scripts, icons, land and crown art,
 // portraits, Crown City's walk-in). Later art (the other Lands' walk-ins, the ending paintings) is cached the first time
 // it is shown, and topped up quietly a little after launch on a good connection, so the game still works offline.
@@ -19,21 +19,41 @@ const FILES = [
   './assets/intro/outfit/oak.webp',
   './assets/intro/outfit/raven.webp',
   './assets/intro/outfit/slate.webp',
-  './outfitter.css?v=374', './storybook.css?v=374', './assets/cards/commonwealth.webp', './assets/relics/mythic.webp',
+  './outfitter.css?v=376', './storybook.css?v=376', './assets/cards/commonwealth.webp', './assets/relics/mythic.webp',
   './assets/relics/commonwealth.webp', './assets/relics/medieval.webp', './assets/relics/greek.webp',
   './assets/relics/fantasy.webp', './assets/relics/throne.webp',
   './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/road-opponents.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp', './assets/intro/bg-street.webp',
   './assets/intro/fig-city.webp', './assets/splash/crown-city-night.webp', './assets/splash/royal-courtyard.webp', './assets/splash/road-to-the-crown.webp',
-  './gameplay-polish.js?v=374', './gameplay-polish.css?v=374', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
-  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=374',
-  './character-style.js?v=374', './character-style.css?v=374', './campaign-opponents.js?v=374', './campaign-dialogue.js?v=374',
-  './city-board.css?v=374', './ruler-style.css?v=374', './downtown-journey.webp', './index.html',
-  './manifest.webmanifest?v=5', './cf-icon-192.png?v=374', './cf-icon-512.png?v=374', './cf-touch-180.png?v=374',
-  './cf-favicon-32.png?v=374', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
+  './gameplay-polish.js?v=376', './gameplay-polish.css?v=376', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
+  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=376',
+  './character-style.js?v=376', './character-style.css?v=376', './campaign-opponents.js?v=376', './campaign-dialogue.js?v=376',
+  './city-board.css?v=376', './ruler-style.css?v=376', './downtown-journey.webp', './index.html',
+  './manifest.webmanifest?v=5', './cf-icon-192.png?v=376', './cf-icon-512.png?v=376', './cf-touch-180.png?v=376',
+  './cf-favicon-32.png?v=376', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
   './olympian-court.webp', './shattered-realm.webp', './fallen-throne.webp', './spray-paint-crown.webp',
   './iron-circlet.webp', './olive-wreath.webp', './moonstone-tiara.webp'
 ];
 const LATER = [
+  './assets/story/crownless-vigil.webp', './assets/story/balcony-overlook.webp',
+  './assets/story/circuit-street-1.webp', './assets/story/circuit-street-2.webp', './assets/story/circuit-street-3.webp', './assets/story/circuit-street-4.webp',
+  './assets/story/circuit-medieval-1.webp', './assets/story/circuit-medieval-2.webp', './assets/story/circuit-medieval-3.webp', './assets/story/circuit-medieval-4.webp',
+  './assets/story/circuit-greek-1.webp', './assets/story/circuit-greek-2.webp', './assets/story/circuit-greek-3.webp', './assets/story/circuit-greek-4.webp',
+  './assets/story/circuit-fantasy-1.webp', './assets/story/circuit-fantasy-2.webp', './assets/story/circuit-fantasy-3.webp', './assets/story/circuit-fantasy-4.webp',
+  './assets/story/circuit-throne-1.webp', './assets/story/circuit-throne-2.webp', './assets/story/circuit-throne-3.webp', './assets/story/circuit-throne-4.webp',
+  './assets/story/crown-raised.webp', './assets/story/palace-balcony.webp',
+  './assets/ending/shards-detail.webp', './assets/ending/shards-detail.mp4',
+  './assets/story/exchange-street.webp',
+  './assets/story/exchange-medieval.webp',
+  './assets/story/exchange-greek.webp',
+  './assets/story/exchange-fantasy.webp',
+  './assets/story/echo-street.webp',
+  './assets/story/echo-medieval.webp',
+  './assets/story/echo-greek.webp',
+  './assets/story/echo-fantasy.webp',
+  './assets/story/echo-throne.webp',
+  './assets/story/hall-light.webp',
+  './assets/story/wreath-received.webp',
+  './assets/story/sovereign-crown.webp',
   './assets/intro/outfit/violet.webp',
   './assets/story/amber.webp',
   './assets/story/arms.webp',
@@ -154,7 +174,16 @@ const pick = f => isArt(f.split('?')[0]) ? ART : VERSION;
 const cacheAll = list => Promise.allSettled(list.map(f => caches.open(pick(f)).then(c => c.match(f).then(hit => hit || c.add(f)))));
 // the page asks for the rest once the first session is under way (see swTopUp in index.html)
 self.addEventListener('message', e => { if(e.data && e.data.type === 'topup') e.waitUntil(cacheAll(LATER)); });
-self.addEventListener('install', e => { e.waitUntil(cacheAll(FILES).then(() => self.skipWaiting())); });
+// Replace the old illustrated faces and crown profiles before this build takes control of an existing installation.
+const redrawnArt = [
+  ...['street','medieval','greek','fantasy','throne','commonwealth'].map(n => './assets/cards/'+n+'.webp'),
+  ...['commonwealth','mythic','street','greek','fantasy','throne'].map(n => './assets/relics/'+n+'.webp'),
+  ...['street','medieval','greek','fantasy'].map(n => './assets/intro/outfit/charm-'+n+'.webp')
+];
+self.addEventListener('install', e => {
+  const replaceArt = caches.open(ART).then(cache => cache.addAll(redrawnArt.map(path => new Request(new URL(path,self.location.href),{cache:'reload'}))));
+  e.waitUntil(Promise.all([replaceArt,cacheAll(FILES.filter(f => !redrawnArt.includes(f)))]).then(() => self.skipWaiting()));
+});
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => /^crownfall-v\d+$/.test(k) && k !== VERSION).map(k => caches.open(k).then(old =>
   // move any art an older version cached into the lasting art cache, then drop the old version
   old.keys().then(rs => caches.open(ART).then(art => Promise.all(rs.filter(r => isArt(new URL(r.url).pathname)).map(r => art.match(r).then(hit => hit || old.match(r).then(res => res && art.put(r, res))))))).then(() => caches.delete(k))))))

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=374"></script>
-<script src="piece-designs.js?v=374"></script>
-<script src="character-style.js?v=374"></script>
-<script src="campaign-opponents.js?v=374"></script>
-<script src="campaign-dialogue.js?v=374"></script>
-<link rel="stylesheet" href="character-style.css?v=374">
+<script src="gameplay-polish.js?v=376"></script>
+<script src="piece-designs.js?v=376"></script>
+<script src="character-style.js?v=376"></script>
+<script src="campaign-opponents.js?v=376"></script>
+<script src="campaign-dialogue.js?v=376"></script>
+<link rel="stylesheet" href="character-style.css?v=376">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=374">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=374">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=374">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=376">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=376">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=376">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2327,11 +2327,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=374">
-<link rel="stylesheet" href="ruler-style.css?v=374">
-<link rel="stylesheet" href="gameplay-polish.css?v=374">
-<link rel="stylesheet" href="storybook.css?v=374">
-<link rel="stylesheet" href="outfitter.css?v=374">
+<link rel="stylesheet" href="city-board.css?v=376">
+<link rel="stylesheet" href="ruler-style.css?v=376">
+<link rel="stylesheet" href="gameplay-polish.css?v=376">
+<link rel="stylesheet" href="storybook.css?v=376">
+<link rel="stylesheet" href="outfitter.css?v=376">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3408,7 +3408,7 @@ function runnerFigure(worn = wornOutfit(), inspectCrowns=false, front=false, cro
     if(!earned[i]) return '';
     const [x,y]=hooks[i];
     const tilt = (front ? -1 : 1) * ((count-1)/2 - earned.slice(0,i).filter(Boolean).length) * 14;
-    const style=`left:${x/1024*100}%;top:${y/1536*100}%;--hang-angle:${tilt}deg`;
+    const style=`left:${x/1024*100}%;top:${y/1536*100}%;--hang-angle:${tilt}deg;--chain-length:${i%2 ? 26 : 12}%`;
     const art=`<img alt="" src="${outfitArt('charm-'+l)}">`;
     return inspectCrowns ? `<button type="button" class="hung-crown" data-crown="${l}" aria-label="Inspect ${landCrownName(l)}" style="${style}">${art}</button>` :
       `<span class="hung-crown" style="${style}">${art}</span>`;
@@ -3732,7 +3732,7 @@ function landWalk(l, then, story){
     if(storyMode()!=='Full') story={...story,lines:[]};
   }
   const P = PACKS.find(x => x.id === l), el = document.createElement('div');
-  el.className = 'lwalk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Land ${LAND_NUM[l] || ''}: ${P.name}`);
+  el.className = 'lwalk'; el.dataset.storyLand = l; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Land ${LAND_NUM[l] || ''}: ${P.name}`);
   el.innerHTML = `<div class="lw-bg"><img src="${walkArt(W[0])}" alt=""></div><div class="lw-fig">${runnerFigure()}</div>
     <span class="lw-shade"></span><div class="lw-head"><small>Land ${LAND_NUM[l] || ''}</small><b>${P.name}</b></div><button class="lw-skip" type="button">${fromShop ? 'Back to shop' : 'Skip intro'}</button>
     ${story ? `<div class="lw-story">${(story.lines || []).map(x => `<p>${x}</p>`).join('')}${story.d ? `<div class="lw-card"><p>${story.d}</p>${story.hint ? `<em>${story.hint}</em>` : ''}</div>` : ''}<button type="button" class="lw-tap">Tap to continue</button></div>` : '<div class="lw-story"><button type="button" class="btn lw-continue">Continue</button></div>'}`;
@@ -5275,7 +5275,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 374;
+const GAME_VERSION = 376;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7592,7 +7592,7 @@ function circuitArrival(){
   if(!RUN || MATCH || RUN.circuit === 'ruler' || RUN.ante !== 1 || RUN.csArrived === RUN.circuit) return;
   RUN.csArrived = RUN.circuit; save();
   const l = land(), d = csDef(l, RUN.circuit); if(!d) return; const myst = csMyst(l, RUN.circuit);
-  if(myst) rememberStory(l,'circuit_'+RUN.circuit,CIR().name,[myst],[LAND_ART[l]]);
+  if(myst) rememberStory(l,'circuit_'+RUN.circuit,CIR().name,[myst],[walkArt(WALK[l][0])]);
   if(storyMode()!=='Full'){ RUN.csQuiet=RUN.circuit;save();return; }
   if(conqCount(l) === 0 && !landWon(l)){ RUN.csQuiet = RUN.circuit; save(); return; }   // v273: a Land's first circuit: no card (shown on the stage map instead)
   const arrivalView = battleView, arrivalRun = RUN;
@@ -7605,7 +7605,7 @@ function circuitArrival(){
     el.setAttribute('role', 'region');
     el.setAttribute('aria-label', name + ' circuit introduction');
     el.style.setProperty('--ca-accent', d.c2);
-    el.style.setProperty('--ca-land', `url("${LAND_ART[l]}")`);
+    el.style.setProperty('--ca-land', `url("${walkArt(WALK[l][0])}")`);
     el.innerHTML = `<article class="ca-card">
       <header class="ca-scene" style="background-position:${LAND_FOCUS[l] || 'center'}">
         ${portrait ? '<img class="ca-portrait" src="assets/rulers/lion.webp" alt="">' : ''}
@@ -7820,13 +7820,14 @@ function openJournal(){
   dialog.innerHTML='<header><h2 id="journal-heading">Story Journal</h2><button class="btn ghost">Back</button></header><section></section>';
   const body=dialog.querySelector('section');
   const roads=passageSeen().seen;
-  const entries=Object.keys(ACH).filter(k=>k.startsWith('journal_')).map(k=>ACH[k]);
+  const entries=Object.entries(ACH).filter(([k,v])=>k.startsWith('journal_') && v?.land)
+    .map(([k,v])=>({...v,key:k.slice(('journal_'+v.land+'_').length)}));
   for(const pack of PACKS){
     const l=pack.id;
     const pages=entries.filter(e=>e?.land===l && Array.isArray(e.lines));
     // Older campaigns already have the chosen replies, discoveries and cleared circuits.
     const add=(key,title,lines,art)=>{
-      if(!ACH['journal_'+l+'_'+key]) pages.push({title,lines,art});
+      if(!ACH['journal_'+l+'_'+key]) pages.push({key,title,lines,art});
     };
     if(roads.includes(l) && LAND_PASSAGE[l]){
       const lines=passageLines(l);
@@ -7839,11 +7840,15 @@ function openJournal(){
     for(let i=0;i<conqCount(l);i++) add('clear'+i,'Circuit '+(i+1),[CIRCUIT_STORY[l][i]],[LAND_ART[l]]);
     const gift=KEEPSAKE_STORIES[l];
     if(gift && ACH['outfit_owned_'+gift.item]) add('gift',ogAdaText(OUTFIT.pin.find(p=>p.id===gift.item).name),[ogAdaText(gift.discovery)],[outfitArt(gift.item)]);
+    if(hasHandoff(l) && landWon(l)) add('handoff',landCrownName(l),[],[]);
     if(!pages.length) continue;
     const heading=document.createElement('h3');
     heading.textContent=pack.name;
     body.append(heading);
     for(const page of pages){
+      if(page.key==='handoff') page.art=[exchangePlate(l),crownArt(l,WORLD_TIER(l)),walkArt(WALK[l][0])];
+      if(page.key==='echo') page.art=[echoPlate(l)];
+      if(/^clear[0-3]$/.test(page.key)) page.art=[circuitPlate(l,Number(page.key.slice(5)))];
       const entry=document.createElement('details'), title=document.createElement('summary');
       title.textContent=page.title;
       entry.append(title);
@@ -7857,6 +7862,11 @@ function openJournal(){
         paragraph.textContent=String(line).replace(/<[^>]*>/g,'');
         entry.append(paragraph);
       });
+      if(page.key==='handoff' && hasHandoff(l)){
+        const replay=document.createElement('button');
+        replay.className='btn ghost'; replay.textContent='Replay crown exchange';
+        replay.onclick=()=>crownHandoff(l); entry.append(replay);
+      }
       body.append(entry);
     }
   }
@@ -8037,7 +8047,7 @@ function firstGame(){
 }
 function firstGameOpen(){
   const ov = vOverlay('intro', 'street');
-  ov.innerHTML = `<div class="vland"><b class="vk i1">Everybody wants a crown.</b><b class="vk i2">Yours starts here.</b><b class="vk i3">Your move.</b><button type="button" class="btn opening-next">Continue</button></div>`;
+  ov.innerHTML = `<div class="opening-traveler" aria-hidden="true">${runnerFigure()}</div><div class="vland"><b class="vk i1">Everybody wants a crown.</b><b class="vk i2">Yours starts here.</b><b class="vk i3">Your move.</b><button type="button" class="btn opening-next">Continue</button></div>`;
   ov.classList.add('illustrated-opening','b1');
   coachMark('intro');
   const next=ov.querySelector('button');
@@ -12592,12 +12602,19 @@ function crownSay(n){
     return {who:`${fallenClean(ch.n, 14)} · ${TYPE[ch.t].name}`, line:L[CROWN_TONE[ch.p] || 'wary']};
   }catch(e){ return null; }
 }
+const storyPlate = name => 'assets/story/'+name+'.webp';
+const exchangePlate = land => storyPlate('exchange-'+land);
+const echoPlate = land => storyPlate('echo-'+land);
+function circuitPlate(land,index){
+  return index>=0 && index<4 ? storyPlate('circuit-'+land+'-'+(index+1)) : LAND_ART[land];
+}
 function hasHandoff(land){ return ['street','medieval','greek','fantasy'].includes(land); }
 function crownHandoff(land){
   const scene = document.createElement('dialog');
   scene.className = 'city-handoff';
   scene.setAttribute('aria-label',land === 'fantasy' ? 'The Shattered Realm handoff' : land === 'greek' ? 'The Olympian Court handoff' : land === 'medieval' ? 'The Iron Kingdom handoff' : 'The Crown City handoff');
   const worn = wornOutfit();
+  scene.dataset.storyLand = land;
   const morwen = land === 'fantasy';
   const beats = morwen ? [
     {shot:'morwen-offer',speaker:'Morwen',line:'I used to hear it even in my sleep.'},
@@ -12617,7 +12634,7 @@ function crownHandoff(land){
     {shot:'road', speaker:'The Crownrunner', line:'One empty hook clicks shut. Beyond the market, the old rail line leads out of the city.'}
   ];
   rememberStory(land,'handoff',landCrownName(land),beats.map(b=>b.speaker+' — '+b.line),
-    [RULERS[land].art,crownArt(land,WORLD_TIER(land)),LAND_ART[land]]);
+    [exchangePlate(land),crownArt(land,WORLD_TIER(land)),walkArt(WALK[land][0])]);
   scene.innerHTML = `<div class="handoff-stage"></div><footer><small></small><p aria-live="polite"></p><button class="btn">Continue</button></footer>`;
   const stage = scene.querySelector('.handoff-stage');
   const next = scene.querySelector('button');
@@ -12625,19 +12642,21 @@ function crownHandoff(land){
   function draw(){
     const beat = beats[index];
     scene.dataset.shot = beat.shot;
-    if(land !== 'street'){
-      if(index === 1){
-        const dye = OUTFIT.glove.find(item=>item.id===worn.glove);
-        const iron = land === 'medieval';
-        stage.innerHTML = `<div class="wreath-insert"><img src="assets/story/${iron ? 'iron-circlet-close' : beat.shot}.webp" alt="${iron ? 'The crack in the Iron Circlet' : morwen ? 'The Moonstone Tiara in your gloved hands' : 'Sunlight falls through the gold olive leaves'}"><img src="assets/story/${iron ? 'iron' : morwen ? 'morwen' : 'athena'}-gloves.webp" alt="" style="filter:${dye?.filter || 'none'}"></div>`;
+    const earnedBefore = BASE_LANDS.indexOf(land);
+    stage.dataset.frame = ['offer','detail','depart'][index];
+    const plate = index === 2 ? walkArt(WALK[land][0]) : exchangePlate(land);
+    stage.style.setProperty('--frame-art', `url("${plate}")`);
+    if(index === 1){
+      if(land==='greek' && worn.suit==='regalia' && worn.glove==='glove-oxblood'){
+        stage.innerHTML = '<img class="exchange-insert" src="assets/story/wreath-received.webp" alt="Athena places the wreath into your gloved hands">';
       }else{
-        const ruler = index===0 ? `<img class="temple-athena" src="assets/story/${land === 'medieval' ? 'iron-aldric' : beat.shot}.webp" alt="${land === 'medieval' ? 'Aldric offers the Iron Circlet' : morwen ? 'Morwen offers the tiara' : 'Athena offers the wreath'}">` : '';
-        const crownCount = BASE_LANDS.indexOf(land) + (index===0 ? 0 : 1);
-        stage.innerHTML = ruler + runnerFigure(worn,false,false,crownCount);
+        // A close shot of the ruler's hands keeps the player's sleeves out of the insert.
+        stage.innerHTML = `<img class="exchange-detail" src="${exchangePlate(land)}" alt="${RULERS[land].name} offers the ${landCrownName(land)}">`;
       }
-    }else stage.innerHTML = beat.shot === 'vex'  ? `<img class="handoff-vex" src="${RULERS.street.art}" alt="Kingpin Vex in the market">` :
-      beat.shot === 'crown' ? `<img class="handoff-crown" src="${crownArt('street',WORLD_TIER('street'))}" alt="${landCrownName('street')}">` :
-      runnerFigure(worn);
+    }else{
+      const visibleCrowns = earnedBefore + (index===2 ? 1 : 0);
+      stage.innerHTML = `<div class="exchange-actor">${runnerFigure(worn,false,false,visibleCrowns)}</div>`;
+    }
     scene.querySelector('small').textContent = beat.speaker;
     scene.querySelector('p').textContent = beat.line;
   }
@@ -13024,24 +13043,25 @@ function evShow(afterEcho){
   if(document.querySelector('.modal, .vict, .landintro')) return setTimeout(()=>evShow(afterEcho),400);         // after the rewards window / a card gift
   if(e.a !== 'echo') return;   // v346: encounters are offers on the market stall (evStallHTML), not cards
   if(e.sel) return e.sel.c ? evWagerConfirm(e) : evWagerChoose(e);   // v141: a wager being set up (saved step)
-  const l = land(), c = RUN.circuit, csd = csDef(l, c) || {}, col = (CIR() || {}).col;
-  const [title, text] = e.a === 'echo' ? EV_ECHO[l] : EV_TXT[e.a][e.li];
-  rememberStory(l,'echo',title,text,[LAND_ART[l]]);
-  if(storyMode()==='Minimal') return evChoose(e,evOpts(e)[0],afterEcho);
-  const first = !coachSeen().event && e.a !== 'echo';   // v315: a Crown Echo has no choice to make
-  const opts = evOpts(e);
-  const situ = e.a === 'brief' ? `${text} The Stage boss is <b>${e.v.boss}</b>${e.v.rule ? `: ${e.v.rule}` : '.'}` : Array.isArray(text) ? text.map(x => `<span>${x}</span>`).join('') : text;
-  if(e.a === 'echo') evEchoSeen(l, true);   // v143: a story beat is marked seen as it is shown (the pending scene itself still resumes once)
-  const m = modal(`<div class="evart" style="--c2:${csd.c2 || col};--cs-ink:${CS_INK[l] || '#000'}">${csSVG(l, c, 'bot')}</div>
-    <p class="evkick">${csd.ic ? `<i>${csd.ic}&#xFE0E;</i>` : ''}${e.a === 'echo' ? 'On the road' : 'Encounter'} · ${CIR().name}</p>
-    <h2 class="evtitle">${title}</h2>${first ? '<p class="evfirst">Choices you make on the road can affect what comes next.</p>' : ''}
-    ${e.a === 'echo' && (l === 'fantasy' || l === 'throne') ? `<div class="evghost ${l}" aria-hidden="true">${brokenCrownSVG()}${brokenCrownSVG()}</div>` : ''}<p class="evtext${e.a === 'echo' ? ' echo' : ''}">${situ}</p>
-    <div class="evopts">${opts.map((o, i) => `<button class="evopt${o.k === 'pass' ? ' pass' : ''}" data-i="${i}" ${o.dis ? 'disabled' : ''}><b>${o.b}</b>${o.d ? `<span>${o.d}</span>` : ''}${o.tag ? `<em>${o.tag}</em>` : ''}${o.dis ? `<small>${o.dis}</small>` : ''}</button>`).join('')}</div>`);
-  m.classList.add('evmodal'); if(e.a === 'echo') m.classList.add('evecho'); m.style.setProperty('--c2', csd.c2 || col);
-  if(window.__eLog) window.__eLog.push({k:'evshow', a:e.a, land:RUN.land, circuit:RUN.circuit, stage:e.stage, mode:e.mode || null});
-  m.querySelectorAll('.evopt').forEach(b => b.onclick = () => { if(b.disabled || m.dataset.done) return; m.dataset.done = 1; const o = opts[+b.dataset.i]; m.remove();
-    if(o.k === 'bet' || o.k === 'stake'){ e.sel = {k:o.k}; save(); return evWagerChoose(e); }   // v141: choose the Challenge, then confirm (nothing charged yet)
-    evChoose(e, o, afterEcho); });
+  const l = land(), [title,lines] = EV_ECHO[l], art=echoPlate(l);
+  rememberStory(l,'echo',title,lines,[art]);
+  const finish=()=>evChoose(e,evOpts(e)[0],afterEcho);
+  if(storyMode()==='Minimal') return finish();
+  evEchoSeen(l,true);
+  const m=modal(`<div class="echo-frame"><img src="${art}" alt=""></div>
+    <p class="evkick">On the road · ${CIR().name}</p><h2 class="evtitle">${title}</h2>
+    <p class="echo-line" aria-live="polite"></p><button type="button" class="evopt btn">Continue</button>`);
+  m.classList.add('evmodal','evecho'); m.dataset.storyLand=l;
+  const line=m.querySelector('.echo-line'), next=m.querySelector('.evopt');
+  const full=storyMode()==='Full';
+  let beat=Number.isInteger(e.beat) && e.beat>=0 && e.beat<lines.length ? e.beat : 0;
+  const draw=()=>{ line.textContent=full ? lines[beat] : lines.join(' '); m.dataset.beat=String(beat); };
+  draw(); next.focus({preventScroll:true});
+  if(window.__eLog) window.__eLog.push({k:'evshow',a:e.a,land:l,circuit:RUN.circuit,stage:e.stage,mode:e.mode || null});
+  next.onclick=()=>{
+    if(full && ++beat<lines.length){ e.beat=beat; save(); draw(); }
+    else { next.disabled=true; m.remove(); finish(); }
+  };
 }
 function evChoose(e, o, afterEcho){
   if(!RUN || !RUN.ev || RUN.ev.pend !== e) return;
@@ -13203,7 +13223,7 @@ function circuitCleared(l, cid, fresh, rebuilt, stakeResult){
   const pips = CIRCUITS.map(x => `<i class="${circuitDone(l, x.id) ? 'on' : ''}${x.id === cid ? ' new' : ''}" style="--pc:${x.col}" title="${x.name}"></i>`).join('') + `<i class="r${won ? ' on' : ''}" title="${R.name}">♛</i>`;
   const csd = csDef(l, cid) || {};
   const beat=circuitStory(l,n,fresh,won,rebuilt);
-  if(beat) rememberStory(l,'clear'+(n-1),c.name,[beat],[LAND_ART[l]]);
+  if(beat) rememberStory(l,'clear'+(n-1),c.name,[beat],[circuitPlate(l,n-1)]);
   const ccm = modal(`<div class="ceremony" style="height:112px;--c2:${csd.c2 || c.col};--cs-ink:${CS_INK[l] || '#000'}"><div class="cc-art">${csSVG(l, cid, 'bot')}</div><div class="cglow"></div><span class="clearbadge" style="--cc:${c.col}">✓</span></div>
     <p class="cckick">${boss} has fallen · ${fresh ? 'Circuit conquered!' : 'Circuit cleared!'}</p>
     <h2 class="cctitle" style="--cc:${c.col};--c2:${csd.c2 || c.col}">${csd.ic ? `<i class="cic">${csd.ic}&#xFE0E;</i>` : ''}${c.name}<span>Cleared</span></h2>
@@ -13215,6 +13235,7 @@ function circuitCleared(l, cid, fresh, rebuilt, stakeResult){
     <p class="muted" style="text-align:center;font-size:12.5px;margin:0">Your army, ${UI.tiles.toLowerCase()}, cards, money and lives come with you.</p>
     <button class="btn" id="go">${won ? `Back to ${pk}` : nx === 'ruler' ? `Face ${rulerShort(l)}` : `On to ${nxName}`}</button>`, '#go', () => circuitSelect(l, won ? null : nx));
   ccm.classList.add('ccmodal');
+  ccm.querySelector('.ceremony').style.background = `linear-gradient(0deg,#1512197d,transparent),url("${circuitPlate(l,n-1)}") center 42%/cover`;
 }
 /* ---------- v181 The Fallen: the ending carries into the next campaign ----------
    When the Crown of Crowns is claimed, the winning King's name and soldiers' names are remembered on this device.
@@ -13254,7 +13275,7 @@ function fallenNameOf(p){
 const ENDING_ART = 'assets/rulers/stag.webp'; // only ever shown inside playEnding()
 // v211: two painted scenes of the standard ending: lifting the Crown of Crowns, and the new sovereign over the kingdom (face masked in both)
 const ENDING_APPROACH = 'assets/ending/throne-approach.webp', ENDING_WALKER = 'assets/ending/throne-walker.webp';
-const ENDING_LIFT = 'assets/ending/crown-lift.webp', ENDING_REIGN = 'assets/ending/kingdom-balcony.webp';
+const ENDING_LIFT = 'assets/ending/crown-lift.webp', ENDING_REIGN = 'assets/story/balcony-overlook.webp';
 const ENDING_REFUSE = 'assets/ending/crown-refused.webp';   // v215: the true ending, the crown held at your side
 /* ---------- endings ----------
    Only the standard ending exists. A future hidden ending registers in ENDINGS under its own type
@@ -13351,10 +13372,15 @@ function endingKit(ov){
   };
   E.film = name => {
     const scene = ov.querySelector('[data-s="film"]');
-    const base = 'assets/ending/' + name;
+    const base = 'assets/ending/' + (name==='broken' ? 'shards-detail' : name);
+    scene.classList.toggle('shards-detail',name==='broken');
     scene.style.backgroundImage = 'url("' + base + '.webp")';
     scene.replaceChildren();
     E.scene('film');
+    if(name==='turn'){
+      scene.innerHTML=endingPortrait('turn',runnerFigure(wornOutfit()));
+      return;
+    }
     if(calm || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const video = document.createElement('video');
     video.muted = true;
@@ -13499,6 +13525,12 @@ function playEnding(type, opts){
     setTimeout(() => { ov.remove(); endingOn = false; opts.done && opts.done(); }, 1250);
   });
 }
+function endingPortrait(shot,walker){
+  if(shot==='lift') return '<div class="sovereign-shot" data-pose="lift" style="--room:url(assets/story/crown-raised.webp)"></div>';
+  const room=shot==='reign' ? ENDING_REIGN : storyPlate('hall-light');
+  return `<div class="sovereign-shot" data-pose="${shot}" style="--room:url('${room}')">
+    <div class="sovereign-actor">${walker}${shot==='turn' ? '' : '<img class="sovereign-jewel" src="assets/story/sovereign-crown.webp" alt="">'}</div></div>`;
+}
 function endingHTML(){
   // v213: painted rear-view walk cycle; no face is exposed.
   const walker = runnerFigure(wornOutfit());
@@ -13520,9 +13552,9 @@ function endingHTML(){
       </div></div></div>
     <div class="en-scene" data-s="picture"></div><div class="en-scene" data-s="film"></div>
     <div class="en-scene" data-s="city"><div class="en-city"></div></div>
-    <div class="en-scene en-paint" data-s="lift"><div class="en-art" role="img" aria-label="Your Crownrunner, face hidden by a black mask, lifts the Crown of Crowns"></div></div>
-    <div class="en-scene en-paint" data-s="refuse"><div class="en-art" role="img" aria-label="Your masked Crownrunner stands before the empty throne, the Crown of Crowns held low at their side"></div></div>
-    <div class="en-scene en-paint" data-s="reign"><div class="en-art" role="img" aria-label="The masked sovereign, crowned, looks out over the kingdom from a balcony"></div></div>
+    <div class="en-scene en-paint" data-s="lift"><div class="en-art" role="img" aria-label="The gold Crown of Crowns rises from the pedestal">${endingPortrait('lift',walker)}</div></div>
+    <div class="en-scene en-paint" data-s="refuse"><div class="en-art" role="img" aria-label="Your masked Crownrunner stands before the empty throne, the Crown of Crowns held low at their side">${endingPortrait('refuse',walker)}</div></div>
+    <div class="en-scene en-paint" data-s="reign"><div class="en-art" role="img" aria-label="The masked sovereign, crowned, looks out over the kingdom from a balcony">${endingPortrait('reign',walker)}</div></div>
     <div class="en-panel" hidden><p></p><button type="button" class="en-cont"><span aria-hidden="true">✦</span>Continue<span aria-hidden="true">✦</span></button></div>
     <div class="en-txt"></div><button class="en-skip" hidden>Skip</button>`;
 }
@@ -13543,7 +13575,7 @@ function endingArmyLine(){
 }
 async function endingStandard(E, o){
   const ov = E.ov, q = x => ov.querySelector(x), snd = endingSounds();
-  const art = {crown:crownArt('throne', 'hard'), throne:LAND_ART.throne, approach:ENDING_APPROACH, walker:ENDING_WALKER, city:LAND_ART.street, king:RULERS.throne.art, crowned:ENDING_ART, lift:ENDING_LIFT, reign:ENDING_REIGN};
+  const art = {crown:crownArt('throne', 'hard'), throne:LAND_ART.throne, approach:ENDING_APPROACH, walker:ENDING_WALKER, city:LAND_ART.street, king:RULERS.throne.art, crowned:ENDING_ART, successor:storyPlate('crownless-vigil'), lift:ENDING_LIFT, reign:ENDING_REIGN};
   const ready = {}; for(const k in art) ready[k] = E.load(art[k]);
   const bg = (el, k) => { if(el && art[k]) el.style.backgroundImage = `url("${art[k]}")`; };
   bg(q('.en-cimg'), 'crown'); bg(q('.en-throne'), 'approach'); bg(q('.en-back'), 'throne'); bg(q('.en-city'), 'city'); bg(q('.en-king'), 'king');
@@ -13623,7 +13655,7 @@ async function endingStandard(E, o){
     E.picture('kneel');
     await E.say('Four Lands kneel to the throne again. Now they kneel to you.', 3200, 'bottom', 'story');   // v216: the Lands stay bound
     if(landsFree()) await E.say('The Lands were free once. You have chained them again.', 3200, 'bottom', 'story red');   // v218: after the true ending
-    E.scene('become');
+    await ready.successor; E.picture('crownless-vigil');
     await E.say('The throne can be held. The crown can never be kept.', 3200, 'bottom', 'story red');
     await E.wait(400);
     // 4) the reveal

@@ -18,7 +18,7 @@ for(const l of ['Seventy-five fights. Still first in line.','Seventy-five wins. 
 assert(!/b(10|25|75):'(Ten|Twenty-five|Seventy-five)\./.test(src),'every milestone says what it counts');
 assert(gp.includes('.modal :is(.lako,.laline) b{font-family:inherit'));
 assert(src.includes("Some bosses build their army differently."));
-assert(src.includes("const first = !coachSeen().event && e.a !== 'echo';"));
+assert(!E("evShow.toString()").includes("Choices you make"), "Crown Echoes omit choice instructions");
 assert(src.includes("${tileSellFor(id0) > 0 ? `Sell for $${tileSellFor(id0)}` : 'Discard · worn out, no refund'}"));
 assert(!src.includes('A new rule for this cycle')&&src.includes('A new rule for this turning of the Wheel.'));
 E('RUN=null;B=null');
