@@ -20,5 +20,5 @@ assert(src.includes("if(p.sh > 0 && p.t !== 'K') c |= Math.min(3, p.sh) << 5;")&
 const b2=`(()=>{const b=Array(64).fill(null);b[60]={t:'K',side:'me',id:1};b[48]={t:'P',side:'me',id:9};b[20]={t:'N',side:'me',id:2,sh:1};b[3]={t:'K',side:'en'};b[11]={t:'P',side:'en'};b[10]={t:'P',side:'en'};b[12]={t:'P',side:'en'};b[2]={t:'R',side:'en',sh:1};b[4]={t:'R',side:'en'};b[27]={t:'B',side:'en',sh:2};return b})()`;
 E(`B={board:${b2}}`);const m=choose(b2,5);
 assert(E(`legalFor(B.board,${m.from}).includes(${m.to})`),'legal answer to check');
-assert.equal(E(`(()=>{const v=B.board[${m.to}];if(v&&v.side==='me'&&armorHolds(B.board,${m.to}))return 'bounce';return inCheck(applyMove(B.board,${m.from},${m.to}),'en')?'check':'ok'})()`),'ok');
+assert.equal(E(`(()=>{const v=B.board[${m.to}];if(v&&v.side==='me'&&armorHolds(B.board,${m.to}))return ckbSquare(B.board,${m.from},${m.to})!=null?'ok':'bounce';   /* v377: a hit on your Armored checker knocks it back */return inCheck(applyMove(B.board,${m.from},${m.to}),'en')?'check':'ok'})()`),'ok');
 console.log(`PASS: the enemy AI values its own Armor and trusts it (saves an unarmored Queen ${saveQ}/3, takes the hanging Rook with an Armored Queen ${grab}/3); your attacks on its Armor bounce in its search; checks answered legally; version`);

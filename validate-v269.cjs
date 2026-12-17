@@ -22,9 +22,9 @@ assert.equal(E(`ckbSquare(B.board,${sq('g3')},${sq('h8')})`),null);
 // a check from a piece WITHOUT Armor, or Armor on a piece not giving check: unchanged
 setup([['f1','K','me'],['g4','Q','me'],['e8','K','en'],['c5','B','en',1]]);
 assert.equal(E('inCheck(B.board,"me")'),false);assert.equal(E(`ckbSquare(B.board,${sq('g4')},${sq('c5')})`),null,'not checking: a plain bounce');
-// the enemy never gets this (the engine plays v255)
-assert(src.includes("a.side !== 'me' || v.side !== 'en'"),'your attacks only');
-assert(src.includes("return !inCheck(nb, p.side) || (p.side === 'me' && ckbSquare(b, i, t) != null); }"));
+// v377: both sides now knock an Armored checker back (was yours only)
+assert(src.includes("a.side === v.side || !(v.sh > 0)"),'both sides');
+assert(src.includes("return !inCheck(nb, p.side) || ckbSquare(b, i, t) != null; }"));
 assert(src.includes("const ckb = kb == null && inCheck(nb, 'me') ? ckbSquare(B.board, from, asq) : null;"),'the bounce does it');
 assert(src.includes("const knock=blocked&&inCheck(B.board,'me')?ckbSquare(B.board,from,to):null;"),'the preview says where it goes');
 // refused taps explain
