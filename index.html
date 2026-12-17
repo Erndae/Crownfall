@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=373"></script>
-<script src="piece-designs.js?v=373"></script>
-<script src="character-style.js?v=373"></script>
-<script src="campaign-opponents.js?v=373"></script>
-<script src="campaign-dialogue.js?v=373"></script>
-<link rel="stylesheet" href="character-style.css?v=373">
+<script src="gameplay-polish.js?v=374"></script>
+<script src="piece-designs.js?v=374"></script>
+<script src="character-style.js?v=374"></script>
+<script src="campaign-opponents.js?v=374"></script>
+<script src="campaign-dialogue.js?v=374"></script>
+<link rel="stylesheet" href="character-style.css?v=374">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=373">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=373">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=373">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=374">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=374">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=374">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2327,11 +2327,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=373">
-<link rel="stylesheet" href="ruler-style.css?v=373">
-<link rel="stylesheet" href="gameplay-polish.css?v=373">
-<link rel="stylesheet" href="storybook.css?v=373">
-<link rel="stylesheet" href="outfitter.css?v=373">
+<link rel="stylesheet" href="city-board.css?v=374">
+<link rel="stylesheet" href="ruler-style.css?v=374">
+<link rel="stylesheet" href="gameplay-polish.css?v=374">
+<link rel="stylesheet" href="storybook.css?v=374">
+<link rel="stylesheet" href="outfitter.css?v=374">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5275,7 +5275,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 373;
+const GAME_VERSION = 374;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8163,10 +8163,7 @@ const COACH = {
   swap:       {pri:3,  target:'#swapBtn',           text:() => ['Swap', `Trade places with two of your touching pieces. It's free: no move used and the enemy doesn't reply. You get 1 per round.`]},
   shop:       {pri:2,  target:null,                 text:() => [UI.shop, `Spend your cash here. <b>${UI.tiles}</b> bend the rules for your whole army (hold up to 5). You can also recruit pieces, train a piece type and buy extra lives.`]},
   promo:      {pri:2,  target:null,                 text:() => ['Promotion', `Get a Pawn to the far side and promote it to a <b>Queen</b>, Rook, Bishop or Knight. It stays in your army after the round.`]},
-  banner:     {pri:3,  target:'.banner-mark',       text:() => ['The Royal Banner', bonusWords(`Land a piece on the marked square, not a Pawn, for +1 Tactic and 1 Armor. If the enemy gets there first, you lose 1 Tactic.`)]},
-  armor:      {pri:2,  target:null,                 text:() => ['Armored', `The number on this piece is its armor. It can survive that many extra captures before it falls.`]},
   trap:       {pri:2,  target:'#trapBtn',           text:() => ['Traps', `Tap <b>Trap</b>, then an empty square or one of your pieces to hide a trap there. The first enemy to land on it gets caught.`]},
-  marks:      {pri:3,  target:'#keyBtn',            text:() => ['Board marks', `Some squares and pieces carry a mark that helps or hurts you. <b>Tap a marked square</b> to see what it does, or open the <b>Board key</b> for the full list.`]},   // v227
   hunger:     {pri:3,  target:null,                 text:() => ['The Hunger keeps count', `Every bargain you take or refuse is counted. The Rulers notice, and the ending remembers. Your record is on the <b>Journey</b> screen.`]},   // v227
   edicts:     {pri:3,  target:null,                 text:() => ['Edicts', `Your Edicts stay for every New Game+ cycle after this one, and each adds <b>+15%</b> to your campaign score. They are listed on the <b>Journey</b> screen.`]},   // v227
   circuit:    {pri:2,  target:null,                 text:() => ['Choosing a route', `Each land has <b>circuits</b> of 4 Stages. Every Stage is one battle against one opponent, and Stage 4 is the <b>circuit boss</b>. Conquer all four, in order, to open the <b>Ruler’s Road</b> and fight for that land’s crown.`]},
@@ -8558,9 +8555,8 @@ function oppEntrance(boss, tier, view){
   const host = document.querySelector('.boardArea'); if(!host || !boss) return;
   if(RUN && RUN.gauntlet && !MATCH) return gEntrance();   // v152: wave · formation (no names)
   if(!view){
-    const fresh=oppNews(boss);
     B.quickTalk=1;
-    return oppQuick(boss,fresh);
+    return oppQuick();
   }
   document.querySelectorAll('.oppin').forEach(x => x.remove());
   const mech = bossChips(boss.id)[0];
@@ -8571,7 +8567,7 @@ function oppEntrance(boss, tier, view){
   const gone = () => { if(!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), 260); };
   tapCue(el); el.addEventListener('pointerdown', gone); tapTimer(gone, MSG_INTRO_MS);   // v154
 }
-/* v366: New rules appear as timed notes. The full opponent card is available on tap.
+/* The full opponent card and board rules are available on tap.
    Full story mode also includes a second line about the opponent's formation. */
 const ARMY_TALK = {   // v346: they show off their army; they never tell you how to beat it
   pawnWave:'Count my Pawns. Then count them again.',
@@ -8588,25 +8584,9 @@ const ARMY_TALK = {   // v346: they show off their army; they never tell you how
   royalGuard:'Everything I value has a bodyguard.',
   mirror:'Look closely. My army is your army.'
 };
-const plainTxt = h => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-function oppKeys(boss){
-  const k = [], sg = sigBase(B && B.ai && B.ai.sig);
-  if(sg && ARCHE[sg] && ARCHE[sg].tag) k.push('f:' + sg);
-  for(const r of ruleOf(boss.id)) k.push('r:' + r);
-  const hz = plainTxt(hazardHTML(true)); if(hz) k.push('h:' + hz.replace(/\d+/g, '#').slice(0, 24));
-  if(B && B.guardIds) k.push('g:guards');
-  return k;
-}
-function oppNews(boss){   // true (and remembered) when the card has something you have not seen before
-  const seen = ACH.oppSeen || {}, ks = oppKeys(boss), fresh = ks.filter(k => !seen[k]);
-  if(!fresh.length) return false;
-  ks.forEach(k => seen[k] = 1); ACH.oppSeen = seen; saveAch(); return true;
-}
-function oppQuick(boss,fresh){
+function oppQuick(){
   const sg = sigBase(B && B.ai && B.ai.sig), fight = B;
-  const rules = [fresh ? plainTxt(bossChips(boss.id)[0]||'') : '',plainTxt(hazardHTML(true)), B && B.guardIds ? `Remove the ${guardsLeft()} shield-marked defenders and reach the target, or checkmate.` : '', sg && DOUBLE_MARCH.has(sg) ? 'Double March: their Pawns can step two squares from any row.' : ''].filter(Boolean);
-  let tries = 0, waits = 0;
-  if(rules.length) setTimeout(function n(){ if(B !== fight || B.done) return; if((document.querySelector('.modal, .oppin, .rpsmodal') || (B.roll && B.roll.state === 'pending')) && waits++ < 40) return setTimeout(n, 500); boardNote(rules.join(' ')); }, 900);   // after the dice
+  let tries = 0;
   if(ARMY_TALK[sg] && storyMode()==='Full') setTimeout(function t(){ if(B !== fight || B.done) return; if((document.getElementById('speech') || document.querySelector('.modal, .oppin, .rpsmodal')) && tries++ < 40) return setTimeout(t, 600); say('army', true, ARMY_TALK[sg]); }, 2600);
 }
 function boardNote(text, html){   // v346: notes queue up on the board, one after another, instead of stopping the game with a card
@@ -8865,15 +8845,12 @@ function playBlind(resumed){
   if(!coachSeen().score) later(() => { if(B && app.classList.contains('play')) coach('score'); }, 1100);
   later(() => { if(!B || B.done || !app.classList.contains('play') || MATCH) return; const sv = coachSeen();   // v284 first-fight guide
     if(!sv.move) coach('move'); if(blitzOn() && !sv.blitz) coach('blitz'); if(!sv.lives && !(RUN && RUN.gauntlet) && $('.pblind .hearts')) coach('lives'); }, 1100);
-  if(!resumed && !coachSeen().marks && boardMarks().some(m => ['light', 'crate', 'vantage', 'bounty'].includes(m.k))) later(() => { if(B && !B.done && app.classList.contains('play')) coach('marks'); }, 1600);   // v227: the first fight with board marks
-  else {
-    if(!resumed && curPersona()) later(() => { if(B.introSaid) return;
-      if(B.quickTalk && (storyMode()==='Minimal' || B.roll?.state==='pending')) return;
-      say('intro', true); }, boss && !boss.ruler ? 1750 : 1300);   // v132: after the name card (v154: the card already carries the line)
-    if(resumed && B.promoPending) later(() => { if(B && B.promoPending && !busy) resumePromo(); }, 500);   // a promotion choice was open
-    if(!resumed && !(boss && !boss.ruler && !MATCH)) later(() => brilliant(MATCH ? (MATCH.ruler ? 'Rematch' : 'Crown Match') : rulerRoad() ? 'The Ruler’s Road' : stageName(RUN.ante)), 250);   // (Rivals/Bosses get their name card instead)
-    if(resumed) later(() => { if(B && B.pendingWin && !B.done && !busy && !document.querySelector('.modal')){ busy = true; return enemyPhase(-1); } if(B && !B.done && !busy && !document.querySelector('.modal') && loneKing()) return loneKingDefeat(); if(B && !B.done && !busy && !document.querySelector('.modal') && !canPlay()) gameOver(inCheck(B.board, 'me') ? 'Checkmate. Your King is trapped.' : 'Stalemate. You have no legal moves left.'); }, 700);   // a saved dead position
-  }
+  if(!resumed && curPersona()) later(() => { if(B.introSaid) return;
+    if(B.quickTalk && (storyMode()==='Minimal' || B.roll?.state==='pending')) return;
+    say('intro', true); }, boss && !boss.ruler ? 1750 : 1300);   // v132: after the name card (v154: the card already carries the line)
+  if(resumed && B.promoPending) later(() => { if(B && B.promoPending && !busy) resumePromo(); }, 500);   // a promotion choice was open
+  if(!resumed && !(boss && !boss.ruler && !MATCH)) later(() => brilliant(MATCH ? (MATCH.ruler ? 'Rematch' : 'Crown Match') : rulerRoad() ? 'The Ruler’s Road' : stageName(RUN.ante)), 250);   // (Rivals/Bosses get their name card instead)
+  if(resumed) later(() => { if(B && B.pendingWin && !B.done && !busy && !document.querySelector('.modal')){ busy = true; return enemyPhase(-1); } if(B && !B.done && !busy && !document.querySelector('.modal') && loneKing()) return loneKingDefeat(); if(B && !B.done && !busy && !document.querySelector('.modal') && !canPlay()) gameOver(inCheck(B.board, 'me') ? 'Checkmate. Your King is trapped.' : 'Stalemate. You have no legal moves left.'); }, 700);   // a saved dead position
   $('#swapBtn').onclick = toggleSwap;
   if(campaignGearActive())$('#growthBtn').onclick=showArmyProgress;
   else $('#tacBtn').onclick = () => { clearTimeout(tacSpotT); $('#tacBtn').classList.remove('tachl'); tacMenu(); };
@@ -9611,8 +9588,6 @@ function coachBoard(){
   if(!B || !RUN) return;
   if(B.swaps > 0 && coachSeen().score) coach('swap');
   if(B.board.some((p, i) => p && p.side === 'me' && p.t === 'P' && rc(i)[0] <= 1)) coach('promo');
-  if(B.banner && B.banner.length && coachSeen().score) coach('banner');   // v205
-  if(B.board.some(p => p && p.side === 'me' && p.sh > 0)) coach('armor');
   if($('#trapBtn') && B.trapsLeft > 0) coach('trap');
 }
 /* ---------- reinforcements ----------
@@ -9978,12 +9953,41 @@ function boardMarks(){
   if(B.board.some(p => p && p.sh > 0)) out.push({k:'armor', name:'Armor', text:'A shield with a number on a piece. It <b>blocks that many captures</b> against the piece. A piece giving check keeps its Armor, unless capturing it is the only way out of check.'});
   return out;
 }
-const boardMarkAt = i => { if(!B) return ''; const k = (B.lights || []).includes(i) ? 'light' : (B.vantage || []).includes(i) ? 'vantage' : (B.banner || []).includes(i) ? 'banner' : (B.crates || []).includes(i) ? 'crate' : (B.trapSq || []).includes(i) ? 'trap' : ''; const m = k && boardMarks().find(x => x.k === k);
-  return m ? `<span class="bk-row"><i class="bk-ic">${BK_ICON[m.k]}</i><span><b>${{light:'Green light', crate:'Supply crate', vantage:'Vantage point', banner:'Royal banner'}[k] || m.name} on ${sqName(i)}</b><br>${m.text}</span></span>` : ''; };
-function boardKey(){ const L = boardMarks(); if(!L.length) return;
-  showTip('<b>Board key</b>' + L.map(m => `<span class="bk-row"><i class="bk-ic">${BK_ICON[m.k]}</i><span><b>${m.name}</b><br>${m.text}</span></span>`).join('')); const t = $('#tip'); if(t){ t.classList.add('bktip'); clearTimeout(tipT); tipT = tapTimer(hideTip, 12000); } }
+function markRow(mark, title=mark.name){
+  return `<span class="bk-row"><i class="bk-ic">${BK_ICON[mark.k]}</i><span><b>${title}</b><br>${mark.text}</span></span>`;
+}
+function boardMarkAt(i){
+  if(!B) return '';
+  const p=B.board[i];
+  const squares={light:'lights',vantage:'vantage',banner:'banner',crate:'crates',trap:'trapSq'};
+  const names={light:'Green light',vantage:'Vantage point',banner:'Royal banner',crate:'Supply crate'};
+  const rows=[];
+  for(const mark of boardMarks()){
+    if(squares[mark.k]){
+      if(B[squares[mark.k]]?.includes(i)) rows.push(markRow(mark,(names[mark.k] || mark.name)+' on '+sqName(i)));
+      continue;
+    }
+    const matches=mark.k==='bounty' && bountyOn(p) || mark.k==='guard' && p && B.guardIds?.includes(p.id)
+      || mark.k==='armor' && p?.sh>0 || mark.k==='thrall' && p?.thrall;
+    if(matches) rows.push(markRow(mark));
+  }
+  if(p?.side==='en' && p.t==='P' && doubleMarch()) rows.push('<b>Double March</b><br>This pawn can advance two squares from any row.');
+  return rows.join('');
+}
+function showBoardHelp(html){
+  if(!html) return;
+  showTip('<button type="button" class="bk-close" aria-label="Close board help">×</button>'+html);
+  const tip=$('#tip');
+  tip.querySelector('.bk-close').onclick=hideTip;
+  tip.classList.add('bktip');
+  tip.setAttribute('role','status');
+  clearTimeout(tipT);
+  // Explicit help stays readable until dismissed or another square is tapped.
+}
+function boardKey(){ showBoardHelp(boardMarks().map(mark=>markRow(mark)).join('')); }
 async function tapSquare(i){
   if(busy || !B || B.done || document.body.classList.contains('peeking')) return;
+  if(document.querySelector('#tip.bktip')) hideTip();
   const p = B.board[i];
   if(pending !== null){ return targetCard(i); }
   if(trapMode){
@@ -10026,16 +10030,19 @@ async function tapSquare(i){
   if(!busy && mateNow()) return;                                            // v156
   { const why = sel !== null && B.board[sel] && !legalMoves(sel).includes(i) ? whyNot(sel, i) : null;   // v269: a refused move says why
     if(why){ sfx.bad(); showTip(why); $('#hand').textContent = why.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return; } }
-  if(!p && !swapMode && !(sel !== null && legalMoves(sel).includes(i))){ const mk = boardMarkAt(i); if(mk){ showTip(mk); const t = $('#tip'); if(t){ t.classList.add('bktip'); clearTimeout(tipT); tipT = tapTimer(hideTip, 9000); } return; } }   // v199: what this mark does
+
   if(sel !== null && legalMoves(sel).includes(i)){
     if(confirmMoves()){previewMove(sel,i);return;}
     const from=sel;movePreview=null;pieceInfo(null);await doMove(from,i);return;
   }
   if(p && p.side === 'me' && !swapMode && swapOnly()){ sel = null; sfx.bad(); drawBoard(); showTip(SWAP_ONLY_TIP); $('#hand').textContent = SWAP_ONLY_HAND; $('#swapBtn').classList.add('red'); return; }   // v275
   if(p && p.side === 'me'){ sel = sel === i ? null : i; sel === null ? sfx.tick() : sfx.pick(); drawBoard(); pieceInfo(sel === null ? null : p);
+    if(sel !== null) showBoardHelp(boardMarkAt(i));
     if(sel !== null && p.e) $('#hand').innerHTML = `${eNames(p.e)} ${TYPE[p.t].name}`;
     return; }
-  if(p && p.side === 'en'){ sfx.enemyTap(); sel = null; drawBoard(); pieceInfo(p); $('#hand').textContent = 'Tap a piece, then a target'; return; }
+  if(p && p.side === 'en'){ sfx.enemyTap(); sel = null; drawBoard(); pieceInfo(p); showBoardHelp(boardMarkAt(i)); $('#hand').textContent = 'Tap a piece, then a target'; return; }
+  const mark=boardMarkAt(i);
+  if(mark){showBoardHelp(mark);return;}
   if(!p) sfx.tick();
   sel = null; drawBoard(); pieceInfo(null);
 }
@@ -11560,7 +11567,7 @@ const MOVES_TXT = {P:'Moves forward, captures diagonally', N:'Jumps in an L shap
 function pieceInfo(p){
   const el = $('#pinfo'); if(!el) return;
   if(!p){ const marks = B && !B.done ? boardMarks() : [];
-    el.className = 'pinfo idle'; el.innerHTML = `<span class="muted">${marks.length ? 'Tap a piece or a mark to see what it does' : 'Tap any piece to see its level and powers'}</span>${marks.length ? `<button class="btn ghost keybtn" id="keyBtn" aria-label="Board key: what the marks on the board do">Board key</button>` : ''}`;
+    el.className = 'pinfo idle'; el.innerHTML = `<span class="muted">${marks.length ? 'Tap a mark for details' : 'Tap any piece to see its level and powers'}</span>${marks.length ? `<button class="btn ghost keybtn" id="keyBtn" aria-label="Board key: what the marks on the board do">Board key</button>` : ''}`;
     const kb = el.querySelector('#keyBtn'); if(kb) kb.onclick = e => { e.stopPropagation(); boardKey(); }; return; }
   const T0 = TYPE[p.t];
   if(p.side === 'me' && p.t === 'K' && !MATCH){                       // the Crownrunner

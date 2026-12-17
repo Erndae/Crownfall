@@ -15,12 +15,17 @@ fresh("B.lights=[26];B.crates=[18];B.trapSq=[35];B.board[60]={t:'N',side:'me',id
 for(const m of JSON.parse(E('JSON.stringify(boardMarks())'))){assert(m.text.length>40&&m.text.length<240,m.k);assert(E(`!!BK_ICON.${m.k}`),m.k);}
 // what a tap on a marked square says
 assert(E('boardMarkAt(26)').includes('Green light on '));assert(E('boardMarkAt(18)').includes('Supply crate on '));assert(E('boardMarkAt(35)').includes(' on '));assert.equal(E('boardMarkAt(0)'),'');
+// A tapped piece reports its own marks and any terrain beneath it.
+fresh("B.bounty={id:7,pay:4};B.guardIds=[7];B.banner=[18];B.trapSq=[18];B.board[18]={t:'N',side:'en',id:7,sh:1};B.board[19]={t:'P',side:'en',id:8}");
+const details=E('boardMarkAt(18)');
+for(const effect of ['+$4','lose 1 swap','Marked defender','Royal banner on','Hidden by you','Armor']) assert(details.includes(effect),effect);
+assert.equal(E('boardMarkAt(19)'),'','No unrelated marks on an ordinary piece');
 E('B=null');assert.equal(E('boardMarks().length'),0);assert.equal(E('boardMarkAt(26)'),'');
 // the key text matches the rules it describes
 assert(src.includes("const lost = B.moves > 1 ? 1 : 0; B.moves -= lost;")&&src.includes('B.moves++; pop(at, \'Green light · +1 move\''),'Green light: +1 / -1, never the last');
 assert(src.includes('any piece except a pawn opens it for supplies; an enemy piece there first gains Armor'),'v225: supply crate wording');
 // wiring: tap an empty mark, the Board key button, and marked or Armored enemies in the info bar
-assert(src.includes("const mk = boardMarkAt(i); if(mk){ showTip(mk);")&&src.includes('id="keyBtn"')&&src.includes("kb.onclick = e => { e.stopPropagation(); boardKey(); }"));
+assert(src.includes("if(mark){showBoardHelp(mark);return;}")&&src.includes('id="keyBtn"')&&src.includes("kb.onclick = e => { e.stopPropagation(); boardKey(); }"));
 assert(src.includes("<b class=\"fxm\">Marked defender</b> · capture to unlock the score win"));
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=199);assert(fs.readFileSync(__dirname+'/sw.js','utf8').includes('crownfall-v'+RegExp.$1));
 console.log('PASS: key lists only the marks present, singular/plural and counts, tap reminders, texts match the rules, wired, version.');

@@ -25,6 +25,6 @@ E('B.banner=undefined');assert.equal(E('runBanner(27)'),false,'Older saved fight
 // key and wiring
 fight('ruler',['ruler'],'B.banner=[27]');assert.deepEqual(JSON.parse(E('JSON.stringify(boardMarks().map(m=>m.k))')),['banner']);assert(E('boardMarkAt(27)').includes('Royal banner on '));
 assert(src.includes('B.banner = bannerSquare(B.board);')&&src.includes('bountyClaim(victim, to); runBanner(to);')&&src.includes("enSafe('banner',()=>runBanner(to))"));
-assert(src.includes('class="banner-mark"')&&src.includes("coach('banner')")&&src.includes("out.push('Royal banner')"));
+assert(src.includes('class="banner-mark"')&& !src.includes("coach('banner')")&&src.includes("out.push('Royal banner')"));
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=205);assert(fs.readFileSync(__dirname+'/sw.js','utf8').includes('crownfall-v'+RegExp.$1));
 console.log('PASS: banner only against the Ruler, officers and Kings raise it, +1 Tactic/swap and Armor, -1 Tactic/swap if lost, key, wiring, version.');

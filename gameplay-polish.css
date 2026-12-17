@@ -941,3 +941,7 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 .shopscr .stall .tilelow .tl-row em{font-style:normal;font-size:12.5px;color:#ffd27a;white-space:nowrap}
 .shopscr .stall .tilelow .tl-row.last em{color:#ff7a84}
 .shopscr .stall .tilelow .tl-charge{flex:none;font-size:13px;padding:7px 10px;width:auto}
+
+.tip.bktip{bottom:max(12px,env(safe-area-inset-bottom));max-height:40dvh;overflow:auto;overscroll-behavior:contain}
+.tip.bktip .bk-row:first-child{margin-top:0}
+.tip.bktip .bk-close{position:sticky;top:0;float:right;margin:0 0 4px 6px;min-width:40px;min-height:40px;color:inherit;background:var(--bg-2);border:1px solid var(--line);border-radius:6px;font-size:20px;line-height:1}
