@@ -2,7 +2,13 @@
 (()=>{
  'use strict';
  const KEY='crownrunner-character-v1';
- const palettes={gold:{name:'Gold',fill:'#ffe14d',accent:'#e7bc76'},ivory:{name:'Ivory',fill:'#f0e5cf',accent:'#d8c6a3'},coral:{name:'Coral',fill:'#ffad94',accent:'#f28283'},mint:{name:'Mint',fill:'#9de0be',accent:'#70cbb0'},sky:{name:'Sky',fill:'#9bd5f1',accent:'#6cbada'},lilac:{name:'Lilac',fill:'#cfb5f3',accent:'#b193df'}};
+ const palettes={   // v379 banner colors: a main color and a trim for your whole army (Land colors = this Land's own set)
+  gold:{name:'Land colors',fill:'#ffe14d',accent:'#e7bc76'},
+  crimson:{name:'Crimson',fill:'#e8484f',accent:'#b8303a',trim:'#2a0a0e'},cobalt:{name:'Cobalt',fill:'#4f86f7',accent:'#2f5fc4',trim:'#0a1736'},
+  emerald:{name:'Emerald',fill:'#38c486',accent:'#21945f',trim:'#06291a'},royal:{name:'Royal Gold',fill:'#f2c440',accent:'#c99a1e',trim:'#3a2405'},
+  violet:{name:'Violet',fill:'#a173f2',accent:'#7a4dd0',trim:'#1f0d45'},copper:{name:'Copper',fill:'#e08a45',accent:'#b8652a',trim:'#341503'},
+  rose:{name:'Rose',fill:'#f57fae',accent:'#d45a8c',trim:'#3d0a22'},silver:{name:'Silver',fill:'#cdd6e0',accent:'#9aa8b8',trim:'#17212e'},
+  ivory:{name:'Ivory',fill:'#f0e5cf',accent:'#d8c6a3'},coral:{name:'Coral',fill:'#ffad94',accent:'#f28283'},mint:{name:'Mint',fill:'#9de0be',accent:'#70cbb0'},sky:{name:'Sky',fill:'#9bd5f1',accent:'#6cbada'},lilac:{name:'Lilac',fill:'#cfb5f3',accent:'#b193df'}};
  const crowns={classic:{name:'Classic',shape:'<path d="M19 9V7Q15 9 15.5 6.5Q15.5 4.5 19 6V4Q16.5 1 20 1Q23.5 1 21 4V6Q24.5 4.5 24.5 6.5Q25 9 21 7V9Z"/>'},street:{name:'Street',shape:'<path d="M12 9L16 13L20 7L24 13L28 9L26 17H14Z"/><path d="M20 3V7M17.5 4.5H22.5" fill="none"/>'},regal:{name:'Regal',shape:'<path d="M12 10L15 14L17 9L20 14L23 9L25 14L28 10L26 18H14Z"/><path d="M20 3V10M17 5H23" fill="none"/>'},runic:{name:'Runic',shape:'<path d="M20 3L25 8L20 15L15 8ZM12 11L15 15H25L28 11L26 19H14Z"/>'}};
  const crests={none:{name:'None',shape:''},diamond:{name:'Diamond',shape:'M20 22L23 26L20 29L17 26Z'},bolt:{name:'Spark',shape:'M21 21L17 26H20L19 30L24 24H21Z'},star:{name:'Star',shape:'M20 21L21.3 24L24.5 24.4L22 26.5L22.7 29.5L20 28L17.3 29.5L18 26.5L15.5 24.4L18.7 24Z'}};
  const designs=window.CrownfallPieceDesigns;
@@ -23,7 +29,7 @@
  function art(t,side='me',value=get(),material={}){
   const me=side!=='en',p=clean(me?value:{...defaults,pieceSet:'classic',size:'balanced',finish:'matte'}),id=designId(t,p),color=palettes[p.palette],fill=material.fill||(me?color.fill:'#7964b5'),stroke='#16111e',scale=sizes[p.size].scale;
   if(id==='classic'){
-   const ink=material.stroke||(me?'#111':'#ff3d9a'),paint=material.fill||(me?color.fill:'#161616');
+   const ink=material.stroke||(me?(color.trim||'#111'):'#ff3d9a'),paint=material.fill||(me?color.fill:'#161616');
    const silhouette=t==='K'&&me&&p.crown!=='classic'?crowns[p.crown].shape+designs.kingBody('classic'):designs.original(t);
    const shape=silhouette.replace('class="cut"',`style="stroke:${ink};fill:none"`).replace('class="eye"',`style="fill:${ink};stroke:none"`);
    return `<g class="piece-sculpture original-pieces" transform="translate(20 20) scale(${scale}) translate(-20 -20)" data-piece-design="classic" data-piece-render="original"><g style="fill:${paint};stroke:${ink}" stroke-width="2.1" stroke-linejoin="round">${shape}<rect x="9" y="30.5" width="22" height="5" rx="2"/></g>${t==='K'&&me?crest(p):''}</g>`;
@@ -48,7 +54,7 @@
    <div class="army-style-preview" aria-label="Your army preview"></div><p class="piece-hint">Changes apply to your pieces only.</p>
    ${field('armyStyle','Piece style',designs.sets,draft.pieceSet)}
    <p class="mixed-look-note" hidden>Individual piece styles are active. Choosing a set applies it to your whole army.</p>
-   <fieldset class="look-colors"><legend>Army color</legend><div class="character-colors">${Object.entries(palettes).map(([id,color])=>`<button type="button" class="character-option" data-color="${id}" aria-label="${color.name}" title="${color.name}" style="--swatch:${color.fill}"><i class="character-swatch" aria-hidden="true"></i><span>${color.name}</span></button>`).join('')}</div></fieldset>
+   <fieldset class="look-colors"><legend>Banner colors</legend><div class="character-colors">${Object.entries(palettes).map(([id,color])=>`<button type="button" class="character-option" data-color="${id}" aria-label="${color.name}" title="${color.name}" style="--swatch:${color.fill};--trim:${color.trim||'transparent'}"><i class="character-swatch" aria-hidden="true"></i><span>${color.name}</span></button>`).join('')}</div></fieldset>
    ${field('armySize','Piece size',sizes,draft.size)}
    <details class="look-more"><summary>More options</summary>
     ${field('armyFinish','Finish',finishes,draft.finish)}

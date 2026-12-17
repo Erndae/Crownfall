@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=378"></script>
-<script src="piece-designs.js?v=378"></script>
-<script src="character-style.js?v=378"></script>
-<script src="campaign-opponents.js?v=378"></script>
-<script src="campaign-dialogue.js?v=378"></script>
-<link rel="stylesheet" href="character-style.css?v=378">
+<script src="gameplay-polish.js?v=379"></script>
+<script src="piece-designs.js?v=379"></script>
+<script src="character-style.js?v=379"></script>
+<script src="campaign-opponents.js?v=379"></script>
+<script src="campaign-dialogue.js?v=379"></script>
+<link rel="stylesheet" href="character-style.css?v=379">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=378">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=378">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=378">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=379">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=379">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=379">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=378">
-<link rel="stylesheet" href="ruler-style.css?v=378">
-<link rel="stylesheet" href="gameplay-polish.css?v=378">
-<link rel="stylesheet" href="storybook.css?v=378">
-<link rel="stylesheet" href="outfitter.css?v=378">
+<link rel="stylesheet" href="city-board.css?v=379">
+<link rel="stylesheet" href="ruler-style.css?v=379">
+<link rel="stylesheet" href="gameplay-polish.css?v=379">
+<link rel="stylesheet" href="storybook.css?v=379">
+<link rel="stylesheet" href="outfitter.css?v=379">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2393,7 +2393,7 @@ function pieceSVG(t, side, e){
   const mat = el.length ? MAT[['crystal','iron','gold','fire','thorn'].find(x => el.includes(x))] : null;
   const customColor = me && CrownfallCharacter.get().palette !== 'gold';
   const fill = mat ? mat.fill : me ? (customColor ? CrownfallCharacter.palette().fill : 'var(--mef,#ffe14d)') : 'var(--enf,#161616)';
-  const stroke = mat ? mat.stroke : me ? 'var(--mes,#111)' : 'var(--enemy,#ff3d9a)';
+  const stroke = mat ? mat.stroke : me ? (customColor && CrownfallCharacter.palette().trim ? CrownfallCharacter.palette().trim : 'var(--mes,#111)') : 'var(--enemy,#ff3d9a)';   // v379: banner trim
   let back = '', front = '';
   if(el.includes('fire')) back += '<g class="flame"><path d="M8 34 Q5 22 11 15 Q11 21 14 22 Q13 12 20 4 Q21 13 26 15 Q27 10 29 9 Q35 20 32 34 Z" fill="#ff5a1f" opacity=".9"/><path d="M12 34 Q10 26 14 21 Q15 25 17 25 Q17 17 21 12 Q23 19 26 21 Q30 27 28 34 Z" fill="#ffd23d"/></g>';
   if(el.includes('thorn')) back += '<g fill="#1f8a3a" stroke="#0b3a17" stroke-width="1" stroke-linejoin="round"><path d="M9 33 L3 30 L9 30Z"/><path d="M31 33 L37 30 L31 30Z"/><path d="M10 26 L4 22 L11 23Z"/><path d="M30 26 L36 22 L29 23Z"/><path d="M13 19 L9 13 L15 17Z"/><path d="M27 19 L31 13 L25 17Z"/></g>';
@@ -3487,7 +3487,7 @@ function characterScreen(canShop=false,after){
     <div class="fit-scene" style="background-image:linear-gradient(90deg,#151619e8,transparent 80%),url('${LAND_ART[here]}')">
       <div class="fit-caption"><small>${landName}</small><strong></strong><span>${worldCrowns()} / 4 World Crowns</span></div><div class="fit-model" data-facing="front" data-view="full"></div><button type="button" class="fit-turn">Show back</button><button type="button" class="fit-full" hidden>Full view</button>
     </div><nav class="fit-tabs" aria-label="Equipment categories">${Object.entries(outfitSlots).filter(([k])=>k!=='pin' || OUTFIT.pin.some(i=>i.gift && outfitOwned(i))).map(([k,n])=>`<button type="button" data-slot="${k}">${n}</button>`).join('')}</nav>
-    <div class="fit-list"></div><footer><span class="fit-notice" role="status"></span><button class="fit-action" type="button"></button><button class="fit-army" type="button">Edit name &amp; army pieces</button></footer></div>`;
+    <div class="fit-list"></div><footer><span class="fit-notice" role="status"></span><button class="fit-action" type="button"></button><button class="fit-army" type="button">Name, pieces &amp; banner colors</button></footer></div>`;
   document.body.append(dialog);
   const q=s=>dialog.querySelector(s);
   function draw(message=''){
@@ -5277,7 +5277,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 378;
+const GAME_VERSION = 379;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9713,7 +9713,13 @@ async function reinforceShow(sq){
    a fight with no Initiative result keeps the default look. Nothing in the rules reads it. */
 const lightSide = () => { if(!B) return null; if(B.light === 'me' || B.light === 'en') return B.light;
   const r = B.roll; return r && r.state === 'done' && (r.first === 'me' || r.first === 'en') && !document.querySelector('.rollmodal') ? r.first : null; };
-function boardSides(el){ const ls = lightSide(); for(const x of [el, document.getElementById('pinfo')]) if(x){ x.classList.toggle('lme', ls === 'me'); x.classList.toggle('len', ls === 'en'); } }
+function boardSides(el){ const ls = lightSide(); const clash = bannerClash(ls); for(const x of [el, document.getElementById('pinfo')]) if(x){ x.classList.toggle('lme', ls === 'me'); x.classList.toggle('len', ls === 'en'); x.classList.toggle('bn-clash', clash); } }
+/* v379 banner colors: when your banner is close to the enemy's color in this Land, your pieces get a bright ring so the two armies never blur */
+function bannerClash(ls){
+  try{ const p = CrownfallCharacter.get(); if(!p || p.palette === 'gold') return false;
+    const hex = h => { const m = /#([0-9a-f]{6})/i.exec(h || ''); if(!m) return null; const n = parseInt(m[1], 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+    const mine = hex(CrownfallCharacter.palette().fill), foe = hex(getComputedStyle(document.body).getPropertyValue(ls === 'en' ? '--L-f' : '--D-f'));
+    if(!mine || !foe) return false; return Math.hypot(mine[0] - foe[0], mine[1] - foe[1], mine[2] - foe[2]) < 120; }catch(e){ return false; } }
 function confirmMoves(){try{return localStorage.getItem('crownfall-move-confirm')==='on';}catch{return false;}}
 function confirmMoveControl(){return `<button class="btn ghost" id="confirmMoves" role="switch" aria-checked="${confirmMoves()}">Confirm Move: ${confirmMoves()?'On':'Off'}</button><p class="muted" style="font-size:12px">When on, tap ✓ to confirm your move or ✕ to cancel.</p>`;}
 function bindConfirmMoves(m){m.querySelector('#confirmMoves').onclick=e=>{const on=!confirmMoves();try{localStorage.setItem('crownfall-move-confirm',on?'on':'off');}catch{}cancelMovePreview();e.currentTarget.textContent='Confirm Move: '+(on?'On':'Off');e.currentTarget.setAttribute('aria-checked',String(confirmMoves()));};}
