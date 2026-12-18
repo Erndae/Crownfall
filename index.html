@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=394"></script>
-<script src="piece-designs.js?v=394"></script>
-<script src="character-style.js?v=394"></script>
-<script src="campaign-opponents.js?v=394"></script>
-<script src="campaign-dialogue.js?v=394"></script>
-<link rel="stylesheet" href="character-style.css?v=394">
+<script src="gameplay-polish.js?v=395"></script>
+<script src="piece-designs.js?v=395"></script>
+<script src="character-style.js?v=395"></script>
+<script src="campaign-opponents.js?v=395"></script>
+<script src="campaign-dialogue.js?v=395"></script>
+<link rel="stylesheet" href="character-style.css?v=395">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=394">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=394">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=394">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=395">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=395">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=395">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=394">
-<link rel="stylesheet" href="ruler-style.css?v=394">
-<link rel="stylesheet" href="gameplay-polish.css?v=394">
-<link rel="stylesheet" href="storybook.css?v=394">
-<link rel="stylesheet" href="outfitter.css?v=394">
+<link rel="stylesheet" href="city-board.css?v=395">
+<link rel="stylesheet" href="ruler-style.css?v=395">
+<link rel="stylesheet" href="gameplay-polish.css?v=395">
+<link rel="stylesheet" href="storybook.css?v=395">
+<link rel="stylesheet" href="outfitter.css?v=395">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2629,6 +2629,11 @@ const STORY_ACHS = [
   {id:'sa_rest', story:true, hidden:true, name:'Let Them Rest', desc:'Put down both Thralls in one fight.'},   // v287 Hunger's Thralls
   {id:'sa_unbroken', story:true, hidden:true, name:'Unbroken', desc:'Win a fight in New Game+ 5 or later without a single Thrall rising.'},
   {id:'sa_grave', story:true, hidden:true, name:'Gravekeeper', desc:'Put down 10 Thralls.'},
+  // v395 the newer mechanics
+  {id:'sa_hold', story:true, name:'King of the Hill', desc:'Win a fight by holding the ringed square.'},
+  {id:'sa_called', story:true, name:'Called Shot', desc:'Win by taking the marked piece within your first 10 moves.'},
+  {id:'sa_beforeact', story:true, name:'Before They Act', desc:'Beat an enemy with a power before it ever uses it.'},
+  {id:'sa_finalrest', story:true, hidden:true, name:'Final Rest', desc:'Defeat the Crownless King without letting a single piece rise from the dead.'},
 ];
 ACHS.push(...STORY_ACHS);
 // v231: a campaign finished before difficulties existed was played on Normal (checked once)
@@ -3143,6 +3148,16 @@ function tone({f=440, f2=null, type='sine', dur=0.15, vol=0.2, at=0}={}){
   g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(vol, n+0.006); g.gain.exponentialRampToValueAtTime(0.0001, n+dur);
   o.connect(g).connect(a.destination); o.start(n); o.stop(n+dur+0.02);
 }
+/* v396 short sounds for the newer events (sound setting respected through ac(); music untouched) */
+const fxs = {
+  call:    () => { tone({f:196, f2:262, type:'sawtooth', dur:.32, vol:.05}); tone({f:262, f2:330, type:'sawtooth', dur:.28, vol:.04, at:.18}); kit.kick(.05, .35); },   // a horn and a drum: Backup
+  shield:  () => { tone({f:1320, f2:990, type:'triangle', dur:.35, vol:.06}); tone({f:1980, type:'sine', dur:.25, vol:.025, at:.02}); },                            // metal ring: Shield Call
+  blink:   () => { noise({type:'bandpass', f:900, f2:3200, dur:.22, vol:.12}); tone({f:520, f2:1040, type:'sine', dur:.18, vol:.04}); },                            // whoosh: Blink
+  trait:   () => { tone({f:440, f2:330, type:'square', dur:.18, vol:.03}); tone({f:330, f2:220, type:'square', dur:.22, vol:.03, at:.12}); },                         // Elite trait fires
+  toll:    () => { tone({f:1568, type:'triangle', dur:.07, vol:.05}); tone({f:1175, type:'triangle', dur:.07, vol:.05, at:.08}); tone({f:880, f2:440, type:'triangle', dur:.22, vol:.05, at:.16}); },   // coins going out
+  crumble: () => { noise({type:'lowpass', f:420, dur:.55, vol:.32}); tone({f:70, f2:38, type:'sine', dur:.5, vol:.12}); },                                             // stone giving way
+  win2:    () => { tone({f:523, type:'triangle', dur:.12, vol:.06}); tone({f:659, type:'triangle', dur:.12, vol:.06, at:.1}); tone({f:784, type:'triangle', dur:.3, vol:.07, at:.2}); },   // goal met
+};
 const kit = {
   kick: (at=0, v=0.7) => tone({f:150, f2:42, dur:0.22, vol:v, at}),
   snare: (at=0, v=0.35) => { noise({type:'highpass', f:1800, dur:0.16, vol:v, at}); tone({f:190, f2:150, type:'triangle', dur:0.09, vol:v*0.6, at}); },
@@ -4191,7 +4206,7 @@ async function foePowerTick(){
   if(at < 0){ fp.next = (B.enTurns || 0) + 1; save(); return foePowRefresh(); }   // nothing to do yet: it tries again next enemy move
   fp.uses++; fp.next = P.every ? (B.enTurns || 0) + P.every : Infinity;
   { logPos(msg, -1, at, 'fx'); save(); drawBoard(); const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); }
-    pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; try{ tone({f:330, f2:220, type:'triangle', dur:.25, vol:.06}); }catch(e2){} await sleep(calm ? 250 : 600); }
+    pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; try{ fxs[fp.id](); }catch(e2){} await sleep(calm ? 250 : 600); }   // v396
   foePowRefresh();
 }
 /* v387 ELITE TRAITS: the Elite foe of each circuit rolls one trait (fixed per foe name and circuit), shown first in its chips.
@@ -4228,7 +4243,7 @@ async function eliteTick(){
   }
   if(at < 0){ save(); return; }
   logPos(msg, -1, at, 'fx'); save(); drawBoard(); const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); }
-  pop(at, ELITE_TRAITS[et.id].name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; await sleep(calm ? 250 : 600);
+  pop(at, ELITE_TRAITS[et.id].name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; try{ fxs.trait(); }catch(e2){} await sleep(calm ? 250 : 600);
 }
 /* v388 OTHER WAYS TO WIN: about half of Rival and Circuit Boss fights add a third way to win, shown on the goal bar.
    mark · Take the marked piece (its best Rook, Bishop or Knight): taking it wins at once.
@@ -4249,8 +4264,8 @@ function objGoal(){ const o = objOn(); if(!o || o.done) return '';
   return o.k === 'mark' ? ` · TAKE ⌖ ${TYPE[o.t].name.toUpperCase()}` : ` · HOLD ${String(sqName(o.sq)).toUpperCase()} ${o.n}/3`; }   // short: fits a 320 phone
 function objAfterMove(victim){   // after each of your moves: true = this fight is won
   const o = objOn(); if(!o || o.done) return false;
-  if(o.k === 'mark' && victim && victim.id === o.id){ o.done = 1; logPos('You took the marked piece', -1, -1, 'fx'); return true; }
-  if(o.k === 'hold'){ const p = B.board[o.sq]; o.n = p && p.side === 'me' ? o.n + 1 : 0; if(o.n >= 3){ o.done = 1; logPos(`You held ${sqName(o.sq)}`, -1, o.sq, 'fx'); return true; } }
+  if(o.k === 'mark' && victim && victim.id === o.id){ o.done = 1; try{ fxs.win2(); }catch(e){} logPos('You took the marked piece', -1, -1, 'fx'); if((B.moveCount || 0) <= 10) unlockAch('sa_called', false); return true; }
+  if(o.k === 'hold'){ const p = B.board[o.sq]; o.n = p && p.side === 'me' ? o.n + 1 : 0; if(o.n >= 3){ o.done = 1; try{ fxs.win2(); }catch(e){} logPos(`You held ${sqName(o.sq)}`, -1, o.sq, 'fx'); unlockAch('sa_hold', false); return true; } }
   return false;
 }
 const PHASE_LINES = ['Enough games. Now I play for real.', 'You wanted my attention. You have it.', 'No more holding back.', 'Fine. Let’s finish this.'];
@@ -4286,7 +4301,7 @@ function hzScan(){   // after each move (yours or the enemy's): pieces that just
   for(const i of z.sq){ if(z.gone.includes(i)) continue; const p = B.board[i]; if(!p){ delete z.seen[i]; continue; } if(z.seen[i] === p.id) continue; z.seen[i] = p.id;
     if(z.k === 'toll' && p.side === 'me'){ if(RUN.money > 0){ RUN.money--; at = i; msg = 'Toll: −$1'; } }
     if(z.k === 'crumble'){ const had = p.sh || 0; p.sh = 0; z.gone.push(i); at = i; msg = had ? `The floor crumbles: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} loses its Armor` : 'The floor crumbles'; } }
-  if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ pop(at, msg.split(':')[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
+  if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ fxs[z.k](); }catch(e){} try{ pop(at, msg.split(':')[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
 /* v392 the enemy plays to the new rules (root moves only, in centipawns):
    marked piece: keep it out of your reach (−260 if you'd attack it undefended, −110 if defended);
    held square: knock you off it (+260 for taking your piece there, +70 for attacking it), or sit on it first (+45);
@@ -4311,7 +4326,10 @@ function thrallDown(){
   if((+((ACH.stats || {}).thr) || 0) >= 10) unlockAch('sa_grave', false);
 }
 function thrallWin(){   // at a won fight
-  try{ if(!thrallOn() || !B) return; if(!thrallList().some(t => t.done && t.sq != null)) unlockAch('sa_unbroken', false); }catch(e){}
+  try{ if(!B) return; const fp = B.fp; if(fp && fp.uses === 0 && fp.next !== Infinity) unlockAch('sa_beforeact', false);   // v395
+    if(!thrallOn()) return; const rose = thrallList().some(t => t.done && t.sq != null);
+    if(!rose && ngLevel() >= THRALL_NG) unlockAch('sa_unbroken', false);   // v395: New Game+ 5 only, as it says
+    if(!rose && isCrownless()) unlockAch('sa_finalrest', false); }catch(e){}
 }
 async function thrallRise(){   // after the enemy's reply: every Thrall that is due
   if(!B || B.won || B.done) return;
@@ -5472,7 +5490,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 394;
+const GAME_VERSION = 395;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
