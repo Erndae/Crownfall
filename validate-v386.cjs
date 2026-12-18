@@ -8,7 +8,9 @@ const setup=(land,ante,pow,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPa
   ${JSON.stringify(pcs)}.forEach(([s,t,side,sh])=>{const f=s.charCodeAt(0)-97,r=8-+s[1];B.board[r*8+f]={t,side,sh:sh||0,id:id++};});${pow?`B.fp={id:'${pow}',next:FOE_POWERS['${pow}'].first,uses:0};`:''}${extra}return 0})()`);
 // every Land gives its named foes a power from the Rival on; never the intro foe, Rulers or the Daily Run
 setup('street',1,null,[['e1','K','me'],['e8','K','en']]);assert.equal(E('foePowerOn()'),null,'intro foe: none');
-setup('street',2,null,[['e1','K','me'],['e8','K','en']]);assert(['call','shield','blink'].includes(E('foePowerOn().id')));
+setup('street',2,null,[['e1','K','me'],['e8','K','en']]);assert.equal(E('foePowerOn()'),null,'Crown City Rival: none');
+setup('street',4,null,[['e1','K','me'],['e8','K','en']]);assert(['call','shield','blink'].includes(E('foePowerOn().id')),'Crown City Circuit Boss: yes');
+setup('greek',2,null,[['e1','K','me'],['e8','K','en']]);assert(['call','shield','blink'].includes(E('foePowerOn().id')));
 setup('street',2,null,[['e1','K','me'],['e8','K','en']],'RUN.gauntlet=true;B.fp=null;');assert.equal(E('foePowerOn()'),null);
 // Shield Call: the most valuable piece you attack gains 1 Armor at its turn; chip counts down
 const pcs=[['e1','K','me'],['d1','Q','me'],['h8','K','en'],['d5','R','en'],['d7','N','en'],['a6','B','en']];

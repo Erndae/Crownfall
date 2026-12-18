@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=389"></script>
-<script src="piece-designs.js?v=389"></script>
-<script src="character-style.js?v=389"></script>
-<script src="campaign-opponents.js?v=389"></script>
-<script src="campaign-dialogue.js?v=389"></script>
-<link rel="stylesheet" href="character-style.css?v=389">
+<script src="gameplay-polish.js?v=390"></script>
+<script src="piece-designs.js?v=390"></script>
+<script src="character-style.js?v=390"></script>
+<script src="campaign-opponents.js?v=390"></script>
+<script src="campaign-dialogue.js?v=390"></script>
+<link rel="stylesheet" href="character-style.css?v=390">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=389">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=389">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=389">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=390">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=390">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=390">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=389">
-<link rel="stylesheet" href="ruler-style.css?v=389">
-<link rel="stylesheet" href="gameplay-polish.css?v=389">
-<link rel="stylesheet" href="storybook.css?v=389">
-<link rel="stylesheet" href="outfitter.css?v=389">
+<link rel="stylesheet" href="city-board.css?v=390">
+<link rel="stylesheet" href="ruler-style.css?v=390">
+<link rel="stylesheet" href="gameplay-polish.css?v=390">
+<link rel="stylesheet" href="storybook.css?v=390">
+<link rel="stylesheet" href="outfitter.css?v=390">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4156,6 +4156,7 @@ function foePowerFor(name){ const L = LAND_POWERS[land()]; if(!L || !name) retur
 function foePowerOn(){
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler') return null;
     const id = bossId(); if(!id || id === 'ruler' || (RUN.ante || 1) < 2) return null;
+    if(land() === 'street' && RUN.ante !== 4) return null;   // Crown City is where you learn: only its Circuit Bosses have a power
     if(!B.fp){ const k = foePowerFor(bossName(id)); if(!k) return null; B.fp = {id:k, next:FOE_POWERS[k].first, uses:0}; }
     return B.fp.uses < FOE_POWERS[B.fp.id].uses ? B.fp : null; }catch(e){ return null; } }
 const foePowLeft = fp => Math.max(1, fp.next - (B.enTurns || 0));
@@ -4197,7 +4198,7 @@ const ELITE_TRAITS = {
   vengeful:{name:'Vengeful',  tip:'After each capture you make, a nearby enemy piece gains 1 Armor (4 times).'},
   ironclad:{name:'Ironclad',  tip:'Its Queen and Rooks start the fight with 1 Armor.'}};
 function eliteTrait(){
-  try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || RUN.ante !== 3) return null;
+  try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || RUN.ante !== 3 || land() === 'street') return null;   // (not in Crown City)
     const id = bossId(); if(!id || id === 'ruler') return null;
     if(!B.et){ const ks = Object.keys(ELITE_TRAITS); let h = 7; for(const ch of bossName(id) + (RUN.circuit || '')) h = (h * 33 + ch.charCodeAt(0)) >>> 0;
       B.et = {id:ks[h % ks.length], n:0, q:[]};
@@ -4240,7 +4241,7 @@ function objOn(){
     else B.obj = {k:'hold', sq:[27, 28, 35, 36][(h >> 5) % 4], n:0};
     return B.obj; }catch(e){ return null; } }
 function objGoal(){ const o = objOn(); if(!o || o.done) return '';
-  return o.k === 'mark' ? ` OR TAKE THE MARKED ${TYPE[o.t].name.toUpperCase()}` : ` OR HOLD ${String(sqName(o.sq)).toUpperCase()} (${o.n}/3)`; }
+  return o.k === 'mark' ? ` · TAKE ⌖ ${TYPE[o.t].name.toUpperCase()}` : ` · HOLD ${String(sqName(o.sq)).toUpperCase()} ${o.n}/3`; }   // short: fits a 320 phone
 function objAfterMove(victim){   // after each of your moves: true = this fight is won
   const o = objOn(); if(!o || o.done) return false;
   if(o.k === 'mark' && victim && victim.id === o.id){ o.done = 1; logPos('You took the marked piece', -1, -1, 'fx'); return true; }
@@ -5449,7 +5450,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 389;
+const GAME_VERSION = 390;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9917,7 +9918,7 @@ function guardBrief(planned=false){
   return `<p class="guard-brief"><b>Guard encounter · ${n} defender${n === 1 ? '' : 's'} left</b><br>Remove both shield-marked defenders and reach the score target, or checkmate to win immediately. All combo points still count.</p>`;
 }
 
-function goalText(){if(oldGame())return 'CHECKMATE WINS';if(objGoal()&&!(B?.guardIds&&guardsLeft())&&!B?.pendingWin)return `CHECKMATE, ${B.target.toLocaleString()} POINTS${objGoal()}`;if(B?.guardIds && guardsLeft())return `CHECKMATE OR ${B.target.toLocaleString()} POINTS + ${guardsLeft()} DEFENDERS`;return CrownfallPolish.objective({score:B?.score,target:B?.target,pending:B?.pendingWin,mateOnly:finalPhase()&&!B?.ckFinal,hold:B?.ckFinal&&B.score>=B.target&&B.moveCount<=Math.max(B.ckFinalAt,B.ckHoldAt??-1),moves:B?.moveLimit?B.moves:null});}
+function goalText(){if(oldGame())return 'CHECKMATE WINS';if(objGoal()&&!(B?.guardIds&&guardsLeft())&&!B?.pendingWin)return `CHECKMATE · ${B.target.toLocaleString()} PTS${objGoal()}`;if(B?.guardIds && guardsLeft())return `CHECKMATE OR ${B.target.toLocaleString()} POINTS + ${guardsLeft()} DEFENDERS`;return CrownfallPolish.objective({score:B?.score,target:B?.target,pending:B?.pendingWin,mateOnly:finalPhase()&&!B?.ckFinal,hold:B?.ckFinal&&B.score>=B.target&&B.moveCount<=Math.max(B.ckFinalAt,B.ckHoldAt??-1),moves:B?.moveLimit?B.moves:null});}
 function encounterHTML(planned=false){
   const plan=planned&&RUN&&!RUN.gauntlet?campaignBossPlan(RUN):null;
   const f=CrownfallPolish.formation(plan?.signature||B?.ai?.sig,plan?.style||B?.ai?.style);
@@ -10280,6 +10281,29 @@ function pop(i, txt, cls){
   const el = document.createElement('div'); el.className = 'pop ' + (cls||''); el.textContent = txt;
   el.style.left = (s.left - a.left + s.width/2) + 'px'; el.style.top = (s.top - a.top) + 'px';
   bw.appendChild(el); setTimeout(() => el.remove(), 900);
+}
+/* v390 KNOCKBACK: one look for every knockback (your King or the enemy King bounced off Armor, an Armored checker
+   knocked out of check). The board must already show the piece on 'to'. A shockwave and shield shards burst where
+   it was hit, the board jolts, the piece is flung from the hit square and skids into place with a tumble, and a
+   puff of dust rises where it lands. Reduced motion: only a short flash on both squares. */
+async function knockFx(from, to){
+  const sa = document.querySelector(`.sq[data-i="${from}"]`), sb = document.querySelector(`.sq[data-i="${to}"]`), board = document.getElementById('board');
+  if(!sa || !sb) return;
+  const ring = (sq, cls, ms) => { const d = document.createElement('span'); d.className = cls; sq.appendChild(d); setTimeout(() => d.remove(), ms); return d; };
+  if(calm){ sa.classList.add('kb-flash'); sb.classList.add('kb-flash'); await sleep(260); sa.classList.remove('kb-flash'); sb.classList.remove('kb-flash'); return; }
+  ring(sa, 'kb-burst', 700); for(let k = 0; k < 6; k++){ const d = ring(sa, 'kb-shard', 700); d.style.setProperty('--a', (k * 60 + 15) + 'deg'); }
+  try{ board && board.animate([{transform:'translate(0,0)'},{transform:'translate(-3px,2px)'},{transform:'translate(3px,-2px)'},{transform:'translate(-2px,1px)'},{transform:'translate(0,0)'}], {duration:220}); }catch(e){}
+  const pc = sb.querySelector('.pc'); if(!pc) return;
+  const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = ra.left - rb.left, dy = ra.top - rb.top, len = Math.hypot(dx, dy) || 1;
+  const ox = -dx / len * rb.width * 0.16, oy = -dy / len * rb.height * 0.16, spin = dx > 0 ? -1 : 1;
+  pc.style.zIndex = 6; pc.style.animation = 'none';
+  try{ await pc.animate([
+    {transform:`translate(${dx}px,${dy}px) scale(1.18) rotate(0deg)`, filter:'brightness(2)'},
+    {transform:`translate(${ox}px,${oy}px) scale(1.05) rotate(${spin * 28}deg)`, filter:'brightness(1.3)', offset:.6},
+    {transform:`translate(${-ox * .35}px,${-oy * .35}px) scale(.97) rotate(${-spin * 8}deg)`, offset:.82},
+    {transform:'translate(0,0) scale(1) rotate(0deg)', filter:'none'}], {duration:T(680), easing:'cubic-bezier(.35,.55,.3,1)'}).finished; }catch(e){}
+  pc.style.zIndex = ''; pc.style.animation = '';
+  ring(sb, 'kb-dust', 600);
 }
 function animateMove(from, to, style){
   const a = document.querySelector(`.sq[data-i="${from}"]`), b = document.querySelector(`.sq[data-i="${to}"]`);
@@ -10806,7 +10830,7 @@ async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){
   B.board = nb; const left = B.board[asq].sh;
   kit.clap(0, 0.4); tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
   pop(asq, left ? `Armor holds! ${left} left` : 'Armor broken!', 'fxg');
-  if(ckb != null){ await sleep(T(160)); const kv = B.board[asq]; B.board = B.board.slice(); B.board[ckb] = kv; B.board[asq] = null; drawBoard(); try{ await animateMove(asq, ckb); }catch(e){} drawBoard(); pop(ckb, 'Knocked back!', 'fxg'); kit.kick(0, 0.3);
+  if(ckb != null){ await sleep(T(160)); const kv = B.board[asq]; B.board = B.board.slice(); B.board[ckb] = kv; B.board[asq] = null; drawBoard(); try{ await knockFx(asq, ckb); }catch(e){} pop(ckb, 'Knocked back!', 'fxg'); kit.kick(0, 0.3);   // v390
     logPos(`You: your ${TYPE[mover.t].name} knocks the checking ${TYPE[victim.t].name} back to ${sqName(ckb)}`, asq, ckb, 'me'); }
   $('#hand').textContent = ckb != null ? `Knocked back! The enemy ${TYPE[victim.t].name} loses a layer and stops checking your King` : kb != null ? `The enemy ${TYPE[victim.t].name}'s Armor knocks your King back` : `The enemy ${TYPE[victim.t].name}'s Armor blocks your ${TYPE[mover.t].name}${left ? ` (${left} left)` : ', Armor broken'}`;
   logPos(`You: ${TYPE[mover.t].name} attacks the Armored ${TYPE[victim.t].name} on ${sqName(asq)}, ${left ? 'one layer breaks' : 'its Armor breaks'}${kb != null ? `, King knocked back to ${sqName(kb)}` : ''}`, from, kb != null ? kb : from, 'me');
@@ -10814,7 +10838,8 @@ async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){
   if(B.moveCount == null) B.moveCount = Math.max(0, (B.movesStart || 0) - B.moves);
   if(!bonusMove) B.moves--; B.moveCount++; if(B.ckFinal) B.ckMoves = (B.ckMoves || 0) + 1;
   B.seen = B.seen || {}; B.seen[posKey(B.board)] = 1; B.streak = 0;
-  drawBoard(); showCombo(); updateHud(); await sleep(T(300));
+  drawBoard(); if(kb != null){ try{ await knockFx(asq, kb); }catch(e){} }   // v390: your King flung back off the Armor
+  showCombo(); updateHud(); await sleep(T(300));
   if(strike){ busy = false; save(); drawBoard(); $('#hand').innerHTML = '<span class="money">Strike</span> Still your move'; return; }
   return endTurn(kb != null ? kb : from);
 }
@@ -11526,7 +11551,7 @@ async function enemyExec(plan, sub){
         $('#hand').textContent = `Armor blocked the King: your ${TYPE[lost.t].name} holds${lost.sh ? ` (${lost.sh} left)` : ', Armor broken'}`;
         logPos(`Enemy: King attacks your Armored ${TYPE[lost.t].name}, Armor blocks it and the King is knocked back to ${sqName(kb)}`, k, kb, 'en'); });
       if(dblRule()) B.shadowFirst = kb;
-      await enSafe('kb end', async () => { crSync(); drawBoard(); await sleep(T(300)); });
+      await enSafe('kb end', async () => { crSync(); drawBoard(); try{ await knockFx(to, kb); }catch(e){} await sleep(T(200)); });   // v390
       return true;
     }
   }
@@ -11536,7 +11561,7 @@ async function enemyExec(plan, sub){
       if(a && sa && sb && !calm){ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
         a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`, offset:.45},{transform:'translate(0,0)'}], {duration:T(420), easing:'ease-out'}).finished.catch(()=>{}); } });
     const nb = B.board.slice(); nb[eckb] = {...lost, sh:lost.sh - 1}; nb[to] = null; B.board = nb; enCommitted = true; try{ laArmor(nb[eckb]); }catch(e){}
-    await enSafe('ckb fx', async () => { drawBoard(); try{ await animateMove(to, eckb); }catch(e){} drawBoard(); kit.clap(0, 0.4); kit.kick(0, 0.3);
+    await enSafe('ckb fx', async () => { drawBoard(); try{ await knockFx(to, eckb); }catch(e){} kit.clap(0, 0.4); kit.kick(0, 0.3);   // v390
       pop(eckb, nb[eckb].sh ? 'Knocked back!' : 'Knocked back! Armor broken', 'fxg');
       $('#hand').textContent = `Knocked back! Your ${TYPE[lost.t].name} loses a layer and stops checking the enemy King`;
       logPos(`Enemy: ${TYPE[mover.t].name} knocks your checking ${TYPE[lost.t].name} back to ${sqName(eckb)}`, to, eckb, 'en'); });

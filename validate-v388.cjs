@@ -12,10 +12,10 @@ let got=0,kinds=new Set();for(let k=0;k<40;k++){setup(2,null,base,`RUN.circuit='
 assert(got>=10&&got<=30,'about half: '+got);assert(kinds.has('mark')&&kinds.has('hold'));
 setup(3,null,base);assert.equal(E('objOn()'),null);setup(1,null,base);assert.equal(E('objOn()'),null);
 // mark: the best of R/B/N; taking it wins
-setup(2,null,base,"RUN.circuit='x';B.obj={k:'mark',id:4,t:'R'};");assert.match(E('goalText()'),/OR TAKE THE MARKED ROOK/);
+setup(2,null,base,"RUN.circuit='x';B.obj={k:'mark',id:4,t:'R'};");assert.match(E('goalText()'),/TAKE ⌖ ROOK/);
 assert.equal(E(`objAfterMove(B.board[${sq('c6')}])`),false);assert.equal(E(`objAfterMove(B.board[${sq('d5')}])`),true);
 // hold: three of your turns in a row on the square; leaving it resets
-setup(4,"{k:'hold',sq:"+sq('e4')+",n:0}",base);assert.match(E('goalText()'),/OR HOLD E4 \(0\/3\)/);
+setup(4,"{k:'hold',sq:"+sq('e4')+",n:0}",base);assert.match(E('goalText()'),/HOLD E4 0\/3/);
 E(`B.board[${sq('e4')}]={t:'N',side:'me',id:50}`);assert.equal(E('objAfterMove(null)'),false);assert.equal(E('objAfterMove(null)'),false);
 E(`B.board[${sq('e4')}]=null`);assert.equal(E('objAfterMove(null)'),false);assert.equal(E('B.obj.n'),0,'reset');
 E(`B.board[${sq('e4')}]={t:'N',side:'me',id:50}`);E('objAfterMove(null)');E('objAfterMove(null)');assert.equal(E('objAfterMove(null)'),true);
