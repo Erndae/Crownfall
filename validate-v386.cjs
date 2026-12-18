@@ -23,5 +23,5 @@ assert.equal(E(`B.board[${sq('a7')}].t`),'R');assert.equal(E(`B.board[${sq('d5')
 // Backup: squares shown 3 moves ahead, arrives once, never more than 16 pieces
 setup('throne',2,'call',[['e1','K','me'],['h8','K','en']]);E('B.enTurns=1');assert.equal(E('Object.keys(callGraves(B.board)).length'),0,'not shown yet');
 E('B.enTurns=2');assert.equal(E('Object.keys(callGraves(B.board)).length'),3);E('B.enTurns=5');E('foePowerTick()');assert.equal(E("B.board.filter(q=>q&&q.side==='en').length"),4);assert.equal(E('foePowerOn()'),null,'once');
-assert(src.includes('await foePowerTick();   // v386 foe powers')&&src.includes('${sigChip()}${foePowChip()}'));
+assert(src.includes('await foePowerTick();   // v386 foe powers')&&src.includes('${foePowChip()}</span>'));
 console.log('PASS: v386 foe powers (Backup, Shield Call, Blink) with countdown chip and Backup squares; intro/Rulers/Daily Run excluded; version.');
