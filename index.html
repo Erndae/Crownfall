@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=395"></script>
-<script src="piece-designs.js?v=395"></script>
-<script src="character-style.js?v=395"></script>
-<script src="campaign-opponents.js?v=395"></script>
-<script src="campaign-dialogue.js?v=395"></script>
-<link rel="stylesheet" href="character-style.css?v=395">
+<script src="gameplay-polish.js?v=396"></script>
+<script src="piece-designs.js?v=396"></script>
+<script src="character-style.js?v=396"></script>
+<script src="campaign-opponents.js?v=396"></script>
+<script src="campaign-dialogue.js?v=396"></script>
+<link rel="stylesheet" href="character-style.css?v=396">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=395">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=395">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=395">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=396">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=396">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=396">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=395">
-<link rel="stylesheet" href="ruler-style.css?v=395">
-<link rel="stylesheet" href="gameplay-polish.css?v=395">
-<link rel="stylesheet" href="storybook.css?v=395">
-<link rel="stylesheet" href="outfitter.css?v=395">
+<link rel="stylesheet" href="city-board.css?v=396">
+<link rel="stylesheet" href="ruler-style.css?v=396">
+<link rel="stylesheet" href="gameplay-polish.css?v=396">
+<link rel="stylesheet" href="storybook.css?v=396">
+<link rel="stylesheet" href="outfitter.css?v=396">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5490,7 +5490,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 395;
+const GAME_VERSION = 396;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -10356,6 +10356,8 @@ async function knockFx(from, to){
   if(!sa || !sb) return;
   const ring = (sq, cls, ms) => { const d = document.createElement('span'); d.className = cls; sq.appendChild(d); setTimeout(() => d.remove(), ms); return d; };
   if(calm){ sa.classList.add('kb-flash'); sb.classList.add('kb-flash'); await sleep(260); sa.classList.remove('kb-flash'); sb.classList.remove('kb-flash'); return; }
+  { const vp = sa.querySelector('.pc'); if(vp){ const r0 = sa.getBoundingClientRect(), r1 = sb.getBoundingClientRect(), ux = r0.left - r1.left, uy = r0.top - r1.top, ul = Math.hypot(ux, uy) || 1, k = r0.width * 0.1;   // v396: the Armored piece takes the hit
+    try{ vp.animate([{transform:'translate(0,0)', filter:'brightness(1)'},{transform:`translate(${ux / ul * k}px,${uy / ul * k}px)`, filter:'brightness(2.2) drop-shadow(0 0 6px #ffe08a)', offset:.25},{transform:`translate(${-ux / ul * k * .3}px,${-uy / ul * k * .3}px)`, offset:.6},{transform:'translate(0,0)', filter:'brightness(1)'}], {duration:T(420), easing:'ease-out'}); }catch(e){} } }
   ring(sa, 'kb-burst', 700); for(let k = 0; k < 6; k++){ const d = ring(sa, 'kb-shard', 700); d.style.setProperty('--a', (k * 60 + 15) + 'deg'); }
   try{ board && board.animate([{transform:'translate(0,0)'},{transform:'translate(-3px,2px)'},{transform:'translate(3px,-2px)'},{transform:'translate(-2px,1px)'},{transform:'translate(0,0)'}], {duration:220}); }catch(e){}
   const pc = sb.querySelector('.pc'); if(!pc) return;
@@ -10886,15 +10888,18 @@ async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){
   if(mover.t === 'K'){ const sq = kbSquares(B.board, from, asq); if(!sq.length){ busy = false; drawBoard(); return; } kb = sq[0];
     let best = null; for(const q of sq){ const nb = B.board.slice(); nb[asq] = {...nb[asq], sh:nb[asq].sh - 1}; nb[q] = nb[from]; nb[from] = null;
       const v = -CFAI.evalGame(nb, AI_MAX); if(!best || v > best.v) best = {q, v}; } kb = best.q; }   // the safest square for you (the engine's view, flipped)
+  const nb0 = B.board.slice(); nb0[asq] = {...victim, sh:victim.sh - 1};
+  const plain = kb == null && !(inCheck(nb0, 'me') && ckbSquare(B.board, from, asq) != null);   // v396: a plain hit flings the attacker back
   drawBoard();
   const a = document.querySelector(`.sq[data-i="${from}"] .pc`), sa = document.querySelector(`.sq[data-i="${from}"]`), sb = document.querySelector(`.sq[data-i="${asq}"]`);
   if(a && sa && sb && !calm){ try{ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
-    a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`, offset:.45},{transform:`translate(${dx*0.4}px,${dy*0.4}px) rotate(-18deg)`, offset:.7},{transform:'translate(0,0)'}], {duration:T(520), easing:'ease-out'}).finished.catch(() => {}); }catch(e){} }
+    a.style.zIndex = 6; await (plain ? a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`}], {duration:T(230), easing:'ease-in'}) : a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`, offset:.45},{transform:`translate(${dx*0.4}px,${dy*0.4}px) rotate(-18deg)`, offset:.7},{transform:'translate(0,0)'}], {duration:T(520), easing:'ease-out'})).finished.catch(() => {}); }catch(e){} }
   const nb = B.board.slice(); nb[asq] = {...victim, sh:victim.sh - 1}; if(kb != null){ nb[kb] = nb[from]; nb[from] = null; }
   const ckb = kb == null && inCheck(nb, 'me') ? ckbSquare(B.board, from, asq) : null;   // v269: an Armored checker is knocked back
   B.board = nb; const left = B.board[asq].sh;
   kit.clap(0, 0.4); tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
   pop(asq, left ? `Armor holds! ${left} left` : 'Armor broken!', 'fxg');
+  if(plain){ drawBoard(); try{ await knockFx(asq, from); }catch(e){} }   // v396: the attacker is flung back off the Armor
   if(ckb != null){ await sleep(T(160)); const kv = B.board[asq]; B.board = B.board.slice(); B.board[ckb] = kv; B.board[asq] = null; drawBoard(); try{ await knockFx(asq, ckb); }catch(e){} pop(ckb, 'Knocked back!', 'fxg'); kit.kick(0, 0.3);   // v390
     logPos(`You: your ${TYPE[mover.t].name} knocks the checking ${TYPE[victim.t].name} back to ${sqName(ckb)}`, asq, ckb, 'me'); }
   $('#hand').textContent = ckb != null ? `Knocked back! The enemy ${TYPE[victim.t].name} loses a layer and stops checking your King` : kb != null ? `The enemy ${TYPE[victim.t].name}'s Armor knocks your King back` : `The enemy ${TYPE[victim.t].name}'s Armor blocks your ${TYPE[mover.t].name}${left ? ` (${left} left)` : ', Armor broken'}`;
@@ -11637,9 +11642,9 @@ async function enemyExec(plan, sub){
   if(lost && lost.sh > 0 && !armorCheck){
     await enSafe('bounce anim', async () => { const a = document.querySelector(`.sq[data-i="${from}"] .pc`), sa = document.querySelector(`.sq[data-i="${from}"]`), sb = document.querySelector(`.sq[data-i="${to}"]`);
       if(a && sa && sb && !calm){ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
-        a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`, offset:.45},{transform:`translate(${dx*0.4}px,${dy*0.4}px) rotate(-18deg)`, offset:.7},{transform:'translate(0,0)'}], {duration:T(520), easing:'ease-out'}).finished.catch(()=>{}); } });
+        a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`}], {duration:T(230), easing:'ease-in'}).finished.catch(()=>{}); } });   // v396: lunge in…
     lost.sh--; enCommitted = true; try{ laArmor(lost); }catch(e){}
-    await enSafe('bounce fx', async () => { kit.clap(0, 0.4); tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
+    await enSafe('bounce fx', async () => { drawBoard(); try{ await knockFx(to, from); }catch(e){} kit.clap(0, 0.4);   // …and get flung back off your Armor tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
       pop(to, lost.sh ? `Blocked! ${lost.sh} left` : 'Blocked! Armor broken', 'fxg');
       $('#hand').textContent = `Your Armored ${TYPE[lost.t].name} blocked the ${TYPE[mover.t].name}`;
       logPos(`Enemy: ${TYPE[mover.t].name} attacks your Armored ${TYPE[lost.t].name} and bounces off`, from, to, 'en'); });
