@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=386"></script>
-<script src="piece-designs.js?v=386"></script>
-<script src="character-style.js?v=386"></script>
-<script src="campaign-opponents.js?v=386"></script>
-<script src="campaign-dialogue.js?v=386"></script>
-<link rel="stylesheet" href="character-style.css?v=386">
+<script src="gameplay-polish.js?v=387"></script>
+<script src="piece-designs.js?v=387"></script>
+<script src="character-style.js?v=387"></script>
+<script src="campaign-opponents.js?v=387"></script>
+<script src="campaign-dialogue.js?v=387"></script>
+<link rel="stylesheet" href="character-style.css?v=387">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=386">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=386">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=386">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=387">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=387">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=387">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=386">
-<link rel="stylesheet" href="ruler-style.css?v=386">
-<link rel="stylesheet" href="gameplay-polish.css?v=386">
-<link rel="stylesheet" href="storybook.css?v=386">
-<link rel="stylesheet" href="outfitter.css?v=386">
+<link rel="stylesheet" href="city-board.css?v=387">
+<link rel="stylesheet" href="ruler-style.css?v=387">
+<link rel="stylesheet" href="gameplay-polish.css?v=387">
+<link rel="stylesheet" href="storybook.css?v=387">
+<link rel="stylesheet" href="outfitter.css?v=387">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4188,6 +4188,42 @@ async function foePowerTick(){
     pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; try{ tone({f:330, f2:220, type:'triangle', dur:.25, vol:.06}); }catch(e2){} await sleep(calm ? 250 : 600); }
   foePowRefresh();
 }
+/* v387 ELITE TRAITS: the Elite foe of each circuit rolls one trait (fixed per foe name and circuit), shown first in its chips.
+   split    · Splitting: the first Queen or Rook you take splits into two lesser pieces at its next move (Q → 2 Bishops, R → 2 Pawns).
+   vengeful · Vengeful: after each of your captures, an enemy piece next to that square gains 1 Armor (4 times a fight).
+   ironclad · Ironclad: its Queen and Rooks start the fight with 1 Armor.   B.et = {id, n, q:[], split} */
+const ELITE_TRAITS = {
+  split:   {name:'Splitting', tip:'The first Queen or Rook you take splits into two lesser pieces.'},
+  vengeful:{name:'Vengeful',  tip:'After each capture you make, a nearby enemy piece gains 1 Armor (4 times).'},
+  ironclad:{name:'Ironclad',  tip:'Its Queen and Rooks start the fight with 1 Armor.'}};
+function eliteTrait(){
+  try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || RUN.ante !== 3) return null;
+    const id = bossId(); if(!id || id === 'ruler') return null;
+    if(!B.et){ const ks = Object.keys(ELITE_TRAITS); let h = 7; for(const ch of bossName(id) + (RUN.circuit || '')) h = (h * 33 + ch.charCodeAt(0)) >>> 0;
+      B.et = {id:ks[h % ks.length], n:0, q:[]};
+      if(B.et.id === 'ironclad') B.board.forEach(q => { if(q && q.side === 'en' && (q.t === 'Q' || q.t === 'R')) q.sh = Math.max(q.sh || 0, 1); }); }
+    return B.et; }catch(e){ return null; } }
+function eliteChip(){ const et = eliteTrait(); if(!et) return ''; const T = ELITE_TRAITS[et.id]; return `<small class="fpow etrait" data-trait="${et.id}" title="${T.tip}">★ ${T.name}</small>`; }
+function eliteMark(victim, to){   // your capture (before it lands)
+  const et = eliteTrait(); if(!et || !victim || victim.side !== 'en' || victim.t === 'K' || victim.thrall) return;
+  if(et.id === 'split' && !et.split && (victim.t === 'Q' || victim.t === 'R')){ et.split = 1; const t = victim.t === 'Q' ? 'B' : 'P'; et.q.push({t, file:to % 8}, {t, file:to % 8}); }
+  if(et.id === 'vengeful' && et.n < 4) et.q.push({arm:to});
+}
+function eliteGraves(b){ const out = {}, et = B && B.et; if(!et || !et.q.length || B.done) return out; const nb = b.slice();
+  for(const x of et.q){ if(!x.t) continue; const i = thrallSquare(nb, x.t, x.file); if(i >= 0){ nb[i] = {t:x.t, side:'en'}; out[i] = {t:x.t, left:1, call:true}; } } return out; }
+async function eliteTick(){
+  const et = eliteTrait(); if(!et || !et.q.length || B.done || B.won) return; const b = B.board, q = et.q.splice(0); let at = -1, msg = '';
+  const room = () => 16 - b.filter(p => p && p.side === 'en').length, val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0);
+  for(const x of q){
+    if(x.t){ if(room() <= 0) continue; const i = thrallSquare(b, x.t, x.file); if(i < 0) continue; b[i] = {t:x.t, side:'en', id:uid++, sh:0}; at = i; msg = `Splitting: two enemy ${TYPE[x.t].name}s take its place`; }
+    else if(et.n < 4){ const [r, c] = rc(x.arm); const near = [];
+      for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if((dr || dc) && rr >= 0 && rr < 8 && cc >= 0 && cc < 8){ const i = rr * 8 + cc, p = b[i]; if(p && p.side === 'en' && p.t !== 'K' && (p.sh || 0) < 2) near.push(i); } }
+      near.sort((x2, y2) => val(b[y2].t) - val(b[x2].t)); if(near.length){ const i = near[0]; b[i].sh = (b[i].sh || 0) + 1; et.n++; at = i; msg = `Vengeful: enemy ${TYPE[b[i].t].name} gains Armor`; } }
+  }
+  if(at < 0){ save(); return; }
+  logPos(msg, -1, at, 'fx'); save(); drawBoard(); const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); }
+  pop(at, ELITE_TRAITS[et.id].name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; await sleep(calm ? 250 : 600);
+}
 function thrallDown(){
   B.thrallDown = (B.thrallDown || 0) + 1;
   try{ if(!(typeof MATCH !== 'undefined' && MATCH) && !(RUN && RUN.gauntlet)) recBump(st => recAdd(st, 'thr')); }catch(e){}
@@ -5356,7 +5392,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 386;
+const GAME_VERSION = 387;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8922,7 +8958,7 @@ function playBlind(resumed){
   if(!resumed && !calm && campaignGearActive()) app.animate?.([{opacity:.45},{opacity:1}],{duration:210,easing:'ease-out'});
   app.innerHTML = `
     <div class="phud">
-      <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}${foePowChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
+      <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}${eliteChip()}${foePowChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
       <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div>${campaignGearActive()?'<button class="tacbtn" id="growthBtn" aria-label="Army bonuses and legendary pieces"><small>Army</small><b>♛</b></button>':`<button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>`}${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
     </div>
     <div class="pscore">
@@ -9922,7 +9958,7 @@ function drawBoard(){
   const displayBoard=movePreview?.position||B.board;
   const threats = new Set(attacksOn(displayBoard, 'en'));
   const legal = !movePreview&&sel !== null ? legalMoves(sel) : [];
-  const graves = {...callGraves(displayBoard), ...thrallGraves(displayBoard)};   // v385 · v386: Backup squares too
+  const graves = {...callGraves(displayBoard), ...eliteGraves(displayBoard), ...thrallGraves(displayBoard)};   // v385 · v386: Backup squares too
   let h = '';
   for(let i=0;i<64;i++){
     const [r,c] = rc(i), p = displayBoard[i];
@@ -10602,6 +10638,7 @@ async function doMove(from, to, pt){
   const counter = counterAfterMove(from,to,pt);
   if(victim && victim.side === 'en') B.recCap = (B.recCap || 0) + 1;   // v281 Campaign Record
   thrallMark(victim, to);   // v282 Hunger's Thralls
+  eliteMark(victim, to);   // v387 Elite traits
   if(victim && victim.side === 'en' && twistOn('payday')){ RUN.money = (RUN.money || 0) + 1; setTimeout(() => { try{ pop(to, '+$1', 'fxg'); }catch(e){} }, 300); }   // v291 Payday
   if(victim && victim.side === 'en' && victim.thrall) thrallDown();   // v287
   if(window.__ptel){ const pt0 = B.ptel || (B.ptel = {mv:{}, cap:{}}); pt0.mv[mover.t] = (pt0.mv[mover.t] || 0) + 1; if(victim) pt0.cap[mover.t] = (pt0.cap[mover.t] || 0) + 1; }   // v134 test telemetry
@@ -11003,6 +11040,7 @@ async function enemyPhaseRun(to){
   }
   if(B.guardIds && !guardCaptureFailed && scoreGoalReady()){ busy = false; return winBlind(); }
   await thrallRise();   // v282 Hunger's Thralls (before reinforcements: a Thrall counts as an army piece)
+  await eliteTick();   // v387 Elite traits
   await foePowerTick();   // v386 foe powers
   // reinforcements
   if(!B.board.some(p => p && p.side === 'en' && p.t !== 'K')) await reinforce();   // (at most REINF_MAX waves; then the King must be checkmated)

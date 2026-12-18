@@ -962,3 +962,5 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 @media (prefers-reduced-motion:reduce){.fpow.soon{animation:none}}
 .pblind .ochips .fpow{order:-1;margin-left:0;border-color:#e8a04a!important;color:#ffd9a0!important;background:#3a210c}
 .pblind .ochips .fpow.soon{background:#7a2a12;border-color:#ff8a4a!important;color:#fff0e0!important}
+/* v387 Elite trait chip */
+.pblind .ochips .etrait{order:-2;border-color:#c9a2ff!important;color:#ead9ff!important;background:#2a1844}
