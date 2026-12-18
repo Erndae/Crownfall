@@ -954,3 +954,11 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 #board .sq.grave .grave-mark svg{width:72%;height:72%;opacity:.28;filter:grayscale(1) brightness(1.4) drop-shadow(0 0 4px #7dffa0)}
 #board .sq.grave .grave-mark b{position:absolute;right:6%;top:5%;min-width:1.35em;height:1.35em;display:grid;place-items:center;border-radius:50%;background:#16301f;color:#9dffb8;font:800 clamp(10px,2.8vw,14px)/1 system-ui;box-shadow:0 0 0 1.5px #7dffa0,0 0 8px #7dffa088;animation:thrallPulse 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#board .sq.grave .grave-mark b{animation:none}}
+/* v386 foe power chip (in the fight header) and Backup landing squares */
+.fpow{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;border:1px solid #e8a04a;color:#ffd9a0;background:#3a210c;font:700 11px/1.5 system-ui;letter-spacing:.02em;white-space:nowrap}
+.fpow.soon{background:#7a2a12;border-color:#ff8a4a;color:#fff0e0;animation:thrallPulse 1.2s ease-in-out infinite}
+#board .sq.callsq .grave-mark svg{filter:grayscale(.4) brightness(1.2) drop-shadow(0 0 4px #ff9a4a)}
+#board .sq.callsq .grave-mark b{background:#3a1a08;color:#ffc58a;box-shadow:0 0 0 1.5px #ff9a4a,0 0 8px #ff9a4a88}
+@media (prefers-reduced-motion:reduce){.fpow.soon{animation:none}}
+.pblind .ochips .fpow{order:-1;margin-left:0;border-color:#e8a04a!important;color:#ffd9a0!important;background:#3a210c}
+.pblind .ochips .fpow.soon{background:#7a2a12;border-color:#ff8a4a!important;color:#fff0e0!important}

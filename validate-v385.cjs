@@ -24,7 +24,7 @@ setup('throne','ruler',"RUN.bosses=['ruler'];RUN.gauntlet=true;");assert.equal(E
 // New Game+ 5 unchanged: two, after 2
 E('ACH.ngplus=5');setup('greek','harbor','ACH.ngplus=5;');L=mark();assert.equal(L.length,2);assert.equal(L[0].at,2);
 // the board draws a grave marker with the count
-assert(src.includes('const graves = thrallGraves(displayBoard);')&&src.includes("cls.push('grave'); inner += `<span class=\"grave-mark\""));
+assert(src.includes('thrallGraves(displayBoard)')&&src.includes("cls.push('grave'); inner += `<span class=\"grave-mark\""));
 assert(css.includes('#board .sq.grave .grave-mark b{'));
 for(const n of ['Gallery Revenant','Stable Mourner','Pale Bridgekeeper','Debtor Wraith','The Hourglass Wraith','The Ruined Knight','The Ash Herald','The Hollow Crown','The Fallen Grandmaster']) assert.equal(E(`UNDEAD_BOSS[${JSON.stringify(n)}]`),1,n);
 console.log('PASS: v385 undead foes raise 1 capture after 3 enemy moves, the Crownless King raises 2 after 2, NG+5 unchanged, grave countdown on the board, version.');
