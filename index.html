@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=384"></script>
-<script src="piece-designs.js?v=384"></script>
-<script src="character-style.js?v=384"></script>
-<script src="campaign-opponents.js?v=384"></script>
-<script src="campaign-dialogue.js?v=384"></script>
-<link rel="stylesheet" href="character-style.css?v=384">
+<script src="gameplay-polish.js?v=385"></script>
+<script src="piece-designs.js?v=385"></script>
+<script src="character-style.js?v=385"></script>
+<script src="campaign-opponents.js?v=385"></script>
+<script src="campaign-dialogue.js?v=385"></script>
+<link rel="stylesheet" href="character-style.css?v=385">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=384">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=384">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=384">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=385">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=385">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=385">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=384">
-<link rel="stylesheet" href="ruler-style.css?v=384">
-<link rel="stylesheet" href="gameplay-polish.css?v=384">
-<link rel="stylesheet" href="storybook.css?v=384">
-<link rel="stylesheet" href="outfitter.css?v=384">
+<link rel="stylesheet" href="city-board.css?v=385">
+<link rel="stylesheet" href="ruler-style.css?v=385">
+<link rel="stylesheet" href="gameplay-polish.css?v=385">
+<link rel="stylesheet" href="storybook.css?v=385">
+<link rel="stylesheet" href="outfitter.css?v=385">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4095,14 +4095,26 @@ const NG_WEIGHT_AI = 40;
    B.thralls = [{t, file, at, done, sq}] (a fight saved in v282 kept one as B.thrall). */
 const THRALL_NG = 5, THRALL_DELAY = 2, THRALL_MAX = 2;
 function thrallList(){ if(!B) return []; if(B.thrall && !B.thralls){ B.thralls = [B.thrall]; } delete B.thrall; return B.thralls || (B.thralls = []); }
-const thrallOn = () => !!(RUN && !RUN.gauntlet && !(typeof MATCH !== 'undefined' && MATCH) && ngLevel() >= THRALL_NG);
+/* v385 UNDEAD FOES: the Fallen Throne's dead-themed bosses wake ONE of your captures; the Crownless King wakes TWO and
+   brings them back faster. New Game+ 5 still gives every fight two. A grave on the board counts down to each rising. */
+const UNDEAD_BOSS = {'Gallery Revenant':1, 'Stable Mourner':1, 'Pale Bridgekeeper':1, 'Debtor Wraith':1, 'The Hourglass Wraith':1,
+  'The Ruined Knight':1, 'The Ash Herald':1, 'The Hollow Crown':1, 'The Fallen Grandmaster':1};
+const UNDEAD_KING_DELAY = 2, UNDEAD_BOSS_DELAY = 3;
+function undeadFoe(){   // how many of your captures this foe raises (0 = none)
+  try{ if(!RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || !B) return 0;
+    if(isCrownless()) return 2; const id = bossId(); return (id && UNDEAD_BOSS[bossName(id)]) || 0; }catch(e){ return 0; } }
+const thrallCap = () => Math.max(ngLevel() >= THRALL_NG && RUN && !RUN.gauntlet && !(typeof MATCH !== 'undefined' && MATCH) ? THRALL_MAX : 0, undeadFoe());
+const thrallDelay = () => ngLevel() >= THRALL_NG ? THRALL_DELAY : isCrownless() ? UNDEAD_KING_DELAY : UNDEAD_BOSS_DELAY;
+const thrallOn = () => thrallCap() > 0;
 function thrallMark(victim, to){   // your capture: the Hunger marks the first one
   if(!thrallOn() || !B || !victim || victim.side !== 'en' || victim.t === 'K' || victim.thrall) return;
-  const L = thrallList(); if(L.length >= THRALL_MAX) return;
-  const th = {t:victim.t, file:to % 8, at:(B.enTurns || 0) + THRALL_DELAY, done:false}; L.push(th);
-  const first = !coachSeen().thrall; if(first) coachMark('thrall');
-  setTimeout(() => { try{ if(B && !th.done){ pop(to, L.length >= THRALL_MAX ? 'The Hunger marks it · last one' : 'The Hunger marks it', 'fxm');
-    if(first) showTip(`<b>The Hunger keeps what you take</b><br>Five times the Wheel has turned, and now it wakes the fallen. That ${TYPE[victim.t].name} will rise again for the enemy in ${THRALL_DELAY} moves, and so will the next piece you take. A Thrall is worth <b>no points</b>. Take it again and it stays down.`); } }catch(e){} }, 450);
+  const L = thrallList(), cap = thrallCap(), delay = thrallDelay(); if(L.length >= cap) return;
+  const th = {t:victim.t, file:to % 8, at:(B.enTurns || 0) + delay, done:false}; L.push(th);
+  const ng = ngLevel() >= THRALL_NG, ck = !ng && coachSeen().thrall && !coachSeen().undead && undeadFoe() > 0;
+  const first = !coachSeen().thrall; if(first) coachMark('thrall'); if(ck || (first && !ng)) coachMark('undead');
+  setTimeout(() => { try{ if(B && !th.done){ pop(to, L.length >= cap ? (ng ? 'The Hunger marks it · last one' : 'The dead mark it · last one') : (ng ? 'The Hunger marks it' : 'The dead mark it'), 'fxm');
+    if((first || ck) && !ng) showTip(`<b>The dead don’t stay down</b><br>That ${TYPE[victim.t].name} will rise again for the enemy in ${delay} enemy moves${cap > 1 ? ', and so will the next piece you take' : ''}. Its grave shows on the board with the count. A risen Thrall glows; take it again and it stays down, and it scores nothing.`);
+    else if(first) showTip(`<b>The Hunger keeps what you take</b><br>Five times the Wheel has turned, and now it wakes the fallen. That ${TYPE[victim.t].name} will rise again for the enemy in ${THRALL_DELAY} moves, and so will the next piece you take. A Thrall is worth <b>no points</b>. Take it again and it stays down.`); } }catch(e){} }, 450);
 }
 function thrallSquare(b, t, file){
   const rows = t === 'P' ? [1, 2] : [0, 1, 2], opts = [];
@@ -4118,6 +4130,13 @@ const RULER_THRALL = {
   greek:'Even the dead come back when the crowd calls.',
   fantasy:'I taught the Hunger that trick. Do you like it?',
   throne:'Every piece you break, the throne builds back. It never runs short.'};
+// v385: where each waiting Thrall will rise and in how many enemy moves (the grave countdown on the board)
+function thrallGraves(b){
+  const out = {}; if(!B || B.done || !thrallOn()) return out;
+  for(const th of thrallList()){ if(th.done) continue; const i = thrallSquare(b, th.t, th.file); if(i < 0 || out[i]) continue;
+    out[i] = {t:th.t, left:Math.max(1, th.at - (B.enTurns || 0))}; }
+  return out;
+}
 function thrallDown(){
   B.thrallDown = (B.thrallDown || 0) + 1;
   try{ if(!(typeof MATCH !== 'undefined' && MATCH) && !(RUN && RUN.gauntlet)) recBump(st => recAdd(st, 'thr')); }catch(e){}
@@ -4134,7 +4153,7 @@ async function thrallRise(){   // after the enemy's reply: every Thrall that is 
 async function thrallRiseOne(th){
   th.done = true; const i = thrallSquare(B.board, th.t, th.file); if(i < 0){ save(); return; }
   B.board[i] = {t:th.t, side:'en', id:uid++, thrall:1}; th.sq = i;
-  logPos(`The Hunger raises a Thrall: enemy ${TYPE[th.t].name}`, -1, i, 'fx'); save(); drawBoard();
+  logPos(`${ngLevel() >= THRALL_NG ? 'The Hunger raises' : 'The dead raise'} a Thrall: enemy ${TYPE[th.t].name}`, -1, i, 'fx'); save(); drawBoard();
   const e = document.querySelector(`#board .sq[data-i="${i}"]`); if(e){ e.classList.add('arrive', 'thrall-rise'); setTimeout(() => e.classList.remove('arrive', 'thrall-rise'), 900); }
   pop(i, 'A Thrall rises', 'fxm'); try{ tone({f:110, f2:70, type:'sine', dur:.5, vol:.07}); }catch(e2){}
   const h = $('#hand'); if(h) h.textContent = `A Thrall ${TYPE[th.t].name} rises`;
@@ -5286,7 +5305,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 384;
+const GAME_VERSION = 385;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9852,6 +9871,7 @@ function drawBoard(){
   const displayBoard=movePreview?.position||B.board;
   const threats = new Set(attacksOn(displayBoard, 'en'));
   const legal = !movePreview&&sel !== null ? legalMoves(sel) : [];
+  const graves = thrallGraves(displayBoard);   // v385
   let h = '';
   for(let i=0;i<64;i++){
     const [r,c] = rc(i), p = displayBoard[i];
@@ -9875,7 +9895,8 @@ function drawBoard(){
       cls.push('chariot-lane');
       if(i === charge.to) inner += `<span class="chariot-wheel" aria-label="${signature.label} target" role="img">${signature.mark}</span>`;
     }
-    if(p?.thrall && p.side === 'en'){ cls.push('thrall'); inner += '<span class="thrall-mark" role="img" aria-label="Thrall: raised by the Hunger. Worth no points. Take it again and it stays down" title="Thrall"></span>'; }   // v282
+    if(!p && graves[i]){ const g = graves[i]; cls.push('grave'); inner += `<span class="grave-mark" role="img" aria-label="A fallen enemy ${TYPE[g.t].name} rises here in ${g.left} enemy move${g.left > 1 ? 's' : ''}" title="Rises in ${g.left}">${pieceSVG(g.t, 'en')}<b>${g.left}</b></span>`; }   // v385
+    if(p?.thrall && p.side === 'en'){ cls.push('thrall'); inner += '<span class="thrall-mark" role="img" aria-label="Thrall: risen from the dead. Worth no points. Take it again and it stays down" title="Thrall"></span>'; }   // v282
     if(p?.side === 'en' && B.guardIds?.includes(p.id)) inner += '<span class="guard-mark" role="img" aria-label="Marked defender: remove to unlock score victory" title="Marked defender">⛨</span>';
     if(p && p.sh > 0){ const off = p.t !== 'K' && checksKing(displayBoard, i) && !armorHolds(displayBoard, i); inner += `<span class="shd${off ? ' off' : ''}"${off ? ' title="Capturing this piece is the only way out of check, so its Armor can’t hold"' : ''}>${p.sh}</span>`; }   // beta 4
     if((B.banner || []).includes(i)) inner += bonusWords('<span class="banner-mark" role="img" aria-label="Royal banner: your piece gains 1 Tactic and 1 Armor; enemy entry costs you 1 Tactic. Pawns cannot raise it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#2a2208" stroke="#0d0d0d" stroke-width="2"/><path d="M14 30V10" stroke="#f3e6c0" stroke-width="2.4" stroke-linecap="round"/><path d="M15 11H28L24.5 15.5L28 20H15Z" fill="#ffd23d" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/></svg></span>');
