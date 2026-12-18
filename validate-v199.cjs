@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;
 const src=fs.readFileSync(__dirname+'/index.html','utf8');
-const fresh=(x='')=>E(`MATCH=null;RUN={land:'street',circuit:'downtown',ante:4,blind:2,money:5,relics:[],roster:['K']};B={board:Array(64).fill(null),log:[]};${x}`);
+const fresh=(x='')=>E(`MATCH=null;RUN={land:'street',circuit:'downtown',ante:4,blind:2,money:5,relics:[],roster:['K']};B={board:Array(64).fill(null),log:[],hz:null,obj:null,fp:null};${x}`);
 const keys=()=>JSON.parse(E('JSON.stringify(boardMarks().map(m=>m.k))'));
 fresh();assert.deepEqual(keys(),[],'A plain fight has no key');
 fresh('B.lights=[26,29]');assert.deepEqual(keys(),['light']);assert(E('boardMarks()[0].name').includes('2 left'));

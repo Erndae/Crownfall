@@ -30,7 +30,7 @@ assert.equal(pThrall.total,0);assert.equal(pThrall.label,'Thrall · no points');
 const pNormal=JSON.parse(E(`JSON.stringify(projectedMoveScore(${sq('d1')},${sq('a4')}))`));assert(pNormal.total>0,'a normal capture still scores');
 // the words
 assert(src.includes('The first two pieces you take in each fight <b>rise again</b> for the enemy two moves later, and a Thrall is worth <b>no points</b>'));
-assert(src.includes('raised it from one of your first two captures'));
+assert(src.includes('raised it from one of your captures'));   // v393: the dead raise them too
 assert(src.includes('and so will the next piece you take. A Thrall is worth <b>no points</b>.'));
 const tool=fs.readFileSync(__dirname+'/tools/playtest.cjs','utf8');assert(tool.includes('vic&&vic.thrall?null:scoreCapture'),'the playtest tool plays it the same way');
 E('ACH.ngplus=0');

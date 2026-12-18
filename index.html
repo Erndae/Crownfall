@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=392"></script>
-<script src="piece-designs.js?v=392"></script>
-<script src="character-style.js?v=392"></script>
-<script src="campaign-opponents.js?v=392"></script>
-<script src="campaign-dialogue.js?v=392"></script>
-<link rel="stylesheet" href="character-style.css?v=392">
+<script src="gameplay-polish.js?v=393"></script>
+<script src="piece-designs.js?v=393"></script>
+<script src="character-style.js?v=393"></script>
+<script src="campaign-opponents.js?v=393"></script>
+<script src="campaign-dialogue.js?v=393"></script>
+<link rel="stylesheet" href="character-style.css?v=393">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=392">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=392">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=392">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=393">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=393">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=393">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=392">
-<link rel="stylesheet" href="ruler-style.css?v=392">
-<link rel="stylesheet" href="gameplay-polish.css?v=392">
-<link rel="stylesheet" href="storybook.css?v=392">
-<link rel="stylesheet" href="outfitter.css?v=392">
+<link rel="stylesheet" href="city-board.css?v=393">
+<link rel="stylesheet" href="ruler-style.css?v=393">
+<link rel="stylesheet" href="gameplay-polish.css?v=393">
+<link rel="stylesheet" href="storybook.css?v=393">
+<link rel="stylesheet" href="outfitter.css?v=393">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5467,7 +5467,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 392;
+const GAME_VERSION = 393;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8304,6 +8304,14 @@ function fullGuide(){
     ${sec('Score Damage', `
       <p>When an enemy <b>captures</b> one of your pieces, your score for the stage goes down by a share of the stage target: ${dmgRow} (never less than 10 / 20 / 20 / 30 / 50).</p>
       <p>Threats and checks don’t cost points, and your score can never fall below 0. Once a stage is won, it stays won.</p>`)}
+    ${sec('Enemy powers, traits & hazards', `
+      <p><b>Powers:</b> from the Rival on, a named enemy has one power with a countdown in its tags. <b>Backup</b> calls in more pieces once (their squares are marked 3 moves early), <b>Shield Call</b> gives a threatened piece 1 Armor, and <b>Blink</b> trades a threatened piece with a safe one of its own. In Crown City only Circuit Bosses have one.</p>
+      <p><b>Elite traits</b> (★): <b>Splitting</b> turns the first Queen or Rook you take into two lesser pieces, <b>Vengeful</b> armors a piece next to each capture you make, and <b>Ironclad</b> starts the Queen and Rooks with 1 Armor.</p>
+      <p><b>Another way to win:</b> some fights add a goal on the bar. <b>Take ⌖</b> the marked piece, or <b>Hold</b> the ringed square at the end of 3 of your turns in a row. Checkmate and the score target still win too.</p>
+      <p><b>Circuit Bosses</b> stop holding back once you pass half the target: they attack harder.</p>
+      <p><b>The dead:</b> some enemies raise your first capture (the Crownless King, your first two). A green number on its grave counts the enemy moves until it rises. A risen piece is worth nothing.</p>
+      <p><b>Hazards:</b> Crown City’s <b>toll squares</b> cost you $1 each time you stop on one, fog in the Road hides enemy pieces until you are next to them, and the Fallen Throne’s <b>crumbling squares</b> strip all Armor from the first piece to stop there, then break.</p>
+      <p><b>Knockback:</b> a piece giving check keeps its Armor: hitting it breaks a layer and knocks it to the nearest open square.</p>`)}
     ${sec('Reinforcements', `
       <p>If an opponent’s army runs low before you reach the stage target, more enemy pieces may enter the battle. An enemy can call reinforcements at most twice in a battle. If both waves are exhausted and only the King remains, the battle enters <b>Final Phase</b>: checkmate the King to win.</p>`)}
     ${sec('Swaps & Castle Ambush', `
@@ -10174,6 +10182,10 @@ const BK_ICON = {thrall:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx=
   guard:'<span class="bk-glyph" style="color:#ff5a72">⛨</span>',
   armor:'<span class="bk-glyph" style="color:#6fb7ff">⛊</span>',
   trap:'<span class="bk-glyph" style="color:#ffd23d">✸</span>',
+  grave:'<span class="bk-glyph" style="color:#7dffa0">✝</span>', backup:'<span class="bk-glyph" style="color:#ff9a4a">⚑</span>',
+  power:'<span class="bk-glyph" style="color:#ffd9a0">⚡</span>', trait:'<span class="bk-glyph" style="color:#c9a2ff">★</span>',
+  mark:'<span class="bk-glyph" style="color:#ffd34a">⌖</span>', hold:'<span class="bk-glyph" style="color:#ffd34a">◎</span>',
+  toll:'<span class="bk-glyph" style="color:#ff5a4a;font-weight:900">−$</span>', fog:'<span class="bk-glyph" style="color:#d6dff0">☁</span>', crumble:'<span class="bk-glyph" style="color:#ff8a4a">⚠</span>',
 };
 function boardMarks(){
   if(!B || !Array.isArray(B.board)) return [];
@@ -10185,7 +10197,14 @@ function boardMarks(){
   if(B.bounty && B.board.some(p => bountyOn(p))) out.push({k:'bounty', name:`Bounty · $${B.bounty.pay}`, text:`The enemy piece with the $ tag. Capturing it scores <b>double</b> and pays <b>+$${B.bounty.pay}</b>. Every time it captures one of your pieces, you <b>lose 1 swap</b>.`});
   if(g) out.push({k:'guard', name:`Marked defender${g > 1 ? 's' : ''} · ${g} left`, text:'Enemy pieces with a shield mark. <b>Capture them all</b>, then reach the score target to win. Checkmate still wins at once.'});
   if(n('trapSq')) out.push({k:'trap', name:`Your ${R('trap').name}`, text:'Hidden by you. The first enemy piece to land there (not the King) is either <b>destroyed</b> for 3× its value or <b>turns to your side</b> for the round.'});
-  if(B.board.some(p => p && p.thrall)) out.push({k:'thrall', name:'Thrall', text:'A green glow on an enemy piece. The Hunger <b>raised it from one of your first two captures</b> of the fight. It is worth no points. Take it again and it stays down.'});   // v282
+  // v393: the newer marks
+  { const gv = thrallGraves(B.board), n = Object.keys(gv).length; if(n) out.push({k:'grave', name:`Grave${n > 1 ? 's' : ''} · ${n}`, text:'A faded enemy piece with a <b>green number</b>: one of your captures that <b>rises again for the enemy</b> in that many enemy moves. Take it again and it stays down.'}); }
+  { const cg = {...callGraves(B.board), ...eliteGraves(B.board)}, n = Object.keys(cg).length; if(n) out.push({k:'backup', name:`Incoming enemy piece${n > 1 ? 's' : ''} · ${n}`, text:'A faded enemy piece with an <b>orange number</b>: it <b>arrives there</b> in that many enemy moves.'}); }
+  { const fp = foePowerOn(); if(fp){ const P = FOE_POWERS[fp.id]; out.push({k:'power', name:`${P.name} · in ${foePowLeft(fp)}`, text:`This enemy’s power. ${P.tip}`}); } }
+  { const et = eliteTrait(); if(et){ const T = ELITE_TRAITS[et.id]; out.push({k:'trait', name:`Elite trait · ${T.name}`, text:T.tip}); } }
+  { const o = objOn(); if(o && !o.done) out.push(o.k === 'mark' ? {k:'mark', name:`Marked ${TYPE[o.t].name}`, text:'The enemy piece with the gold <b>⌖</b>. <b>Take it to win</b> the fight at once.'} : {k:'hold', name:`Hold ${sqName(o.sq)} · ${o.n}/3`, text:'The gold-ringed square. End <b>3 of your turns in a row</b> with one of your pieces on it to <b>win</b>. Leaving it resets the count.'}); }
+  { const z = hzOn(); if(z && z.sq.some(i => !z.gone.includes(i))){ const H = Object.values(HAZARDS).find(h => h.k === z.k); out.push({k:z.k, name:H.name + (H.n > 1 ? 's' : ''), text:H.tip}); } }
+  if(B.board.some(p => p && p.thrall)) out.push({k:'thrall', name:'Thrall', text:'A green glow on an enemy piece. The Hunger or the dead <b>raised it from one of your captures</b> of the fight. It is worth no points. Take it again and it stays down.'});   // v282
   if(B.board.some(p => p && p.sh > 0)) out.push({k:'armor', name:'Armor', text:'A shield with a number on a piece. It <b>blocks that many captures</b> against the piece. A piece giving check keeps its Armor: hitting it breaks one layer and <b>knocks it back</b> out of check, to the nearest open square.'});
   return out;
 }
@@ -10206,6 +10225,11 @@ function boardMarkAt(i){
     const matches=mark.k==='bounty' && bountyOn(p) || mark.k==='guard' && p && B.guardIds?.includes(p.id)
       || mark.k==='armor' && p?.sh>0 || mark.k==='thrall' && p?.thrall;
     if(matches) rows.push(markRow(mark));
+  }
+  for(const mark of boardMarks()){   // v393
+    if(mark.k === 'grave' && thrallGraves(B.board)[i] || mark.k === 'backup' && ({...callGraves(B.board), ...eliteGraves(B.board)})[i]) rows.push(markRow(mark));
+    if(mark.k === 'mark' && p && B.obj && p.id === B.obj.id || mark.k === 'hold' && B.obj && i === B.obj.sq) rows.push(markRow(mark));
+    if(['toll','fog','crumble'].includes(mark.k) && hzActive(i)) rows.push(markRow(mark, mark.name.replace(/s$/, '') + ' on ' + sqName(i)));
   }
   if(p?.side==='en' && p.t==='P' && doubleMarch()) rows.push('<b>Double March</b><br>This pawn can advance two squares from any row.');
   return rows.join('');
