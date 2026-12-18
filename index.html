@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=383"></script>
-<script src="piece-designs.js?v=383"></script>
-<script src="character-style.js?v=383"></script>
-<script src="campaign-opponents.js?v=383"></script>
-<script src="campaign-dialogue.js?v=383"></script>
-<link rel="stylesheet" href="character-style.css?v=383">
+<script src="gameplay-polish.js?v=384"></script>
+<script src="piece-designs.js?v=384"></script>
+<script src="character-style.js?v=384"></script>
+<script src="campaign-opponents.js?v=384"></script>
+<script src="campaign-dialogue.js?v=384"></script>
+<link rel="stylesheet" href="character-style.css?v=384">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=383">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=383">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=383">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=384">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=384">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=384">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=383">
-<link rel="stylesheet" href="ruler-style.css?v=383">
-<link rel="stylesheet" href="gameplay-polish.css?v=383">
-<link rel="stylesheet" href="storybook.css?v=383">
-<link rel="stylesheet" href="outfitter.css?v=383">
+<link rel="stylesheet" href="city-board.css?v=384">
+<link rel="stylesheet" href="ruler-style.css?v=384">
+<link rel="stylesheet" href="gameplay-polish.css?v=384">
+<link rel="stylesheet" href="storybook.css?v=384">
+<link rel="stylesheet" href="outfitter.css?v=384">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5286,7 +5286,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 383;
+const GAME_VERSION = 384;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8281,11 +8281,11 @@ function relicRow(inShop=false){
   const slot=`<button type="button" class="relic mythic-slot" data-mythic aria-label="${name}"><span class="mythic-mark">${tile?relicIcon(tile):'◇'}</span><small>Mythic</small></button>`;
   return `<div class="relics with-mythic" id="relics">${h}${slot}</div>`;
 }
-function bindRelicTips(root, onSell){
+function bindRelicTips(root, onSell, reopen){   // v384: reopen = redraw the screen after a Mythic swap outside the shop (stage screen)
   const special=root.querySelector('[data-mythic]');
   if(special) special.onclick=()=>{
     const tile=mythicTile();
-    if(onSell){
+    if(onSell || reopen){
       const owns=t=>t.id===tile?.id || !!ACH['mythicOwned_'+t.id];
       const owned=MYTHIC_TILES.filter(owns);
       const dialog=document.createElement('dialog');
@@ -8297,7 +8297,7 @@ function bindRelicTips(root, onSell){
         const control=equipped ? '<strong class="mythic-equipped">Equipped</strong>' : owns(t) ? `<button class="btn" data-equip="${t.id}" aria-label="Equip ${t.name}">Equip</button>` : '<small>Undiscovered</small>';
         return `<li>${relicIcon(t)}<div><b>${t.name}</b><p>${t.desc}</p>${control}</div></li>`;
       }).join('');
-      dialog.innerHTML=`<header><small>${owned.length} of ${MYTHIC_TILES.length} collected</small><h2 id="mythic-heading">Mythic collection</h2></header><section>${owned.length<MYTHIC_TILES.length ? '<p>Solve each ruler’s challenge to unlock their Master Challenge. Your first win in each puzzle draws an unowned Mythic. Replays and wins with a full collection pay $5.</p>' : ''}<ul>${cards}</ul></section><footer><button class="btn" data-close>Back to shop</button></footer>`;
+      dialog.innerHTML=`<header><small>${owned.length} of ${MYTHIC_TILES.length} collected</small><h2 id="mythic-heading">Mythic collection</h2></header><section>${owned.length<MYTHIC_TILES.length ? '<p>Solve each ruler’s challenge to unlock their Master Challenge. Your first win in each puzzle draws an unowned Mythic. Replays and wins with a full collection pay $5.</p>' : ''}<ul>${cards}</ul></section><footer><button class="btn" data-close>${onSell ? "Back to shop" : "Close"}</button></footer>`;
       document.body.append(dialog);
       dialog.onclose=()=>dialog.remove();
       dialog.onclick=e=>{
@@ -8305,7 +8305,7 @@ function bindRelicTips(root, onSell){
         const id=e.target.closest('[data-equip]')?.dataset.equip;
         if(!owned.some(t=>t.id===id)) return;
         if(tile) ACH['mythicOwned_'+tile.id]=1;
-        ACH.mythicSlot=id;saveAch();dialog.close();shop();
+        ACH.mythicSlot=id;saveAch();dialog.close();if(onSell) shop(); else reopen();
       };
       dialog.showModal();return;
     }
@@ -8475,7 +8475,7 @@ function blindSelect(){
     ${armyStrip()}
     <p class="muted" style="font-size:13px;text-align:center"><button id="menu" style="text-decoration:underline">Title screen</button></p>
   </section>`;
-  bindRelicTips(app); bindArmy(app);
+  bindRelicTips(app, null, blindSelect); bindArmy(app);   // v384: tap the Mythic tile here to swap it
   const outfitButton=$('#stageCharacter');
   if(outfitButton){
     const turn=$('#turnPortrait');
