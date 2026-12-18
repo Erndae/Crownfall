@@ -22,3 +22,5 @@ E(`(()=>{const [r,c]=rc(${f});const n=c<7?${f}+1:${f}-1;B.board[n]={t:'P',side:'
 setup('throne',2,"RUN.circuit='ruler';");assert.equal(E('hzOn()'),null,'not in Ruler fights');
 assert(src.includes('hzScan();   // v389 board hazards')&&src.includes('hzScan();   // v389 board hazards (the enemy'));
 console.log('PASS: v389 hazards: toll ($1 per stop, yours only), crumbling (Armor lost, square gone), fog (hidden until you are next to it), version.');
+// v391: toll squares look like a cost (red stripes, red "−$1")
+{const css=fs.readFileSync(__dirname+'/gameplay-polish.css','utf8');assert(css.includes('#board .sq .hz-fx-toll{box-shadow:inset 0 0 0 2px #d9312b')&&css.includes('.hz-mark.toll{z-index:3;background:#a3130f'));assert(src.includes('class="hz-mark toll"')&&src.includes('>−$1</span>'));}
