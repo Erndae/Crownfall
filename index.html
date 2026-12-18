@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=393"></script>
-<script src="piece-designs.js?v=393"></script>
-<script src="character-style.js?v=393"></script>
-<script src="campaign-opponents.js?v=393"></script>
-<script src="campaign-dialogue.js?v=393"></script>
-<link rel="stylesheet" href="character-style.css?v=393">
+<script src="gameplay-polish.js?v=394"></script>
+<script src="piece-designs.js?v=394"></script>
+<script src="character-style.js?v=394"></script>
+<script src="campaign-opponents.js?v=394"></script>
+<script src="campaign-dialogue.js?v=394"></script>
+<link rel="stylesheet" href="character-style.css?v=394">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=393">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=393">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=393">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=394">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=394">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=394">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=393">
-<link rel="stylesheet" href="ruler-style.css?v=393">
-<link rel="stylesheet" href="gameplay-polish.css?v=393">
-<link rel="stylesheet" href="storybook.css?v=393">
-<link rel="stylesheet" href="outfitter.css?v=393">
+<link rel="stylesheet" href="city-board.css?v=394">
+<link rel="stylesheet" href="ruler-style.css?v=394">
+<link rel="stylesheet" href="gameplay-polish.css?v=394">
+<link rel="stylesheet" href="storybook.css?v=394">
+<link rel="stylesheet" href="outfitter.css?v=394">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2452,7 +2452,12 @@ const CARDS = [
   {id:'mentor', name:'Master’s Compass', cost:4, col:'#f0b64a', target:'mine', desc:'A free Training level: tap one of your pieces and its piece type goes up <b>1 level</b> (max Lv.6).'},
   {id:'banker', name:'Matched Fortune', cost:5, col:'#f0b64a', desc:'Double your money (up to <b class="fxg">+$15</b>).'},
   {id:'blunder', name:'Blind Spot', cost:4, col:'#b98cff', desc:'The enemy’s next move is a <b>blunder</b>: it plays the worst move it can find.'},
+  // v394 answers to the newer threats; lands: only offered where they can matter
+  {id:'gravesalt', name:'Grave Salt', cost:3, col:'#7dffa0', lands:['fantasy','throne'], desc:'The dead stay down: every <b>grave</b> on the board is buried, and none of your captures <b>rise again</b> this round.'},
+  {id:'stall', name:'Crossed Orders', cost:4, col:'#ffb46a', lands:['medieval','greek','fantasy','throne'], desc:'The enemy’s <b>power</b> waits <b>3 more moves</b> (Backup arrives 3 moves later).'},
+  {id:'lantern', name:'Surveyor’s Lantern', cost:3, col:'#d6dff0', lands:['street','fantasy','throne'], desc:'Clears every <b>hazard</b> on this board for the round: no tolls, no fog, no crumbling floors.'},
 ];
+const cardHere = c => !c.lands || c.lands.includes(land());   // v394
 CARDS.push(
   {id:'sprinter',   circuit:'downtown', name:'Fleet Foot',   cost:4, col:'#ff3d9a', desc:'Your next move gets no enemy reply: <b>2 moves in a row</b>.'},
   {id:'hustler',    circuit:'downtown', name:'Five-Move Wager',    cost:3, col:'#ff3d9a', challenge:true, desc:'<b>Challenge:</b> win within your next 5 moves. Reward: <b class="fxg">$10</b>.'},
@@ -4107,7 +4112,7 @@ const thrallCap = () => Math.max(ngLevel() >= THRALL_NG && RUN && !RUN.gauntlet 
 const thrallDelay = () => ngLevel() >= THRALL_NG ? THRALL_DELAY : isCrownless() ? UNDEAD_KING_DELAY : UNDEAD_BOSS_DELAY;
 const thrallOn = () => thrallCap() > 0;
 function thrallMark(victim, to){   // your capture: the Hunger marks the first one
-  if(!thrallOn() || !B || !victim || victim.side !== 'en' || victim.t === 'K' || victim.thrall) return;
+  if(!thrallOn() || !B || B.noRise || !victim || victim.side !== 'en' || victim.t === 'K' || victim.thrall) return;   // v394: Grave Salt
   const L = thrallList(), cap = thrallCap(), delay = thrallDelay(); if(L.length >= cap) return;
   const th = {t:victim.t, file:to % 8, at:(B.enTurns || 0) + delay, done:false}; L.push(th);
   const ng = ngLevel() >= THRALL_NG, ck = !ng && coachSeen().thrall && !coachSeen().undead && undeadFoe() > 0;
@@ -4132,7 +4137,7 @@ const RULER_THRALL = {
   throne:'Every piece you break, the throne builds back. It never runs short.'};
 // v385: where each waiting Thrall will rise and in how many enemy moves (the grave countdown on the board)
 function thrallGraves(b){
-  const out = {}; if(!B || B.done || !thrallOn()) return out;
+  const out = {}; if(!B || B.done || B.noRise || !thrallOn()) return out;
   for(const th of thrallList()){ if(th.done) continue; const i = thrallSquare(b, th.t, th.file); if(i < 0 || out[i]) continue;
     out[i] = {t:th.t, left:Math.max(1, th.at - (B.enTurns || 0))}; }
   return out;
@@ -4271,13 +4276,13 @@ function hzOn(){
     B.hz = {k:H.k, sq, seen:{}, gone:[]};
     if(sq.length && !coachSeen()['hz_' + H.k]){ coachMark('hz_' + H.k); setTimeout(() => { try{ if(B && !B.done) showTip(`<b>${H.name}${H.n > 1 ? 's' : ''} on this board</b><br>${H.tip}`); }catch(e){} }, 2600); }
     return B.hz; }catch(e){ return null; } }
-function hzActive(i){ const z = hzOn(); return !!(z && z.sq.includes(i) && !z.gone.includes(i)); }
+function hzActive(i){ const z = hzOn(); return !!(z && !B.hzOff && z.sq.includes(i) && !z.gone.includes(i)); }
 function hzHidden(i, b){   // fog: is the enemy piece on i hidden from you?
-  const z = hzOn(); if(!z || z.k !== 'fog' || !z.sq.includes(i)) return false; const p = b[i]; if(!p || p.side !== 'en') return false;
+  const z = hzOn(); if(!z || B.hzOff || z.k !== 'fog' || !z.sq.includes(i)) return false; const p = b[i]; if(!p || p.side !== 'en') return false;
   const [r, c] = rc(i); for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if(rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] && b[rr * 8 + cc].side === 'me') return false; }
   return true; }
 function hzScan(){   // after each move (yours or the enemy's): pieces that just stopped on a hazard
-  const z = hzOn(); if(!z || z.k === 'fog' || !B || B.done) return; let at = -1, msg = '';
+  const z = hzOn(); if(!z || z.k === 'fog' || !B || B.done || B.hzOff) return; let at = -1, msg = '';
   for(const i of z.sq){ if(z.gone.includes(i)) continue; const p = B.board[i]; if(!p){ delete z.seen[i]; continue; } if(z.seen[i] === p.id) continue; z.seen[i] = p.id;
     if(z.k === 'toll' && p.side === 'me'){ if(RUN.money > 0){ RUN.money--; at = i; msg = 'Toll: −$1'; } }
     if(z.k === 'crumble'){ const had = p.sh || 0; p.sh = 0; z.gone.push(i); at = i; msg = had ? `The floor crumbles: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} loses its Armor` : 'The floor crumbles'; } }
@@ -5467,7 +5472,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 393;
+const GAME_VERSION = 394;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9550,7 +9555,7 @@ function dailyOffers(cleared){
     { const ts = ['P', 'N', 'B', 'R', 'Q'].filter(t => have(t) && (lv[t] || 1) < LV_MAX); if(ts.length) pool.push({k:'train', t:pick(ts)}); }
     if((RUN.relics || []).length < 5){ const rs = RELICS.filter(r => !RUN.relics.includes(r.id) && !r.swaps); if(rs.length) pool.push({k:'relic', id:pick(rs).id}); }
     if((RUN.lives || 0) < 3) pool.push({k:'heal'});
-    if((RUN.cards || []).length < 2){ const cs = CARDS.filter(c => !c.circuit && !G_MOVE_CARDS.includes(c.id)); if(cs.length) pool.push({k:'card', id:pick(cs).id}); }
+    if((RUN.cards || []).length < 2){ const cs = CARDS.filter(c => !c.circuit && cardHere(c) && !G_MOVE_CARDS.includes(c.id)); if(cs.length) pool.push({k:'card', id:pick(cs).id}); }
     while(pool.length > 3) pool.splice(Math.floor(Math.random() * pool.length), 1);
     return pool;
   } finally { restore(); }
@@ -11935,6 +11940,8 @@ async function useCard(k){
   if(CHALLENGES[c.id]){ if(!chalStart(c.id)) return; consumeCard(k); cardFlash(c); updateHud(); return; }   // challenges: rule by card ID, name by Land
   if(c.id === 'loanshark' && RUN.debt){ showTip(`<b>${c.name}</b><br>You already owe one round reward. Win a round to clear it before borrowing again.`); return; }
   if(c.id === 'mentor' && !B.board.some(q => q && q.side === 'me' && TRAIN_TYPES.includes(q.t) && effLv(q.t) < LV_MAX)){ sfx.bad(); showTip(`<b>ALL PIECE TYPES MAXED</b><br>${c.name} is kept for later.`); return; }
+  { const none = c.id === 'gravesalt' && !thrallOn() ? 'Nothing here rises from the dead.' : c.id === 'stall' && !foePowerOn() ? 'This enemy has no power to delay.' : c.id === 'lantern' && (!hzOn() || B.hzOff) ? 'There are no hazards on this board.' : '';
+    if(none){ sfx.bad(); showTip(`<b>${c.name}</b><br>${none} The card is kept for later.`); return; } }   // v394
   if(c.target){ pending = k; sel = null; renderCards(); drawBoard(); $('#hand').textContent = c.target === 'enemy' ? 'Tap an enemy piece to destroy' : c.target === 'defect' ? 'Tap an enemy Pawn or Knight' : c.target === 'pawn' ? 'Tap one of your Pawns' : 'Tap one of your pieces'; return; }
   if(c.id === 'sprinter'){ B.bonus = (B.bonus||0) + 1; $('#hand').textContent = 'Your next move gets no enemy reply'; }
   if(c.id === 'bodyguard'){ B.noCap = (B.noCap||0) + 2; }
@@ -11948,6 +11955,9 @@ async function useCard(k){
   if(c.id === 'fortress'){ B.skip = (B.skip||0) + 2; }
   if(c.id === 'banker'){ const g = Math.min(15, RUN.money); RUN.money += g; }
   if(c.id === 'blunder'){ B.blunder = (B.blunder || 0) + 1; $('#hand').textContent = 'The enemy’s next move will be a blunder'; }
+  if(c.id === 'gravesalt'){ B.noRise = true; if(B.thralls) B.thralls = B.thralls.filter(t => t.done); $('#hand').textContent = 'The dead stay down this round'; }
+  if(c.id === 'stall'){ B.fp.next += 3; $('#hand').textContent = `${FOE_POWERS[B.fp.id].name} waits 3 more moves`; foePowRefresh(); }
+  if(c.id === 'lantern'){ B.hzOff = true; $('#hand').textContent = 'Every hazard on this board is cleared'; }
   if(c.id === 'shuffler'){
     const ens = []; B.board.forEach((p,i) => { if(p && p.side === 'en' && p.t !== 'K'){ ens.push(p); B.board[i] = null; } });
     for(let tries=0; tries<40; tries++){
@@ -13146,7 +13156,7 @@ function winBlind(){
   }
   let giftCard = null, fin = null;
   if(bossWin){ RUN.ante++; RUN.blind = 2; RUN.armyStages = (RUN.armyStages || 0) + 1; if(RUN.ante - 1 > BEST.ante){ BEST.ante = RUN.ante - 1; saveBest(); }
-    RUN.cards = RUN.cards || []; if(RUN.cards.length < 2){ giftCard = pick(CARDS.filter(c => !c.circuit || c.circuit === RUN.circuit)); RUN.cards.push(giftCard.id); }
+    RUN.cards = RUN.cards || []; if(RUN.cards.length < 2){ giftCard = pick(CARDS.filter(c => (!c.circuit || c.circuit === RUN.circuit) && cardHere(c))); RUN.cards.push(giftCard.id); }
     else { RUN.giftSkipped = (RUN.giftSkipped || 0) + 1; } }   // beta 3: hand full: no card this time, no screen, nothing discarded
   else RUN.blind++;
   if(bossWin && !finalWin){ evRoll(RUN.ante - 1); echoRoll(RUN.ante - 1); }   // v139: maybe an event before the next Stage; v144: the Land's Crown Echo when due (both saved before anything is shown)
@@ -14230,7 +14240,7 @@ function genShop(){
   RUN.forgeUI = null;   // v138: a new shop never inherits an open Forge step
   if(Math.random() < 0.6) offers.push({kind:'forge'});
   if(window.__eLog && offers.some(o => o.kind === 'forge')){ const t = forgeTargets(), n = t.map(x => eList(x.e).length); window.__eLog.push({k:'forgevisit', land:RUN.land, open:n.filter(v => v < MAX_POWERS).length, full:n.filter(v => v >= MAX_POWERS).length, money:RUN.money}); }
-  const excl = CARDS.filter(c => c.circuit && c.circuit === RUN.circuit), gen = CARDS.filter(c => !c.circuit);
+  const excl = CARDS.filter(c => c.circuit && c.circuit === RUN.circuit), gen = CARDS.filter(c => !c.circuit && cardHere(c));
   offers.push({kind:'card', id:pick(excl.length && Math.random() < 0.55 ? excl : gen).id});
   RUN.shop = offers; RUN.inShop = true; save();
 }
@@ -14375,7 +14385,7 @@ const CARD_ART_ORDER = [
   'blitzer','bodyguard','defector','decree','stampede','forkcard',
   'recruiter','pawnbroker','loanshark','appraiser','streak','kingcap','pawncap'
 ];
-const CARD_ART_ALIAS = {stablehand:'recruiter', longdiag:'wizard', towertoll:'fortress', queenerrand:'decree', pressure:'kingcap', threepeat:'streak', footsoldier:'pawncap'};   // v352: dare-only Challenges borrow the closest existing picture
+const CARD_ART_ALIAS = {gravesalt:'sacrificer', stall:'fortress', lantern:'shuffler', stablehand:'recruiter', longdiag:'wizard', towertoll:'fortress', queenerrand:'decree', pressure:'kingcap', threepeat:'streak', footsoldier:'pawncap'};   // v352: dare-only Challenges borrow the closest existing picture
 function cardIllustration(id){
   const slot = CARD_ART_ORDER.indexOf(CARD_ART_ALIAS[id] || id);
   if(slot < 0) return '';
