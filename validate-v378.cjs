@@ -5,7 +5,7 @@ const E=require('./test-support/game-runtime.cjs').testEval;
 E("MATCH=null;setPack('street');newRun('downtown');RUN.ante=2;RUN.blind=1");
 // Ernesto: the enemy King should knock the shield off an Armored piece whenever it safely can (an undefended piece next to it)
 assert(src.includes("out.push({from:i, to:t, kb, bonus:KING_STRIKE_BONUS});")&&src.includes("const KING_STRIKE_BONUS = 150;"));
-assert(src.includes("res.push([m, v + rb]); if(v + rb > best) best = v + rb; }"));
+assert(src.includes("res.push([m, v + rb + rb2]); if(v + rb + rb2 > best) best = v + rb + rb2; }"));   // v392 adds rb2
 // busy positions: your Armored piece next to the enemy King, undefended. It strikes far more often than before (18 of 60 at v377)
 const r=JSON.parse(E(`(()=>{let seed=11;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);let avail=0,struck=0;
   for(let n=0;n<400&&avail<40;n++){ const b=Array(64).fill(null); const back=['R','N','B','Q','K','B','N','R'];
