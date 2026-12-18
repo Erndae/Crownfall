@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=396"></script>
-<script src="piece-designs.js?v=396"></script>
-<script src="character-style.js?v=396"></script>
-<script src="campaign-opponents.js?v=396"></script>
-<script src="campaign-dialogue.js?v=396"></script>
-<link rel="stylesheet" href="character-style.css?v=396">
+<script src="gameplay-polish.js?v=397"></script>
+<script src="piece-designs.js?v=397"></script>
+<script src="character-style.js?v=397"></script>
+<script src="campaign-opponents.js?v=397"></script>
+<script src="campaign-dialogue.js?v=397"></script>
+<link rel="stylesheet" href="character-style.css?v=397">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=396">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=396">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=396">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=397">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=397">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=397">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=396">
-<link rel="stylesheet" href="ruler-style.css?v=396">
-<link rel="stylesheet" href="gameplay-polish.css?v=396">
-<link rel="stylesheet" href="storybook.css?v=396">
-<link rel="stylesheet" href="outfitter.css?v=396">
+<link rel="stylesheet" href="city-board.css?v=397">
+<link rel="stylesheet" href="ruler-style.css?v=397">
+<link rel="stylesheet" href="gameplay-polish.css?v=397">
+<link rel="stylesheet" href="storybook.css?v=397">
+<link rel="stylesheet" href="outfitter.css?v=397">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5490,7 +5490,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 396;
+const GAME_VERSION = 397;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6062,6 +6062,7 @@ const CFAI = (() => {
         if(chk) return me ? MATE - ply : -MATE + ply;
         if(E.staleDraw) return -3000;                                       // v152 Gauntlet: a stalemate (either side) is a draw the enemy avoids
         if(me) return MATE / 2 - ply;                                       // you have no legal move: your game is over
+        if(E.staleLoss) return -MATE / 2 + ply;                             // v397: the enemy with no move is Cornered, which loses like a mate
         return ab(depth - 1, alpha, beta, nm, nsub, ply + 1, ext); }        // the enemy simply passes
       return best;
     }
@@ -6075,7 +6076,7 @@ const CFAI = (() => {
     const E0 = profile(opts.rating), rng = opts.rng || Math.random;
     const s = fromGame(board), me = opts.side === 'me';
     const ctx = {march: !!opts.march, promoRow: opts.promoRow || 0, dm: !!opts.dm, spec:{}};
-    const E = {...E0, ms:Math.min(E0.ms, opts.budgetMs ?? E0.ms), promoRow: ctx.promoRow, ref: Math.max(2000, opts.ref || 8000), passEn: 1, passMe: 1, ksEn: 1, ksMe: 1, ahead: 1, behindPress: 1, staleDraw: !me && gStaleDraw()};
+    const E = {...E0, ms:Math.min(E0.ms, opts.budgetMs ?? E0.ms), promoRow: ctx.promoRow, ref: Math.max(2000, opts.ref || 8000), passEn: 1, passMe: 1, ksEn: 1, ksMe: 1, ahead: 1, behindPress: 1, staleDraw: !me && gStaleDraw(), staleLoss: !me && staleIsMate()};
     // advantage assessment from the chooser's side: real material on the board
     const mat = side => { let v = 0; for(let i = 0; i < 64; i++){ const x = s[i]; if(x && ((x & ME) !== 0) === side && (x & 7) !== K) v += VAL[x & 7]; } return v; };
     const adv = me ? mat(true) - mat(false) : mat(false) - mat(true);
@@ -8361,7 +8362,7 @@ function fullGuide(){
       <p>The <b>Journey</b> screen tracks your Lands, their Rulers, your conquered circuits and your World Crowns. Open it from the title screen or the in-game menu.</p>`)}
     ${sec('Turns & lives', `
       <p>After every move you make, <b>the enemy makes a move too</b> (a swap is the exception). Red outlines show your pieces in danger.</p>
-      <p>You start every game with <b>3 lives</b>. Get checkmated or stalemated, lose your whole army so only your King remains (<b>Lone King</b>), or run out of moves in a Blitz, and you lose a life and retry the round. If a position is hopeless, you can concede the round from the Menu and lose 1 life. Lose your last life in Stage 1 or 2 and the circuit starts again from Stage 1, with the army you had when you entered it. Lose it in Stage 3 or 4 and you go back to the halfway checkpoint at Stage 3, with the army you had when Stage 3 began. Anything earned after that point is lost. Lose to a Ruler and you replay Circuit 4 first. Extra lives can be bought in the store, but they get more expensive each time.</p>
+      <p>You start every game with <b>3 lives</b>. Get checkmated or stalemated (and if the enemy has no legal move, it is <b>Cornered</b>: that counts as your checkmate), lose your whole army so only your King remains (<b>Lone King</b>), or run out of moves in a Blitz, and you lose a life and retry the round. If a position is hopeless, you can concede the round from the Menu and lose 1 life. Lose your last life in Stage 1 or 2 and the circuit starts again from Stage 1, with the army you had when you entered it. Lose it in Stage 3 or 4 and you go back to the halfway checkpoint at Stage 3, with the army you had when Stage 3 began. Anything earned after that point is lost. Lose to a Ruler and you replay Circuit 4 first. Extra lives can be bought in the store, but they get more expensive each time.</p>
       <p>After a round, tap <b>Review the round</b> to step through every move.</p>`)}
     ${sec('Building your army', `
       <p>Win money, then buy <b>${UI.tiles}</b> that bend the rules (hold up to 5), new pieces, and training that levels up a piece type (up to Level ${LV_MAX}).</p>
@@ -11170,6 +11171,7 @@ async function enemyPhaseRun(to){
       if(B.skip > 0){ B.skip--; $('#hand').textContent = `${C('fortress').name} holds: enemy skips its turn${B.skip ? ` (${B.skip} more)` : ''}`; break; }
       if(!anyLegal(B.board, 'en')){ if(RUN && RUN.gauntlet && !MATCH && !inCheck(B.board, 'en') && !B.pendingWin){ busy = false; return gDraw('player'); }
         if(oldGame() && !inCheck(B.board, 'en')){ busy = false; return matchEnd(false, 'STALEMATE'); }   // v339: stalemate is a draw   // v152: the enemy is stalemated: a draw (a pending winning capture still wins)
+        if(staleIsMate()){ busy = false; return corneredWin(); }   // v397
         $('#hand').textContent = 'Enemy has no legal moves and passes'; break; }
       if(n) await sleep(T(150));
     }
@@ -12749,6 +12751,15 @@ async function throneCrumbles(){
 function enemyMated(){ return !!(B && !B.done && Array.isArray(B.board) && kingIdx(B.board, 'en') >= 0 && inCheck(B.board, 'en') && !anyLegal(B.board, 'en')); }
 let mateB = null, mateCk = null;                                           // one resolution per fight (and per Crownless phase)
 function mateNow(){ if(!enemyMated() || (mateB === B && mateCk === !!B.ckFinal)) return false; busy = false; checkmateWin(); return true; }
+/* v397 CORNERED: in campaign fights an enemy with no legal move (not in check) no longer just passes while you move
+   twice. It is Cornered, and that counts as checkmate (same win, same rewards), the same as being stalemated already
+   costs you the fight. Old games and the Daily Run keep their draw rules. The enemy engine knows and avoids it. */
+function staleIsMate(){ try{ return !!(RUN && !RUN.gauntlet && !oldGame() && !(typeof MATCH !== 'undefined' && MATCH)); }catch(e){ return false; } }
+async function corneredWin(){
+  logPos('Cornered: the enemy has no legal move, which counts as checkmate', -1, kingIdx(B.board, 'en'), 'fx');
+  const k = kingIdx(B.board, 'en'); if(k >= 0) pop(k, 'Cornered!', 'fxg'); $('#hand').innerHTML = '<span class="money">Cornered!</span> The enemy has no move: that counts as checkmate';
+  await sleep(T(700)); return checkmateWin();
+}
 async function checkmateWin(){
   if(B && mateB === B && mateCk === !!B.ckFinal) return; if(B){ mateB = B; mateCk = !!B.ckFinal; }
   { const tb = $('#initBar'); if(tb) tb.remove(); if(B){ delete B.initOffer; B.initPhase = false; delete B.pendingWin; } try{ tacState().initArmed = false; }catch(e){} }   // nothing pending survives a mate
