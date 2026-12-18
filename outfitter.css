@@ -321,3 +321,15 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 [data-pose=change] .sovereign-actor{height:125%;bottom:-34%;left:48%}
 @keyframes ending-costume-dissolve{0%,32%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.ending .sovereign-shot[data-pose=change]{animation:none;opacity:0}}
+/* v382 Ruler Challenges drawer: one short bar in the Market, tap to open the list */
+.chal-drawer{margin:10px 0 12px;border:1px solid #a08050;border-radius:6px;background:linear-gradient(100deg,#201913,#2c2119);color:#fff2d6}
+.chal-drawer>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;cursor:pointer;list-style:none}
+.chal-drawer>summary::-webkit-details-marker{display:none}
+.chal-drawer>summary b{flex:1;font:600 19px Georgia,serif}
+.chal-drawer>summary::after{content:'';width:9px;height:9px;border:solid #e7c98d;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.chal-drawer[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.chal-new{padding:3px 10px;border-radius:99px;background:#f0c24a;color:#2a1c06;font:700 13px system-ui;box-shadow:0 0 10px #f0c24a88}
+.chal-done{color:#bfae92;font:600 13px system-ui}
+.chal-body{display:grid;gap:8px;padding:0 10px 10px}
+.chal-body .master-list{margin:2px 0 0}
+@media (prefers-reduced-motion:reduce){.chal-drawer>summary::after{transition:none}}
