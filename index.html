@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=388"></script>
-<script src="piece-designs.js?v=388"></script>
-<script src="character-style.js?v=388"></script>
-<script src="campaign-opponents.js?v=388"></script>
-<script src="campaign-dialogue.js?v=388"></script>
-<link rel="stylesheet" href="character-style.css?v=388">
+<script src="gameplay-polish.js?v=389"></script>
+<script src="piece-designs.js?v=389"></script>
+<script src="character-style.js?v=389"></script>
+<script src="campaign-opponents.js?v=389"></script>
+<script src="campaign-dialogue.js?v=389"></script>
+<link rel="stylesheet" href="character-style.css?v=389">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=388">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=388">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=388">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=389">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=389">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=389">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=388">
-<link rel="stylesheet" href="ruler-style.css?v=388">
-<link rel="stylesheet" href="gameplay-polish.css?v=388">
-<link rel="stylesheet" href="storybook.css?v=388">
-<link rel="stylesheet" href="outfitter.css?v=388">
+<link rel="stylesheet" href="city-board.css?v=389">
+<link rel="stylesheet" href="ruler-style.css?v=389">
+<link rel="stylesheet" href="gameplay-polish.css?v=389">
+<link rel="stylesheet" href="storybook.css?v=389">
+<link rel="stylesheet" href="outfitter.css?v=389">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4253,6 +4253,34 @@ function bossPhaseCheck(){
     B.phase2 = true; B.ai.style = 'hunter'; B.ai.rating = Math.min(AI_MAX, (B.ai.rating || 0) + 60);
     logPos(`${bossName(bossId())} stops holding back`, -1, -1, 'fx'); save();
     setTimeout(() => { try{ if(B && !B.done) say('phase', true, PHASE_LINES[(B.moveCount || 0) % PHASE_LINES.length]); }catch(e){} }, 500); }catch(e){} }
+/* v389 BOARD HAZARDS by Land (campaign fights except the intro foe, Rulers, rematches and the Daily Run):
+   street  · Toll squares (2): each time one of your pieces stops on one you pay $1.
+   fantasy · Fog squares (4): an enemy piece standing in fog is hidden until one of your pieces is next to it.
+   throne  · Crumbling squares (3): the first piece to stop on one loses all its Armor, and the square crumbles away.
+   B.hz = {k, sq:[...], seen:{sq:id}, gone:[]} */
+const HAZARDS = {street:{k:'toll', n:2, name:'Toll square', tip:'You pay $1 each time one of your pieces stops here.'},
+  fantasy:{k:'fog', n:4, name:'Fog', tip:'An enemy piece in the fog stays hidden until one of your pieces is next to it.'},
+  throne:{k:'crumble', n:3, name:'Crumbling square', tip:'The first piece to stop here loses all its Armor, and the square crumbles.'}};
+function hzOn(){
+  try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || oldGame() || (RUN.ante || 1) < 2) return null;
+    if(B.hz !== undefined) return B.hz; const H = HAZARDS[land()]; if(!H){ B.hz = null; return null; }
+    let h = 5; for(const ch of (RUN.circuit || '') + RUN.ante + (B.target || 0)) h = (h * 41 + ch.charCodeAt(0)) >>> 0;
+    const free = []; for(let i = 16; i < (H.k === 'fog' ? 32 : 48); i++) if(!B.board[i] && !(B.crates || []).includes(i)) free.push(i);
+    const sq = []; while(sq.length < H.n && free.length){ h = (h * 1103515245 + 12345) >>> 0; sq.push(free.splice(h % free.length, 1)[0]); }
+    B.hz = {k:H.k, sq, seen:{}, gone:[]};
+    if(sq.length && !coachSeen()['hz_' + H.k]){ coachMark('hz_' + H.k); setTimeout(() => { try{ if(B && !B.done) showTip(`<b>${H.name}${H.n > 1 ? 's' : ''} on this board</b><br>${H.tip}`); }catch(e){} }, 2600); }
+    return B.hz; }catch(e){ return null; } }
+function hzActive(i){ const z = hzOn(); return !!(z && z.sq.includes(i) && !z.gone.includes(i)); }
+function hzHidden(i, b){   // fog: is the enemy piece on i hidden from you?
+  const z = hzOn(); if(!z || z.k !== 'fog' || !z.sq.includes(i)) return false; const p = b[i]; if(!p || p.side !== 'en') return false;
+  const [r, c] = rc(i); for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if(rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] && b[rr * 8 + cc].side === 'me') return false; }
+  return true; }
+function hzScan(){   // after each move (yours or the enemy's): pieces that just stopped on a hazard
+  const z = hzOn(); if(!z || z.k === 'fog' || !B || B.done) return; let at = -1, msg = '';
+  for(const i of z.sq){ if(z.gone.includes(i)) continue; const p = B.board[i]; if(!p){ delete z.seen[i]; continue; } if(z.seen[i] === p.id) continue; z.seen[i] = p.id;
+    if(z.k === 'toll' && p.side === 'me'){ if(RUN.money > 0){ RUN.money--; at = i; msg = 'Toll: −$1'; } }
+    if(z.k === 'crumble'){ const had = p.sh || 0; p.sh = 0; z.gone.push(i); at = i; msg = had ? `The floor crumbles: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} loses its Armor` : 'The floor crumbles'; } }
+  if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ pop(at, msg.split(':')[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
 function thrallDown(){
   B.thrallDown = (B.thrallDown || 0) + 1;
   try{ if(!(typeof MATCH !== 'undefined' && MATCH) && !(RUN && RUN.gauntlet)) recBump(st => recAdd(st, 'thr')); }catch(e){}
@@ -5421,7 +5449,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 388;
+const GAME_VERSION = 389;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -10003,6 +10031,10 @@ function drawBoard(){
     if(p && p.side === 'me' && threats.has(i)) cls.push('threat');
     if(p && p.t === 'K' && inCheck(displayBoard, p.side)) cls.push('threat', 'chk');
     let inner = p && !(REINF_HIDE && REINF_HIDE.has(i)) ? pieceSVG(p.t, p.side, p.e) : '';
+    const hzK = hzActive(i) ? B.hz.k : null;   // v389
+    if(hzK){ cls.push('hz-' + hzK); inner = `<span class="hz-fx hz-fx-${hzK}" aria-hidden="true"></span>` + inner; if(hzK === 'fog' && hzHidden(i, displayBoard)){ inner = '<span class="hz-fx hz-fx-fog" aria-hidden="true"></span><span class="fog-hid" role="img" aria-label="Something stands in the fog">?</span>'; }
+      else if(hzK === 'toll') inner += '<span class="hz-mark" role="img" aria-label="Toll square: you pay $1 when a piece of yours stops here">$1</span>';
+      else if(hzK === 'crumble') inner += '<span class="hz-mark crack" role="img" aria-label="Crumbling square: the first piece to stop here loses all its Armor"></span>'; }
     if(inner&&p?.side==='me'&&campaignGearActive()){
       const earned=titles(laOfRi(p.ri));
       if(earned.length)inner=inner.replace('</svg>',legendFittings(earned)+'</svg>')+`<span class="legend-star" role="img" aria-label="${earned.map(k=>LEGENDS[k][0]).join(', ')}">★</span>`;
@@ -10743,6 +10775,7 @@ async function doMove(from, to, pt){
   updateHud();
   if(enemyMated()){ save(); busy = false; return checkmateWin(); }      // v156: saved first, so a refresh comes back to the mate
   if(objAfterMove(victim)){ save(); busy = false; return winBlind(); }   // v388 another way to win
+  hzScan();   // v389 board hazards
   bossPhaseCheck();   // v388
   if(oldGame() && B.moveCount >= OLD_GAME_MAX){ busy = false; return matchEnd(false, 'DRAW'); }   // v339: a game that won't end is a draw
   if(scoreGoalReady() && !(B.ckFinal && B.moveCount <= Math.max(B.ckFinalAt, B.ckHoldAt == null ? -1 : B.ckHoldAt))){
@@ -11073,6 +11106,7 @@ async function enemyPhaseRun(to){
   }
   if(B.guardIds && !guardCaptureFailed && scoreGoalReady()){ busy = false; return winBlind(); }
   await thrallRise();   // v282 Hunger's Thralls (before reinforcements: a Thrall counts as an army piece)
+  hzScan();   // v389 board hazards (the enemy's move)
   await eliteTick();   // v387 Elite traits
   await foePowerTick();   // v386 foe powers
   // reinforcements
