@@ -1062,3 +1062,8 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 .pfirst{display:flex;flex-direction:column;gap:10px;padding:0 4px 4px}
 .pfirst .btn{width:100%;min-height:48px}
 .pfirstmodal .dch{text-align:center}
+/* v415 Practice strength: Gentle / Tough */
+.prac-modal .prac-lvl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 2px}
+.prac-modal .prac-lvl .btn{min-height:42px;margin:0}
+.prac-modal .prac-lvlnote{margin:2px 0 4px;font-size:12.5px;text-align:center}
+.prac-modal .prac-tw{color:#ffb36b}
