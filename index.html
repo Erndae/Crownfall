@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=399"></script>
-<script src="piece-designs.js?v=399"></script>
-<script src="character-style.js?v=399"></script>
-<script src="campaign-opponents.js?v=399"></script>
-<script src="campaign-dialogue.js?v=399"></script>
-<link rel="stylesheet" href="character-style.css?v=399">
+<script src="gameplay-polish.js?v=400"></script>
+<script src="piece-designs.js?v=400"></script>
+<script src="character-style.js?v=400"></script>
+<script src="campaign-opponents.js?v=400"></script>
+<script src="campaign-dialogue.js?v=400"></script>
+<link rel="stylesheet" href="character-style.css?v=400">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=399">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=399">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=399">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=400">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=400">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=400">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=399">
-<link rel="stylesheet" href="ruler-style.css?v=399">
-<link rel="stylesheet" href="gameplay-polish.css?v=399">
-<link rel="stylesheet" href="storybook.css?v=399">
-<link rel="stylesheet" href="outfitter.css?v=399">
+<link rel="stylesheet" href="city-board.css?v=400">
+<link rel="stylesheet" href="ruler-style.css?v=400">
+<link rel="stylesheet" href="gameplay-polish.css?v=400">
+<link rel="stylesheet" href="storybook.css?v=400">
+<link rel="stylesheet" href="outfitter.css?v=400">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4199,7 +4199,7 @@ async function foePowerTick(){
   const P = FOE_POWERS[fp.id], b = B.board; let at = -1, msg = '';
   if(fp.id === 'call'){
     const plan = foeCallPlan(b); for(const {i, t} of plan){ b[i] = {t, side:'en', id:uid++, sh:0}; }
-    if(plan.length){ at = plan[0].i; msg = `Backup arrives: ${plan.length} enemy pieces`; }
+    if(plan.length){ at = plan[0].i; msg = `Backup arrives: ${plan.length} enemy pieces`; fp.landed = plan.map(x => x.i); }
   } else {
     const mine = new Set(attacksOn(b, 'me')), val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0);
     const hit = b.map((q, i) => q && q.side === 'en' && q.t !== 'K' && mine.has(i) ? i : -1).filter(i => i >= 0).sort((x, y) => val(b[y].t) - val(b[x].t));
@@ -4210,8 +4210,10 @@ async function foePowerTick(){
   }
   if(at < 0){ fp.next = (B.enTurns || 0) + 1; save(); return foePowRefresh(); }   // nothing to do yet: it tries again next enemy move
   fp.uses++; fp.next = P.every ? (B.enTurns || 0) + P.every : Infinity;
-  { logPos(msg, -1, at, 'fx'); save(); drawBoard(); const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); }
-    pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; try{ fxs[fp.id](); }catch(e2){} await sleep(calm ? 250 : 600); }   // v396
+  { logPos(msg, -1, at, 'fx'); save(); drawBoard();
+    if(fp.landed){ const L = fp.landed; delete fp.landed; try{ fxs.call(); }catch(e2){} try{ await arriveFx(L); }catch(e2){} }   // v400: they drop in
+    else { const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } }
+    pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; if(fp.id !== 'call'){ try{ fxs[fp.id](); }catch(e2){} } await sleep(calm ? 250 : 600); }   // v396
   foePowRefresh();
 }
 /* v387 ELITE TRAITS: the Elite foe of each circuit rolls one trait (fixed per foe name and circuit), shown first in its chips.
@@ -4241,13 +4243,15 @@ async function eliteTick(){
   const et = eliteTrait(); if(!et || !et.q.length || B.done || B.won) return; const b = B.board, q = et.q.splice(0); let at = -1, msg = '';
   const room = () => 16 - b.filter(p => p && p.side === 'en').length, val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0);
   for(const x of q){
-    if(x.t){ if(room() <= 0) continue; const i = thrallSquare(b, x.t, x.file); if(i < 0) continue; b[i] = {t:x.t, side:'en', id:uid++, sh:0}; at = i; msg = `Splitting: two enemy ${TYPE[x.t].name}s take its place`; }
+    if(x.t){ if(room() <= 0) continue; const i = thrallSquare(b, x.t, x.file); if(i < 0) continue; b[i] = {t:x.t, side:'en', id:uid++, sh:0}; at = i; (et.landed = et.landed || []).push(i); msg = `Splitting: two enemy ${TYPE[x.t].name}s take its place`; }
     else if(et.n < 4){ const [r, c] = rc(x.arm); const near = [];
       for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if((dr || dc) && rr >= 0 && rr < 8 && cc >= 0 && cc < 8){ const i = rr * 8 + cc, p = b[i]; if(p && p.side === 'en' && p.t !== 'K' && (p.sh || 0) < 2) near.push(i); } }
       near.sort((x2, y2) => val(b[y2].t) - val(b[x2].t)); if(near.length){ const i = near[0]; b[i].sh = (b[i].sh || 0) + 1; et.n++; at = i; msg = `Vengeful: enemy ${TYPE[b[i].t].name} gains Armor`; } }
   }
   if(at < 0){ save(); return; }
-  logPos(msg, -1, at, 'fx'); save(); drawBoard(); const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); }
+  logPos(msg, -1, at, 'fx'); save(); drawBoard();
+  if(et.landed){ const L = et.landed; delete et.landed; try{ await arriveFx(L); }catch(e){} }   // v400: the split pieces drop in
+  else { const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } }
   pop(at, ELITE_TRAITS[et.id].name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; try{ fxs.trait(); }catch(e2){} await sleep(calm ? 250 : 600);
 }
 /* v388 OTHER WAYS TO WIN: about half of Rival and Circuit Boss fights add a third way to win, shown on the goal bar.
@@ -4343,6 +4347,28 @@ async function thrallRise(){   // after the enemy's reply: every Thrall that is 
 /* v399 RISING: a piece coming back onto the board climbs out of it instead of just appearing. A glowing seal opens
    on the square, mist rises, and the piece climbs up out of the ground and settles. Your Undead army's returning piece
    glows gold; the enemy's Thralls glow green. Reduced motion: a short glow on the square. The board must already show the piece. */
+/* v400 ARRIVING: enemy pieces that join mid-fight (Backup, a Splitting Queen or Rook) drop onto their squares from above:
+   a shadow grows on the square, the piece lands with a squash, a shock ring and dust, and the board jolts. Reduced motion: a glow. */
+async function arriveFx(list){
+  const sqs = list.map(i => document.querySelector(`#board .sq[data-i="${i}"]`)).filter(Boolean); if(!sqs.length) return;
+  if(calm){ sqs.forEach(q => q.classList.add('arr-calm')); await sleep(350); sqs.forEach(q => q.classList.remove('arr-calm')); return; }
+  const add = (sq, cls, ms) => { const d = document.createElement('span'); d.className = cls; sq.appendChild(d); setTimeout(() => d.remove(), ms); };
+  const board = document.getElementById('board');
+  sqs.forEach(sq => { const pc = sq.querySelector('.pc'); if(pc) pc.style.opacity = 0; });   // none shows before its own drop
+  await Promise.all(sqs.map((sq, k) => new Promise(res => setTimeout(async () => {
+    const pc = sq.querySelector('.pc'); add(sq, 'arr-shadow', 700);
+    if(pc){ pc.style.zIndex = 6; pc.style.animation = 'none'; pc.style.opacity = '';
+      try{ await pc.animate([
+        {transform:'translateY(-150%) scale(1.2)', opacity:0},
+        {transform:'translateY(-40%) scale(1.1)', opacity:1, offset:.55},
+        {transform:'translateY(4%) scale(1.12,.82)', offset:.78},
+        {transform:'translateY(-4%) scale(.96,1.05)', offset:.9},
+        {transform:'translateY(0) scale(1)', opacity:1}], {duration:T(560), easing:'cubic-bezier(.5,0,.6,1)'}).finished; }catch(e){}
+      pc.style.zIndex = ''; pc.style.animation = ''; }
+    add(sq, 'kb-burst arr-ring', 650); add(sq, 'kb-dust', 600);
+    try{ board && board.animate([{transform:'translateY(0)'},{transform:'translateY(2px)'},{transform:'translateY(-1px)'},{transform:'translateY(0)'}], {duration:180}); }catch(e){}
+    res(); }, k * T(160)))));
+}
 async function riseFx(i, side){
   const sq = document.querySelector(`#board .sq[data-i="${i}"]`); if(!sq) return;
   const col = side === 'me' ? 'rise-me' : 'rise-en';
@@ -5514,7 +5540,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 399;
+const GAME_VERSION = 400;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
