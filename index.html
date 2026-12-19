@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=406"></script>
-<script src="piece-designs.js?v=406"></script>
-<script src="character-style.js?v=406"></script>
-<script src="campaign-opponents.js?v=406"></script>
-<script src="campaign-dialogue.js?v=406"></script>
-<link rel="stylesheet" href="character-style.css?v=406">
+<script src="gameplay-polish.js?v=407"></script>
+<script src="piece-designs.js?v=407"></script>
+<script src="character-style.js?v=407"></script>
+<script src="campaign-opponents.js?v=407"></script>
+<script src="campaign-dialogue.js?v=407"></script>
+<link rel="stylesheet" href="character-style.css?v=407">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=406">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=406">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=406">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=407">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=407">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=407">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=406">
-<link rel="stylesheet" href="ruler-style.css?v=406">
-<link rel="stylesheet" href="gameplay-polish.css?v=406">
-<link rel="stylesheet" href="storybook.css?v=406">
-<link rel="stylesheet" href="outfitter.css?v=406">
+<link rel="stylesheet" href="city-board.css?v=407">
+<link rel="stylesheet" href="ruler-style.css?v=407">
+<link rel="stylesheet" href="gameplay-polish.css?v=407">
+<link rel="stylesheet" href="storybook.css?v=407">
+<link rel="stylesheet" href="outfitter.css?v=407">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4135,7 +4135,7 @@ const thrallOn = () => thrallCap() > 0;
 function thrallMark(victim, to){   // your capture: the Hunger marks the first one
   if(!thrallOn() || !B || B.noRise || !victim || victim.side !== 'en' || victim.t === 'K' || victim.thrall) return;   // v394: Grave Salt
   const L = thrallList(), cap = thrallCap(), delay = thrallDelay(); if(L.length >= cap) return;
-  const th = {t:victim.t, file:to % 8, at:(B.enTurns || 0) + delay, done:false}; L.push(th);
+  const th = {t:victim.t, file:to % 8, at:(B.enTurns || 0) + delay, done:false}; L.push(th); fgSeen('dead');   // v407 field guide
   const ng = ngLevel() >= THRALL_NG, ck = !ng && coachSeen().thrall && !coachSeen().undead && undeadFoe() > 0;
   const first = !coachSeen().thrall; if(first) coachMark('thrall'); if(ck || (first && !ng)) coachMark('undead');
   setTimeout(() => { try{ if(B && !th.done){ pop(to, L.length >= cap ? (ng ? 'The Hunger marks it · last one' : 'The dead mark it · last one') : (ng ? 'The Hunger marks it' : 'The dead mark it'), 'fxm');
@@ -4190,13 +4190,13 @@ const newRules = () => !!(B && B.rv);
 const ngSharp = () => { try{ return Math.min(3, ngLevel()); }catch(e){ return 0; } };
 function foePowerFor(name){ const L = LAND_POWERS[land()]; if(!L || !name) return null; let h = 0; for(const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return L[h % L.length]; }
 function foePowerOn(){
-  if(typeof B !== 'undefined' && B && B.prac) return B.fp && B.fp.uses < FOE_POWERS[B.fp.id].uses ? B.fp : null;   // v407 practice
+  if(typeof B !== 'undefined' && B && B.prac){ if(B.fp) fgSeen('power_' + B.fp.id); return B.fp && B.fp.uses < FOE_POWERS[B.fp.id].uses ? B.fp : null; }   // v406 practice
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler') return null;
     const id = bossId(); if(!id || id === 'ruler' || (RUN.ante || 1) < 2) return null;
     if(land() === 'street' && RUN.ante !== 4) return null;   // Crown City is where you learn: only its Circuit Bosses have a power
     if(undeadFoe()) return null;   // v398: raising the dead IS an undead foe's power: no second one on top
     if(!B.fp){ if(!newRules()) return null; const k = foePowerFor(bossName(id)); if(!k) return null; B.fp = {id:k, next:Math.max(2, FOE_POWERS[k].first - Math.min(2, ngSharp())), uses:0}; }   // v403
-    return B.fp.uses < FOE_POWERS[B.fp.id].uses ? B.fp : null; }catch(e){ return null; } }
+    fgSeen('power_' + B.fp.id); return B.fp.uses < FOE_POWERS[B.fp.id].uses ? B.fp : null; }catch(e){ return null; } }
 const foePowLeft = fp => Math.max(1, fp.next - (B.enTurns || 0));
 function foePowChip(){ const fp = foePowerOn(); if(!fp) return ''; const P = FOE_POWERS[fp.id], n = foePowLeft(fp);
   return `<small class="fpow${n <= 1 ? ' soon' : ''}" id="foePow" data-pow="${fp.id}" title="${P.tip}">${P.icon} ${P.name} in ${n}</small>`; }
@@ -4247,13 +4247,13 @@ const ELITE_TRAITS = {
   hasty:   {name:'Hasty',     tip:'Its Pawns can step two squares from any row.'},   // v404
   vampiric:{name:'Vampiric',  tip:'A piece of its that captures one of yours gains 1 Armor (4 times, up to 2 layers).'}};
 function eliteTrait(){
-  if(typeof B !== 'undefined' && B && B.prac) return B.et || null;   // v407 practice
+  if(typeof B !== 'undefined' && B && B.prac){ if(B.et){ fgSeen('trait_' + B.et.id); if(B.et.id2) fgSeen('trait_' + B.et.id2); } return B.et || null; }   // v406 practice
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || RUN.ante !== 3 || land() === 'street') return null;   // (not in Crown City)
     const id = bossId(); if(!id || id === 'ruler') return null;
     if(!B.et){ if(!newRules()) return null; const ks = Object.keys(ELITE_TRAITS); let h = 7; for(const ch of bossName(id) + (RUN.circuit || '')) h = (h * 33 + ch.charCodeAt(0)) >>> 0;
       B.et = {id:ks[h % ks.length], n:0, q:[]}; if(ngSharp() >= 3) B.et.id2 = ks[(h % ks.length + 1 + (h >>> 4) % (ks.length - 1)) % ks.length];   // v403: a second trait in New Game+ 3
       if(B.et.id === 'ironclad' || B.et.id2 === 'ironclad') B.board.forEach(q => { if(q && q.side === 'en' && (q.t === 'Q' || q.t === 'R')) q.sh = Math.max(q.sh || 0, 1); }); }
-    return B.et; }catch(e){ return null; } }
+    if(B.et){ fgSeen('trait_' + B.et.id); if(B.et.id2) fgSeen('trait_' + B.et.id2); } return B.et; }catch(e){ return null; } }
 const etHas = id => { const et = eliteTrait(); return !!(et && (et.id === id || et.id2 === id)); };   // v403: two traits in New Game+ 3
 function eliteChip(){ const et = eliteTrait(); if(!et) return ''; return [et.id, et.id2].filter(Boolean).map(id => { const T = ELITE_TRAITS[id]; return `<small class="fpow etrait" data-trait="${id}" title="${T.tip}">★ ${T.name}</small>`; }).join(''); }
 function eliteMark(victim, to){   // your capture (before it lands)
@@ -4284,7 +4284,7 @@ async function eliteTick(){
    v388 BOSSES THAT CHANGE: when you pass half the target against a Circuit Boss, it stops holding back: it plays
    to attack (hunter style), 60 rating stronger, with one line. B.obj = {k, id|sq, n, done}, B.phase2. */
 function objOn(){
-  if(typeof B !== 'undefined' && B && B.prac) return B.obj || null;   // v407 practice
+  if(typeof B !== 'undefined' && B && B.prac){ if(B.obj) fgSeen('goal_' + B.obj.k); return B.obj || null; }   // v406 practice
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || oldGame() || ![2, 4].includes(RUN.ante)) return null;
     if(B.obj !== undefined) return B.obj; if(!newRules()){ B.obj = null; return null; } const id = bossId(); if(!id || id === 'ruler') return null;
     let h = 11; for(const ch of bossName(id) + (RUN.circuit || '') + 'obj') h = (h * 37 + ch.charCodeAt(0)) >>> 0;
@@ -4293,7 +4293,7 @@ function objOn(){
       B.board.forEach((q, i) => { if(q && q.side === 'en' && val(q.t) && (best < 0 || val(q.t) > val(B.board[best].t))) best = i; });
       B.obj = best < 0 ? null : {k:'mark', id:B.board[best].id, t:B.board[best].t}; }
     else B.obj = {k:'hold', sq:[27, 28, 35, 36][(h >> 5) % 4], n:0};
-    return B.obj; }catch(e){ return null; } }
+    if(B.obj) fgSeen('goal_' + B.obj.k); return B.obj; }catch(e){ return null; } }
 function objGoal(){ const o = objOn(); if(!o || o.done) return '';
   return o.k === 'mark' ? ` · TAKE ⌖ ${TYPE[o.t].name.toUpperCase()}` : ` · HOLD ${String(sqName(o.sq)).toUpperCase()} ${o.n}/3`; }   // short: fits a 320 phone
 function objAfterMove(victim){   // after each of your moves: true = this fight is won
@@ -4318,7 +4318,7 @@ const HAZARDS = {street:{k:'toll', n:2, name:'Toll square', tip:'You pay $1 each
   fantasy:{k:'fog', n:4, name:'Fog', tip:'An enemy piece in the fog stays hidden until one of your pieces is next to it.'},
   throne:{k:'crumble', n:3, name:'Crumbling square', tip:'The first piece to stop here loses all its Armor, and the square crumbles.'}};
 function hzOn(){
-  if(typeof B !== 'undefined' && B && B.prac) return B.hz || null;   // v407 practice
+  if(typeof B !== 'undefined' && B && B.prac){ if(B.hz) fgSeen('hz_' + B.hz.k); return B.hz || null; }   // v406 practice
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || oldGame() || (RUN.ante || 1) < 2) return null;
     if(B.hz !== undefined) return B.hz; const H = HAZARDS[land()]; if(!H || !newRules()){ B.hz = null; return null; }
     let h = 5; for(const ch of (RUN.circuit || '') + RUN.ante + (B.target || 0)) h = (h * 41 + ch.charCodeAt(0)) >>> 0;
@@ -4327,7 +4327,7 @@ function hzOn(){
     while(sq.length < n && free.length){ h = (h * 1103515245 + 12345) >>> 0; sq.push(free.splice(h % free.length, 1)[0]); }
     B.hz = {k:H.k, sq, seen:{}, gone:[]};
     if(sq.length && !coachSeen()['hz_' + H.k]){ coachMark('hz_' + H.k); setTimeout(() => { try{ if(B && !B.done) showTip(`<b>${H.name}${H.n > 1 ? 's' : ''} on this board</b><br>${H.tip}`); }catch(e){} }, 2600); }
-    return B.hz; }catch(e){ return null; } }
+    if(B.hz && B.hz.sq.length) fgSeen('hz_' + B.hz.k); return B.hz; }catch(e){ return null; } }
 function hzActive(i){ const z = hzOn(); return !!(z && !B.hzOff && z.sq.includes(i) && !z.gone.includes(i)); }
 function hzHidden(i, b){   // fog: is the enemy piece on i hidden from you?
   const z = hzOn(); if(!z || B.hzOff || z.k !== 'fog' || !z.sq.includes(i)) return false; const p = b[i]; if(!p || p.side !== 'en') return false;
@@ -5644,7 +5644,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 406;
+const GAME_VERSION = 407;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7560,6 +7560,22 @@ const PRACTICE = [
   {id:'dead',    land:'throne',   name:'The dead rise',      desc:'Your first two captures rise again for the enemy. Watch the graves count down.'},
   {id:'goal',    land:'greek',    name:'Other ways to win',  desc:'Win by taking the marked piece or holding the ringed square, as well as by checkmate or score.'},
   {id:'free',    land:'arena',    name:'Free play',          desc:'Plain Crownfall: no extra rules, just you against the enemy.'}];
+/* v407 FIELD GUIDE: a menu page that fills in as you meet each enemy power, Elite trait, hazard, way to win and the dead.
+   Kept on this device with the achievements (ACH.fg). Practice counts: it is how you meet them on purpose. */
+function fgSeen(key){ try{ if(!ACH.fg) ACH.fg = {}; if(ACH.fg[key]) return; ACH.fg[key] = 1; saveAch(); }catch(e){} }
+function fgGuide(){
+  const sec = [];
+  sec.push(['Enemy powers', 'From the Rival on, a named enemy has one power with a countdown in its tags.', Object.entries(FOE_POWERS).map(([k, P]) => ['power_' + k, `${P.icon} ${P.name}`, P.tip])]);
+  sec.push(['Elite traits', 'The Elite of each circuit has a trait (two from New Game+ 3).', Object.entries(ELITE_TRAITS).map(([k, T]) => ['trait_' + k, `★ ${T.name}`, T.tip])]);
+  sec.push(['Hazards', 'Some Lands put special squares on the board.', Object.values(HAZARDS).map(H => ['hz_' + H.k, H.name, H.tip])]);
+  sec.push(['Other ways to win', 'Some fights add a third way to win, shown on the goal bar.', [['goal_mark', '⌖ The marked piece', 'Take the marked enemy piece to win at once.'], ['goal_hold', '◎ Hold the square', 'End 3 of your turns in a row on the ringed square to win.']]]);
+  sec.push(['The dead', 'Some enemies bring your captures back.', [['dead', '✝ Graves', 'A capture of yours rises again for the enemy when its grave’s count runs out. Take it again and it stays down.']]]);
+  const all = sec.flatMap(x => x[2]), got = all.filter(e => ACH.fg && ACH.fg[e[0]]).length;
+  const m = modal(`<h2>Field guide</h2><p class="muted" style="margin:0 0 6px">${got} of ${all.length} found. Entries fill in as you meet them, in the campaign or in Practice.</p>
+    <div class="fg-list">${sec.map(([t, d, es]) => `<h3>${t}</h3><p class="muted fg-d">${d}</p>${es.map(([k, n, tip]) => ACH.fg && ACH.fg[k] ? `<div class="fg-e"><b>${n}</b><small>${tip}</small></div>` : `<div class="fg-e fg-lock"><b>???</b><small>Not met yet</small></div>`).join('')}`).join('')}</div>
+    <button class="btn ghost" id="fgno">Close</button>`, '#fgno');
+  m.classList.add('fg-modal');
+}
 function practiceStart(id){
   const L = PRACTICE.find(x => x.id === id) || PRACTICE[PRACTICE.length - 1];
   if(RUN && !MATCH) save();   // the campaign in memory is safe in storage first
@@ -8116,7 +8132,8 @@ function title(){
       ${camp.ready ? `<p class="savebadge trow-note" style="color:#19e3c9">${camp.ready}</p>` : ''}
       <!-- v405: the Daily Run row is removed -->
       <button class="trow landsbtn" id="lands"><span>${inC ? `${crownRow(PACK)} Journey` : 'Campaign Journey'}</span><i>${inC ? `${worldCrowns()} of ${WORLD_TOTAL} crowns ›` : '›'}</i></button>
-      <button class="trow" id="pracb"><span>Practice</span><i>Try the rules ›</i></button>   <!-- v407 -->
+      <button class="trow" id="pracb"><span>Practice</span><i>Try the rules ›</i></button>   <!-- v406 -->
+      <button class="trow" id="fgb"><span>Field guide</span><i>${(() => { try{ return Object.keys(ACH.fg || {}).length; }catch(e){ return 0; } })()} found ›</i></button>   <!-- v407 -->
       <button class="trow" id="achb"><span>Achievements</span><i>${inC ? `${Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length} / ${ACHS.length} ›` : '›'}</i></button>
       <button class="trow character-menu" id="customCharacter"><span><span class="runner-portrait" aria-hidden="true">${runnerPortrait()}</span> ${inC?'Character':'Customize'}</span><i aria-hidden="true">›</i></button>
     </div>
@@ -8132,7 +8149,8 @@ function title(){
   $('#customCharacter').onclick=()=>inC ? characterScreen() : CrownfallCharacter.open();
   $('#new').onclick = () => inC ? (hasCampaign() ? newGameAsk() : startNewGame()) : goMode('campaign', 'new');   // NEW CAMPAIGN always replaces the whole campaign
   // v405: no Daily Run buttons any more
-  { const pb = $('#pracb'); if(pb) pb.onclick = () => practiceMenu(); }   // v407
+  { const pb = $('#pracb'); if(pb) pb.onclick = () => practiceMenu(); }   // v406
+  { const fb = $('#fgb'); if(fb) fb.onclick = () => fgGuide(); }   // v407
   // v405: Daily Run Records removed
   $('#how').onclick = () => howTo(false);
   $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
