@@ -11,7 +11,7 @@ for(const l of lands){const g=JSON.parse(E(`JSON.stringify(OLD_GAME.${l})`));ass
 for(const [a,why] of [["function scoreGoalReady(){ return !oldGame() &&",'checkmate only'],["if(B && B.done || B.won || oldGame())",''],["function tacGain(k, why, at){\n  if(oldGame()) return;",'no Tactics'],
   ["if(oldGame() && !inCheck(B.board, 'en')){ busy = false; return matchEnd(false, 'STALEMATE'); }",'stalemate draw'],["if(oldGame() && B.moveCount >= OLD_GAME_MAX){ busy = false; return matchEnd(false, 'DRAW'); }",'move cap'],
   ["function goalText(){if(oldGame())return 'CHECKMATE WINS';",'goal label'],["B.roll = {state:'done', first:'me', me:6, en:1, ties:[]};   // White moves first",'no dice'],
-  ["function matchWrite(){ if(MATCH && (MATCH.ruler || MATCH.oldgame)) return;",'never saved'],["if(RUN.match && (RUN.rematch || RUN.oldgame)){ document.body.dataset.pack = RUN.land;",'Land look'],
+  ["function matchWrite(){ if(MATCH && (MATCH.ruler || MATCH.oldgame || MATCH.practice)) return;",'never saved'],["if(RUN.match && (RUN.rematch || RUN.oldgame || (RUN.practice && RUN.land !== 'arena'))){ document.body.dataset.pack = RUN.land;",'Land look'],
   ["${oldGameButton()}",'in the guide note'],["if(MATCH && MATCH.oldgame) return oldGameMenu();",'own menu']])
   if(why) assert(src.includes(a),why);
 assert(src.includes("const loneKing = () => { if(!B || B.done || B.won || oldGame()) return false;"));

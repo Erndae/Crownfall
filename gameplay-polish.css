@@ -1028,3 +1028,15 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 @keyframes bombScorch{0%{opacity:0}15%{opacity:1}70%{opacity:.8}100%{opacity:0}}
 @keyframes bombHeat{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#board .sq .charge-mark{animation:none}}
+/* v407 practice lessons */
+.prac-modal .prac-list{display:grid;gap:6px;max-height:58vh;overflow:auto;margin:6px 0 10px}
+.prac-modal .prac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 12px}
+.prac-modal .prac-row span{display:grid;gap:2px}
+.prac-modal .prac-row small{font-size:12.5px;opacity:.78;line-height:1.3}
+.prac-modal .prac-row{height:auto!important;min-height:0;white-space:normal}
+.pblind .rtag{color:#2a1c06}
+.prac-modal .prac-list{display:flex;flex-direction:column}
+.prac-modal .prac-row{flex:0 0 auto;padding:10px 12px}
+.prac-modal .prac-row span{display:flex;flex-direction:column;gap:3px}
+.prac-modal .prac-row b{font-size:16px;line-height:1.2}
+.prac-modal .prac-row b,.prac-modal .prac-row small{text-align:left}
