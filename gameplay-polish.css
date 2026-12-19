@@ -1067,3 +1067,6 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 .prac-modal .prac-lvl .btn{min-height:42px;margin:0}
 .prac-modal .prac-lvlnote{margin:2px 0 4px;font-size:12.5px;text-align:center}
 .prac-modal .prac-tw{color:#ffb36b}
+/* v420 Practice list: each lesson's name lines up with its description (both left-aligned) */
+.prac-modal .prac-row > span{flex:1 1 auto;min-width:0;align-items:stretch!important;text-align:left!important}
+.prac-modal .prac-row > span > b,.prac-modal .prac-row > span > small{display:block;width:100%;text-align:left!important;justify-content:flex-start!important}
