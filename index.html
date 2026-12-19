@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=412"></script>
-<script src="piece-designs.js?v=412"></script>
-<script src="character-style.js?v=412"></script>
-<script src="campaign-opponents.js?v=412"></script>
-<script src="campaign-dialogue.js?v=412"></script>
-<link rel="stylesheet" href="character-style.css?v=412">
+<script src="gameplay-polish.js?v=413"></script>
+<script src="piece-designs.js?v=413"></script>
+<script src="character-style.js?v=413"></script>
+<script src="campaign-opponents.js?v=413"></script>
+<script src="campaign-dialogue.js?v=413"></script>
+<link rel="stylesheet" href="character-style.css?v=413">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=412">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=412">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=412">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=413">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=413">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=413">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=412">
-<link rel="stylesheet" href="ruler-style.css?v=412">
-<link rel="stylesheet" href="gameplay-polish.css?v=412">
-<link rel="stylesheet" href="storybook.css?v=412">
-<link rel="stylesheet" href="outfitter.css?v=412">
+<link rel="stylesheet" href="city-board.css?v=413">
+<link rel="stylesheet" href="ruler-style.css?v=413">
+<link rel="stylesheet" href="gameplay-polish.css?v=413">
+<link rel="stylesheet" href="storybook.css?v=413">
+<link rel="stylesheet" href="outfitter.css?v=413">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5681,7 +5681,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 412;
+const GAME_VERSION = 413;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7650,7 +7650,8 @@ function practiceStart(id){
   if(L.land === 'arena') arenaOn(); else if(PACK !== L.land) setPack(L.land);
   logPos(`Practice · ${L.name}`, -1, -1, 'fx');
   playBlind(false);
-  setTimeout(() => { try{ if(B && !B.done) showTip(`<b>Practice · ${L.name}</b><br>${L.desc}<br><span class="muted">Nothing here touches your campaign.</span>`); }catch(e){} }, 1500);
+  { let n = 0; const note = () => { try{ if(!B || B.done || !MATCH || !MATCH.practice) return; if((B.roll && B.roll.state !== 'done' || document.querySelector('.modal, .dch, #tip')) && n++ < 60) return setTimeout(note, 500);   // v413: after the dice, never on top of them
+    showTip(`<b>Practice · ${L.name}</b><br>${L.desc}<br><span class="muted">Nothing here touches your campaign.</span>`); }catch(e){} }; setTimeout(note, 1200); }
 }
 function practiceMenu(after){
   const m = modal(`<h2>Practice</h2><p class="muted" style="margin:0 0 6px">Try one rule at a time against a gentle opponent. No lives, money or campaign progress are at stake.</p>
@@ -9547,7 +9548,7 @@ const RPS_SVG_L = {
 const rpsSVG = x => { const L = !MATCH && RPS_SVG_L[viewPack()]; return `<span class="rpsobj" data-o="${x}">${(L && L[x]) || RPS_SVG[x] || ''}</span>`; };
 function rollPanel(){
   if(document.querySelector('.rollmodal')) return;
-  if(!MATCH || MATCH.ruler) return dicePanel();   // beta 3: dice (v290: a Ruler rematch rolls like the campaign)
+  return dicePanel();   // v413: every fight rolls the dice (Rock, Paper, Scissors is retired, Crown Matches and Practice included)   // beta 3: dice (v290: a Ruler rematch rolls like the campaign)
   const tied = (B.roll.rounds || []).length;
   const L = MATCH ? null : (RPS_CREST[viewPack()] ? viewPack() : null);   // v145: a Land-dressed panel (Crown Match keeps the neutral one)
   const m = modal(`${RPS_DEFS}${L ? `<div class="rpscrest" aria-hidden="true">${RPS_CREST[L]}</div>` : ''}<h2 class="rpsh">Who moves first?</h2><p class="muted rpssub">Pick Rock, Paper, or Scissors</p>

@@ -28,5 +28,5 @@ assert(src.includes("if(RUN.match && (RUN.rematch || RUN.oldgame || (RUN.practic
 assert(src.includes("if(RULE('tax') && !MATCH){"));
 assert(src.includes("if(MATCH.ruler) return rematchResultShow();   // v289")&&src.includes("if(MATCH.ruler) rematchNote(MATCH.ruler, win);   // v289"));
 assert(src.includes("if(RUN && !MATCH) save();   // the campaign in memory is safe in storage before the rematch takes the board"));
-assert(src.includes("if(!MATCH || MATCH.ruler) return dicePanel();"),'v290: a rematch rolls the dice like the campaign (Crown Match keeps Rock Paper Scissors)');
+assert(src.includes("  return dicePanel();   // v413: every fight rolls the dice"),"v290 rematches roll the dice; v413 every fight does (Rock Paper Scissors retired)");
 console.log('PASS: v289/v290 Ruler rematch (dice for who moves first) (full Land army, Ruler formation/rules/voice, Easy/Normal/Hard, never saved, campaign and Crown Match untouched, record per Ruler)');
