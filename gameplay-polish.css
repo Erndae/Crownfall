@@ -1058,3 +1058,7 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 #board .sq .hz-fx-altar{background:radial-gradient(circle,rgba(255,230,140,.55),rgba(255,210,90,.2) 55%,transparent 72%);box-shadow:inset 0 0 0 2px #e8c35a,inset 0 0 14px rgba(255,220,120,.5)}
 #board .sq .hz-mark.altar{background:#3a2c08;color:#ffe08a;box-shadow:0 0 0 1px #e8c35a,0 0 6px #ffd34a}
 #board .sq .hz-fx-altar{background:radial-gradient(circle,rgba(255,236,150,.85),rgba(255,210,90,.45) 50%,rgba(255,200,80,.12) 72%)}
+/* v414 Practice: pick who moves first */
+.pfirst{display:flex;flex-direction:column;gap:10px;padding:0 4px 4px}
+.pfirst .btn{width:100%;min-height:48px}
+.pfirstmodal .dch{text-align:center}
