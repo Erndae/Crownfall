@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=400"></script>
-<script src="piece-designs.js?v=400"></script>
-<script src="character-style.js?v=400"></script>
-<script src="campaign-opponents.js?v=400"></script>
-<script src="campaign-dialogue.js?v=400"></script>
-<link rel="stylesheet" href="character-style.css?v=400">
+<script src="gameplay-polish.js?v=401"></script>
+<script src="piece-designs.js?v=401"></script>
+<script src="character-style.js?v=401"></script>
+<script src="campaign-opponents.js?v=401"></script>
+<script src="campaign-dialogue.js?v=401"></script>
+<link rel="stylesheet" href="character-style.css?v=401">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=400">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=400">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=400">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=401">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=401">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=401">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=400">
-<link rel="stylesheet" href="ruler-style.css?v=400">
-<link rel="stylesheet" href="gameplay-polish.css?v=400">
-<link rel="stylesheet" href="storybook.css?v=400">
-<link rel="stylesheet" href="outfitter.css?v=400">
+<link rel="stylesheet" href="city-board.css?v=401">
+<link rel="stylesheet" href="ruler-style.css?v=401">
+<link rel="stylesheet" href="gameplay-polish.css?v=401">
+<link rel="stylesheet" href="storybook.css?v=401">
+<link rel="stylesheet" href="outfitter.css?v=401">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2446,7 +2446,7 @@ const CARDS = [
   {id:'sacrificer', name:'Broken Effigy', cost:5, col:'#ff4a5c', target:'enemy', desc:'Destroy any enemy piece except the King and score <b>3× its value</b>.'},
   {id:'attacker', name:'Decisive Blow', cost:4, col:'#ff7a2f', desc:'Your next capture gets <b class="fxx">×3 Brilliance</b>.'},
   {id:'fortress', name:'Sealed Gates', cost:5, col:'#a9bdd6', desc:'The enemy skips its next <b>2 turns</b>.'},
-  {id:'shuffler', name:'Scattered Ranks', cost:3, col:'#b98cff', desc:'Scatter every enemy piece except the King to new squares.'},
+  {id:'shuffler', name:'Powder Keg', cost:4, col:'#ff8a3a', target:'square', desc:'Drop a <b>bomb</b> on any square: the piece there is <b>destroyed</b> (Armor takes a hit instead, Kings are safe) and pieces on the 8 squares around it are <b>thrown aside</b>. Hits both sides.'},   // v401: was Scattered Ranks
   {id:'wizard', name:'Crowning Day', cost:4, col:'#6ff3ff', target:'pawn', desc:'Turn one of your Pawns into a Queen right now.'},
   {id:'alchemist', name:'Gemwright’s Hand', cost:5, col:'#5fe08a', target:'mine', desc:'Pick one of your pieces, then choose <b>1 of 3 enhancements</b> for it. It keeps it for the rest of the game.'},
   {id:'mentor', name:'Master’s Compass', cost:4, col:'#f0b64a', target:'mine', desc:'A free Training level: tap one of your pieces and its piece type goes up <b>1 level</b> (max Lv.6).'},
@@ -3156,6 +3156,8 @@ const fxs = {
   trait:   () => { tone({f:440, f2:330, type:'square', dur:.18, vol:.03}); tone({f:330, f2:220, type:'square', dur:.22, vol:.03, at:.12}); },                         // Elite trait fires
   toll:    () => { tone({f:1568, type:'triangle', dur:.07, vol:.05}); tone({f:1175, type:'triangle', dur:.07, vol:.05, at:.08}); tone({f:880, f2:440, type:'triangle', dur:.22, vol:.05, at:.16}); },   // coins going out
   crumble: () => { noise({type:'lowpass', f:420, dur:.55, vol:.32}); tone({f:70, f2:38, type:'sine', dur:.5, vol:.12}); },                                             // stone giving way
+  fuse:    () => { noise({type:'highpass', f:2400, f2:3600, dur:.5, vol:.07}); tone({f:880, f2:660, type:'square', dur:.08, vol:.03, at:.45}); },   // v401 a charge is lit
+  bomb:    () => { noise({type:'lowpass', f:900, f2:120, dur:.7, vol:.5}); tone({f:90, f2:30, type:'sine', dur:.6, vol:.2}); tone({f:60, f2:25, type:'square', dur:.35, vol:.05, at:.02}); },   // v401 blast
   win2:    () => { tone({f:523, type:'triangle', dur:.12, vol:.06}); tone({f:659, type:'triangle', dur:.12, vol:.06, at:.1}); tone({f:784, type:'triangle', dur:.3, vol:.07, at:.2}); },   // goal met
 };
 const kit = {
@@ -3864,7 +3866,7 @@ const NAMES = {
     ui:{shop:'Corner Store', recruit:'Join the Crew', special:'Special crew', training:'Training', drill:'training', forge:'The Custom Shop', forgeAct:'Customize a piece', restock:'Restock', powers:'mods'},
     ench:{gold:'Blinged', iron:'Chrome', fire:'Blazing', crystal:'Iced', thorn:'Spiked'},
     circ:{downtown:['Downtown Blitz','Rush Hour'], rooftop:['Rooftop Kings','Crown Jewel'], harbor:['Harbor Knights','Cavalry Yard'], midnight:['Midnight Market','Street Deals']},
-    card:{blunder:'The Distraction', strategist:'The Coach', sacrificer:'The Enforcer', attacker:'The Heavy Hitter', fortress:'The Lockdown', shuffler:'The Scrambler', wizard:'The Glow-Up', alchemist:'The Customizer', mentor:'The OG', banker:'The Money Man',
+    card:{blunder:'The Distraction', strategist:'The Coach', sacrificer:'The Enforcer', attacker:'The Heavy Hitter', fortress:'The Lockdown', shuffler:'The Powder Keg', wizard:'The Glow-Up', alchemist:'The Customizer', mentor:'The OG', banker:'The Money Man',
       sprinter:'The Runner', hustler:'The Hustler', blitzer:'The Blitzer', bodyguard:'The Bodyguard', defector:'The Turncoat', decree:'The Boss Move', stampede:'The Stampede', forkcard:'The Fork Artist', recruiter:'The Recruiter', pawnbroker:'The Pawnbroker', loanshark:'The Loan Shark', appraiser:'The Appraiser'},
     relic:{cavalry:'Horsepower', pawnstorm:'Pawn Crew', diagonal:'Crosswalk', rooklift:'Tower Block', royalguard:'VIP Security', fork:'Double Tag', longshot:'Long Shot', momentum:'On a Roll', opening:'First Strike', tempo:'Extra Time', shuffle:'Switch-Up', piggy:'The Stash',
       hoarder:'Bankroll', regicide:'Call Out', harass:'Heckler', underdog:'Underdog', laststand:'Clutch', trophy:'Trophy Case', promo:'Fast Track', gold:'Gold Chain', martyr:'For the Crew', nerve:'No Fear', sweep:'Clean Sweep', chain:'Combo Chain', aegis:'Riot Shield', trap:'Booby Trap'}},
@@ -3872,7 +3874,7 @@ const NAMES = {
     ui:{shop:'Market Square', recruit:'Men-at-Arms', special:'Knighted recruit', training:'Barracks', drill:'training', forge:'The Blacksmith', forgeAct:'Temper a piece', restock:'New wares', powers:'blessings'},
     ench:{gold:'Gilded', iron:'Forged', fire:'Burning', crystal:'Glass', thorn:'Briar'},
     circ:{downtown:['The King’s Road','Forced March'], rooftop:['The Warrior King','Iron Crown'], harbor:['The Grand Tourney','Royal Stables'], midnight:['Merchant Guild','Guild Prices']},
-    card:{blunder:'The False Messenger', strategist:'The War Council', sacrificer:'The Assassin', attacker:'The Berserker', fortress:'The Portcullis', shuffler:'The Jester', wizard:'The Coronation', alchemist:'The Alchemist', mentor:'The Master-at-Arms', banker:'The Treasurer',
+    card:{blunder:'The False Messenger', strategist:'The War Council', sacrificer:'The Assassin', attacker:'The Berserker', fortress:'The Portcullis', shuffler:'The Siege Pot', wizard:'The Coronation', alchemist:'The Alchemist', mentor:'The Master-at-Arms', banker:'The Treasurer',
       sprinter:'The Messenger', hustler:'The Quartermaster', blitzer:'The Raider', bodyguard:'The Shield Wall', defector:'The Traitor', decree:'The Royal Decree', stampede:'The Cavalry Charge', forkcard:'The Tactician', recruiter:'The Squire', pawnbroker:'The Moneylender', loanshark:'The Usurer', appraiser:'The Tax Collector'},
     relic:{cavalry:'Knight’s Stable', pawnstorm:'Peasant Levy', diagonal:'Cathedral Path', rooklift:'Siege Tower', royalguard:'Royal Guard', fork:'Master Tactician', longshot:'Longbow', momentum:'War Drums', opening:'Opening Gambit', tempo:'Hourglass', shuffle:'Castling Rights', piggy:'Treasury',
       hoarder:'Counting House', regicide:'Regicide', harass:'Town Crier', underdog:'Peasant Revolt', laststand:'Last Stand', trophy:'Trophy Hall', promo:'Knighting Ceremony', gold:'Gold Leaf', martyr:'Martyr', nerve:'Nerves of Steel', sweep:'Scorched Earth', chain:'Rolling Thunder', aegis:'Tower Shield', trap:'Pit Trap'}},
@@ -3880,7 +3882,7 @@ const NAMES = {
     ui:{shop:'The Agora Stalls', recruit:'Heroes for Hire', special:'Demigod recruit', training:'Gymnasium', drill:'trials', forge:'Forge of Hephaestus', forgeAct:'Ask for a divine gift', restock:'New offerings', powers:'gifts'},
     ench:{gold:'Midas', iron:'Bronze', fire:'Promethean', crystal:'Aether', thorn:'Medusa'},
     circ:{downtown:['The Marathon','Swift as Hermes'], rooftop:['Hall of Heroes','Divine King'], harbor:['The Trojan Horse','Horse of Troy'], midnight:['The Golden Fleece','Traders of Colchis']},
-    card:{blunder:'Eris’s Golden Apple', strategist:'Athena’s Plan', sacrificer:'Artemis’s Arrow', attacker:'Ares’s Fury', fortress:'The Walls of Troy', shuffler:'Pandora’s Box', wizard:'Apotheosis', alchemist:'Hephaestus’s Gift', mentor:'Chiron’s Lesson', banker:'Midas’s Touch',
+    card:{blunder:'Eris’s Golden Apple', strategist:'Athena’s Plan', sacrificer:'Artemis’s Arrow', attacker:'Ares’s Fury', fortress:'The Walls of Troy', shuffler:'Greek Fire', wizard:'Apotheosis', alchemist:'Hephaestus’s Gift', mentor:'Chiron’s Lesson', banker:'Midas’s Touch',
       sprinter:'Hermes’s Sandals', hustler:'The Merchant of Athens', blitzer:'The Spartan Charge', bodyguard:'The Aegis', defector:'The Siren’s Song', decree:'Zeus’s Thunderbolt', stampede:'The Centaurs', forkcard:'Odysseus’s Cunning', recruiter:'Pegasus', pawnbroker:'The Drachma Changer', loanshark:'Charon’s Toll', appraiser:'The Oracle’s Tithe'},
     relic:{cavalry:'Pegasus Stable', pawnstorm:'Hoplite Phalanx', diagonal:'Temple Priests', rooklift:'The Colossus', royalguard:'Myrmidons', fork:'Trident of Poseidon', longshot:'Bow of Apollo', momentum:'Olympic Torch', opening:'Oracle’s Prophecy', tempo:'Sundial', shuffle:'Castor and Pollux', piggy:'Drachma Jar',
       hoarder:'Midas Hoard', regicide:'Titanomachy', harass:'The Furies', underdog:'Cyclops Slayer', laststand:'Thermopylae', trophy:'Laurel Trophy', promo:'Ascension', gold:'Gilded Laurel', martyr:'Hero’s Sacrifice', nerve:'Spartan Courage', sweep:'Hydra’s Last Head', chain:'Chains of Prometheus', aegis:'Aegis of Athena', trap:'Hephaestus’s Snare'}},
@@ -3888,7 +3890,7 @@ const NAMES = {
     ui:{shop:'Wizard’s Bazaar', recruit:'Summon', special:'Enchanted summon', training:'Spell Lessons', drill:'lessons', forge:'The Enchanter', forgeAct:'Cast an enchantment', restock:'Conjure new wares', powers:'enchantments'},
     ench:{gold:'Hoard-gold', iron:'Runesteel', fire:'Emberfire', crystal:'Starglass', thorn:'Thornwood'},
     circ:{downtown:['Wind Walk','Tailwind'], rooftop:['The Sorcerer King','Crown of Power'], harbor:['Griffin Riders','Griffin Eyrie'], midnight:['Goblin Bazaar','Goblin Deals']},
-    card:{blunder:'Confusion Hex', strategist:'Time Warp', sacrificer:'Banish', attacker:'Battle Rage', fortress:'Frost Prison', shuffler:'Chaos Storm', wizard:'Transmute', alchemist:'Enchant', mentor:'Wisdom of the Ancients', banker:'Dragon’s Hoard',
+    card:{blunder:'Confusion Hex', strategist:'Time Warp', sacrificer:'Banish', attacker:'Battle Rage', fortress:'Frost Prison', shuffler:'Fireburst Rune', wizard:'Transmute', alchemist:'Enchant', mentor:'Wisdom of the Ancients', banker:'Dragon’s Hoard',
       sprinter:'Haste', hustler:'Gold Rush', blitzer:'Fireball', bodyguard:'Arcane Shield', defector:'Mind Control', decree:'Royal Blessing', stampede:'Unicorn Stampede', forkcard:'Chain Lightning', recruiter:'Summon Steed', pawnbroker:'Goblin Trade', loanshark:'Troll’s Bargain', appraiser:'Treasure Hunt'},
     relic:{cavalry:'Griffin Roost', pawnstorm:'Goblin Horde', diagonal:'Wizard’s Path', rooklift:'Wizard Tower', royalguard:'Elven Guard', fork:'Hydra Strike', longshot:'Elven Bow', momentum:'Rising Magic', opening:'Spellbook', tempo:'Time Crystal', shuffle:'Blink', piggy:'Treasure Chest',
       hoarder:'Wyrm’s Trove', regicide:'Kingslayer', harass:'Banshee Wail', underdog:'Giant Slayer', laststand:'Final Spell', trophy:'Monster Trophies', promo:'Ascension Rune', gold:'Midas Rune', martyr:'Phoenix Ashes', nerve:'Dragon Heart', sweep:'Purge', chain:'Arcane Cascade', aegis:'Warding Rune', trap:'Glyph of Binding'}},
@@ -4171,8 +4173,9 @@ function callGraves(b){   // v386: Backup's landing squares, shown from 3 enemy 
 const FOE_POWERS = {
   call:  {name:'Backup',      icon:'⚑', first:5, every:0, uses:1, tip:'Calls in more pieces once. Their squares are marked on the board.'},
   shield:{name:'Shield Call', icon:'⛨', first:3, every:4, uses:3, tip:'Gives one of its threatened pieces 1 Armor.'},
-  blink: {name:'Blink',       icon:'⇄', first:3, every:4, uses:3, tip:'One of its threatened pieces trades places with a safe one of its own.'}};
-const LAND_POWERS = {street:['call','call','shield'], medieval:['shield','shield','call'], greek:['blink','call','shield'], fantasy:['blink','blink','call'], throne:['call','shield','blink']};
+  blink: {name:'Blink',       icon:'⇄', first:3, every:4, uses:3, tip:'One of its threatened pieces trades places with a safe one of its own.'},
+  bomb:  {name:'Powder Charge', icon:'✹', first:3, every:5, uses:2, tip:'Plants a charge on a square. It blows up 3 enemy moves later: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs.'}};
+const LAND_POWERS = {street:['call','bomb','shield'], medieval:['shield','bomb','call'], greek:['blink','call','shield'], fantasy:['blink','bomb','call'], throne:['call','bomb','blink']};   // v401: + Powder Charge
 /* v398 OLD SAVES: a fight saved before v398 has no B.rv. Resuming it must not bolt the newer rules onto a fight
    already under way (powers firing at once, Ironclad armoring mid-fight, hazards and goals appearing). */
 const newRules = () => !!(B && B.rv);
@@ -4203,7 +4206,10 @@ async function foePowerTick(){
   } else {
     const mine = new Set(attacksOn(b, 'me')), val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0);
     const hit = b.map((q, i) => q && q.side === 'en' && q.t !== 'K' && mine.has(i) ? i : -1).filter(i => i >= 0).sort((x, y) => val(b[y].t) - val(b[x].t));
-    if(fp.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: enemy ${TYPE[b[i].t].name} gains Armor`; } }
+    if(fp.id === 'bomb'){ const i = chargeAim(b); if(i >= 0){ (B.bombs = B.bombs || []).push({sq:i, at:(B.enTurns || 0) + 3}); at = i; msg = `Powder Charge planted on ${sqName(i)}: it blows in 3 enemy moves`;
+      if(!coachSeen().bomb){ coachMark('bomb'); setTimeout(() => { try{ if(B && !B.done) showTip('<b>Powder in the Lands</b><br>Blasting powder has spread from the docks to every Land, and some enemies carry it. A charge blows up when its count runs out: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs. Kings are never destroyed, and Armor takes the hit. Move clear, or use the blast.'); }catch(e){} }, 900); }
+      setTimeout(() => { try{ if(B && !B.done && !B.bombSaid){ B.bombSaid = 1; say('charge', true, CHARGE_LINES[land()] || CHARGE_LINES.street); } }catch(e){} }, 400); } }
+    else if(fp.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: enemy ${TYPE[b[i].t].name} gains Armor`; } }
     else for(const i of hit){ const safe = b.map((q, j) => q && q.side === 'en' && q.t !== 'K' && j !== i && !mine.has(j) && val(q.t) < val(b[i].t) ? j : -1).filter(j => j >= 0);
       const j = safe.find(j => { const nb = b.slice(); [nb[i], nb[j]] = [nb[j], nb[i]]; return !inCheck(nb, 'me') && !attacksOn(nb, 'me').includes(j); });
       if(j != null){ [b[i], b[j]] = [b[j], b[i]]; at = j; msg = `Blink: enemy ${TYPE[b[j].t].name} trades places`; break; } }
@@ -4213,7 +4219,7 @@ async function foePowerTick(){
   { logPos(msg, -1, at, 'fx'); save(); drawBoard();
     if(fp.landed){ const L = fp.landed; delete fp.landed; try{ fxs.call(); }catch(e2){} try{ await arriveFx(L); }catch(e2){} }   // v400: they drop in
     else { const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } }
-    pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; if(fp.id !== 'call'){ try{ fxs[fp.id](); }catch(e2){} } await sleep(calm ? 250 : 600); }   // v396
+    pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; if(fp.id !== 'call'){ try{ (fp.id === 'bomb' ? fxs.fuse : fxs[fp.id])(); }catch(e2){} } await sleep(calm ? 250 : 600); }   // v396
   foePowRefresh();
 }
 /* v387 ELITE TRAITS: the Elite foe of each circuit rolls one trait (fixed per foe name and circuit), shown first in its chips.
@@ -4316,7 +4322,7 @@ function hzScan(){   // after each move (yours or the enemy's): pieces that just
    held square: knock you off it (+260 for taking your piece there, +70 for attacking it), or sit on it first (+45);
    crumbling squares: an Armored piece won't step on one (−70 per layer); fog: likes to hide a piece in it (+15). */
 function enemyRootBias(){
-  const o = objOn(), z = hzOn(); if((!o || o.done) && !z) return null;
+  const o = objOn(), z = hzOn(); if((!o || o.done) && !z && !(B.bombs && B.bombs.length)) return null;
   const memo = new Map(), b0 = B.board;
   return (from, to) => { const key = from * 64 + to; if(memo.has(key)) return memo.get(key);
     const p = b0[from]; let v = 0; if(!p){ memo.set(key, 0); return 0; }
@@ -4326,6 +4332,8 @@ function enemyRootBias(){
     if(o && !o.done && o.k === 'hold'){ const mine = b0[o.sq] && b0[o.sq].side === 'me';
       if(mine && to === o.sq) v += 260; else if(mine && attacksOn(nb, 'en').includes(o.sq)) v += 70; else if(!b0[o.sq] && to === o.sq) v += 45; }
     if(z && z.sq.includes(to) && !z.gone.includes(to)){ if(z.k === 'crumble') v -= 70 * (p.sh || 0); if(z.k === 'fog') v += 15; }
+    for(const bm of (B.bombs || [])){ if(bm.at - (B.enTurns || 0) > 1 || p.t === 'K') continue; const val = ({Q:9, R:5, B:3, N:3, P:1}[p.t] || 0) * 100, zone = j => j === bm.sq ? (p.sh > 0 ? .25 : 1) : BLAST_RING(bm.sq).includes(j) ? (p.sh > 0 ? .1 : .3) : 0;
+      v += (zone(from) - zone(to)) * val; }   // v401: get clear of a charge about to blow, never step into it
     memo.set(key, v); return v; };
 }
 function thrallDown(){
@@ -4349,6 +4357,80 @@ async function thrallRise(){   // after the enemy's reply: every Thrall that is 
    glows gold; the enemy's Thralls glow green. Reduced motion: a short glow on the square. The board must already show the piece. */
 /* v400 ARRIVING: enemy pieces that join mid-fight (Backup, a Splitting Queen or Rook) drop onto their squares from above:
    a shadow grows on the square, the piece lands with a squash, a shock ring and dust, and the board jolts. Reduced motion: a glow. */
+/* v401 BOMBS. A blast on square c: the piece ON c is destroyed (a King never is; an Armored piece loses one layer instead;
+   a piece whose removal would put its own King in check holds). Every other non-King piece on the 8 squares around c is
+   thrown to a random open square at least 2 away (an Armored one keeps its place and loses a layer). Both sides are hit.
+   Thrown pieces never land giving check, and a Pawn never lands on a back row. Sources: the Powder Keg card (you), and the
+   Powder Charge enemy power: a charge planted on a square that blows up 3 enemy moves later (B.bombs = [{sq, at}]).
+   Score: an enemy piece destroyed by your bomb scores its value; yours destroyed by an enemy charge costs Score Damage. */
+const BLAST_RING = c => { const [r, f] = rc(c), out = []; for(let dr = -1; dr <= 1; dr++) for(let df = -1; df <= 1; df++){ const rr = r + dr, ff = f + df; if((dr || df) && rr >= 0 && rr < 8 && ff >= 0 && ff < 8) out.push(rr * 8 + ff); } return out; };
+function blastPlan(b0, c, by){
+  const b = b0.slice(), plan = {kill:null, armor:[], moves:[]}, p = b[c];
+  if(p && p.t !== 'K'){ if(p.sh > 0){ b[c] = {...p, sh:p.sh - 1}; plan.armor.push(c); } else { const nb = b.slice(); nb[c] = null; if(!inCheck(nb, 'en') && !(by === 'me' && inCheck(nb, 'me'))){ b[c] = null; plan.kill = {i:c, p}; } } }   // a piece whose loss would open a check on the wrong King holds
+  const ring = BLAST_RING(c), thrown = [];
+  for(const i of ring){ const q = b[i]; if(!q || q.t === 'K') continue; if(q.sh > 0){ b[i] = {...q, sh:q.sh - 1}; plan.armor.push(i); continue; } thrown.push(i); }
+  const far = i => { const [r1, f1] = rc(i), [r2, f2] = rc(c); return Math.max(Math.abs(r1 - r2), Math.abs(f1 - f2)) >= 2; };
+  for(let tries = 0; tries < 40; tries++){
+    const nb = b.slice(), mv = []; thrown.forEach(i => nb[i] = null);
+    const spots = []; for(let i = 0; i < 64; i++) if(!nb[i] && far(i) && !(B.crates || []).includes(i)) spots.push(i);
+    spots.sort(() => Math.random() - .5); let ok = true;
+    for(const i of thrown){ const q = b[i]; const to = spots.find(x => !nb[x] && !(q.t === 'P' && (rc(x)[0] === 0 || rc(x)[0] === 7))); if(to == null){ ok = false; break; } nb[to] = q; mv.push([i, to]); }
+    if(ok && !inCheck(nb, 'me') && !inCheck(nb, 'en')){ plan.moves = mv; plan.board = nb; break; }
+  }
+  if(!plan.board){ plan.board = b; plan.moves = []; }   // nowhere safe to throw them: they stay
+  if(by === 'me' && inCheck(plan.board, 'me')) return null;
+  return plan;
+}
+async function blastRun(c, plan, by){
+  const before = B.board.slice(); B.board = plan.board;
+  const k = plan.kill; let msg = 'The blast';
+  if(k){ if(k.p.side === 'en' && by === 'me'){ const pts = TYPE[k.p.t].val; B.score += pts; msg = `Boom: enemy ${TYPE[k.p.t].name} destroyed (+${pts})`; }
+    else if(k.p.side === 'me'){ B.lost = (B.lost || 0) + 1; try{ applyScoreDamage(k.p); }catch(e){} msg = `Boom: your ${TYPE[k.p.t].name} is destroyed`; }
+    else msg = `Boom: ${k.p.side === 'me' ? 'your' : 'enemy'} ${TYPE[k.p.t].name} destroyed`; }
+  else msg = plan.armor.includes(c) ? 'Boom: the Armor takes the blast' : 'Boom';
+  if(plan.moves.length) msg += ` · ${plan.moves.length} thrown aside`;
+  try{ fxs.bomb(); }catch(e){} try{ await explodeFx(c, before, plan); }catch(e){}
+  logPos(msg, -1, c, 'fx'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); save();
+}
+async function explodeFx(c, before, plan){
+  const board = document.getElementById('board');
+  if(plan.kill) try{ shatter(c, plan.kill.p.t, plan.kill.p.side, 3); }catch(e){}
+  drawBoard(); const sq = document.querySelector(`#board .sq[data-i="${c}"]`);   // after the redraw (the old square is gone)
+  const add = (el, cls, ms) => { if(!el) return; const d = document.createElement('span'); d.className = cls; el.appendChild(d); setTimeout(() => d.remove(), ms); return d; };
+  if(calm){ [c, ...BLAST_RING(c)].forEach(i => { const e = document.querySelector(`#board .sq[data-i="${i}"]`); if(e){ e.classList.add('bomb-calm'); setTimeout(() => e.classList.remove('bomb-calm'), 500); } }); await sleep(400); return; }
+  { const x = fxBox(); if(x && sq){ const r = sq.getBoundingClientRect(), cx = r.left - x.base.left + r.width / 2, cy = r.top - x.base.top + r.height / 2;   // drawn above the board so the fire spreads over the squares around
+      for(const [cls, size, ms] of [['bomb-fire', 3.2, 900], ['bomb-flash', 2.2, 500], ['bomb-wave', 1, 800]]){ const d = document.createElement('div'); d.className = 'bombfx ' + cls; const w = r.width * size;
+        Object.assign(d.style, {left:(cx - w / 2) + 'px', top:(cy - w / 2) + 'px', width:w + 'px', height:w + 'px'}); x.f.appendChild(d); setTimeout(() => d.remove(), ms); } } }
+  add(sq, 'bomb-scorch', 2200);
+  for(let n = 0; n < 10; n++){ const d = add(sq, 'kb-shard bomb-debris', 800); if(d) d.style.setProperty('--a', (n * 36 + 8) + 'deg'); }
+  BLAST_RING(c).forEach(i => { const e = document.querySelector(`#board .sq[data-i="${i}"]`); add(e, 'bomb-heat', 700); });
+  try{ board && board.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-5px)'},{transform:'translate(-4px,3px)'},{transform:'translate(3px,-2px)'},{transform:'translate(0,0)'}], {duration:420}); }catch(e){}
+  await sleep(T(160));
+  // thrown pieces fly from where they stood to where they land, tumbling
+  await Promise.all(plan.moves.map(([from, to]) => { const a = document.querySelector(`#board .sq[data-i="${from}"]`), b = document.querySelector(`#board .sq[data-i="${to}"]`), pc = b && b.querySelector('.pc'); if(!a || !b || !pc) return null;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), dx = ra.left - rb.left, dy = ra.top - rb.top, spin = (Math.random() < .5 ? -1 : 1) * (240 + Math.random() * 200);
+    pc.style.zIndex = 8; pc.style.animation = 'none';
+    return pc.animate([{transform:`translate(${dx}px,${dy}px) rotate(0deg) scale(1)`},{transform:`translate(${dx * .5}px,${dy * .5 - rb.height * .9}px) rotate(${spin * .6}deg) scale(1.25)`, offset:.5},{transform:`translate(0,0) rotate(${spin}deg) scale(1)`, offset:.88},{transform:'translate(0,0) rotate(360deg) scale(1)'}], {duration:T(640), easing:'cubic-bezier(.3,.6,.4,1)'}).finished.then(() => { pc.style.zIndex = ''; pc.style.animation = ''; add(b, 'kb-dust', 600); }).catch(() => {}); }));
+  await sleep(T(120));
+}
+// the enemy's Powder Charge: planted where it hurts you most, shown with its fuse, blows up when the fuse runs out
+function chargeAim(b){
+  const val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0); let best = -1, bv = 0;
+  for(let i = 8; i < 56; i++){ if(b[i] && b[i].side === 'en') continue; let v = 0; const p = b[i]; if(p && p.side === 'me' && p.t !== 'K') v += val(p.t) * 2;
+    for(const j of BLAST_RING(i)){ const q = b[j]; if(!q || q.t === 'K') continue; v += q.side === 'me' ? val(q.t) * .6 : -val(q.t) * .8; }
+    if(v > bv){ bv = v; best = i; } }
+  return best;
+}
+const bombList = () => (B && B.bombs) || [];
+const bombLeft = bm => Math.max(1, bm.at - (B.enTurns || 0));
+async function bombTick(){
+  if(!B || B.done || B.won || !bombList().length) return;
+  const due = B.bombs.filter(bm => (B.enTurns || 0) >= bm.at); if(!due.length) return;
+  B.bombs = B.bombs.filter(bm => (B.enTurns || 0) < bm.at);
+  for(const bm of due){ if(B.done) break; const plan = blastPlan(B.board, bm.sq, 'en'); if(plan) await blastRun(bm.sq, plan, 'en'); await sleep(calm ? 200 : 350); }
+  drawBoard();
+}
+const CHARGE_LINES = {street:'A little present from the docks. Count to three.', medieval:'Siege powder. Mind your walls.', greek:'Hephaestus lent me his fire.', fantasy:'The rune is lit. Run, if you like.', throne:'Everything here breaks. Let me help.'};
 async function arriveFx(list){
   const sqs = list.map(i => document.querySelector(`#board .sq[data-i="${i}"]`)).filter(Boolean); if(!sqs.length) return;
   if(calm){ sqs.forEach(q => q.classList.add('arr-calm')); await sleep(350); sqs.forEach(q => q.classList.remove('arr-calm')); return; }
@@ -5540,7 +5622,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 400;
+const GAME_VERSION = 401;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8385,6 +8467,7 @@ function fullGuide(){
       <p><b>Circuit Bosses</b> stop holding back once you pass half the target: they attack harder.</p>
       <p><b>The dead:</b> some enemies raise your first capture (the Crownless King, your first two). A green number on its grave counts the enemy moves until it rises. A risen piece is worth nothing.</p>
       <p><b>Hazards:</b> Crown City’s <b>toll squares</b> cost you $1 each time you stop on one, fog in the Road hides enemy pieces until you are next to them, and the Fallen Throne’s <b>crumbling squares</b> strip all Armor from the first piece to stop there, then break.</p>
+      <p><b>Bombs:</b> the <b>Powder Keg</b> card drops a bomb on any square, and enemies with <b>Powder Charge</b> plant a charge (✹ with a count) that blows up 3 of their moves later. The piece on the square is destroyed and the pieces on the 8 squares around it are thrown aside, both sides. Kings are never destroyed, and Armor takes a hit instead. When a charge is one move from blowing, its whole blast area glows red.</p>
       <p><b>Knockback:</b> a piece giving check keeps its Armor: hitting it breaks a layer and knocks it to the nearest open square.</p>`)}
     ${sec('Reinforcements', `
       <p>If an opponent’s army runs low before you reach the stage target, more enemy pieces may enter the battle. An enemy can call reinforcements at most twice in a battle. If both waves are exhausted and only the King remains, the battle enters <b>Final Phase</b>: checkmate the King to win.</p>`)}
@@ -10145,6 +10228,8 @@ function drawBoard(){
       cls.push('chariot-lane');
       if(i === charge.to) inner += `<span class="chariot-wheel" aria-label="${signature.label} target" role="img">${signature.mark}</span>`;
     }
+    { for(const bm of bombList()){ const left = bombLeft(bm); if(bm.sq === i){ cls.push('charge'); inner += `<span class="charge-mark" role="img" aria-label="Enemy Powder Charge: blows up in ${left} enemy move${left > 1 ? 's' : ''}">✹<b>${left}</b></span>`; }
+        else if(left <= 1 && BLAST_RING(bm.sq).includes(i)) cls.push('blastzone'); } }   // v401
     { const o = objOn(); if(o && !o.done){ if(o.k === 'mark' && p && p.id === o.id && p.side === 'en'){ cls.push('objpc'); inner += '<span class="obj-mark" role="img" aria-label="Marked piece: take it to win" title="Take it to win">⌖</span>'; }
       if(o.k === 'hold' && i === o.sq){ cls.push('objsq'); inner += `<span class="obj-hold" role="img" aria-label="Hold this square for 3 of your turns to win (${o.n} of 3)">${o.n}/3</span>`; } } }   // v388
     if(!p && graves[i] && graves[i].call){ const g = graves[i]; cls.push('grave', 'callsq'); inner += `<span class="grave-mark" role="img" aria-label="Enemy backup: a ${TYPE[g.t].name} arrives here in ${g.left} enemy move${g.left > 1 ? 's' : ''}" title="Backup in ${g.left}">${pieceSVG(g.t, 'en')}<b>${g.left}</b></span>`; }
@@ -10161,6 +10246,7 @@ function drawBoard(){
     if(trapMode && (!p || p.side === 'me') && !(B.trapSq || []).includes(i)) inner += '<span class="ring trapring"></span>';
     if(p && (eList(p.e).length > 1 || eList(p.e).some(x => !MAT[x]))) inner += `<span class="edots">${eList(p.e).map(x => `<i style="background:${ENCH[x].col}"></i>`).join('')}</span>`;
     if(swapMode && swapA !== null && p && p.side === 'me' && i !== swapA){ const [r1,c1] = rc(swapA); if(Math.max(Math.abs(r1-r),Math.abs(c1-c)) === 1) inner += '<span class="ring"></span>'; }
+    if(pending !== null && C(RUN.cards[pending]).target === 'square') cls.push('bomb-aim');   // v401
     if(pending !== null && p){ const c = C(RUN.cards[pending]); const ok = (c.target === 'enemy' && p.side === 'en' && p.t !== 'K') || (c.target === 'defect' && p.side === 'en' && (p.t === 'P' || p.t === 'N')) || (c.target === 'pawn' && p.side === 'me' && p.t === 'P') || (c.target === 'mine' && p.side === 'me' && !((c.id === 'alchemist' || c.id === 'mentor') && p.t === 'K')); if(ok) inner += '<span class="ring"></span>'; }
     let captureBonus = '';
     if(legal.includes(i)){
@@ -10275,7 +10361,7 @@ const BK_ICON = {thrall:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx=
   armor:'<span class="bk-glyph" style="color:#6fb7ff">⛊</span>',
   trap:'<span class="bk-glyph" style="color:#ffd23d">✸</span>',
   grave:'<span class="bk-glyph" style="color:#7dffa0">✝</span>', backup:'<span class="bk-glyph" style="color:#ff9a4a">⚑</span>',
-  power:'<span class="bk-glyph" style="color:#ffd9a0">⚡</span>', trait:'<span class="bk-glyph" style="color:#c9a2ff">★</span>',
+  power:'<span class="bk-glyph" style="color:#ffd9a0">⚡</span>', charge:'<span class="bk-glyph" style="color:#ff6a2a">✹</span>', trait:'<span class="bk-glyph" style="color:#c9a2ff">★</span>',
   mark:'<span class="bk-glyph" style="color:#ffd34a">⌖</span>', hold:'<span class="bk-glyph" style="color:#ffd34a">◎</span>',
   toll:'<span class="bk-glyph" style="color:#ff5a4a;font-weight:900">−$</span>', fog:'<span class="bk-glyph" style="color:#d6dff0">☁</span>', crumble:'<span class="bk-glyph" style="color:#ff8a4a">⚠</span>',
 };
@@ -10292,6 +10378,7 @@ function boardMarks(){
   // v393: the newer marks
   { const gv = thrallGraves(B.board), n = Object.keys(gv).length; if(n) out.push({k:'grave', name:`Grave${n > 1 ? 's' : ''} · ${n}`, text:'A faded enemy piece with a <b>green number</b>: one of your captures that <b>rises again for the enemy</b> in that many enemy moves. Take it again and it stays down.'}); }
   { const cg = {...callGraves(B.board), ...eliteGraves(B.board)}, n = Object.keys(cg).length; if(n) out.push({k:'backup', name:`Incoming enemy piece${n > 1 ? 's' : ''} · ${n}`, text:'A faded enemy piece with an <b>orange number</b>: it <b>arrives there</b> in that many enemy moves.'}); }
+  { const n = bombList().length; if(n) out.push({k:'charge', name:`Powder Charge${n > 1 ? 's' : ''} · ${n}`, text:'An enemy charge (<b>✹</b> with a count). When the count runs out it blows up: the piece on it is destroyed and the pieces on the 8 squares around it are thrown aside, yours and theirs. Kings are never destroyed; Armor takes a hit instead.'}); }   // v401
   { const fp = foePowerOn(); if(fp){ const P = FOE_POWERS[fp.id]; out.push({k:'power', name:`${P.name} · in ${foePowLeft(fp)}`, text:`This enemy’s power. ${P.tip}`}); } }
   { const et = eliteTrait(); if(et){ const T = ELITE_TRAITS[et.id]; out.push({k:'trait', name:`Elite trait · ${T.name}`, text:T.tip}); } }
   { const o = objOn(); if(o && !o.done) out.push(o.k === 'mark' ? {k:'mark', name:`Marked ${TYPE[o.t].name}`, text:'The enemy piece with the gold <b>⌖</b>. <b>Take it to win</b> the fight at once.'} : {k:'hold', name:`Hold ${sqName(o.sq)} · ${o.n}/3`, text:'The gold-ringed square. End <b>3 of your turns in a row</b> with one of your pieces on it to <b>win</b>. Leaving it resets the count.'}); }
@@ -10322,6 +10409,7 @@ function boardMarkAt(i){
     if(mark.k === 'grave' && thrallGraves(B.board)[i] || mark.k === 'backup' && ({...callGraves(B.board), ...eliteGraves(B.board)})[i]) rows.push(markRow(mark));
     if(mark.k === 'mark' && p && B.obj && p.id === B.obj.id || mark.k === 'hold' && B.obj && i === B.obj.sq) rows.push(markRow(mark));
     if(['toll','fog','crumble'].includes(mark.k) && hzActive(i)) rows.push(markRow(mark, mark.name.replace(/s$/, '') + ' on ' + sqName(i)));
+    if(mark.k === 'charge' && bombList().some(bm => bm.sq === i)) rows.push(markRow(mark, 'Powder Charge on ' + sqName(i) + ' · blows in ' + bombLeft(bombList().find(bm => bm.sq === i))));
   }
   if(p?.side==='en' && p.t==='P' && doubleMarch()) rows.push('<b>Double March</b><br>This pawn can advance two squares from any row.');
   return rows.join('');
@@ -11272,6 +11360,7 @@ async function enemyPhaseRun(to){
   if(B.guardIds && !guardCaptureFailed && scoreGoalReady()){ busy = false; return winBlind(); }
   await thrallRise();   // v282 Hunger's Thralls (before reinforcements: a Thrall counts as an army piece)
   hzScan();   // v389 board hazards (the enemy's move)
+  await bombTick();   // v401 charges whose fuse ran out
   await eliteTick();   // v387 Elite traits
   await foePowerTick();   // v386 foe powers
   // reinforcements
@@ -12036,7 +12125,7 @@ async function useCard(k){
   if(c.id === 'mentor' && !B.board.some(q => q && q.side === 'me' && TRAIN_TYPES.includes(q.t) && effLv(q.t) < LV_MAX)){ sfx.bad(); showTip(`<b>ALL PIECE TYPES MAXED</b><br>${c.name} is kept for later.`); return; }
   { const none = c.id === 'gravesalt' && !thrallOn() ? 'Nothing here rises from the dead.' : c.id === 'stall' && !foePowerOn() ? 'This enemy has no power to delay.' : c.id === 'lantern' && (!hzOn() || B.hzOff) ? 'There are no hazards on this board.' : '';
     if(none){ sfx.bad(); showTip(`<b>${c.name}</b><br>${none} The card is kept for later.`); return; } }   // v394
-  if(c.target){ pending = k; sel = null; renderCards(); drawBoard(); $('#hand').textContent = c.target === 'enemy' ? 'Tap an enemy piece to destroy' : c.target === 'defect' ? 'Tap an enemy Pawn or Knight' : c.target === 'pawn' ? 'Tap one of your Pawns' : 'Tap one of your pieces'; return; }
+  if(c.target){ pending = k; sel = null; renderCards(); drawBoard(); $('#hand').textContent = c.target === 'square' ? 'Tap any square to drop the bomb' : c.target === 'enemy' ? 'Tap an enemy piece to destroy' : c.target === 'defect' ? 'Tap an enemy Pawn or Knight' : c.target === 'pawn' ? 'Tap one of your Pawns' : 'Tap one of your pieces'; return; }
   if(c.id === 'sprinter'){ B.bonus = (B.bonus||0) + 1; $('#hand').textContent = 'Your next move gets no enemy reply'; }
   if(c.id === 'bodyguard'){ B.noCap = (B.noCap||0) + 2; }
   if(c.id === 'decree'){ B.kingX = 5; }
@@ -12052,19 +12141,18 @@ async function useCard(k){
   if(c.id === 'gravesalt'){ B.noRise = true; if(B.thralls) B.thralls = B.thralls.filter(t => t.done); $('#hand').textContent = 'The dead stay down this round'; }
   if(c.id === 'stall'){ B.fp.next += 3; $('#hand').textContent = `${FOE_POWERS[B.fp.id].name} waits 3 more moves`; foePowRefresh(); }
   if(c.id === 'lantern'){ B.hzOff = true; $('#hand').textContent = 'Every hazard on this board is cleared'; }
-  if(c.id === 'shuffler'){
-    const ens = []; B.board.forEach((p,i) => { if(p && p.side === 'en' && p.t !== 'K'){ ens.push(p); B.board[i] = null; } });
-    for(let tries=0; tries<40; tries++){
-      const b = B.board.slice(), spots = []; for(let i=0;i<40;i++) if(!b[i]) spots.push(i); spots.sort(() => Math.random()-.5);
-      ens.forEach((p,j) => { let sq = spots[j]; if(p.t === 'P' && rc(sq)[0] >= 6) sq = spots.find(x => !b[x] && rc(x)[0] < 6 && !spots.slice(0,j).includes(x)) ?? sq; b[sq] = p; });
-      if((!attacksOn(b,'en').some(i => b[i] && b[i].side === 'me') && !inCheck(b,'en')) || tries === 39){ B.board = b; break; }
-    }
-  }
   consumeCard(k); cardFlash(c); updateHud(); drawBoard();
-  if(c.id === 'shuffler') logPos(`Card: ${c.name}`, -1, -1, 'fx');
 }
 async function targetCard(i){
   const k = pending, c = C(RUN.cards[k]), p = B.board[i];
+  if(c.target === 'square'){   // v401 Powder Keg
+    const plan = blastPlan(B.board, i, 'me'); if(!plan){ sfx.bad(); showTip(`<b>${c.name}</b><br>A blast there would leave your King in check. Pick another square.`); return; }
+    busy = true; consumeCard(k); cardFlash(c); logPos(`Card: ${c.name} on ${sqName(i)}`, -1, i, 'fx');
+    await blastRun(i, plan, 'me'); busy = false;
+    if(mateNow()) return; if(scoreGoalReady()) return winBlind();
+    if(!B.board.some(q => q && q.side === 'en' && q.t !== 'K')){ busy = true; await reinforce(); busy = false; }
+    return;
+  }
   if(!p){ return; }
   if(c.target === 'enemy'){
     if(p.side !== 'en' || p.t === 'K'){ sfx.bad(); return; }

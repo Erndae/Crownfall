@@ -14,5 +14,5 @@ E('window.__got=[]');setup('greek',2,"B.fp={id:'shield',next:3,uses:0};");E('thr
 E('window.__got=[]');setup('throne',2,"RUN.circuit='ruler';RUN.bosses=['ruler'];B.fp=null;");E('thrallWin()');assert(E("window.__got.includes('sa_finalrest')"));assert(!E("window.__got.includes('sa_unbroken')"),'Unbroken stays New Game+ 5');
 // sounds
 for(const k of ['call','shield','blink','trait','toll','crumble','win2']) assert(src.includes(`  ${k}:`)&&src.includes('const fxs = {'),k);
-assert(src.includes('try{ fxs[fp.id](); }catch(e2){}')&&src.includes('try{ fxs[z.k](); }catch(e){}')&&src.includes('try{ fxs.trait(); }catch(e2){}'));
+assert(src.includes("try{ (fp.id === 'bomb' ? fxs.fuse : fxs[fp.id])(); }catch(e2){}")&&src.includes('try{ fxs[z.k](); }catch(e){}')&&src.includes('try{ fxs.trait(); }catch(e2){}'));
 console.log('PASS: v395 achievements (King of the Hill, Called Shot, Before They Act, Final Rest) and sounds for powers, traits, hazards, goals; version.');

@@ -1007,3 +1007,24 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 #board .sq .kb-burst.arr-ring{border-color:#ff9a4a;box-shadow:0 0 12px #ff9a4a,inset 0 0 8px #fff6}
 #board .sq.arr-calm{box-shadow:inset 0 0 0 3px #ff9a4a}
 @keyframes arrShadow{0%{transform:scale(.3);opacity:.2}90%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:0}}
+/* v401 bombs: aiming, the charge with its fuse, the danger zone, and the blast */
+#board .sq.bomb-aim{cursor:crosshair}
+#board .sq.bomb-aim:hover,#board .sq.bomb-aim:active{box-shadow:inset 0 0 0 3px #ff8a3a,inset 0 0 18px #ff8a3a88}
+#board .sq .charge-mark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3;color:#ff6a2a;font:900 clamp(18px,6vw,30px)/1 system-ui;text-shadow:0 0 6px #ff3a00,0 0 2px #000;animation:thrallPulse 1s ease-in-out infinite}
+#board .sq .charge-mark b{position:absolute;right:6%;top:5%;min-width:1.35em;height:1.35em;display:grid;place-items:center;border-radius:50%;background:#3a0d02;color:#ffd0a0;font:800 clamp(10px,2.8vw,14px)/1 system-ui;box-shadow:0 0 0 1.5px #ff6a2a,0 0 8px #ff6a2a99;text-shadow:none}
+#board .sq.charge .pc{filter:drop-shadow(0 0 6px #ff6a2a)}
+#board .sq.blastzone{box-shadow:inset 0 0 0 2px #ff3a1a,inset 0 0 16px rgba(255,58,26,.55)}
+#fxl .bombfx{position:absolute;pointer-events:none}
+#fxl .bomb-flash{border-radius:50%;background:radial-gradient(circle,#fff,#fff6c0 25%,rgba(255,200,80,0) 60%);pointer-events:none;z-index:9;animation:bombFlash .45s ease-out forwards}
+#fxl .bomb-fire{border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,.95),rgba(255,140,30,.85) 30%,rgba(200,40,10,.6) 50%,rgba(60,10,5,0) 70%);pointer-events:none;z-index:8;animation:bombFire .85s ease-out forwards}
+#fxl .bomb-wave{border-radius:50%;border:4px solid #ffd27a;box-shadow:0 0 18px #ff8a3a;pointer-events:none;z-index:9;animation:bombWave .75s ease-out forwards}
+#board .sq .bomb-scorch{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(20,10,5,.75),rgba(40,20,10,.4) 50%,transparent 72%);pointer-events:none;z-index:0;animation:bombScorch 2.2s ease-in forwards}
+#board .sq .bomb-heat{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,150,60,.55),rgba(255,80,20,.2) 60%,transparent);pointer-events:none;z-index:2;animation:bombHeat .65s ease-out forwards}
+#board .sq .kb-shard.bomb-debris{background:linear-gradient(90deg,#ffcf7a,#5a2a10);width:12%;height:8%}
+#board .sq.bomb-calm{box-shadow:inset 0 0 0 3px #ff6a2a}
+@keyframes bombFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.2);opacity:0}}
+@keyframes bombFire{0%{transform:scale(.15);opacity:1}40%{transform:scale(.9);opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes bombWave{0%{transform:scale(.3);opacity:1}100%{transform:scale(3.4);opacity:0}}
+@keyframes bombScorch{0%{opacity:0}15%{opacity:1}70%{opacity:.8}100%{opacity:0}}
+@keyframes bombHeat{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#board .sq .charge-mark{animation:none}}
