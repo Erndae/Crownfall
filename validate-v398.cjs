@@ -20,5 +20,5 @@ assert.equal(E('foePowerOn()'),null);assert.equal(E('eliteTrait()'),null);assert
 assert.equal(E('B.board[3].sh||0'),0,'no Ironclad Armor appears mid-fight');
 // …but one saved mid-fight on v386–v397 keeps what it already had
 E("B.fp={id:'shield',next:12,uses:1}");assert.equal(E('foePowerOn().id'),'shield');
-assert(src.includes('B = {rv:398, board: deploy(RUN.roster)'));
+assert(src.includes('B = {rv:gentleStart() ? 0 : 398, board: deploy(RUN.roster)'));   // v412: a new player's first circuit starts without the newer rules
 console.log('PASS: v398 at most 3 new rules a fight, enemy tags "+N" with tap-to-list (power countdown first), old saves keep their rules; version.');

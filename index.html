@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=411"></script>
-<script src="piece-designs.js?v=411"></script>
-<script src="character-style.js?v=411"></script>
-<script src="campaign-opponents.js?v=411"></script>
-<script src="campaign-dialogue.js?v=411"></script>
-<link rel="stylesheet" href="character-style.css?v=411">
+<script src="gameplay-polish.js?v=412"></script>
+<script src="piece-designs.js?v=412"></script>
+<script src="character-style.js?v=412"></script>
+<script src="campaign-opponents.js?v=412"></script>
+<script src="campaign-dialogue.js?v=412"></script>
+<link rel="stylesheet" href="character-style.css?v=412">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=411">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=411">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=411">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=412">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=412">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=412">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=411">
-<link rel="stylesheet" href="ruler-style.css?v=411">
-<link rel="stylesheet" href="gameplay-polish.css?v=411">
-<link rel="stylesheet" href="storybook.css?v=411">
-<link rel="stylesheet" href="outfitter.css?v=411">
+<link rel="stylesheet" href="city-board.css?v=412">
+<link rel="stylesheet" href="ruler-style.css?v=412">
+<link rel="stylesheet" href="gameplay-polish.css?v=412">
+<link rel="stylesheet" href="storybook.css?v=412">
+<link rel="stylesheet" href="outfitter.css?v=412">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4195,6 +4195,9 @@ const LAND_POWERS = {street:['call','bomb','shield','rally'], medieval:['shield'
 /* v398 OLD SAVES: a fight saved before v398 has no B.rv. Resuming it must not bolt the newer rules onto a fight
    already under way (powers firing at once, Ironclad armoring mid-fight, hazards and goals appearing). */
 const newRules = () => !!(B && B.rv);
+// v412 GENTLE START: a brand-new player's first circuit (their very first campaign, Crown City, nothing conquered yet)
+// has none of the newer rules, so the basic tutorial isn't competing with tolls and powder charges. They arrive from the second circuit.
+function gentleStart(){ try{ return !!(RUN && !RUN.gauntlet && !(typeof MATCH !== 'undefined' && MATCH) && RUN.land === 'street' && !ACH.land_won_street && !(+ACH.ngplus) && conqCount('street') === 0); }catch(e){ return false; } }
 /* v403 NEW GAME+ sharpens the newer rules (the 3-rule limit still holds). Level L = ngLevel():
    L1+: powers come 1 move sooner and repeat 1 move sooner; graves rise 1 move sooner.
    L2+: Powder Charges have a 2-move fuse; one more hazard square; powers sooner by 2.
@@ -5678,7 +5681,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 411;
+const GAME_VERSION = 412;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9294,7 +9297,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote
   RUN.roster = RUN.roster.filter(Boolean); RUN.cards = RUN.cards || [];
   RUN.stats = RUN.stats || {kingCaps:0, knightCaps:0, spent:0};
   const par = parFor(), lim = moveLimitFor(par), mv = lim || par;
-  B = {rv:398, board: deploy(RUN.roster), score:0, moves:mv, movesStart:mv, par, moveLimit:lim, moveCount:0, swaps:1 + (RUN.bonusSwaps || 0) + (isC('rooftop') ? 1 : 0) + RUN.relics.reduce((s,id)=>s+(R(id).swaps||0),0), caps:0, lost:0, streak:0, target:target(), wave:1, capBy:[]};
+  B = {rv:gentleStart() ? 0 : 398, board: deploy(RUN.roster), score:0, moves:mv, movesStart:mv, par, moveLimit:lim, moveCount:0, swaps:1 + (RUN.bonusSwaps || 0) + (isC('rooftop') ? 1 : 0) + RUN.relics.reduce((s,id)=>s+(R(id).swaps||0),0), caps:0, lost:0, streak:0, target:target(), wave:1, capBy:[]};
   if(activePin('oakmark')) B.swaps++;
   RUN.bonusSwaps = 0;
   openGate.rejects = 0; openGate.fallback = 0; openGate.failed = 0;
@@ -9305,6 +9308,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote
     B.ai = {rating: aiRating(), n: en.length, comp, style: P && P.style, prot: aiSlot().prot, sig: P && P.sig ? sigBase(P.sig) : null};
     B.cp = (P && P.cp) || null;   // v134
     if(P && P.sig && ARCHE[sigBase(P.sig)].tag && !coachSeen().sig){ coachMark('sig'); { const ftip = (() => { try{ return CrownfallPolish.formation(P.sig).tip; }catch(e){ return ''; } })(), tip = `<b>${ARCHE[sigBase(P.sig)].tag}</b><br>Some bosses build their army differently. ${(ftip || '').split('. ')[0].replace(/\.$/, '')}${ftip ? '.' : ''} Tap their portrait any time to see it again.`;   // v346: what the army is, not how to beat it let tries = 0;   // v315: say what this one does. v184: one message at a time, after the opponent card and any tutorial card (v331: the v315 comment had swallowed `let tries`)
+      let tries = 0;   // v412: was never declared, so the first army-signature note threw instead of showing
       const later = () => { if(!app.classList.contains('play') || !B || B.done) return; if((document.querySelector('.oppin, .coach, .modal') || coachOn || (coachQ.length && !coachCool)) && tries++ < 150) return setTimeout(later, 400); fightNote(tip); };
       setTimeout(later, 1600); } }
     B.aiRef = CFAI.material(B.board); if(!RUN.gauntlet || MATCH || gOpeningOK()) break; (window.__gOpen = window.__gOpen || []).push(RUN.gWave); }
