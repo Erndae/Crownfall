@@ -6,7 +6,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=418&&sw.includes("'c
 const r=(circ,d)=>+E(`(()=>{MATCH=null;B=null;ACH.cdiff=${d?`'${d}'`:'undefined'};ACH.ngplus=0;ACH.edicts=[];localStorage.removeItem('crownfall-wall');setPack('street');newRun('${circ}');RUN.ante=2;RUN.blind=2;return aiRating()})()`);
 assert.equal(r('downtown','hard')-r('downtown'),75,'Downtown keeps +75 on Hard');
 assert.equal(r('midnight','hard')-r('midnight'),75,'Midnight keeps +75 on Hard');
-assert.equal(r('rooftop','hard')-r('rooftop'),0,'Rooftop: no Hard boost');
+assert.equal(r('rooftop','hard')-r('rooftop')-75,0,'Rooftop: no Hard boost (v419: Normal Stage 2 is 75 softer)');
 assert.equal(r('harbor','hard')-r('harbor'),25,'Harbor: +25 on Hard');
-assert(src.includes("if(lim && land() === 'street' && RUN.circuit === 'rooftop' && cdiff() === 'hard') t *= HARD_ROOF_BLITZ;"));
+assert(src.includes("if(lim && land() === 'street' && RUN.circuit === 'rooftop') t *= HARD_ROOF_BLITZ;"));
 console.log('PASS: v418 Hard Crown City: Rooftop +0 and Blitz ×0.90, Harbor +25, Downtown/Midnight +75, version.');

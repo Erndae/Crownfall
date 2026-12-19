@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=418"></script>
-<script src="piece-designs.js?v=418"></script>
-<script src="character-style.js?v=418"></script>
-<script src="campaign-opponents.js?v=418"></script>
-<script src="campaign-dialogue.js?v=418"></script>
-<link rel="stylesheet" href="character-style.css?v=418">
+<script src="gameplay-polish.js?v=419"></script>
+<script src="piece-designs.js?v=419"></script>
+<script src="character-style.js?v=419"></script>
+<script src="campaign-opponents.js?v=419"></script>
+<script src="campaign-dialogue.js?v=419"></script>
+<link rel="stylesheet" href="character-style.css?v=419">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=418">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=418">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=418">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=419">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=419">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=419">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=418">
-<link rel="stylesheet" href="ruler-style.css?v=418">
-<link rel="stylesheet" href="gameplay-polish.css?v=418">
-<link rel="stylesheet" href="storybook.css?v=418">
-<link rel="stylesheet" href="outfitter.css?v=418">
+<link rel="stylesheet" href="city-board.css?v=419">
+<link rel="stylesheet" href="ruler-style.css?v=419">
+<link rel="stylesheet" href="gameplay-polish.css?v=419">
+<link rel="stylesheet" href="storybook.css?v=419">
+<link rel="stylesheet" href="outfitter.css?v=419">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4462,6 +4462,8 @@ const CDIFF = {
 const HARD_STREET_AI = 75;
 const HARD_STREET_CIRCUIT = {rooftop:0, harbor:25};   // v418: on Hard, Crown City's Rooftop and Harbor ease back (measured: Rooftop won ~40%, Harbor ~60%, the rest 90-100%)
 const HARD_ROOF_BLITZ = 0.90;   // v418: and the Rooftop's Blitz fights ask ×0.90 on Hard
+const ROOF_EASE = {2:-75, 4:-75};   // v419: on Normal and Easy, Crown City's Rooftop Stage 2 and Stage 4 fights play softer (measured on Normal: 6 of 30 and 6 of 29 won, mostly checkmates)
+const roofEase = () => RUN && !RUN.gauntlet && land() === 'street' && RUN.circuit === 'rooftop' && cdiff() !== 'hard' ? (ROOF_EASE[RUN.ante] || 0) : 0;
 const hardStreetAI = () => RUN && RUN.circuit in HARD_STREET_CIRCUIT ? HARD_STREET_CIRCUIT[RUN.circuit] : HARD_STREET_AI;   // v408: Hard's sharper AI comes in at half strength in Crown City (measured: the Rooftop circuit won 2 of 18 against Skyline Sal); full from the Iron Kingdom
 const cdiff = () => (CDIFF[ACH.cdiff] && !MATCH && !(RUN && RUN.gauntlet)) ? ACH.cdiff : 'normal';
 const DX = k => (CDIFF[cdiff()] || {})[k] || 0;
@@ -5597,7 +5599,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 418;
+const GAME_VERSION = 419;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5713,7 +5715,7 @@ function targetParts(i){
   let t = Math.min(prog, cap); if(fresh != null) t = Math.min(t, fresh); if(blitz != null) t = Math.min(t, blitz);
   t *= lim ? (land() === 'street' ? betaBlitzF() : Math.pow(betaRatio(), 1.5)) : betaSizeF();   // beta: army-size factor (beta 2: Blitz after Crown City uses ratio^1.5, was ratio^2.5)
   if(!lim && land() === 'street') t *= CC_TARGET[RUN.circuit] || 1;
-  if(lim && land() === 'street' && RUN.circuit === 'rooftop' && cdiff() === 'hard') t *= HARD_ROOF_BLITZ;   // v418   // beta 2: Crown City share calibration
+  if(lim && land() === 'street' && RUN.circuit === 'rooftop') t *= HARD_ROOF_BLITZ;   // v418 (Hard) · v419: every difficulty (Rooftop Blitz losses: Fire Escape Finn ran players out of moves)   // beta 2: Crown City share calibration
   t *= ikEase(lim) * lateEase(lim);   // v238: the Iron Kingdom eases in · v239: the late Lands' walls
   t *= LAND_TARGET_UP[land()] || 1;   // v380: targets climb Land by Land (measured: 94-100% won after Crown City)
   if(i === 2 && RUN.land === 'street' && !introRuleFree(bossAt(RUN.ante))) t *= CITY_BLITZ_TARGET[bossRuleName(bossAt(RUN.ante))] || 1;   // v124: Crown City's Blitz bosses
@@ -6294,7 +6296,7 @@ function aiRating(){
   if(MATCH) return matchDiff().rating;
   if(RUN.gauntlet) return gRating();   // v151
   const lad = AI_LADDER[land()] || AI_LADDER.street, st = RUN.circuit === 'ruler' ? 0 : STAGE_AI[clamp(RUN.ante, 1, 4) - 1];
-  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (RUN.returning&&RUN.ante===3?80:0) + (cdiff() === 'easy' ? easyRating() : cdiff() === 'hard' && land() === 'street' ? hardStreetAI() : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + (LAND_AI_UP[land()] || 0) + wallEase() + NG_WEIGHT_AI * ngWeight() + (easyRuler() ? EASY_RULER_AI : 0)));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
+  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (RUN.returning&&RUN.ante===3?80:0) + (cdiff() === 'easy' ? easyRating() : cdiff() === 'hard' && land() === 'street' ? hardStreetAI() : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + (LAND_AI_UP[land()] || 0) + wallEase() + roofEase() + NG_WEIGHT_AI * ngWeight() + (easyRuler() ? EASY_RULER_AI : 0)));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
 }
 function armySize(){
   if(RUN && RUN.gauntlet) return gEnemyN();   // v151
@@ -7150,11 +7152,12 @@ function rematchMark(){ if(!RUN || RUN.gauntlet || MATCH) return; const k = rema
 /* v417 WALL EASE: three or more losses in a row at the same fight (lives and checkpoint restores included) and the
    enemy there plays 60 rating softer per further loss, at most 180. Any win there clears it. Campaign only, silent. */
 const WALL_KEY = 'crownfall-wall';
+const wallKey = () => RUN ? [RUN.land, RUN.circuit, RUN.ante, RUN.blind].join('|') : '';   // v419: no opponent in the key (a Game Over's restore can redraw who stands there)
 const wallGet = () => { try{ return JSON.parse(localStorage.getItem(WALL_KEY) || 'null'); }catch(e){ return null; } };
-function wallNote(won){ try{ if(!RUN || RUN.gauntlet || MATCH) return; const k = rematchKey(), w = wallGet();
+function wallNote(won){ try{ if(!RUN || RUN.gauntlet || MATCH) return; const k = wallKey(), w = wallGet();
   if(won){ if(w && w.k === k) localStorage.removeItem(WALL_KEY); return; }
   localStorage.setItem(WALL_KEY, JSON.stringify({k, n:w && w.k === k ? w.n + 1 : 1})); }catch(e){} }
-const wallEase = () => { try{ if(!RUN || RUN.gauntlet || MATCH) return 0; const w = wallGet(); return w && w.k === rematchKey() && w.n >= 3 ? -Math.min(180, 60 * (w.n - 2)) : 0; }catch(e){ return 0; } };
+const wallEase = () => { try{ if(!RUN || RUN.gauntlet || MATCH) return 0; const w = wallGet(); return w && w.k === wallKey() && w.n >= 3 ? -Math.min(180, 60 * (w.n - 2)) : 0; }catch(e){ return 0; } };
 const rematchN = () => !!(RUN && !RUN.gauntlet && !MATCH && RUN.lostTo && RUN.lostTo.k === rematchKey()) ? RUN.lostTo.n : 0;
 function rematchLines(o, baseLose){
   const n = rematchN(); if(!n || REMATCH_KEEP.includes(o.name)) return;
@@ -7274,6 +7277,7 @@ function portrait(pp){
 // "alone" line may come first on a check.
 const SAID_RECENT = {};
 function sayPick(pp, kind){
+  if(B && B.saidSet && !(B.saidSet instanceof Set)) B.saidSet = new Set(Array.isArray(B.saidSet) ? B.saidSet : []);   // v419: a saved fight brings it back as {} (crashed the enemy's next line)
   const all = [].concat(pp[kind] || []).filter(Boolean); if(!all.length) return '';
   const mine = B && B.board ? B.board.filter(p => p && p.side === 'me' && p.t !== 'K').length : 99, few = mine <= 3;
   if(kind === 'check' && few && pp.alone && !(B.saidSet && B.saidSet.has(pp.alone)) && Math.random() < 0.6) return sayMark(pp, kind, pp.alone);
@@ -7283,7 +7287,7 @@ function sayPick(pp, kind){
   return pool.length ? sayMark(pp, kind, pick(pool)) : '';
 }
 function sayMark(pp, kind, line){
-  if(B){ B.saidSet = B.saidSet || new Set(); B.saidSet.add(line); }
+  if(B){ if(!(B.saidSet instanceof Set)) B.saidSet = new Set(Array.isArray(B.saidSet) ? B.saidSet : []); B.saidSet.add(line); }
   const k = (RUN && RUN.land) + kind, r = SAID_RECENT[k] = (SAID_RECENT[k] || []).filter(x => x !== line); r.unshift(line); r.length = Math.min(r.length, 2);
   return line;
 }
