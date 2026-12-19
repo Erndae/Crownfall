@@ -1052,3 +1052,9 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 .wn-modal .wn-list{margin:6px 0 12px;padding-left:18px;text-align:left;display:grid;gap:6px;font-size:14px;line-height:1.35;max-height:52vh;overflow:auto}
 .lw-card .lw-guide{display:block;margin-top:8px;font-style:normal}
 .prac-modal .prac-won{font-style:normal;font-size:12px;color:#7dffa0;margin-left:6px}
+/* v410 arrow slits (Iron Kingdom) and temple altars (Olympian Court) */
+#board .sq .hz-fx-arrow{background:repeating-linear-gradient(90deg,transparent 0 40%,rgba(30,20,15,.55) 40% 60%,transparent 60% 100%),radial-gradient(circle,rgba(200,60,30,.25),transparent 70%);box-shadow:inset 0 0 0 2px #a8452a}
+#board .sq .hz-mark.arrow{background:#3a160c;color:#ffb08a;box-shadow:0 0 0 1px #c8603a}
+#board .sq .hz-fx-altar{background:radial-gradient(circle,rgba(255,230,140,.55),rgba(255,210,90,.2) 55%,transparent 72%);box-shadow:inset 0 0 0 2px #e8c35a,inset 0 0 14px rgba(255,220,120,.5)}
+#board .sq .hz-mark.altar{background:#3a2c08;color:#ffe08a;box-shadow:0 0 0 1px #e8c35a,0 0 6px #ffd34a}
+#board .sq .hz-fx-altar{background:radial-gradient(circle,rgba(255,236,150,.85),rgba(255,210,90,.45) 50%,rgba(255,200,80,.12) 72%)}

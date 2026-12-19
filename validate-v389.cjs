@@ -6,7 +6,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=389&&sw.includes("'c
 const setup=(land,ante,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;RUN.money=10;B={rv:398,board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0,crates:[]};
   B.board[60]={t:'K',side:'me',id:1};B.board[4]={t:'K',side:'en',id:2};${extra}return 0})()`);
 setup('street',1);assert.equal(E('hzOn()'),null,'not the intro foe');
-setup('medieval',2);assert.equal(E('hzOn()'),null,'not every Land');
+setup('medieval',2);assert.equal(E('hzOn().k'),'arrow','v410: every Land has one now');
 // toll: $1 each time one of your pieces stops there, not for enemy pieces, once per stop
 setup('street',2);let z=JSON.parse(E('JSON.stringify(hzOn())'));assert.equal(z.k,'toll');assert.equal(z.sq.length,2);
 E(`B.board[${z.sq[0]}]={t:'N',side:'me',id:9};hzScan();hzScan()`);assert.equal(E('RUN.money'),9);

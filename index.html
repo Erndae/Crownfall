@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=409"></script>
-<script src="piece-designs.js?v=409"></script>
-<script src="character-style.js?v=409"></script>
-<script src="campaign-opponents.js?v=409"></script>
-<script src="campaign-dialogue.js?v=409"></script>
-<link rel="stylesheet" href="character-style.css?v=409">
+<script src="gameplay-polish.js?v=410"></script>
+<script src="piece-designs.js?v=410"></script>
+<script src="character-style.js?v=410"></script>
+<script src="campaign-opponents.js?v=410"></script>
+<script src="campaign-dialogue.js?v=410"></script>
+<link rel="stylesheet" href="character-style.css?v=410">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=409">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=409">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=409">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=410">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=410">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=410">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=409">
-<link rel="stylesheet" href="ruler-style.css?v=409">
-<link rel="stylesheet" href="gameplay-polish.css?v=409">
-<link rel="stylesheet" href="storybook.css?v=409">
-<link rel="stylesheet" href="outfitter.css?v=409">
+<link rel="stylesheet" href="city-board.css?v=410">
+<link rel="stylesheet" href="ruler-style.css?v=410">
+<link rel="stylesheet" href="gameplay-polish.css?v=410">
+<link rel="stylesheet" href="storybook.css?v=410">
+<link rel="stylesheet" href="outfitter.css?v=410">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3160,6 +3160,8 @@ const fxs = {
   toll:    () => { tone({f:1568, type:'triangle', dur:.07, vol:.05}); tone({f:1175, type:'triangle', dur:.07, vol:.05, at:.08}); tone({f:880, f2:440, type:'triangle', dur:.22, vol:.05, at:.16}); },   // coins going out
   crumble: () => { noise({type:'lowpass', f:420, dur:.55, vol:.32}); tone({f:70, f2:38, type:'sine', dur:.5, vol:.12}); },                                             // stone giving way
   rally:   () => { kit.kick(0, .3); kit.kick(.14, .3); kit.kick(.28, .35); tone({f:196, f2:247, type:'square', dur:.2, vol:.03, at:.3}); },   // v404 marching drums
+  arrow:   () => { noise({type:'highpass', f:1800, f2:900, dur:.18, vol:.12}); tone({f:520, f2:180, type:'sawtooth', dur:.12, vol:.03}); },   // v410 a volley
+  altar:   () => { tone({f:784, type:'sine', dur:.5, vol:.05}); tone({f:1175, type:'sine', dur:.6, vol:.04, at:.08}); tone({f:1568, type:'sine', dur:.7, vol:.03, at:.16}); },   // v410 a blessing
   fuse:    () => { noise({type:'highpass', f:2400, f2:3600, dur:.5, vol:.07}); tone({f:880, f2:660, type:'square', dur:.08, vol:.03, at:.45}); },   // v401 a charge is lit
   bomb:    () => { noise({type:'lowpass', f:900, f2:120, dur:.7, vol:.5}); tone({f:90, f2:30, type:'sine', dur:.6, vol:.2}); tone({f:60, f2:25, type:'square', dur:.35, vol:.05, at:.02}); },   // v401 blast
   win2:    () => { tone({f:523, type:'triangle', dur:.12, vol:.06}); tone({f:659, type:'triangle', dur:.12, vol:.06, at:.1}); tone({f:784, type:'triangle', dur:.3, vol:.07, at:.2}); },   // goal met
@@ -3848,8 +3850,8 @@ function landWalk(l, then, story){
 // v409 each Land's guide warns of what is new there (shown on the Land card when you arrive)
 const LAND_THREAT = {
   street:  'Mind the red squares in this city: every crew charges a toll. And the bosses keep powder kegs for anyone who gets too close.',
-  medieval:'The Iron Kingdom fights behind shields. Hit a shield and it throws you back. Their sappers carry siege powder now, so count the fuse.',
-  greek:   'The gods favor these champions. Some trade places in a blink, some march their whole phalanx at once. Read their tags before you strike.',
+  medieval:'The Iron Kingdom fights behind shields. Their walls have arrow slits: never stand under one alone. And their sappers carry siege powder now, so count the fuse.',
+  greek:   'The gods favor these champions. Some trade places in a blink, some march their whole phalanx at once. The altars bless whoever reaches them first, so be first.',
   fantasy: 'The Road is thick with fog, and what hides in it bites. Out here, some things do not stay dead.',
   throne:  'The floor up there crumbles under armor, and the dead still keep their posts. Whatever you broke on the way, the throne builds back.'};
 function landChapter(l, lines, after){   // v323: after = what happens once the Land card is tapped away (the very first game)
@@ -4325,6 +4327,8 @@ function bossPhaseCheck(){
    throne  · Crumbling squares (3): the first piece to stop on one loses all its Armor, and the square crumbles away.
    B.hz = {k, sq:[...], seen:{sq:id}, gone:[]} */
 const HAZARDS = {street:{k:'toll', n:2, name:'Toll square', tip:'You pay $1 each time one of your pieces stops here.'},
+  medieval:{k:'arrow', n:3, name:'Arrow slit', tip:'A piece that stops here with no friendly piece next to it is shot: it loses a layer of Armor, or is taken out if it has none. Kings are safe.'},   // v410
+  greek:{k:'altar', n:2, name:'Temple altar', tip:'The first piece to stop here is blessed with 1 Armor, then the altar goes dark.'},   // v410
   fantasy:{k:'fog', n:4, name:'Fog', tip:'An enemy piece in the fog stays hidden until one of your pieces is next to it.'},
   throne:{k:'crumble', n:3, name:'Crumbling square', tip:'The first piece to stop here loses all its Armor, and the square crumbles.'}};
 function hzOn(){
@@ -4347,8 +4351,15 @@ function hzScan(){   // after each move (yours or the enemy's): pieces that just
   const z = hzOn(); if(!z || z.k === 'fog' || !B || B.done || B.hzOff) return; let at = -1, msg = '';
   for(const i of z.sq){ if(z.gone.includes(i)) continue; const p = B.board[i]; if(!p){ delete z.seen[i]; continue; } if(z.seen[i] === p.id) continue; z.seen[i] = p.id;
     if(z.k === 'toll' && p.side === 'me'){ if(RUN.money > 0){ RUN.money--; at = i; msg = 'Toll: −$1'; } }
-    if(z.k === 'crumble'){ const had = p.sh || 0; p.sh = 0; z.gone.push(i); at = i; msg = had ? `The floor crumbles: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} loses its Armor` : 'The floor crumbles'; } }
-  if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ fxs[z.k](); }catch(e){} try{ pop(at, msg.split(':')[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
+    if(z.k === 'crumble'){ const had = p.sh || 0; p.sh = 0; z.gone.push(i); at = i; msg = had ? `The floor crumbles: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} loses its Armor` : 'The floor crumbles'; }
+    if(z.k === 'altar'){ p.sh = Math.min(3, (p.sh || 0) + 1); z.gone.push(i); at = i; msg = `Altar: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} is blessed with Armor`; }   // v410
+    if(z.k === 'arrow' && p.t !== 'K'){ const [r, c] = rc(i); let cover = false;   // v410: a friendly piece next to it covers it
+      for(let dr = -1; dr <= 1 && !cover; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if((dr || dc) && rr >= 0 && rr < 8 && cc >= 0 && cc < 8){ const q = B.board[rr * 8 + cc]; if(q && q.side === p.side){ cover = true; break; } } }
+      if(!cover){ const nb = B.board.slice(); nb[i] = null;
+        if(p.sh > 0){ p.sh--; at = i; msg = `Arrows: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name}’s Armor takes the volley`; }
+        else if(!inCheck(nb, 'en') && !inCheck(nb, 'me')){ B.board[i] = null; at = i; msg = `Arrows: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} is shot down`;
+          if(p.side === 'me'){ B.lost = (B.lost || 0) + 1; try{ applyScoreDamage(p); }catch(e){} } try{ shatter(i, p.t, p.side, 2); }catch(e){} } } } }
+  if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ fxs[z.k](); }catch(e){} try{ drawBoard(); }catch(e){} try{ pop(at, msg.split(':')[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
 /* v392 the enemy plays to the new rules (root moves only, in centipawns):
    marked piece: keep it out of your reach (−260 if you'd attack it undefended, −110 if defended);
    held square: knock you off it (+260 for taking your piece there, +70 for attacking it), or sit on it first (+45);
@@ -4363,7 +4374,10 @@ function enemyRootBias(){
       if(at >= 0 && attacksOn(nb, 'me').includes(at)) v -= attacksOn(nb, 'en').includes(at) ? 110 : 260; }
     if(o && !o.done && o.k === 'hold'){ const mine = b0[o.sq] && b0[o.sq].side === 'me';
       if(mine && to === o.sq) v += 260; else if(mine && attacksOn(nb, 'en').includes(o.sq)) v += 70; else if(!b0[o.sq] && to === o.sq) v += 45; }
-    if(z && z.sq.includes(to) && !z.gone.includes(to)){ if(z.k === 'crumble') v -= 70 * (p.sh || 0); if(z.k === 'fog') v += 15; }
+    if(z && z.sq.includes(to) && !z.gone.includes(to)){ if(z.k === 'crumble') v -= 70 * (p.sh || 0); if(z.k === 'fog') v += 15; if(z.k === 'altar') v += 60;
+      if(z.k === 'arrow' && p.t !== 'K'){ const nb2 = b0.slice(); nb2[to] = p; nb2[from] = null; const [r, c] = rc(to); let cover = false;
+        for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if((dr || dc) && rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && nb2[rr * 8 + cc] && nb2[rr * 8 + cc].side === p.side) cover = true; }
+        if(!cover) v -= p.sh > 0 ? 40 : ({Q:9, R:5, B:3, N:3, P:1}[p.t] || 0) * 100; } }   // v410: never walks into an open volley, likes an altar
     for(const bm of (B.bombs || [])){ if(bm.at - (B.enTurns || 0) > 1 || p.t === 'K') continue; const val = ({Q:9, R:5, B:3, N:3, P:1}[p.t] || 0) * 100, zone = j => j === bm.sq ? (p.sh > 0 ? .25 : 1) : BLAST_RING(bm.sq).includes(j) ? (p.sh > 0 ? .1 : .3) : 0;
       v += (zone(from) - zone(to)) * val; }   // v401: get clear of a charge about to blow, never step into it
     memo.set(key, v); return v; };
@@ -5655,7 +5669,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 409;
+const GAME_VERSION = 410;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7565,6 +7579,8 @@ const PRACTICE = [
   {id:'armor',   land:'medieval', name:'Armor & knockback',  desc:'Queens and Rooks on both sides wear Armor. Hit it to see it hold, and give check with an Armored piece to see a knockback.'},
   {id:'crumble', land:'throne',   name:'Crumbling floors',   desc:'The first piece to stop on a cracked square loses all its Armor, and the square breaks away.'},
   {id:'fog',     land:'fantasy',  name:'Fog',                desc:'Enemy pieces in the fog stay hidden until one of your pieces is next to them.'},
+  {id:'arrow',   land:'medieval', name:'Arrow slits',        desc:'A piece that stops on an arrow slit with no friend next to it is shot. Keep your pieces together.'},
+  {id:'altar',   land:'greek',    name:'Temple altars',      desc:'The first piece to reach an altar gains 1 Armor. Race the enemy to them.'},
   {id:'toll',    land:'street',   name:'Toll squares',       desc:'Stopping on a red toll square costs $1 (only practice money here).'},
   {id:'traits',  land:'greek',    name:'Elite traits',       desc:'The enemy brings two random Elite traits.'},
   {id:'powers',  land:'greek',    name:'Enemy powers',       desc:'The enemy brings a random power with its countdown: Backup, Shield Call, Blink or Rally.'},
@@ -7608,6 +7624,8 @@ function practiceStart(id){
   if(L.id === 'crumble') B.hz = {k:'crumble', sq:free().slice(0, 5), seen:{}, gone:[]};
   if(L.id === 'fog') B.hz = {k:'fog', sq:free().filter(i => i < 32).slice(0, 6), seen:{}, gone:[]};
   if(L.id === 'toll') B.hz = {k:'toll', sq:free().slice(0, 4), seen:{}, gone:[]};
+  if(L.id === 'arrow') B.hz = {k:'arrow', sq:free().slice(0, 4), seen:{}, gone:[]};
+  if(L.id === 'altar') B.hz = {k:'altar', sq:free().filter(i => i >= 24 && i < 40).slice(0, 3), seen:{}, gone:[]};
   if(L.id === 'traits'){ const ks = Object.keys(ELITE_TRAITS).sort(() => Math.random() - .5); B.et = {id:ks[0], id2:ks[1], n:0, q:[]};
     if(ks[0] === 'ironclad' || ks[1] === 'ironclad') board.forEach(q => { if(q && q.side === 'en' && (q.t === 'Q' || q.t === 'R')) q.sh = Math.max(q.sh || 0, 1); }); }
   if(L.id === 'powers') B.fp = {id:keys(['call', 'shield', 'blink', 'rally']), next:2, uses:0};
@@ -8605,7 +8623,7 @@ function fullGuide(){
       <p><b>New Game+</b> sharpens all of this: powers come sooner, Powder Charges burn faster, the dead rise sooner, boards get more hazard squares, and from New Game+ 3 an Elite has two traits.</p>
       <p><b>Circuit Bosses</b> after Crown City stop holding back once you pass half the target: they attack harder.</p>
       <p><b>The dead:</b> some enemies raise your first capture (the Crownless King, your first two). A green number on its grave counts the enemy moves until it rises. A risen piece is worth nothing.</p>
-      <p><b>Hazards:</b> Crown City’s <b>toll squares</b> cost you $1 each time you stop on one, fog in the Road hides enemy pieces until you are next to them, and the Fallen Throne’s <b>crumbling squares</b> strip all Armor from the first piece to stop there, then break.</p>
+      <p><b>Hazards:</b> Crown City’s <b>toll squares</b> cost you $1 each time you stop on one, the Iron Kingdom’s <b>arrow slits</b> shoot a piece that stops there alone (Armor takes it, or the piece is lost), Olympian Court’s <b>temple altars</b> bless the first piece to stop there with 1 Armor, fog in the Road hides enemy pieces until you are next to them, and the Fallen Throne’s <b>crumbling squares</b> strip all Armor from the first piece to stop there, then break.</p>
       <p><b>Bombs:</b> the <b>Powder Keg</b> card drops a bomb on any square, and enemies with <b>Powder Charge</b> plant a charge (✹ with a count) that blows up 3 of their moves later. The piece on the square is destroyed and the pieces on the 8 squares around it are thrown aside, both sides. Kings are never destroyed, and Armor takes a hit instead. When a charge is one move from blowing, its whole blast area glows red.</p>
       <p><b>Knockback:</b> a piece giving check keeps its Armor: hitting it breaks a layer and knocks it to the nearest open square.</p>`)}
     ${sec('Reinforcements', `
@@ -10358,6 +10376,8 @@ function drawBoard(){
     const hzK = hzActive(i) ? B.hz.k : null;   // v389
     if(hzK){ cls.push('hz-' + hzK); inner = `<span class="hz-fx hz-fx-${hzK}" aria-hidden="true"></span>` + inner; if(hzK === 'fog' && hzHidden(i, displayBoard)){ inner = '<span class="hz-fx hz-fx-fog" aria-hidden="true"></span><span class="fog-hid" role="img" aria-label="Something stands in the fog">?</span>'; }
       else if(hzK === 'toll') inner += '<span class="hz-mark toll" role="img" aria-label="Toll square: you pay $1 when a piece of yours stops here">−$1</span>';
+      else if(hzK === 'arrow') inner += '<span class="hz-mark arrow" role="img" aria-label="Arrow slit: a piece that stops here with no friendly piece next to it is shot">➶</span>';
+      else if(hzK === 'altar') inner += '<span class="hz-mark altar" role="img" aria-label="Temple altar: the first piece to stop here gains 1 Armor">✦</span>';
       else if(hzK === 'crumble') inner += '<span class="hz-mark crack" role="img" aria-label="Crumbling square: the first piece to stop here loses all its Armor"></span>'; }
     if(inner&&p?.side==='me'&&campaignGearActive()){
       const earned=titles(laOfRi(p.ri));
