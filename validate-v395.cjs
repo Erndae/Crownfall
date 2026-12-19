@@ -6,7 +6,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=395&&sw.includes("'c
 for(const id of ['sa_hold','sa_called','sa_beforeact','sa_finalrest']) assert(E(`ACHS.some(a=>a.id==='${id}')`)||src.includes(`{id:'${id}'`),id);
 const sq=s=>{const f=s.charCodeAt(0)-97,r=8-+s[1];return r*8+f;};
 E(`(()=>{window.__got=[];const u=unlockAch;unlockAch=(id,...a)=>{window.__got.push(id);};return 0})()`);
-const setup=(land,ante,extra)=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0,crates:[],moveCount:6};
+const setup=(land,ante,extra)=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={rv:398,board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0,crates:[],moveCount:6};
   B.board[${sq('g1')}]={t:'K',side:'me',id:1};B.board[${sq('g8')}]={t:'K',side:'en',id:2};B.board[${sq('a8')}]={t:'R',side:'en',id:3};${extra}return 0})()`);
 setup('greek',2,"B.obj={k:'mark',id:3,t:'R'};");E(`objAfterMove(B.board[${sq('a8')}])`);assert(E("window.__got.includes('sa_called')"));
 setup('greek',2,`B.obj={k:'hold',sq:${sq('e4')},n:2};B.board[${sq('e4')}]={t:'N',side:'me',id:7};`);E('objAfterMove(null)');assert(E("window.__got.includes('sa_hold')"));

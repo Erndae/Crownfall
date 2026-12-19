@@ -4,7 +4,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=388&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 const sq=s=>{const f=s.charCodeAt(0)-97,r=8-+s[1];return r*8+f;};
-const setup=(ante,obj,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('medieval');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0,ai:{rating:1200,style:null}};let id=1;
+const setup=(ante,obj,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('medieval');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={rv:398,board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0,ai:{rating:1200,style:null}};let id=1;
   ${JSON.stringify(pcs)}.forEach(([s,t,side,sh])=>{const f=s.charCodeAt(0)-97,r=8-+s[1];B.board[r*8+f]={t,side,sh:sh||0,id:id++};});${obj?`B.obj=${obj};`:''}${extra}return 0})()`);
 const base=[['e1','K','me'],['d1','Q','me'],['h8','K','en'],['d5','R','en'],['c6','N','en']];
 // roughly half of Rival / Circuit Boss fights get one; never the Elite or intro

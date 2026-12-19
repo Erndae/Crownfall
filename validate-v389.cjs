@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallCharacter={get:()=>({name:'Ernesto'}),art:()=>'',save:()=>true,palette:()=>({fill:'#fff'})};
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=389&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
-const setup=(land,ante,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;RUN.money=10;B={board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0,crates:[]};
+const setup=(land,ante,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;RUN.money=10;B={rv:398,board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0,crates:[]};
   B.board[60]={t:'K',side:'me',id:1};B.board[4]={t:'K',side:'en',id:2};${extra}return 0})()`);
 setup('street',1);assert.equal(E('hzOn()'),null,'not the intro foe');
 setup('medieval',2);assert.equal(E('hzOn()'),null,'not every Land');

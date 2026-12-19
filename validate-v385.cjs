@@ -4,7 +4,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8'),css=fs.readFileSync(__dirname+'/gameplay-polish.css','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=385&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 const sq=s=>{const f=s.charCodeAt(0)-97,r=8-+s[1];return r*8+f;};
-const setup=(land,circuit,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('${circuit}');RUN.gauntlet=false;RUN.ante=1;RUN.blind=2;B={board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0};let id=1;
+const setup=(land,circuit,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('${circuit}');RUN.gauntlet=false;RUN.ante=1;RUN.blind=2;B={rv:398,board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0};let id=1;
   [['e1','K','me'],['d1','Q','me'],['e8','K','en'],['b4','N','en'],['g5','R','en'],['h7','P','en']].forEach(([s,t,side])=>{const f=s.charCodeAt(0)-97,r=8-+s[1];B.board[r*8+f]={t,side,sh:0,id:id++};});${extra}return 0})()`);
 const mark=()=>{E(`thrallMark(B.board[${sq('b4')}],${sq('b4')})`);E(`thrallMark(B.board[${sq('g5')}],${sq('g5')})`);return JSON.parse(E('JSON.stringify(thrallList())'));};
 // an ordinary foe: nothing (cycle 0)

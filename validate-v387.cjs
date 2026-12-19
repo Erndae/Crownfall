@@ -4,7 +4,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=387&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 const sq=s=>{const f=s.charCodeAt(0)-97,r=8-+s[1];return r*8+f;};
-const setup=(ante,trait,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('medieval');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0};let id=1;
+const setup=(ante,trait,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('medieval');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={rv:398,board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0};let id=1;
   ${JSON.stringify(pcs)}.forEach(([s,t,side,sh])=>{const f=s.charCodeAt(0)-97,r=8-+s[1];B.board[r*8+f]={t,side,sh:sh||0,id:id++};});${trait?`B.et={id:'${trait}',n:0,q:[]};`:''}${extra}return 0})()`);
 const base=[['e1','K','me'],['d1','Q','me'],['h8','K','en'],['d5','Q','en'],['c6','N','en'],['e6','B','en'],['a8','R','en']];
 setup(2,null,base);assert.equal(E('eliteTrait()'),null,'only the Elite');

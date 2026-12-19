@@ -987,3 +987,7 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 @keyframes kbBurst{0%{transform:scale(.4);opacity:1}100%{transform:scale(3.2);opacity:0}}
 @keyframes kbShard{0%{transform:rotate(var(--a)) translateX(0) rotate(0);opacity:1}100%{transform:rotate(var(--a)) translateX(160%) rotate(140deg);opacity:0}}
 @keyframes kbDust{0%{transform:scale(.4,.6);opacity:.9}100%{transform:scale(1.5,1.1) translateY(-20%);opacity:0}}
+/* v398 "+N" tag: how many enemy tags are hidden on a small phone (tap the row to see them all) */
+.pblind .ochips .omore{order:-3;border-color:#fff8!important;color:#fff!important;background:#ffffff22;font-weight:800}
+.pblind .ochips .fpow:not(.etrait){order:-2}   /* v398: the countdown matters most, so it shows first */
+.pblind .ochips .etrait{order:-1}

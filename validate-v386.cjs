@@ -4,7 +4,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=386&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 const sq=s=>{const f=s.charCodeAt(0)-97,r=8-+s[1];return r*8+f;};
-const setup=(land,ante,pow,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0};let id=1;
+const setup=(land,ante,pow,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack('${land}');newRun('downtown');RUN.gauntlet=false;RUN.ante=${ante};RUN.blind=2;B={rv:398,board:Array(64).fill(null),score:0,target:5000,log:[],enTurns:0};let id=1;
   ${JSON.stringify(pcs)}.forEach(([s,t,side,sh])=>{const f=s.charCodeAt(0)-97,r=8-+s[1];B.board[r*8+f]={t,side,sh:sh||0,id:id++};});${pow?`B.fp={id:'${pow}',next:FOE_POWERS['${pow}'].first,uses:0};`:''}${extra}return 0})()`);
 // every Land gives its named foes a power from the Rival on; never the intro foe, Rulers or the Daily Run
 setup('street',1,null,[['e1','K','me'],['e8','K','en']]);assert.equal(E('foePowerOn()'),null,'intro foe: none');
