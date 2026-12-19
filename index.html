@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=408"></script>
-<script src="piece-designs.js?v=408"></script>
-<script src="character-style.js?v=408"></script>
-<script src="campaign-opponents.js?v=408"></script>
-<script src="campaign-dialogue.js?v=408"></script>
-<link rel="stylesheet" href="character-style.css?v=408">
+<script src="gameplay-polish.js?v=409"></script>
+<script src="piece-designs.js?v=409"></script>
+<script src="character-style.js?v=409"></script>
+<script src="campaign-opponents.js?v=409"></script>
+<script src="campaign-dialogue.js?v=409"></script>
+<link rel="stylesheet" href="character-style.css?v=409">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=408">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=408">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=408">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=409">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=409">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=409">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=408">
-<link rel="stylesheet" href="ruler-style.css?v=408">
-<link rel="stylesheet" href="gameplay-polish.css?v=408">
-<link rel="stylesheet" href="storybook.css?v=408">
-<link rel="stylesheet" href="outfitter.css?v=408">
+<link rel="stylesheet" href="city-board.css?v=409">
+<link rel="stylesheet" href="ruler-style.css?v=409">
+<link rel="stylesheet" href="gameplay-polish.css?v=409">
+<link rel="stylesheet" href="storybook.css?v=409">
+<link rel="stylesheet" href="outfitter.css?v=409">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2634,6 +2634,8 @@ const STORY_ACHS = [
   {id:'sa_hold', story:true, name:'King of the Hill', desc:'Win a fight by holding the ringed square.'},
   {id:'sa_called', story:true, name:'Called Shot', desc:'Win by taking the marked piece within your first 10 moves.'},
   {id:'sa_beforeact', story:true, name:'Before They Act', desc:'Beat an enemy with a power before it ever uses it.'},
+  {id:'sa_scholar', story:true, name:'Scholar', desc:'Fill in every entry in the Field guide.'},
+  {id:'sa_drilled', story:true, name:'Drilled', desc:'Win every Practice lesson.'},
   {id:'sa_finalrest', story:true, hidden:true, name:'Final Rest', desc:'Defeat the Crownless King without letting a single piece rise from the dead.'},
 ];
 ACHS.push(...STORY_ACHS);
@@ -3843,13 +3845,21 @@ function landWalk(l, then, story){
     if(story && !shown) reveal(); };   // v273: a story waits for your taps
   Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(go); setTimeout(go, 1500);
 }
+// v409 each Land's guide warns of what is new there (shown on the Land card when you arrive)
+const LAND_THREAT = {
+  street:  'Mind the red squares in this city: every crew charges a toll. And the bosses keep powder kegs for anyone who gets too close.',
+  medieval:'The Iron Kingdom fights behind shields. Hit a shield and it throws you back. Their sappers carry siege powder now, so count the fuse.',
+  greek:   'The gods favor these champions. Some trade places in a blink, some march their whole phalanx at once. Read their tags before you strike.',
+  fantasy: 'The Road is thick with fog, and what hides in it bites. Out here, some things do not stay dead.',
+  throne:  'The floor up there crumbles under armor, and the dead still keep their posts. Whatever you broke on the way, the throne builds back.'};
 function landChapter(l, lines, after){   // v323: after = what happens once the Land card is tapped away (the very first game)
   try{
     const C = LAND_CHAPTER[l]; if(!C) return false;
     const k = 'crownfall-chapters', ep = ACH.campaign_epoch || 0; let st = {}; try{ st = JSON.parse(localStorage.getItem(k) || '{}'); }catch(e){}
     if(st.ep !== ep) st = {ep, seen:[]}; if(st.seen.includes(l)) return false;
     st.seen.push(l); try{ localStorage.setItem(k, JSON.stringify(st)); }catch(e){}
-    const ruler=RULERS[l], hint=C.h.replace('{R}',ruler && l!=='throne' ? ruler.name : 'its Ruler');
+    const ruler=RULERS[l]; let hint=C.h.replace('{R}',ruler && l!=='throne' ? ruler.name : 'its Ruler');
+    try{ const g = LAND_THREAT[l]; if(g) hint += `<span class="lw-guide"><b>${(OLD_GAME[l] && OLD_GAME[l].who || '').replace(/^the /, 'The ')}:</b> “${g}”</span>`; }catch(e){}   // v409 the guide's warning
     landWalk(l,after || (()=>{}),{lines:lines || [],d:C.d,hint});
     return true;
   }catch(e){ return false; }
@@ -5645,7 +5655,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 408;
+const GAME_VERSION = 409;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7563,7 +7573,8 @@ const PRACTICE = [
   {id:'free',    land:'arena',    name:'Free play',          desc:'Plain Crownfall: no extra rules, just you against the enemy.'}];
 /* v407 FIELD GUIDE: a menu page that fills in as you meet each enemy power, Elite trait, hazard, way to win and the dead.
    Kept on this device with the achievements (ACH.fg). Practice counts: it is how you meet them on purpose. */
-function fgSeen(key){ try{ if(!ACH.fg) ACH.fg = {}; if(ACH.fg[key]) return; ACH.fg[key] = 1; saveAch(); }catch(e){} }
+const FG_TOTAL = () => Object.keys(FOE_POWERS).length + Object.keys(ELITE_TRAITS).length + Object.keys(HAZARDS).length + 3;
+function fgSeen(key){ try{ if(!ACH.fg) ACH.fg = {}; if(ACH.fg[key]) return; ACH.fg[key] = 1; saveAch(); if(Object.keys(ACH.fg).length >= FG_TOTAL()) unlockAch('sa_scholar', false); }catch(e){} }   // v409 Scholar
 function fgGuide(){
   const sec = [];
   sec.push(['Enemy powers', 'From the Rival on, a named enemy has one power with a countdown in its tags.', Object.entries(FOE_POWERS).map(([k, P]) => ['power_' + k, `${P.icon} ${P.name}`, P.tip])]);
@@ -7613,7 +7624,7 @@ function practiceStart(id){
 }
 function practiceMenu(after){
   const m = modal(`<h2>Practice</h2><p class="muted" style="margin:0 0 6px">Try one rule at a time against a gentle opponent. No lives, money or campaign progress are at stake.</p>
-    <div class="prac-list">${PRACTICE.map(L => `<button class="trow prac-row" data-prac="${L.id}"><span><b>${L.name}</b><small>${L.desc}</small></span><i aria-hidden="true">›</i></button>`).join('')}</div>
+    <div class="prac-list">${PRACTICE.map(L => `<button class="trow prac-row" data-prac="${L.id}"><span><b>${L.name}${ACH.pracWon && ACH.pracWon[L.id] ? ' <em class="prac-won">✓ won</em>' : ''}</b><small>${L.desc}</small></span><i aria-hidden="true">›</i></button>`).join('')}</div>
     <button class="btn ghost" id="pracno">Close</button>`, '#pracno', after);
   m.classList.add('prac-modal');
   m.querySelectorAll('[data-prac]').forEach(b => b.onclick = () => { m.remove(); practiceStart(b.dataset.prac); });
@@ -7624,7 +7635,7 @@ function practiceResult(){
     <h2 class="mres ${r.win ? 'w' : 'l'}">${r.win ? 'Victory' : 'Defeat'}</h2>
     <div class="kv"><span>${r.win ? 'Won by' : 'Result'}</span><b>${r.win ? (MATCH_HOW[r.how] || r.how) : (MATCH_HOW[r.how] || r.how)}</b></div>
     <div class="kv"><span>Your moves</span><b>${r.moves}</b></div>
-    <p class="muted" style="margin:0;text-align:center;font-size:13px">Practice only: your campaign is unchanged.</p>
+    <p class="muted" style="margin:0;text-align:center;font-size:13px">Practice only: your campaign is unchanged. Lessons won: ${PRACTICE.filter(x => ACH.pracWon && ACH.pracWon[x.id]).length} of ${PRACTICE.length}</p>
     <button class="btn" id="pragain">Try again</button><button class="btn ghost" id="prother">Another lesson</button><button class="btn ghost" id="mpeek">View the board</button><button class="btn ghost" id="prhome">Main menu</button>`, null);
   m.classList.add('mresult'); if(!r.win) m.dataset.lossReason = r.how; addPeek(m, log);
   m.querySelector('#pragain').onclick = () => { m.remove(); practiceStart(L.id); };
@@ -7877,6 +7888,7 @@ function matchEnd(win, how){
   B.done = true; if(win) B.won = true;
   MATCH.result = {win, how, score:B.score, target:B.target, moves:B.moveCount || 0, diff:MATCH.diff, at:Date.now()};
   if(MATCH.ruler) rematchNote(MATCH.ruler, win);   // v289
+  if(MATCH.practice && win){ try{ ACH.pracWon = ACH.pracWon || {}; ACH.pracWon[MATCH.practice] = 1; saveAch(); if(PRACTICE.every(L => ACH.pracWon[L.id])) unlockAch('sa_drilled', false); }catch(e){} }   // v409 Drilled
   if(MATCH.oldgame){ enSnap = null; enCommitted = false; if(win) sfx.win(); else sfx.lose(); return oldGameResult(); }   // v339
   enSnap = null; enCommitted = false; save();
   if(win) sfx.win(); else sfx.lose();
@@ -8107,6 +8119,27 @@ function updateNotice(){
     if(!onTitle) return; showTip(`<b>Updated to ${VERSION_LABEL()}</b><br><span class="muted">You were on v${last}. Your saves are unchanged.</span>`); };
   setTimeout(show, 900);
 }
+/* v409 WHAT'S NEW: once, for a returning player (anything on this device from before), a short card about the newer rules. */
+const WHATS_NEW = 409;
+function whatsNew(){
+  try{ if(+ACH.whatsNew >= WHATS_NEW) return; const returning = Object.keys(ACH).length > 4 || !!localStorage.getItem('crownfall-chapters');
+    ACH.whatsNew = WHATS_NEW; saveAch(); if(!returning) return;
+    const m = modal(`<h2>What’s new in Crownfall</h2>
+      <ul class="wn-list">
+        <li><b>Bombs.</b> The Powder Keg card drops a bomb on any square, and some enemies plant Powder Charges with a fuse.</li>
+        <li><b>Enemy powers and Elite traits.</b> Named enemies bring a power with a countdown; Elites bring a trait.</li>
+        <li><b>Hazards.</b> Toll squares, fog and crumbling floors, depending on the Land.</li>
+        <li><b>The dead rise.</b> Some enemies bring your captures back. Their graves count down.</li>
+        <li><b>Armor knockback.</b> Hit Armor and you are thrown back; a checking Armored piece is knocked out of check.</li>
+        <li><b>New ways to win.</b> Take the marked piece or hold the ringed square. An enemy with no move is Cornered: that counts as checkmate.</li>
+        <li><b>Practice and the Field guide</b> on the title screen let you try each rule and look it up.</li>
+      </ul>
+      <button class="btn" id="wnprac">Try Practice</button><button class="btn ghost" id="wnfg">Field guide</button><button class="btn ghost" id="wnok">Got it</button>`, '#wnok');
+    m.classList.add('wn-modal');
+    m.querySelector('#wnprac').onclick = () => { m.remove(); practiceMenu(); };
+    m.querySelector('#wnfg').onclick = () => { m.remove(); fgGuide(); };
+  }catch(e){}
+}
 function title(){
   if(endingResume()) return;
   if(MATCH) matchLeave();                                                   // v127: the title screen is always the Campaign's
@@ -8152,6 +8185,7 @@ function title(){
   // v405: no Daily Run buttons any more
   { const pb = $('#pracb'); if(pb) pb.onclick = () => practiceMenu(); }   // v406
   { const fb = $('#fgb'); if(fb) fb.onclick = () => fgGuide(); }   // v407
+  setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
   // v405: Daily Run Records removed
   $('#how').onclick = () => howTo(false);
   $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
