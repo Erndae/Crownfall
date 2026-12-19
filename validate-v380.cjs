@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),cs=fs.readFileSync(__dirname+'/character-style.js','utf8');
-assert.deepEqual(JSON.parse(E('JSON.stringify(LAND_TARGET_UP)')),{street:1,medieval:1.15,greek:1.30,fantasy:1.45,throne:1.60});
+assert.deepEqual(JSON.parse(E('JSON.stringify(LAND_TARGET_UP)')),{street:1,medieval:1.50,greek:1.65,fantasy:1.75,throne:1.90});   // (v416: raised)
 assert.equal(E('LATE_BOSS_EASE'),1);assert.equal(E('LATE_BOSS_AI'),0);
 assert(src.includes('t *= LAND_TARGET_UP[land()] || 1;'),'targets climb Land by Land');
 assert.equal(E('PURSE_CAP'),Infinity);

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=415"></script>
-<script src="piece-designs.js?v=415"></script>
-<script src="character-style.js?v=415"></script>
-<script src="campaign-opponents.js?v=415"></script>
-<script src="campaign-dialogue.js?v=415"></script>
-<link rel="stylesheet" href="character-style.css?v=415">
+<script src="gameplay-polish.js?v=416"></script>
+<script src="piece-designs.js?v=416"></script>
+<script src="character-style.js?v=416"></script>
+<script src="campaign-opponents.js?v=416"></script>
+<script src="campaign-dialogue.js?v=416"></script>
+<link rel="stylesheet" href="character-style.css?v=416">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=415">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=415">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=415">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=416">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=416">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=416">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=415">
-<link rel="stylesheet" href="ruler-style.css?v=415">
-<link rel="stylesheet" href="gameplay-polish.css?v=415">
-<link rel="stylesheet" href="storybook.css?v=415">
-<link rel="stylesheet" href="outfitter.css?v=415">
+<link rel="stylesheet" href="city-board.css?v=416">
+<link rel="stylesheet" href="ruler-style.css?v=416">
+<link rel="stylesheet" href="gameplay-polish.css?v=416">
+<link rel="stylesheet" href="storybook.css?v=416">
+<link rel="stylesheet" href="outfitter.css?v=416">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5594,7 +5594,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 415;
+const GAME_VERSION = 416;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5698,7 +5698,9 @@ const ikEase = lim => land() !== 'medieval' ? 1 : lim ? IK_BLITZ_EASE : Math.sqr
    and the Fallen Throne (0-25% of fights won on Normal), and Blitz stayed the hardest fight type (12-25%). There, the
    Rooftop and Midnight Stage-4 fights ask ×0.85 and the enemy plays one Circuit step (75 rating) weaker; and every Blitz
    fight after Crown City asks ×0.80 (the Iron Kingdom had it already). */
-const LAND_TARGET_UP = {street:1, medieval:1.15, greek:1.30, fantasy:1.45, throne:1.60};   // v380
+const LAND_TARGET_UP = {street:1, medieval:1.50, greek:1.65, fantasy:1.75, throne:1.90};   // v380 · v416: raised again (v412 bots won 89-100% after Crown City)
+const LAND_AI_UP = {medieval:75, greek:75, fantasy:75, throne:100};   // v416: the enemy plays sharper Land by Land (capped at AI_MAX)
+const LAND_PAY = {street:1, medieval:1, greek:0.9, fantasy:0.8, throne:0.7};   // v416: late Lands pay less (cash piled up to $300-500 there)
 const LATE_LANDS = ['greek', 'fantasy', 'throne'], LATE_BOSS_EASE = 1, LATE_BOSS_AI = 0;   // v380: the v239 breaks are off (armies grow much stronger since v370; the late Lands were won 97-100%)
 const lateBoss = () => !!RUN && LATE_LANDS.includes(land()) && (RUN.circuit === 'rooftop' || RUN.circuit === 'midnight') && RUN.ante === 4;
 const lateEase = lim => lim ? 1 : lateBoss() ? LATE_BOSS_EASE : 1;   // v380: no late-Land Blitz break either (was ×0.80)
@@ -6287,7 +6289,7 @@ function aiRating(){
   if(MATCH) return matchDiff().rating;
   if(RUN.gauntlet) return gRating();   // v151
   const lad = AI_LADDER[land()] || AI_LADDER.street, st = RUN.circuit === 'ruler' ? 0 : STAGE_AI[clamp(RUN.ante, 1, 4) - 1];
-  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (RUN.returning&&RUN.ante===3?80:0) + (cdiff() === 'easy' ? easyRating() : cdiff() === 'hard' && land() === 'street' ? HARD_STREET_AI : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + NG_WEIGHT_AI * ngWeight() + (easyRuler() ? EASY_RULER_AI : 0)));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
+  return Math.max(400, Math.min(AI_MAX, lad[aiSlot().ci] + st + (RUN.returning&&RUN.ante===3?80:0) + (cdiff() === 'easy' ? easyRating() : cdiff() === 'hard' && land() === 'street' ? HARD_STREET_AI : DX('rating')) + (lateBoss() ? LATE_BOSS_AI : 0) + (LAND_AI_UP[land()] || 0) + NG_WEIGHT_AI * ngWeight() + (easyRuler() ? EASY_RULER_AI : 0)));   // v231 difficulty · v239 late bosses · v281 the Wheel's weight
 }
 function armySize(){
   if(RUN && RUN.gauntlet) return gEnemyN();   // v151
@@ -13272,7 +13274,8 @@ function winBlind(){
   const army=campaignGearActive()?campaignArmy():null, stage=RUN.ante;
   if(!endingWin){ if(army && RUN.circuit!=='ruler') armyVictory(army); else sfx.win(); }   // the Crownless King's fall is not a triumph
   if(endingWin && B.fallenArmy) unlockAch('sa_mirror', false);   // v228
-  const bl = BLINDS[RUN.blind], reward = RUN.debt ? 0 : bl.reward, blitzLeft = blitzOn() ? Math.max(0, B.moves) : 0, movesBonus = blitzLeft * (B.hustle ? 2 : 1), interest = CrownfallPolish.savings(RUN.money,RUN.circuit,land()), piggy = RUN.relics.reduce((s,id)=>s+(R(id).endMoney||0),0);
+  const bl = BLINDS[RUN.blind], lp = RUN.gauntlet ? 1 : (LAND_PAY[land()] || 1), reward = RUN.debt ? 0 : Math.round(bl.reward * lp), blitzLeft = blitzOn() ? Math.max(0, B.moves) : 0, movesBonus = Math.round(blitzLeft * (B.hustle ? 2 : 1) * lp), interest = Math.round(CrownfallPolish.savings(RUN.money,RUN.circuit,land()) * lp),   // v416: late Lands pay less
+    piggy = RUN.relics.reduce((s,id)=>s+(R(id).endMoney||0),0);
   const debtNote = RUN.debt; RUN.debt = false;
   const kx = {gain:0, from:1, to:1};             // v142: King XP retired (nothing is awarded or shown)
   if((B.moveCount || 99) <= 4) unlockAch('dt_speed');
@@ -13305,8 +13308,8 @@ function winBlind(){
     ${blitzOn() ? '' : `<div class="kv"><span>Moves used</span><b>${B.moveCount != null ? B.moveCount : B.movesStart - B.moves}</b></div>`}
     <div class="cash">
       <div class="kv"><span>${RUN.circuit === 'ruler' ? 'Ruler reward' : 'Stage reward'}${debtNote ? ` (${C('loanshark').name} took it)` : ''}</span><b class="money">$${reward}</b></div>
-      ${blitzOn() ? `<div class="kv"><span>${blitzLeft} moves left ($${B.hustle ? 2 : 1} each)</span><b class="money">$${movesBonus}</b></div>` : ''}
-      <div class="kv"><span>Savings <small class="muted">$1 per $5, max $${savingsCap()}</small></span><b class="money">$${interest}</b></div>
+      ${blitzOn() ? `<div class="kv"><span>${blitzLeft} moves left${lp === 1 ? ` ($${B.hustle ? 2 : 1} each)` : ''}</span><b class="money">$${movesBonus}</b></div>` : ''}
+      <div class="kv"><span>Savings <small class="muted">${lp === 1 ? `$1 per $5, max $${savingsCap()}` : `max $${Math.round(savingsCap() * lp)} in this Land`}</small></span><b class="money">$${interest}</b></div>
       ${piggy ? `<div class="kv"><span>Piggy Bank</span><b class="money">$${piggy}</b></div>` : ''}
       ${mateBonus ? `<div class="kv"><span>Checkmate bonus</span><b class="money">$${mateBonus}</b></div>` : ''}
       ${wagerPay ? `<div class="kv"><span>Wager</span><b class="money">$${wagerPay}</b></div>` : ''}

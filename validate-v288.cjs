@@ -9,7 +9,7 @@ for(const l of ['street','medieval','greek','fantasy']){
   const e=at(l,'ruler','easy'),n=at(l,'ruler',null);
   const en=d=>+E(`(()=>{MATCH=null;ACH.cdiff=${d};setPack('${l}');newRun('ruler');RUN.ante=nStages();RUN.blind=2;const b=Array(64).fill(null);b[60]={t:'K',side:'me',id:1};return rulerArmy(b,'${l}')[0].filter(q=>q&&q.side==='en').length})()`);
   assert.equal(en("'easy'"),en('undefined')-1,l+': one Pawn fewer in the formation on Easy');
-  const base=+E(`(()=>{ACH.cdiff='easy';setPack('${l}');newRun('ruler');return (AI_LADDER['${l}'][4])+easyRating()+(lateBoss()?LATE_BOSS_AI:0)})()`);
+  const base=+E(`(()=>{ACH.cdiff='easy';setPack('${l}');newRun('ruler');return (AI_LADDER['${l}'][4])+easyRating()+(lateBoss()?LATE_BOSS_AI:0)+(LAND_AI_UP['${l}']||0)})()`);
   assert.equal(e[0],Math.max(400,Math.min(+E('AI_MAX'),base-100)),l+': −100 on Easy');
   assert.equal(en("'hard'"),en('undefined'),'Hard unchanged');
   assert.deepEqual(at(l,'harbor','easy'),JSON.parse(E(`(()=>{ACH.cdiff='easy';setPack('${l}');newRun('harbor');RUN.ante=2;RUN.blind=0;return JSON.stringify([aiRating(),armySize()])})()`)),'ordinary fights unchanged');

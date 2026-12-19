@@ -13,7 +13,7 @@ for(const sig of ['pawnWave','twinQueens','bishopGuard','knightRush']){
   const h=E(`(()=>{B.ai.sig='${sig}';return encounterHTML()})()`);assert(h.includes('<b>'+E(`ARCHE.${sig}.tag`)+'</b>'),sig+': heading = badge name');
   assert.equal(h.includes('Double March:'),sig==='pawnWave');}
 assert(src.includes("${blitzOn() ? '' : `<div class=\"kv\"><span>Moves used</span>")&&src.split('<span>Moves used</span>').length===2,'moves used outside the money box (once)');
-assert(src.includes('<span>Savings <small class="muted">$1 per $5, max $${savingsCap()}</small></span>'));
+assert(src.includes('<span>Savings <small class="muted">${lp === 1 ? `$1 per $5, max $${savingsCap()}` : `max $${Math.round(savingsCap() * lp)} in this Land`}</small></span>'));   // (v416: late Lands pay less)
 for(const l of ['Seventy-five fights. Still first in line.','Seventy-five wins. Write it down.','Ten fights. More for the stories.','Twenty-five fights. Feels like more.']) assert(src.includes(l));
 assert(!/b(10|25|75):'(Ten|Twenty-five|Seventy-five)\./.test(src),'every milestone says what it counts');
 assert(gp.includes('.modal :is(.lako,.laline) b{font-family:inherit'));
