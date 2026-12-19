@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=401"></script>
-<script src="piece-designs.js?v=401"></script>
-<script src="character-style.js?v=401"></script>
-<script src="campaign-opponents.js?v=401"></script>
-<script src="campaign-dialogue.js?v=401"></script>
-<link rel="stylesheet" href="character-style.css?v=401">
+<script src="gameplay-polish.js?v=402"></script>
+<script src="piece-designs.js?v=402"></script>
+<script src="character-style.js?v=402"></script>
+<script src="campaign-opponents.js?v=402"></script>
+<script src="campaign-dialogue.js?v=402"></script>
+<link rel="stylesheet" href="character-style.css?v=402">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=401">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=401">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=401">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=402">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=402">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=402">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=401">
-<link rel="stylesheet" href="ruler-style.css?v=401">
-<link rel="stylesheet" href="gameplay-polish.css?v=401">
-<link rel="stylesheet" href="storybook.css?v=401">
-<link rel="stylesheet" href="outfitter.css?v=401">
+<link rel="stylesheet" href="city-board.css?v=402">
+<link rel="stylesheet" href="ruler-style.css?v=402">
+<link rel="stylesheet" href="gameplay-polish.css?v=402">
+<link rel="stylesheet" href="storybook.css?v=402">
+<link rel="stylesheet" href="outfitter.css?v=402">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4286,6 +4286,7 @@ function objAfterMove(victim){   // after each of your moves: true = this fight 
 const PHASE_LINES = ['Enough games. Now I play for real.', 'You wanted my attention. You have it.', 'No more holding back.', 'Fine. Let’s finish this.'];
 function bossPhaseCheck(){
   try{ if(!B || B.phase2 || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || RUN.ante !== 4 || !B.ai || B.score < B.target / 2 || B.score >= B.target) return;
+    if(land() === 'street') return;   // v402: Crown City's Circuit Bosses keep their power but don't change halfway (too steep a wall this early)
     B.phase2 = true; B.ai.style = 'hunter'; B.ai.rating = Math.min(AI_MAX, (B.ai.rating || 0) + 60);
     logPos(`${bossName(bossId())} stops holding back`, -1, -1, 'fx'); save();
     setTimeout(() => { try{ if(B && !B.done) say('phase', true, PHASE_LINES[(B.moveCount || 0) % PHASE_LINES.length]); }catch(e){} }, 500); }catch(e){} }
@@ -5622,7 +5623,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 401;
+const GAME_VERSION = 402;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8464,7 +8465,7 @@ function fullGuide(){
       <p><b>Powers:</b> from the Rival on, a named enemy has one power with a countdown in its tags. <b>Backup</b> calls in more pieces once (their squares are marked 3 moves early), <b>Shield Call</b> gives a threatened piece 1 Armor, and <b>Blink</b> trades a threatened piece with a safe one of its own. In Crown City only Circuit Bosses have one.</p>
       <p><b>Elite traits</b> (★): <b>Splitting</b> turns the first Queen or Rook you take into two lesser pieces, <b>Vengeful</b> armors a piece next to each capture you make, and <b>Ironclad</b> starts the Queen and Rooks with 1 Armor.</p>
       <p><b>Another way to win:</b> some fights add a goal on the bar. <b>Take ⌖</b> the marked piece, or <b>Hold</b> the ringed square at the end of 3 of your turns in a row. Checkmate and the score target still win too.</p>
-      <p><b>Circuit Bosses</b> stop holding back once you pass half the target: they attack harder.</p>
+      <p><b>Circuit Bosses</b> after Crown City stop holding back once you pass half the target: they attack harder.</p>
       <p><b>The dead:</b> some enemies raise your first capture (the Crownless King, your first two). A green number on its grave counts the enemy moves until it rises. A risen piece is worth nothing.</p>
       <p><b>Hazards:</b> Crown City’s <b>toll squares</b> cost you $1 each time you stop on one, fog in the Road hides enemy pieces until you are next to them, and the Fallen Throne’s <b>crumbling squares</b> strip all Armor from the first piece to stop there, then break.</p>
       <p><b>Bombs:</b> the <b>Powder Keg</b> card drops a bomb on any square, and enemies with <b>Powder Charge</b> plant a charge (✹ with a count) that blows up 3 of their moves later. The piece on the square is destroyed and the pieces on the 8 squares around it are thrown aside, both sides. Kings are never destroyed, and Armor takes a hit instead. When a charge is one move from blowing, its whole blast area glows red.</p>

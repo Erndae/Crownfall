@@ -25,3 +25,5 @@ E('B.score=2600;bossPhaseCheck()');assert.equal(E('B.ai.style'),'hunter');assert
 setup(2,'null',base);E('B.score=2600;bossPhaseCheck()');assert.equal(E('!!B.phase2'),false,'Circuit Boss only');
 assert(src.includes('if(objAfterMove(victim)){ save(); busy = false; return winBlind(); }'));
 console.log('PASS: v388 marked piece / hold square wins (about half of Rival and Circuit Boss fights), Circuit Boss changes at half the target, version.');
+// v402: Crown City's Circuit Bosses don't change halfway
+{const E2=E;E2(`(()=>{setPack('street');RUN.land='street';RUN.ante=4;B.phase2=false;B.ai={rating:1200,style:null};B.score=2600;B.target=5000;bossPhaseCheck();return 0})()`);assert.equal(E2('!!B.phase2'),false,'Crown City: no halfway change');}
