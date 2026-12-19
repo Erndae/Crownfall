@@ -24,6 +24,6 @@ assert(src.includes("RUN.dTwist = twistFor(RUN.daily);   // v291"));
 assert(src.includes("twistApply();   // v291 Daily twist\n  if(RUN.gauntlet && !MATCH) gEntrySnap();"),'before the wave snapshot, so a replayed wave keeps it');
 assert(src.includes("if(victim && victim.side === 'en' && twistOn('payday')){ RUN.money = (RUN.money || 0) + 1;"));
 assert(src.includes("res.steps.push({src:'twist', name:DAILY_TWISTS[dTwist()].name, x:2});"),'double captures for High Stakes / Knight’s Day');
-assert(src.includes('${twistHTML(RUN.dTwist)}')&&src.includes('<p class="dtw-title"><small>Today’s twist</small>')&&src.includes('<small class="mchip dtw">'));
+assert(src.includes('${twistHTML(RUN.dTwist)}')&&src.includes('<small class="mchip dtw">'));   // v405: the title's Daily Run row (and its twist line) is gone
 E('RUN=null;B=null');
 console.log("PASS: v291 Daily twist (7 twists, stable per date, varies day to day, Daily Run only, kept by the run, shown on the title, start and wave cards)");

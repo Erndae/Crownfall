@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=404"></script>
-<script src="piece-designs.js?v=404"></script>
-<script src="character-style.js?v=404"></script>
-<script src="campaign-opponents.js?v=404"></script>
-<script src="campaign-dialogue.js?v=404"></script>
-<link rel="stylesheet" href="character-style.css?v=404">
+<script src="gameplay-polish.js?v=405"></script>
+<script src="piece-designs.js?v=405"></script>
+<script src="character-style.js?v=405"></script>
+<script src="campaign-opponents.js?v=405"></script>
+<script src="campaign-dialogue.js?v=405"></script>
+<link rel="stylesheet" href="character-style.css?v=405">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=404">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=404">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=404">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=405">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=405">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=405">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=404">
-<link rel="stylesheet" href="ruler-style.css?v=404">
-<link rel="stylesheet" href="gameplay-polish.css?v=404">
-<link rel="stylesheet" href="storybook.css?v=404">
-<link rel="stylesheet" href="outfitter.css?v=404">
+<link rel="stylesheet" href="city-board.css?v=405">
+<link rel="stylesheet" href="ruler-style.css?v=405">
+<link rel="stylesheet" href="gameplay-polish.css?v=405">
+<link rel="stylesheet" href="storybook.css?v=405">
+<link rel="stylesheet" href="outfitter.css?v=405">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2347,7 +2347,8 @@ const RAW_GET = Storage.prototype.getItem, RAW_SET = Storage.prototype.setItem, 
 const rawGet = k => { try{ return RAW_GET.call(localStorage, k); }catch(e){ return null; } };
 const rawSet = (k, v) => { try{ RAW_SET.call(localStorage, k, v); }catch(e){} };
 const rawDel = k => { try{ RAW_DEL.call(localStorage, k); }catch(e){} };
-const MODE = rawGet('crownfall-mode') === 'gauntlet' ? 'gauntlet' : 'campaign';
+const MODE = 'campaign';   // v405: the Daily Run (the old Gauntlet) is removed; anyone who was in it comes back to the Campaign
+try{ if(rawGet('crownfall-mode') === 'gauntlet') rawSet('crownfall-mode', 'campaign'); }catch(e){}
 const NS_C = 'cf151c-', NS_G = 'cf151g-', BETA_NS = MODE === 'gauntlet' ? NS_G : NS_C, BETA_ID = 'v151-' + MODE;
 const G_SHARED = ['crownfall-mode', 'crownfall-intent', 'crownfall-gauntlet-best', 'crownfall-gauntlet-history', 'crownfall-gauntlet-done', 'crownfall-gauntlet-last', 'crownfall-daily'];
 (function(){ const SHARED = new Set(['gambit-sound','gambit-fast','crownfall-music','crownfall-music-vol','crownfall-chatter','crownfall-tut','crownfall-tips', ...G_SHARED]);
@@ -5638,7 +5639,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 404;
+const GAME_VERSION = 405;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8040,20 +8041,14 @@ function title(){
     <div class="tsheet">   <!-- v344 one sheet: every other choice is a row, not a box -->
       ${camp.cont ? `<button class="trow" id="new"><span>New Campaign</span><i aria-hidden="true">›</i></button>` : ''}
       ${camp.ready ? `<p class="savebadge trow-note" style="color:#19e3c9">${camp.ready}</p>` : ''}
-      ${(() => { const dr = dailyRec(), today = dr.days[dailyToday()], st = dailyStreak(dr), tw = DAILY_TWISTS[twistFor(dailyToday())];   // v230: the Daily Run replaces the Gauntlet
-        const sub = `${today ? `Today ${(+today.best || 0).toLocaleString()}` : 'Not played today'} · streak ${st} day${st === 1 ? '' : 's'}`;
-        return `<div class="trow tdaily">
-        ${gs ? `<button class="tdaily-go" id="gcont"><b>Daily Run</b><span>${gs.date === dailyToday() ? 'Today' : dailyLabel(gs.date)} · Wave ${gs.wave} of ${DAILY_WAVES} · ${gs.lives} ${gs.lives === 1 ? 'life' : 'lives'}</span></button><button class="tdaily-new" id="gnew">New run</button>`
-          : `<button class="tdaily-go" id="gnew"><b>Daily Run</b><span>${sub}</span><em class="tgo" aria-hidden="true">${today ? 'Again' : 'Play'} ›</em></button>`}
-        <p class="dtw-title"><small>Today’s twist</small> <b>${tw.name}</b> · ${tw.desc}</p>
-      </div>`; })()}
+      <!-- v405: the Daily Run row is removed -->
       <button class="trow landsbtn" id="lands"><span>${inC ? `${crownRow(PACK)} Journey` : 'Campaign Journey'}</span><i>${inC ? `${worldCrowns()} of ${WORLD_TOTAL} crowns ›` : '›'}</i></button>
       <button class="trow" id="achb"><span>Achievements</span><i>${inC ? `${Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length} / ${ACHS.length} ›` : '›'}</i></button>
       <button class="trow character-menu" id="customCharacter"><span><span class="runner-portrait" aria-hidden="true">${runnerPortrait()}</span> ${inC?'Character':'Customize'}</span><i aria-hidden="true">›</i></button>
     </div>
     ${inC && hardWon() ? `<p class="titlehard">${hardMarkHTML()}</p>` : ''}
     ${inC && worldCrowns() ? `<p class="savebadge runnertag" style="color:#ffd23d;font-family:var(--tag);font-size:15px">${runnerTitle()}</p>` : ''}
-    <div class="tfoot"><button class="tlink" id="how">How to play</button><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button><button class="tlink" id="grec">Records</button></div>
+    <div class="tfoot"><button class="tlink" id="how">How to play</button><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button></div>   <!-- v405: Daily Run Records removed -->
     ${inC && (BEST.ante || BEST.hand || bestCampaign()) ? `<div class="bests"><span>Best stage <b>${BEST.ante || '—'}</b></span><span>Best capture <b>${BEST.hand ? BEST.hand.toLocaleString() : '—'}</b></span>${bestCampaign() ? `<span>Best campaign <b>$${bestCampaign().toLocaleString('en-US')}</b></span>` : ''}</div>` : ''}
     <p class="savebadge">${saveBadgeText()} · ${backupAgo()}</p>
     <div class="gver" id="gver">Crownfall ${VERSION_LABEL()}</div>
@@ -8062,9 +8057,8 @@ function title(){
   if(inC && !RUN && !getCarry() && draftGet() && !draftGet().seen && !window.__draftResumed){ window.__draftResumed = true; return teamIntro(); }   // v155: a refresh during "Meet your army" comes back to it
   $('#customCharacter').onclick=()=>inC ? characterScreen() : CrownfallCharacter.open();
   $('#new').onclick = () => inC ? (hasCampaign() ? newGameAsk() : startNewGame()) : goMode('campaign', 'new');   // NEW CAMPAIGN always replaces the whole campaign
-  { const c = $('#gcont'); if(c) c.onclick = () => MODE === 'gauntlet' ? gContinue() : goMode('gauntlet', 'cont'); }
-  $('#gnew').onclick = () => gs ? gNewAsk(gs) : (MODE === 'gauntlet' ? gNewRun() : goMode('gauntlet', 'new'));
-  $('#grec').onclick = () => dailyRecords();   // v230
+  // v405: no Daily Run buttons any more
+  // v405: Daily Run Records removed
   $('#how').onclick = () => howTo(false);
   $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
   setTimeout(backupNudge, 900);   // v285

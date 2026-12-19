@@ -6,11 +6,11 @@ const t=src.slice(src.indexOf('function title(){'),src.indexOf('/* v262 SAVE COD
 assert(t.includes('<section class="screen tsheet-screen"'));
 assert(t.includes('<button class="btn contbtn tmaincta" id="cont">')&&t.includes("${camp.cont ? '' : `<button class=\"btn contbtn tmaincta\" id=\"new\">New Campaign"));
 assert(t.includes('<div class="tsheet">'));
-for(const id of ['new','gnew','gcont','lands','achb','customCharacter','how','tsettings','grec'])assert(t.includes(`id="${id}"`),id);
+for(const id of ['new','lands','achb','customCharacter','how','tsettings'])assert(t.includes(`id="${id}"`),id);
 assert(!/modecard|titlenav|gbtns/.test(t),'the old boxes are gone');
 assert(t.includes('<div class="tfoot"><button class="tlink" id="how">How to play</button>'));
 // every handler is still wired
-for(const h of ["$('#new').onclick","$('#gnew').onclick","$('#grec').onclick","$('#how').onclick","$('#tsettings').onclick","$('#achb').onclick","$('#lands').onclick","$('#customCharacter').onclick"])assert(t.includes(h),h);
+for(const h of ["$('#new').onclick","$('#how').onclick","$('#tsettings').onclick","$('#achb').onclick","$('#lands').onclick","$('#customCharacter').onclick"])assert(t.includes(h),h);
 // shop: the stall holds your tiles, cards, army and the Outfitter, below the sticky header
 const sh=src.slice(src.indexOf('function shop(){'));const a=sh.indexOf('<div class="stall"'),inv=sh.indexOf('<div class="inv">'),fit=sh.indexOf('id="openOutfitter"'),head=sh.indexOf('<div class="shophead">');
 assert(head>0&&head<a&&a<inv&&inv<fit,'header, then the stall with the inventory and the Outfitter');
