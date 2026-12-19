@@ -9,7 +9,7 @@ const setup=(ante,trait,pcs,extra='')=>E(`(()=>{MATCH=null;ACH.ngplus=0;setPack(
 const base=[['e1','K','me'],['d1','Q','me'],['h8','K','en'],['d5','Q','en'],['c6','N','en'],['e6','B','en'],['a8','R','en']];
 setup(2,null,base);assert.equal(E('eliteTrait()'),null,'only the Elite');
 E("setPack('street');RUN.land='street';RUN.ante=3;B.et=undefined");assert.equal(E('eliteTrait()'),null,'not in Crown City');
-setup(3,null,base);assert(['split','vengeful','ironclad'].includes(E('eliteTrait().id')));
+setup(3,null,base);assert(['split','vengeful','ironclad','hasty','vampiric'].includes(E('eliteTrait().id')));
 // Splitting: the Queen you take becomes two Bishops at the enemy's next move, once
 setup(3,'split',base);E(`eliteMark(B.board[${sq('d5')}],${sq('d5')})`);E(`B.board[${sq('d5')}]={t:'Q',side:'me',id:90}`);
 assert.equal(E('Object.keys(eliteGraves(B.board)).length'),2,'shown ahead');E('eliteTick()');

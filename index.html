@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=403"></script>
-<script src="piece-designs.js?v=403"></script>
-<script src="character-style.js?v=403"></script>
-<script src="campaign-opponents.js?v=403"></script>
-<script src="campaign-dialogue.js?v=403"></script>
-<link rel="stylesheet" href="character-style.css?v=403">
+<script src="gameplay-polish.js?v=404"></script>
+<script src="piece-designs.js?v=404"></script>
+<script src="character-style.js?v=404"></script>
+<script src="campaign-opponents.js?v=404"></script>
+<script src="campaign-dialogue.js?v=404"></script>
+<link rel="stylesheet" href="character-style.css?v=404">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=403">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=403">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=403">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=404">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=404">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=404">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=403">
-<link rel="stylesheet" href="ruler-style.css?v=403">
-<link rel="stylesheet" href="gameplay-polish.css?v=403">
-<link rel="stylesheet" href="storybook.css?v=403">
-<link rel="stylesheet" href="outfitter.css?v=403">
+<link rel="stylesheet" href="city-board.css?v=404">
+<link rel="stylesheet" href="ruler-style.css?v=404">
+<link rel="stylesheet" href="gameplay-polish.css?v=404">
+<link rel="stylesheet" href="storybook.css?v=404">
+<link rel="stylesheet" href="outfitter.css?v=404">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3156,6 +3156,7 @@ const fxs = {
   trait:   () => { tone({f:440, f2:330, type:'square', dur:.18, vol:.03}); tone({f:330, f2:220, type:'square', dur:.22, vol:.03, at:.12}); },                         // Elite trait fires
   toll:    () => { tone({f:1568, type:'triangle', dur:.07, vol:.05}); tone({f:1175, type:'triangle', dur:.07, vol:.05, at:.08}); tone({f:880, f2:440, type:'triangle', dur:.22, vol:.05, at:.16}); },   // coins going out
   crumble: () => { noise({type:'lowpass', f:420, dur:.55, vol:.32}); tone({f:70, f2:38, type:'sine', dur:.5, vol:.12}); },                                             // stone giving way
+  rally:   () => { kit.kick(0, .3); kit.kick(.14, .3); kit.kick(.28, .35); tone({f:196, f2:247, type:'square', dur:.2, vol:.03, at:.3}); },   // v404 marching drums
   fuse:    () => { noise({type:'highpass', f:2400, f2:3600, dur:.5, vol:.07}); tone({f:880, f2:660, type:'square', dur:.08, vol:.03, at:.45}); },   // v401 a charge is lit
   bomb:    () => { noise({type:'lowpass', f:900, f2:120, dur:.7, vol:.5}); tone({f:90, f2:30, type:'sine', dur:.6, vol:.2}); tone({f:60, f2:25, type:'square', dur:.35, vol:.05, at:.02}); },   // v401 blast
   win2:    () => { tone({f:523, type:'triangle', dur:.12, vol:.06}); tone({f:659, type:'triangle', dur:.12, vol:.06, at:.1}); tone({f:784, type:'triangle', dur:.3, vol:.07, at:.2}); },   // goal met
@@ -4174,8 +4175,9 @@ const FOE_POWERS = {
   call:  {name:'Backup',      icon:'⚑', first:5, every:0, uses:1, tip:'Calls in more pieces once. Their squares are marked on the board.'},
   shield:{name:'Shield Call', icon:'⛨', first:3, every:4, uses:3, tip:'Gives one of its threatened pieces 1 Armor.'},
   blink: {name:'Blink',       icon:'⇄', first:3, every:4, uses:3, tip:'One of its threatened pieces trades places with a safe one of its own.'},
+  rally: {name:'Rally',       icon:'⇡', first:3, every:4, uses:3, tip:'Every one of its Pawns that can step forward safely steps forward together.'},   // v404
   bomb:  {name:'Powder Charge', icon:'✹', first:3, every:5, uses:2, tip:'Plants a charge on a square. It blows up 3 enemy moves later: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs.'}};
-const LAND_POWERS = {street:['call','bomb','shield'], medieval:['shield','bomb','call'], greek:['blink','call','shield'], fantasy:['blink','bomb','call'], throne:['call','bomb','blink']};   // v401: + Powder Charge
+const LAND_POWERS = {street:['call','bomb','shield','rally'], medieval:['shield','bomb','call','rally'], greek:['blink','call','shield','rally'], fantasy:['blink','bomb','call'], throne:['call','bomb','blink']};   // v404: + Rally   // v401: + Powder Charge
 /* v398 OLD SAVES: a fight saved before v398 has no B.rv. Resuming it must not bolt the newer rules onto a fight
    already under way (powers firing at once, Ironclad armoring mid-fight, hazards and goals appearing). */
 const newRules = () => !!(B && B.rv);
@@ -4214,6 +4216,10 @@ async function foePowerTick(){
     if(fp.id === 'bomb'){ const i = chargeAim(b); if(i >= 0){ const fuse = ngSharp() >= 2 ? 2 : 3; (B.bombs = B.bombs || []).push({sq:i, at:(B.enTurns || 0) + fuse}); at = i; msg = `Powder Charge planted on ${sqName(i)}: it blows in ${fuse} enemy moves`;   // v403
       if(!coachSeen().bomb){ coachMark('bomb'); setTimeout(() => { try{ if(B && !B.done) showTip('<b>Powder in the Lands</b><br>Blasting powder has spread from the docks to every Land, and some enemies carry it. A charge blows up when its count runs out: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs. Kings are never destroyed, and Armor takes the hit. Move clear, or use the blast.'); }catch(e){} }, 900); }
       setTimeout(() => { try{ if(B && !B.done && !B.bombSaid){ B.bombSaid = 1; say('charge', true, CHARGE_LINES[land()] || CHARGE_LINES.street); } }catch(e){} }, 400); } }
+    else if(fp.id === 'rally'){ const moved = [];   // v404: every Pawn that can step safely steps one square together (never onto the last row, never giving check)
+      for(let i = 55; i >= 0; i--){ const q = b[i]; if(!q || q.side !== 'en' || q.t !== 'P' || q.thrall) continue; const to = i + 8; if(to >= 56 || b[to]) continue;
+        b[to] = q; b[i] = null; if(inCheck(b, 'me') || inCheck(b, 'en')){ b[i] = q; b[to] = null; continue; } moved.push(to); }
+      if(moved.length){ at = moved[0]; msg = `Rally: ${moved.length} enemy Pawn${moved.length > 1 ? 's' : ''} step forward`; } }
     else if(fp.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: enemy ${TYPE[b[i].t].name} gains Armor`; } }
     else for(const i of hit){ const safe = b.map((q, j) => q && q.side === 'en' && q.t !== 'K' && j !== i && !mine.has(j) && val(q.t) < val(b[i].t) ? j : -1).filter(j => j >= 0);
       const j = safe.find(j => { const nb = b.slice(); [nb[i], nb[j]] = [nb[j], nb[i]]; return !inCheck(nb, 'me') && !attacksOn(nb, 'me').includes(j); });
@@ -4234,7 +4240,9 @@ async function foePowerTick(){
 const ELITE_TRAITS = {
   split:   {name:'Splitting', tip:'The first Queen or Rook you take splits into two lesser pieces.'},
   vengeful:{name:'Vengeful',  tip:'After each capture you make, a nearby enemy piece gains 1 Armor (4 times).'},
-  ironclad:{name:'Ironclad',  tip:'Its Queen and Rooks start the fight with 1 Armor.'}};
+  ironclad:{name:'Ironclad',  tip:'Its Queen and Rooks start the fight with 1 Armor.'},
+  hasty:   {name:'Hasty',     tip:'Its Pawns can step two squares from any row.'},   // v404
+  vampiric:{name:'Vampiric',  tip:'A piece of its that captures one of yours gains 1 Armor (4 times, up to 2 layers).'}};
 function eliteTrait(){
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || RUN.ante !== 3 || land() === 'street') return null;   // (not in Crown City)
     const id = bossId(); if(!id || id === 'ruler') return null;
@@ -5630,7 +5638,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 403;
+const GAME_VERSION = 404;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6341,7 +6349,7 @@ const aiStyle = () => { if(RUN.circuit === 'ruler' && land() === 'greek') return
    Every army has exactly one King and at most 16 pieces. The AI gets small composition-aware priorities (SIG_W). */
 // Double March: the Pawns of a Pawn Wave / Promotion Horde boss may advance 2 empty squares from any rank (never a capture)
 const DOUBLE_MARCH = new Set(['pawnWave', 'promotionHorde']);
-const doubleMarch = () => !!(typeof B !== 'undefined' && B && B.ai && DOUBLE_MARCH.has(B.ai.sig));
+const doubleMarch = () => !!(typeof B !== 'undefined' && B && ((B.ai && DOUBLE_MARCH.has(B.ai.sig)) || (B.et && (B.et.id === 'hasty' || B.et.id2 === 'hasty'))));   // v404: Hasty Elites too
 const SIG_BOSS = {
   'Rush Hour Rex':'knightRush', 'Skyline Sal':'twinQueens', 'Dockmaster Dee':'rookFortress', 'Night Owl Nico':'nightRaid',
   'Sir Swiftblade':'knightRush', 'Prince Garran the Red':'royalGuard', 'Bran Horse-Lord':'knightPack+', 'Master Corvin':'merchant',
@@ -8469,8 +8477,8 @@ function fullGuide(){
       <p>When an enemy <b>captures</b> one of your pieces, your score for the stage goes down by a share of the stage target: ${dmgRow} (never less than 10 / 20 / 20 / 30 / 50).</p>
       <p>Threats and checks don’t cost points, and your score can never fall below 0. Once a stage is won, it stays won.</p>`)}
     ${sec('Enemy powers, traits & hazards', `
-      <p><b>Powers:</b> from the Rival on, a named enemy has one power with a countdown in its tags. <b>Backup</b> calls in more pieces once (their squares are marked 3 moves early), <b>Shield Call</b> gives a threatened piece 1 Armor, and <b>Blink</b> trades a threatened piece with a safe one of its own. In Crown City only Circuit Bosses have one.</p>
-      <p><b>Elite traits</b> (★): <b>Splitting</b> turns the first Queen or Rook you take into two lesser pieces, <b>Vengeful</b> armors a piece next to each capture you make, and <b>Ironclad</b> starts the Queen and Rooks with 1 Armor.</p>
+      <p><b>Powers:</b> from the Rival on, a named enemy has one power with a countdown in its tags. <b>Backup</b> calls in more pieces once (their squares are marked 3 moves early), <b>Shield Call</b> gives a threatened piece 1 Armor, and <b>Blink</b> trades a threatened piece with a safe one of its own, and <b>Rally</b> steps all its Pawns forward together. In Crown City only Circuit Bosses have one.</p>
+      <p><b>Elite traits</b> (★): <b>Splitting</b> turns the first Queen or Rook you take into two lesser pieces, <b>Vengeful</b> armors a piece next to each capture you make, and <b>Ironclad</b> starts the Queen and Rooks with 1 Armor, <b>Hasty</b> lets its Pawns step two from any row, and <b>Vampiric</b> armors a piece of its each time it takes one of yours.</p>
       <p><b>Another way to win:</b> some fights add a goal on the bar. <b>Take ⌖</b> the marked piece, or <b>Hold</b> the ringed square at the end of 3 of your turns in a row. Checkmate and the score target still win too.</p>
       <p><b>New Game+</b> sharpens all of this: powers come sooner, Powder Charges burn faster, the dead rise sooner, boards get more hazard squares, and from New Game+ 3 an Elite has two traits.</p>
       <p><b>Circuit Bosses</b> after Crown City stop holding back once you pass half the target: they attack harder.</p>
@@ -11856,6 +11864,7 @@ async function enemyExec(plan, sub){
   // 5. log and check
   if(revived >= 0) await enSafe('revive fx', async () => { drawBoard(); try{ tone({f:220, f2:440, type:'triangle', dur:.6, vol:.06}); }catch(e){} try{ await riseFx(revived, 'me'); }catch(e){} pop(revived, 'Rises again!', 'fxg'); });   // v399: your piece climbs back
   await enSafe('log', () => { drawBoard();
+    { const nw = B.board[to], et = B.et; if(lost && nw && nw.side === 'en' && nw.t !== 'K' && etHas('vampiric') && (et.vn || 0) < 4 && (nw.sh || 0) < 2){ nw.sh = (nw.sh || 0) + 1; et.vn = (et.vn || 0) + 1; try{ pop(to, 'Vampiric', 'fxm'); fxs.trait(); }catch(e){} } }   // v404
     logPos(`Enemy: ${TYPE[attackerType].name} ${lost ? 'takes your ' + TYPE[lost.t].name + ' on ' + sqName(to) : 'to ' + sqName(to)}${promoted ? `, promotes to a ${TYPE[promoted].name}` : ''}${thorns ? ' (Thorns take it down)' : ''}${inCheck(B.board, 'me') ? ', check' : ''}`, from, to, 'en'); });
   // 6. Score Damage and messages (each runs once; a failure here skips only that step)
   if(lost){
