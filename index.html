@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=398"></script>
-<script src="piece-designs.js?v=398"></script>
-<script src="character-style.js?v=398"></script>
-<script src="campaign-opponents.js?v=398"></script>
-<script src="campaign-dialogue.js?v=398"></script>
-<link rel="stylesheet" href="character-style.css?v=398">
+<script src="gameplay-polish.js?v=399"></script>
+<script src="piece-designs.js?v=399"></script>
+<script src="character-style.js?v=399"></script>
+<script src="campaign-opponents.js?v=399"></script>
+<script src="campaign-dialogue.js?v=399"></script>
+<link rel="stylesheet" href="character-style.css?v=399">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=398">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=398">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=398">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=399">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=399">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=399">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2329,11 +2329,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=398">
-<link rel="stylesheet" href="ruler-style.css?v=398">
-<link rel="stylesheet" href="gameplay-polish.css?v=398">
-<link rel="stylesheet" href="storybook.css?v=398">
-<link rel="stylesheet" href="outfitter.css?v=398">
+<link rel="stylesheet" href="city-board.css?v=399">
+<link rel="stylesheet" href="ruler-style.css?v=399">
+<link rel="stylesheet" href="gameplay-polish.css?v=399">
+<link rel="stylesheet" href="storybook.css?v=399">
+<link rel="stylesheet" href="outfitter.css?v=399">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4340,12 +4340,31 @@ async function thrallRise(){   // after the enemy's reply: every Thrall that is 
   if(!B || B.won || B.done) return;
   for(const th of thrallList()) if(!th.done && (B.enTurns || 0) >= th.at) await thrallRiseOne(th);
 }
+/* v399 RISING: a piece coming back onto the board climbs out of it instead of just appearing. A glowing seal opens
+   on the square, mist rises, and the piece climbs up out of the ground and settles. Your Undead army's returning piece
+   glows gold; the enemy's Thralls glow green. Reduced motion: a short glow on the square. The board must already show the piece. */
+async function riseFx(i, side){
+  const sq = document.querySelector(`#board .sq[data-i="${i}"]`); if(!sq) return;
+  const col = side === 'me' ? 'rise-me' : 'rise-en';
+  if(calm){ sq.classList.add('rise-calm', col); await sleep(350); sq.classList.remove('rise-calm', col); return; }
+  const add = (cls, ms) => { const d = document.createElement('span'); d.className = cls + ' ' + col; sq.appendChild(d); setTimeout(() => d.remove(), ms); return d; };
+  add('rise-seal', 1300); for(let k = 0; k < 5; k++){ const m = add('rise-mist', 1300); m.style.left = (14 + k * 17) + '%'; m.style.animationDelay = (k * 70) + 'ms'; }
+  const pc = sq.querySelector('.pc'); if(!pc){ await sleep(500); return; }
+  pc.style.zIndex = 6; pc.style.animation = 'none';
+  try{ await pc.animate([
+    {transform:'translateY(62%) scale(.72)', opacity:0, clipPath:'inset(0 0 100% 0)', filter:'brightness(2.4) blur(1px)'},
+    {transform:'translateY(30%) scale(.85)', opacity:1, clipPath:'inset(0 0 45% 0)', filter:'brightness(2) blur(.5px)', offset:.4},
+    {transform:'translateY(-10%) scale(1.06)', clipPath:'inset(0 0 0 0)', filter:'brightness(1.5)', offset:.78},
+    {transform:'translateY(0) scale(1)', opacity:1, clipPath:'inset(0 0 0 0)', filter:'none'}], {duration:T(950), easing:'cubic-bezier(.3,.7,.3,1)'}).finished; }catch(e){}
+  pc.style.zIndex = ''; pc.style.animation = '';
+}
 async function thrallRiseOne(th){
   th.done = true; const i = thrallSquare(B.board, th.t, th.file); if(i < 0){ save(); return; }
   B.board[i] = {t:th.t, side:'en', id:uid++, thrall:1}; th.sq = i;
   logPos(`${ngLevel() >= THRALL_NG ? 'The Hunger raises' : 'The dead raise'} a Thrall: enemy ${TYPE[th.t].name}`, -1, i, 'fx'); save(); drawBoard();
-  const e = document.querySelector(`#board .sq[data-i="${i}"]`); if(e){ e.classList.add('arrive', 'thrall-rise'); setTimeout(() => e.classList.remove('arrive', 'thrall-rise'), 900); }
-  pop(i, 'A Thrall rises', 'fxm'); try{ tone({f:110, f2:70, type:'sine', dur:.5, vol:.07}); }catch(e2){}
+  try{ tone({f:110, f2:70, type:'sine', dur:.5, vol:.07}); }catch(e2){}
+  try{ await riseFx(i, 'en'); }catch(e3){}   // v399
+  pop(i, 'A Thrall rises', 'fxm');
   const h = $('#hand'); if(h) h.textContent = `A Thrall ${TYPE[th.t].name} rises`;
   if(rulerFight() && !B.thrallSaid && RULER_THRALL[land()]){ B.thrallSaid = 1; setTimeout(() => { try{ if(B && !B.done) say('thrall', true, RULER_THRALL[land()]); }catch(e){} }, 700); }   // v287: once per fight
   await sleep(calm ? 300 : 650);
@@ -5495,7 +5514,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 398;
+const GAME_VERSION = 399;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -11711,6 +11730,7 @@ async function enemyExec(plan, sub){
   const revived=armyRevive(lost);
   await enSafe('seen', () => { B.seenEn = B.seenEn || {}; B.seenEn[posKey(B.board)] = 1; });
   // 5. log and check
+  if(revived >= 0) await enSafe('revive fx', async () => { drawBoard(); try{ tone({f:220, f2:440, type:'triangle', dur:.6, vol:.06}); }catch(e){} try{ await riseFx(revived, 'me'); }catch(e){} pop(revived, 'Rises again!', 'fxg'); });   // v399: your piece climbs back
   await enSafe('log', () => { drawBoard();
     logPos(`Enemy: ${TYPE[attackerType].name} ${lost ? 'takes your ' + TYPE[lost.t].name + ' on ' + sqName(to) : 'to ' + sqName(to)}${promoted ? `, promotes to a ${TYPE[promoted].name}` : ''}${thorns ? ' (Thorns take it down)' : ''}${inCheck(B.board, 'me') ? ', check' : ''}`, from, to, 'en'); });
   // 6. Score Damage and messages (each runs once; a failure here skips only that step)

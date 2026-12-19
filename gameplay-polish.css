@@ -991,3 +991,14 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 .pblind .ochips .omore{order:-3;border-color:#fff8!important;color:#fff!important;background:#ffffff22;font-weight:800}
 .pblind .ochips .fpow:not(.etrait){order:-2}   /* v398: the countdown matters most, so it shows first */
 .pblind .ochips .etrait{order:-1}
+/* v399 rising: a seal opens, mist climbs, the piece climbs out of the square (gold for yours, green for Thralls) */
+#board .sq .rise-seal{position:absolute;left:8%;right:8%;bottom:6%;height:34%;border-radius:50%;pointer-events:none;z-index:1;animation:riseSeal 1.25s ease-out forwards}
+#board .sq .rise-seal.rise-en{background:radial-gradient(ellipse,rgba(125,255,160,.85),rgba(40,160,80,.35) 55%,transparent 72%);box-shadow:0 0 14px #7dffa0}
+#board .sq .rise-seal.rise-me{background:radial-gradient(ellipse,rgba(255,226,140,.9),rgba(220,160,40,.38) 55%,transparent 72%);box-shadow:0 0 14px #ffd34a}
+#board .sq .rise-mist{position:absolute;bottom:14%;width:13%;height:13%;border-radius:50%;pointer-events:none;z-index:7;opacity:0;animation:riseMist 1.1s ease-out forwards}
+#board .sq .rise-mist.rise-en{background:rgba(160,255,190,.8);box-shadow:0 0 6px #7dffa0}
+#board .sq .rise-mist.rise-me{background:rgba(255,236,170,.85);box-shadow:0 0 6px #ffd34a}
+#board .sq.rise-calm.rise-en{box-shadow:inset 0 0 0 3px #7dffa0}
+#board .sq.rise-calm.rise-me{box-shadow:inset 0 0 0 3px #ffd34a}
+@keyframes riseSeal{0%{transform:scale(.2,.4);opacity:0}25%{transform:scale(1.15,1);opacity:1}75%{opacity:.9}100%{transform:scale(1.3,1.1);opacity:0}}
+@keyframes riseMist{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-420%) scale(1.3);opacity:0}}
