@@ -11,7 +11,7 @@ const W=JSON.parse(E('JSON.stringify([0,1,2,3,4,5,8,12].map(n=>[ngWeight(n),ngTa
 assert.deepEqual(W,[[0,0,0,1],[0,20,10,1],[0,40,20,2],[0,60,30,3],[1,65,33,3],[2,70,36,4],[5,85,45,4],[5,85,45,4]]);
 const ai=n=>+E(`(()=>{MATCH=null;ACH.cdiff=null;ACH.ngplus=${n};setPack('street');newRun('downtown');RUN.ante=4;return aiRating()})()`);
 assert.equal(ai(3),ai(0),'cycles 1-3: AI unchanged');assert.equal(ai(4)-ai(3),40);assert.equal(ai(8)-ai(3),200);assert.equal(ai(12),ai(8),'stops at cycle 8');
-assert.equal(+E(`(()=>{ACH.ngplus=8;setPack('throne');newRun('ruler');return aiRating()})()`),+E('AI_MAX'),'never above the engine maximum');
+assert.equal(+E(`(()=>{ACH.ngplus=8;setPack('throne');newRun('ruler');return aiRating()})()`),+E('AI_PEAK'),'never above the engine maximum (v421: the Fallen Throne may reach AI_PEAK)');
 assert.equal(+E(`(()=>{ACH.ngplus=8;setPack('street');newRun('downtown');RUN.gauntlet=true;const r=aiRating();RUN.gauntlet=false;return r})()`),+E('gRating()')||+E(`(()=>{RUN.gauntlet=true;const r=gRating();RUN.gauntlet=false;return r})()`),'Daily Run untouched');
 const army="[{t:'Q',side:'en'},{t:'R',side:'en'},{t:'R',side:'en'},{t:'B',side:'en'},{t:'B',side:'en'},{t:'N',side:'en'},{t:'K',side:'en'}]";
 const arm=n=>JSON.parse(E(`(()=>{ACH.ngplus=${n};const b=${army};ngArmor(b);return JSON.stringify(b.map(p=>p.sh||0))})()`));

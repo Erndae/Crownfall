@@ -7,7 +7,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=239&&sw.includes("'c
 const at=(land,circ,ante,blind,d)=>JSON.parse(E(`(()=>{MATCH=null;B=null;ACH.cdiff=${d?`'${d}'`:'undefined'};ACH.ngplus=0;ACH.edicts=[];setPack('${land}');newRun('${circ}');RUN.ante=${ante};RUN.blind=${blind};RUN.fightTarget=null;
   return JSON.stringify({boss:lateBoss(),ease:lateEase(${blind===2&&circ==='downtown'&&ante===4?'7':'null'}),r:aiRating(),lad:AI_LADDER['${land}'][aiSlot().ci]+STAGE_AI[${ante}-1]+(LAND_AI_UP['${land}']||0)})})()`));
 for(const land of ['greek','fantasy','throne'])for(const circ of ['rooftop','midnight']){
-  const b=at(land,circ,4,2);assert(b.boss,`${land} ${circ} boss`);assert.equal(b.ease,1,'v380: the late break is off');assert.equal(b.r,Math.min(1700,b.lad),`${land} ${circ}: v380 full strength`);
+  const b=at(land,circ,4,2);assert(b.boss,`${land} ${circ} boss`);assert.equal(b.ease,1,'v380: the late break is off');assert.equal(b.r,Math.min(['fantasy','throne'].includes(land)?1850:1700,b.lad),`${land} ${circ}: v380 full strength`);
   const s=at(land,circ,3,2);assert(!s.boss&&s.ease===1,'only the Stage-4 fights');
 }
 for(const land of ['street','medieval'])for(const circ of ['rooftop','midnight']){const b=at(land,circ,4,2);assert(!b.boss&&b.ease===1,`${land} unchanged`);}

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallCharacter={get:()=>({name:'Ernesto'}),art:()=>'',save:()=>true};
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=417&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
-assert.deepEqual(JSON.parse(E('JSON.stringify([ARMY_SIZE.medieval,ARMY_SIZE.greek,LAND_AI_UP])')),[[[9,10],[10,11],[10,12],[11,12],[12,12]],[[11,11],[11,12],[12,13],[13,14],[13,13]],{medieval:175,greek:150,fantasy:75,throne:100}]);
+assert.deepEqual(JSON.parse(E('JSON.stringify([ARMY_SIZE.medieval,ARMY_SIZE.greek,LAND_AI_UP])')),[[[9,10],[10,11],[10,12],[11,12],[12,12]],[[11,11],[11,12],[12,13],[13,14],[13,13]],{medieval:175,greek:150,fantasy:175,throne:250}]);
 const r=steps=>+E(`(()=>{MATCH=null;B=null;ACH.cdiff=undefined;ACH.ngplus=0;ACH.edicts=[];localStorage.removeItem('crownfall-wall');setPack('street');newRun('harbor');RUN.ante=3;RUN.blind=2;B={};${steps};return aiRating()})()`);
 const base=r(''),lose=n=>Array(n).fill('B.recDone=0;wallNote(false);').join('');
 assert.equal(r(lose(2)),base,'two losses: no change');
