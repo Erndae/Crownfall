@@ -86,6 +86,7 @@ const AVOID = ['Board key', 'View the board', 'Review', '‹', '«', '»', '›'
 async function campaign(n){
   const g = await loadGame({seed:+SEED * 1000 + n});
   const {T, tick} = g;
+  T(`window.__rej = []; window.addEventListener('unhandledrejection', e => window.__rej.push(String(e.reason && e.reason.stack || e.reason).slice(0, 400)))`);
   T(`{ const go = gameOver; gameOver = function(w){ window.__spWhy = String(w || '').slice(0, 60); return go.apply(this, arguments); }; const wb = winBlind; winBlind = function(){ if(B && !B.done && (B.mate || guardsLeft() === 0)) window.__spWon = 1; return wb.apply(this, arguments); }; }`);
   T(`localStorage.setItem('crownfall-tips', JSON.stringify({v2:1, g284:1, intro:1, skipped:1, shop:1, circuit:1, score:1}));try{const c=CrownfallCharacter.get();c.name='Tester';CrownfallCharacter.save(c)}catch(e){};title();`);
   const fights = []; let cur = null, steps = 0, idle = 0, last = '', moves = 0; const t0 = Date.now(); const shopLog = []; const keepAlive = setInterval(() => {}, 1000);
@@ -99,6 +100,7 @@ async function campaign(n){
     if(st.ending && fights.length && !cur && st.run && st.run.land === 'street' && st.run.ante === 1 && fights[fights.length - 1].land === 'throne'){ break; }
     if(T(`(() => { const k = [...document.querySelectorAll('.ending.ckrise .en-skip')].find(Boolean); if(!k) return false; k.click(); return true; })()`)){ await tick(100); continue; }   // cutscenes: skip them
     if(T(`(() => { const e = document.querySelector('.ending.en-wait'); if(!e) return false; e.dispatchEvent(new Event('pointerdown')); return true; })()`)){ await tick(120); continue; }   // ending lines: tap to read on
+    { const se = T(`(()=>{ const x = (window.__spErr || '') + (window.__rej && window.__rej.length ? ' | ' + window.__rej.splice(0).join(' | ') : ''); window.__spErr = ''; return x; })()`); if(se) console.log('ERROR async', se.slice(0, 500)); }
     // which fight is live (each fight, retries included, gets its own tag)
     const fid = T(`B && !B.done && app.classList.contains('play') ? (B.__sp || (B.__sp = (window.__spN = (window.__spN || 0) + 1))) : 0`);
     if(cur && cur.id !== fid){
