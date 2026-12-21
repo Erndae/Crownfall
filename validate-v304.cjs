@@ -9,5 +9,5 @@ assert(!t.includes('id="mus"')&&!t.includes("musicControls('mvol')"),'no switche
 const ts=src.slice(src.indexOf('function titleSettings()'),src.indexOf('function saveCodeScreen()'));
 for(const id of ['mus','snd','spd','savecode','tsdone'])assert(ts.includes(`id="${id}"`),id);
 assert(ts.includes("bindMusicControls(m, 'mvol');"));
-assert(t.includes('${inC && (BEST.ante || BEST.hand || bestCampaign()) ? `<div class="bests">'));
+assert(!t.includes('class="bests"') && src.includes('<h3>Campaign bests</h3>'));
 console.log('PASS: v304 minimalist title (one Settings window for music, sound, speed, volume and Save code; best line only with a record)');

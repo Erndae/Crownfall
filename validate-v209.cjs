@@ -19,6 +19,6 @@ E('ACH.campaign_epoch=5002');run(90);assert.equal(E('campaignScore()'),90);asser
 E("ACH.hoard={ep:5003,n:'junk'};ACH.campaign_epoch=5003");assert.equal(E('hoardNow()'),0);
 // wiring
 assert(src.includes('laEnsure(); purseSpill();')&&src.includes('function updateHud(){ try{ purseSpill(); }catch(e){}')&&src.includes('RUN.money += total; purseSpill();')&&src.includes('function shop(){ purseSpill();'));
-assert(src.includes('treasuryBank(campaignScore())')&&src.includes('Best campaign <b>$${bestCampaign()')&&src.includes('class="hoardline"'));
+assert(src.includes('treasuryBank(campaignScore())')&&src.includes("tile('$'+num(bestCampaign()), 'Best campaign'")&&src.includes('class="hoardline"'));
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=209);assert(fs.readFileSync(__dirname+'/sw.js','utf8').includes('crownfall-v'+RegExp.$1));
 console.log('PASS: no purse limit (v380), an existing Hoard kept per campaign, score = Hoard + purse, best kept, no cap in Gauntlet or Match, wired, version.');

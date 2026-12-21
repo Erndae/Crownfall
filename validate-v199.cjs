@@ -10,6 +10,8 @@ fresh('B.crates=[18]');assert.deepEqual(keys(),['crate']);assert(E('boardMarks()
 fresh("B.board[3]={t:'R',side:'en',id:7};B.board[4]={t:'N',side:'en',id:8};B.guardIds=[7,8]");assert.deepEqual(keys(),['guard']);
 E('B.board[3]=null');assert(E('boardMarks()[0].name').includes('1 left'));E('B.board[4]=null');assert.deepEqual(keys(),[],'Gone once the defenders are');
 fresh("B.board[60]={t:'N',side:'me',id:1,sh:2}");assert.deepEqual(keys(),['armor']);
+assert.equal(E('boardMarkAt(60)'),'','Selecting a friendly armored piece leaves the board open');
+E("B.board[60].side='en'");assert.equal(E('boardMarkAt(60)'),'','Selecting an armored enemy also leaves the board open');
 fresh("B.trapSq=[35]");assert.deepEqual(keys(),['trap']);
 fresh("B.lights=[26];B.crates=[18];B.trapSq=[35];B.board[60]={t:'N',side:'me',id:1,sh:1}");assert.deepEqual(keys(),['light','crate','trap','armor']);
 for(const m of JSON.parse(E('JSON.stringify(boardMarks())'))){assert(m.text.length>40&&m.text.length<240,m.k);assert(E(`!!BK_ICON.${m.k}`),m.k);}
@@ -18,7 +20,8 @@ assert(E('boardMarkAt(26)').includes('Green light on '));assert(E('boardMarkAt(1
 // A tapped piece reports its own marks and any terrain beneath it.
 fresh("B.bounty={id:7,pay:4};B.guardIds=[7];B.banner=[18];B.trapSq=[18];B.board[18]={t:'N',side:'en',id:7,sh:1};B.board[19]={t:'P',side:'en',id:8}");
 const details=E('boardMarkAt(18)');
-for(const effect of ['+$4','lose 1 swap','Marked defender','Royal banner on','Hidden by you','Armor']) assert(details.includes(effect),effect);
+for(const effect of ['+$4','lose 1 swap','Marked defender','Royal banner on','Hidden by you']) assert(details.includes(effect),effect);
+assert(!details.includes('A shield with a number'), 'Inspect Armor through the shield');
 assert.equal(E('boardMarkAt(19)'),'','No unrelated marks on an ordinary piece');
 E('B=null');assert.equal(E('boardMarks().length'),0);assert.equal(E('boardMarkAt(26)'),'');
 // the key text matches the rules it describes

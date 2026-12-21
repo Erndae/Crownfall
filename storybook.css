@@ -381,3 +381,26 @@ body[data-pack] .vicm.result-screen .box{box-shadow:0 4px 20px #08060ac9,inset 0
 .result-awards summary{color:#efd29b;cursor:pointer;font-size:13px}
 .result-awards p{padding-top:5px;color:#eadcc9}
 #bw .scoring-sequence em{color:#e3d6be;font:12px var(--body)}
+
+/* Campaign menu and selected-piece Armor badge. */
+body section.tsheet-screen:has(> h1.logoimg){gap:8px!important;padding:10px 0 max(12px,env(safe-area-inset-bottom))!important}
+body section.tsheet-screen:has(> h1.logoimg)>h1.logoimg{width:min(73vw,365px);margin:0 auto}
+body section.tsheet-screen:has(> h1.logoimg)>p.titlemotto{margin:0 0 5px;font-size:clamp(13px,3.5vw,17px);line-height:1.25}
+.campaign-slot{overflow:hidden;border:1px solid #a78556;border-radius:10px;background:#231c1c;box-shadow:0 2px 8px #08050970}
+.campaign-summary{padding:11px 15px 10px;text-align:left;background:linear-gradient(90deg,#19161cf5,#1d1920db 58%,#1b161a65),var(--chapter-art,none) center 42%/cover}
+body[data-pack] #app .campaign-summary h2{font:600 clamp(22px,6vw,29px)/1.05 var(--display);letter-spacing:0;margin:0;color:#f7e6c5;text-transform:none}
+.campaign-summary small,.campaign-summary p{display:block;font:500 14px/1.32 var(--body);color:#f8eddf;margin:2px 0 0;overflow-wrap:anywhere}
+.campaign-summary small{color:#e7c18a;font-size:12px}
+body[data-pack] #app .campaign-slot .tmaincta{min-height:44px;padding:9px 12px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.tsheet-screen .trow{min-height:44px}
+.character-label{display:grid;text-align:left;padding-block:5px}
+.character-label small{color:#e8c78d}
+.tsheet-screen .new-campaign-row{font-size:14px;color:#d7cebf}
+.tsheet-screen .tfoot{gap:clamp(10px,5vw,25px)}
+@media(max-height:720px){body section.tsheet-screen:has(> h1.logoimg)>p.titlemotto:not(:has(.freemark)){display:none}body section.tsheet-screen:has(> h1.logoimg)>h1.logoimg{width:min(62vw,310px)}}
+
+.pinfo .pi:has(.armor-info){position:relative}
+.pinfo .armor-info{position:absolute;z-index:3;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:44px;height:44px;margin:0;padding:0;border:0;border-radius:4px;background:transparent;cursor:pointer}
+.pinfo .armor-info span{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:18px;height:20px;background:#ffe375;color:#231c11;clip-path:polygon(50% 0,97% 15%,92% 65%,50% 100%,8% 65%,3% 15%);font:700 12px/1 system-ui}
+.pinfo .armor-info.exposed span{background:#ffacaa}
+.pinfo .armor-info:focus-visible{outline:2px solid #efca80;outline-offset:-2px}
