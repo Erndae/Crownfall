@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=421"></script>
-<script src="piece-designs.js?v=421"></script>
-<script src="character-style.js?v=421"></script>
-<script src="campaign-opponents.js?v=421"></script>
-<script src="campaign-dialogue.js?v=421"></script>
-<link rel="stylesheet" href="character-style.css?v=421">
+<script src="gameplay-polish.js?v=422"></script>
+<script src="piece-designs.js?v=422"></script>
+<script src="character-style.js?v=422"></script>
+<script src="campaign-opponents.js?v=422"></script>
+<script src="campaign-dialogue.js?v=422"></script>
+<link rel="stylesheet" href="character-style.css?v=422">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=421">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=421">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=421">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=422">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=422">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=422">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=421">
-<link rel="stylesheet" href="ruler-style.css?v=421">
-<link rel="stylesheet" href="gameplay-polish.css?v=421">
-<link rel="stylesheet" href="storybook.css?v=421">
-<link rel="stylesheet" href="outfitter.css?v=421">
+<link rel="stylesheet" href="city-board.css?v=422">
+<link rel="stylesheet" href="ruler-style.css?v=422">
+<link rel="stylesheet" href="gameplay-polish.css?v=422">
+<link rel="stylesheet" href="storybook.css?v=422">
+<link rel="stylesheet" href="outfitter.css?v=422">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4336,8 +4336,13 @@ function blastPlan(b0, c, by){
   for(let tries = 0; tries < 40; tries++){
     const nb = b.slice(), mv = []; thrown.forEach(i => nb[i] = null);
     const spots = []; for(let i = 0; i < 64; i++) if(!nb[i] && far(i) && !(B.crates || []).includes(i)) spots.push(i);
-    spots.sort(() => Math.random() - .5); let ok = true;
-    for(const i of thrown){ const q = b[i]; const to = spots.find(x => !nb[x] && !(q.t === 'P' && (rc(x)[0] === 0 || rc(x)[0] === 7))); if(to == null){ ok = false; break; } nb[to] = q; mv.push([i, to]); }
+    let ok = true;
+    // v422: a thrown piece flies straight away from the blast and lands one square further out (or the nearest free square to that), not anywhere on the board
+    const [cr, cf] = rc(c), jit = tries ? .9 : .01;
+    for(const i of thrown){ const q = b[i], [r, f] = rc(i), pr = r + Math.sign(r - cr), pf = f + Math.sign(f - cf);
+      const score = x => { const [xr, xf] = rc(x); return Math.max(Math.abs(xr - pr), Math.abs(xf - pf)) + Math.hypot(xr - pr, xf - pf) * .01 + Math.random() * jit; };
+      const to = spots.filter(x => !nb[x] && !(q.t === 'P' && (rc(x)[0] === 0 || rc(x)[0] === 7))).map(x => [x, score(x)]).sort((u, v) => u[1] - v[1])[0];
+      if(!to){ ok = false; break; } nb[to[0]] = q; mv.push([i, to[0]]); }
     if(ok && !inCheck(nb, 'me') && !inCheck(nb, 'en')){ plan.moves = mv; plan.board = nb; break; }
   }
   if(!plan.board){ plan.board = b; plan.moves = []; }   // nowhere safe to throw them: they stay
@@ -4353,7 +4358,9 @@ async function blastRun(c, plan, by){
   else msg = plan.armor.includes(c) ? 'Boom: the Armor takes the blast' : 'Boom';
   if(plan.moves.length) msg += ` · ${plan.moves.length} thrown aside`;
   try{ fxs.bomb(); }catch(e){} try{ await explodeFx(c, before, plan); }catch(e){}
-  logPos(msg, -1, c, 'fx'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); save();
+  // v422: the review names each thrown piece and where it landed
+  const thrownNote = plan.moves.map(([from, to]) => { const q = B.board[to]; return q ? `${q.side === 'me' ? 'your' : 'enemy'} ${TYPE[q.t].name} ${sqName(from)} → ${sqName(to)}` : ''; }).filter(Boolean).join(', ');
+  logPos(`${msg.replace(/ · \d+ thrown aside$/, '')} on ${sqName(c)}${thrownNote ? ` · thrown: ${thrownNote}` : ''}`, -1, c, 'fx', {bl:{c, mv:plan.moves}}); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); save();
 }
 async function explodeFx(c, before, plan){
   const board = document.getElementById('board');
@@ -5599,7 +5606,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 421;
+const GAME_VERSION = 422;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6841,10 +6848,13 @@ function attackSquares(b, i){
 function attacksOn(b, side){ const s = new Set(); b.forEach((p,i) => { if(p && p.side === side) attackSquares(b, i).forEach(x => s.add(x)); }); return [...s]; }
 const posKey = b => b.map(p => p ? (p.side === 'me' ? p.t : p.t.toLowerCase()) : '.').join('');
 const sqName = i => 'abcdefgh'[i%8] + (8 - Math.floor(i/8));
-function logPos(note, f, t, kind){
+function logPos(note, f, t, kind, x){
   if(!B) return; B.log = B.log || [];
-  const e = {}; B.board.forEach((p,i) => { if(p && p.e) e[i] = p.e; });
-  B.log.push({s: posKey(B.board), e, f: f ?? -1, t: t ?? -1, n: note, k: kind || ''});
+  const e = {}, sh = {}; B.board.forEach((p,i) => { if(p && p.e) e[i] = p.e; if(p && p.sh > 0) sh[i] = p.sh; });
+  // v422: the review also remembers Armor, the Land's board hazards, Powder Charges and any blast, so it looks like the live board
+  let hz = null; try{ if(hzOn()){ const q = []; for(let i = 0; i < 64; i++) if(hzActive(i)) q.push(i); if(q.length) hz = {k:B.hz.k, q}; } }catch(err){}
+  let ch = null; try{ const bl = bombList(); if(bl.length) ch = bl.map(bm => [bm.sq, bombLeft(bm)]); }catch(err){}
+  B.log.push({s: posKey(B.board), e, sh, hz, ch, x: x || null, f: f ?? -1, t: t ?? -1, n: note, k: kind || ''});
   if(B.log.length > 400) B.log.shift();
 }
 const kingIdx = (b, side) => b.findIndex(p => p && p.side === side && p.t === 'K');
@@ -14284,8 +14294,17 @@ function drawSnap(sn){
     if(i === sn.t) cls.push(sn.k === 'en' ? 'lastte' : 'lastt');
     let inner = '';
     if(ch && ch !== '.'){ const me = ch === ch.toUpperCase(); inner = pieceSVG(ch.toUpperCase(), me ? 'me' : 'en', me ? (sn.e && sn.e[i]) : null); }
+    // v422: the same board marks as the live game: hazards, Powder Charges, Armor, and the blast with its thrown pieces
+    if(sn.hz && sn.hz.q.includes(i)){ const k = sn.hz.k; cls.push('hz-' + k); inner = `<span class="hz-fx hz-fx-${k}" aria-hidden="true"></span>` + inner;
+      const mk = {toll:'<span class="hz-mark toll">−$1</span>', arrow:'<span class="hz-mark arrow">➶</span>', altar:'<span class="hz-mark altar">✦</span>', crumble:'<span class="hz-mark crack"></span>'}[k]; if(mk) inner += mk; }
+    if(sn.ch){ for(const [q, left] of sn.ch) if(q === i){ cls.push('charge'); inner += `<span class="charge-mark" role="img" aria-label="Powder Charge: blows up in ${left}">✹<b>${left}</b></span>`; } }
+    if(sn.sh && sn.sh[i] > 0) inner += `<span class="shd">${sn.sh[i]}</span>`;
+    if(sn.x && sn.x.bl){ if(i === sn.x.bl.c){ cls.push('snap-blast'); inner += '<span class="snap-boom" role="img" aria-label="Blast">✹</span>'; } for(const [a, b] of sn.x.bl.mv){ if(i === a) cls.push('snap-thrownf'); if(i === b) cls.push('snap-thrownt'); } }
     if(c === 0) inner += `<span class="coord">${8-r}</span>`;
     h += `<div class="${cls.join(' ')}">${inner}</div>`; }
+  if(sn.x && sn.x.bl && sn.x.bl.mv.length){ const ctr = i => { const [r, c] = rc(i); return [c + .5, r + .5]; };   // arrows from where each thrown piece stood to where it landed
+    h += `<svg class="snap-arrows" viewBox="0 0 8 8" aria-hidden="true">${sn.x.bl.mv.map(([a, b]) => { const [x1, y1] = ctr(a), [x2, y2] = ctr(b), d = Math.hypot(x2 - x1, y2 - y1) || 1, k = .34 / d;
+      return `<line x1="${x1}" y1="${y1}" x2="${x2 - (x2 - x1) * k}" y2="${y2 - (y2 - y1) * k}" marker-end="url(#snapHead)"/>`; }).join('')}<defs><marker id="snapHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a3c"/></marker></defs></svg>`; }
   el.innerHTML = h;
 }
 const MAX_LIVES_C = 5, maxLives = () => RUN && RUN.gauntlet ? 3 : MAX_LIVES_C;   // v151: the Gauntlet allows at most 3
