@@ -1077,3 +1077,66 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 #board .snap-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:visible}
 #board .snap-arrows line{stroke:#ff9a3c;stroke-width:.09;stroke-linecap:round;stroke-dasharray:.18 .12;filter:drop-shadow(0 0 .05px #000)}
 #board .sq.snap-blast .snap-boom{position:absolute;inset:0;display:grid;place-items:center;font-size:min(9vw,44px);color:#ff7a2e;text-shadow:0 0 6px #000,0 0 12px rgba(255,122,46,.8);pointer-events:none;z-index:3;opacity:.85}
+
+/* Each terrain cue stays inside its square, below pieces and move markers. */
+@media (prefers-reduced-motion:no-preference){
+  #board .hz-fx {overflow:hidden}
+  #board .hz-fx::after {content:"";position:absolute;pointer-events:none}
+  #board .hz-fx-fog::after {
+    inset:16% 0;background:radial-gradient(ellipse at 26% 65%,#f5f7ffae,transparent 46%),radial-gradient(ellipse at 78% 36%,#f0f7ffa8,transparent 53%);
+    animation:mist-drift 5.4s ease-in-out infinite alternate;
+  }
+  #board .hz-fx-arrow::after {
+    left:32%;top:26%;width:36%;height:9%;background:#ffe2a8;
+    clip-path:polygon(0 35%,72% 35%,65% 0,100% 50%,65% 100%,72% 65%,0 65%);
+    animation:slit-glint 3.8s ease-out infinite;
+  }
+  #board .hz-fx-altar::after {
+    inset:17%;border:1px solid #fff6bb;border-radius:50%;animation:altar-halo 3s ease-out infinite;
+  }
+  #board .hz-fx-crumble::after {
+    left:23%;top:26%;width:5%;height:5%;background:#614a33;box-shadow:1em .25em #816647,-.3em .8em #75543c;
+    animation:stone-dust 3.5s ease-in infinite;
+  }
+  #board .hz-fx-toll::after {
+    inset:7% 10% auto;height:4%;background:linear-gradient(90deg,transparent,#ffd5a8,transparent);
+    animation:toll-scan 3.2s ease-in-out infinite;
+  }
+  #board .banner-mark path:last-child {transform-box:fill-box;transform-origin:left center;animation:pennant-wave 2.8s ease-in-out infinite}
+  #board .green-light svg {animation:none}
+  #board .green-light path,#board .vantage-mark path {animation:beacon-lift 2.6s ease-in-out infinite}
+  #board .trapmk {transform-origin:50% 100%;animation:trap-teeth 3.6s ease-in-out infinite}
+  #board .dock-crate svg {transform-origin:50% 80%;animation:crate-settle 4.5s ease-in-out infinite}
+  #board .sq:nth-child(3n) .hz-fx::after {animation-delay:-.8s}
+  #board .sq:nth-child(3n + 1) .hz-fx::after {animation-delay:-1.7s}
+}
+@keyframes mist-drift {from{transform:translateX(-12%);opacity:.65}to{transform:translateX(12%);opacity:1}}
+@keyframes slit-glint {0%,58%,100%{opacity:0;transform:translateX(-70%)}64%{opacity:.9}78%{opacity:0;transform:translateX(85%)}}
+@keyframes altar-halo {0%{opacity:0;transform:scale(.55)}28%{opacity:.85}90%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes stone-dust {0%,55%,100%{opacity:0;transform:translateY(0)}63%{opacity:.9}91%{opacity:0;transform:translateY(8px)}}
+@keyframes toll-scan {0%,100%{opacity:.2;transform:scaleX(.35)}50%{opacity:.85;transform:scaleX(1)}}
+@keyframes pennant-wave {0%,100%{transform:skewY(-4deg) scaleX(.93)}50%{transform:skewY(5deg) scaleX(1)}}
+@keyframes beacon-lift {0%,70%,100%{transform:translateY(0)}35%{transform:translateY(-2px)}}
+@keyframes trap-teeth {0%,65%,100%{transform:scaleY(.78)}74%,82%{transform:scaleY(1.08)}}
+@keyframes crate-settle {0%,68%,90%,100%{transform:rotate(0)}75%{transform:rotate(-4deg)}82%{transform:rotate(3deg)}}
+
+/* The landing cue is confined to the trigger square and survives a board redraw. */
+.tile-activation {--ink:#ffdf96;position:absolute;overflow:hidden;pointer-events:none}
+.tile-activation::after {content:"";position:absolute;inset:7%;border:2px solid var(--ink);border-radius:20%;opacity:.86}
+.tile-light {--ink:#86ffab}.tile-vantage {--ink:#72ffe3}.tile-crumble,.tile-crate {--ink:#ecc08b}
+.tile-toll,.tile-arrow {--ink:#ffa38c}
+@media (prefers-reduced-motion:no-preference){
+  .tile-activation::after {animation:tile-ring .56s ease-out both}
+  .tile-altar::after,.tile-banner::after {border-style:double;border-width:4px;border-radius:50%}
+  .tile-arrow::after {inset:16% 0 18%;border:0;border-radius:0;background:repeating-linear-gradient(152deg,transparent 0 20%,var(--ink) 21% 23%,transparent 25% 35%);animation:tile-volley .48s ease-out both}
+  .tile-crumble::after,.tile-crate::after {inset:12% 5%;border:0;background:var(--ink);clip-path:polygon(2% 24%,14% 18%,9% 35%,2% 24%,45% 6%,54% 2%,52% 13%,45% 6%,83% 42%,98% 33%,94% 51%,83% 42%,20% 75%,32% 72%,26% 89%,20% 75%);animation:tile-fragments .55s ease-out both}
+  .tile-toll::after {border-radius:50%;inset:12% 38% 62%;background:#f3c76d;border-color:#7e3e1c;animation:tile-coin .55s ease-in both}
+  .play .relic.fire[data-bonus]::after {content:"";position:absolute;inset:4%;border:2px solid #7ed8ff;border-radius:inherit;pointer-events:none;animation:tile-ring .48s ease-out both}
+  .play .relic.fire[data-bonus="brilliance"]::after {border-color:#ff91bf;border-style:double;border-width:4px}
+  .play .relic.fire[data-bonus="multiply"]::after {border-color:#ffdf83;animation-name:tile-multiply}
+}
+@keyframes tile-ring {0%{opacity:0;transform:scale(.55)}22%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+@keyframes tile-volley {0%{opacity:0;transform:translateX(-65%)}25%{opacity:1}100%{opacity:0;transform:translateX(65%)}}
+@keyframes tile-fragments {0%{opacity:.95;transform:scale(.55) translateY(-10%)}40%{opacity:1;transform:scale(.98) translateY(-6%)}100%{opacity:0;transform:scale(1.22) translateY(24%)}}
+@keyframes tile-coin {0%{opacity:0;transform:translateY(-40%)}25%{opacity:1}100%{opacity:0;transform:translateY(260%) scaleX(.5)}}
+@keyframes tile-multiply {0%{opacity:0;transform:rotate(-18deg) scale(.5)}25%{opacity:1}100%{opacity:0;transform:rotate(18deg) scale(1.12)}}

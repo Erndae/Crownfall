@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=423"></script>
-<script src="piece-designs.js?v=423"></script>
-<script src="character-style.js?v=423"></script>
-<script src="campaign-opponents.js?v=423"></script>
-<script src="campaign-dialogue.js?v=423"></script>
-<link rel="stylesheet" href="character-style.css?v=423">
+<script src="gameplay-polish.js?v=424"></script>
+<script src="piece-designs.js?v=424"></script>
+<script src="character-style.js?v=424"></script>
+<script src="campaign-opponents.js?v=424"></script>
+<script src="campaign-dialogue.js?v=424"></script>
+<link rel="stylesheet" href="character-style.css?v=424">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=423">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=423">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=423">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=424">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=424">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=424">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=423">
-<link rel="stylesheet" href="ruler-style.css?v=423">
-<link rel="stylesheet" href="gameplay-polish.css?v=423">
-<link rel="stylesheet" href="storybook.css?v=423">
-<link rel="stylesheet" href="outfitter.css?v=423">
+<link rel="stylesheet" href="city-board.css?v=424">
+<link rel="stylesheet" href="ruler-style.css?v=424">
+<link rel="stylesheet" href="gameplay-polish.css?v=424">
+<link rel="stylesheet" href="storybook.css?v=424">
+<link rel="stylesheet" href="outfitter.css?v=424">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4275,7 +4275,9 @@ function hzScan(){   // after each move (yours or the enemy's): pieces that just
       if(!cover){ const nb = B.board.slice(); nb[i] = null;
         if(p.sh > 0){ p.sh--; at = i; msg = `Arrows: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name}’s Armor takes the volley`; }
         else if(!inCheck(nb, 'en') && !inCheck(nb, 'me')){ B.board[i] = null; at = i; msg = `Arrows: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} is shot down`;
-          if(p.side === 'me'){ B.lost = (B.lost || 0) + 1; try{ applyScoreDamage(p); }catch(e){} } try{ shatter(i, p.t, p.side, 2); }catch(e){} } } } }
+          if(p.side === 'me'){ B.lost = (B.lost || 0) + 1; try{ applyScoreDamage(p); }catch(e){} } try{ shatter(i, p.t, p.side, 2); }catch(e){} } } }
+    if(at === i) tileActivation(i, z.k);
+  }
   if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ fxs[z.k](); }catch(e){} try{ drawBoard(); }catch(e){} try{ pop(at, msg.split(':')[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
 /* v392 the enemy plays to the new rules (root moves only, in centipawns):
    marked piece: keep it out of your reach (−260 if you'd attack it undefended, −110 if defended);
@@ -5609,7 +5611,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 423;
+const GAME_VERSION = 424;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -10525,6 +10527,26 @@ function whyNot(from, i){
   if(arm && p.t === 'K') return '<b>No room to bounce</b><br>Your King would be knocked back, but every square around it is unsafe or taken.';
   return `<b>Your King would be exposed</b><br>Moving this ${TYPE[p.t].name} there would leave your King in check.`;
 }
+// Anchor the effect outside the squares so drawing the next position cannot erase it.
+function tileActivation(i, kind){
+  const layer = document.getElementById('fxl');
+  if(!layer) return;
+  const square = document.querySelector(`#board .sq[data-i="${i}"]`);
+  if(!square) return;
+  const cell = square.getBoundingClientRect(), bounds = layer.getBoundingClientRect();
+  if(!bounds.width || !bounds.height) return;
+  const effect = document.createElement('span');
+  effect.className = 'tile-activation tile-' + kind;
+  effect.setAttribute('aria-hidden', 'true');
+  Object.assign(effect.style, {
+    left: (cell.left - bounds.left) / bounds.width * 100 + '%',
+    top: (cell.top - bounds.top) / bounds.height * 100 + '%',
+    width: cell.width / bounds.width * 100 + '%',
+    height: cell.height / bounds.height * 100 + '%'
+  });
+  layer.appendChild(effect);
+  setTimeout(() => effect.remove(), 650);
+}
 function pop(i, txt, cls){
   const bw = $('#bw'), sq = document.querySelector(`.sq[data-i="${i}"]`); if(!bw || !sq) return;
   const a = bw.getBoundingClientRect(), s = sq.getBoundingClientRect();
@@ -10845,6 +10867,7 @@ function greenLights(board){
 function runGreenLight(at){
   if(!B || !B.board[at] || !(B.lights || []).includes(at)) return false;
   B.lights = B.lights.filter(i => i !== at);
+  tileActivation(at, 'light');
   if(B.board[at].side === 'en'){
     const lost = B.moves > 1 ? 1 : 0; B.moves -= lost;
     pop(at, lost ? 'Red light · −1 move' : 'Light taken', 'fxm'); sfx.ambush();
@@ -10872,6 +10895,7 @@ function runVantage(at){
   const q = B.board[at];
   if(q.t === 'P') return false;   // v222: pawns pass over vantage points (either side)
   B.vantage = B.vantage.filter(i => i !== at);
+  tileActivation(at, 'vantage');
   if(q.side === 'en'){
     const lost = B.swaps > 0 ? 1 : 0; B.swaps -= lost;
     pop(at, lost ? 'Vantage lost · −1 swap' : 'Vantage lost', 'fxm'); sfx.ambush();
@@ -10929,6 +10953,7 @@ function runBanner(at){
   if(!B || !B.board[at] || !(B.banner || []).includes(at)) return false;
   const q = B.board[at]; if(q.t === 'P') return false;
   B.banner = [];
+  tileActivation(at, 'banner');
   if(q.side === 'en'){
     const t = tacState(), tac = t.n > 0, sw = !tac && B.swaps > 0; if(tac) t.n--; else if(sw) B.swaps--;
     pop(at, bonusWords(tac ? 'Banner lost · −1 Tactic' : sw ? 'Banner lost · −1 swap' : 'Banner lost'), 'fxm'); sfx.ambush();
@@ -10947,6 +10972,7 @@ function springDockCrate(at){
   if(!B || !B.board[at] || !(B.crates || []).includes(at)) return false;
   const q = B.board[at]; if(q.t === 'P') return false;   // pawns walk past the crates
   B.crates = B.crates.filter(i => i !== at);
+  tileActivation(at, 'crate');
   if(q.side === 'en'){
     q.sh = (q.sh || 0) + 1; pop(at, 'Crate looted · enemy +1 Armor', 'fxm'); sfx.ambush();
     logPos(`The enemy looted the crate on ${sqName(at)}: its ${TYPE[q.t].name} gains 1 Armor.`, at, at, 'fx');
@@ -11987,11 +12013,13 @@ async function playScore(res, at, capture = false){
     for(const s of res.steps){
       if(rushed) break;
       sequence.classList.toggle('army-step',['army','mutation','legend','synergy'].includes(s.src));
-      if(motion && (s.src==='relic'||s.src==='mythic')){
-        const tileEl=document.querySelector(s.src==='mythic'?'[data-mythic]':`[data-rk="${s.k}"]`);
-        tileEl?.animate?.([{filter:'none'},{filter:'brightness(1.6) drop-shadow(0 0 7px #ffbc47)',offset:.28},{filter:'none'}],{duration:fast?230:460});
+      if(s.src === 'relic' || s.src === 'mythic'){
+        const relic = document.querySelector(s.src === 'mythic' ? '[data-mythic]' : `[data-rk="${s.k}"]`);
+        if(relic){
+          relic.dataset.bonus = s.x ? 'multiply' : s.m ? 'brilliance' : 'material';
+          relic.classList.remove('fire'); void relic.offsetWidth; relic.classList.add('fire');
+        }
       }
-      if(s.src === 'relic' || s.src==='mythic'){ const r = document.querySelector(s.src==='mythic'?'[data-mythic]':`[data-rk="${s.k}"]`); if(r){ r.classList.remove('fire'); void r.offsetWidth; r.classList.add('fire'); } }
       const tile = s.src === 'relic' || s.src === 'mythic' || s.src === 'card';
       const resonant=cascade&&['legend','mutation','synergy','combo','army'].includes(s.src);
       if(tile||resonant) sfx.combo(streak + ++tiles);
