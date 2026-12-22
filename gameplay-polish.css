@@ -1140,3 +1140,11 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 @keyframes tile-fragments {0%{opacity:.95;transform:scale(.55) translateY(-10%)}40%{opacity:1;transform:scale(.98) translateY(-6%)}100%{opacity:0;transform:scale(1.22) translateY(24%)}}
 @keyframes tile-coin {0%{opacity:0;transform:translateY(-40%)}25%{opacity:1}100%{opacity:0;transform:translateY(260%) scaleX(.5)}}
 @keyframes tile-multiply {0%{opacity:0;transform:rotate(-18deg) scale(.5)}25%{opacity:1}100%{opacity:0;transform:rotate(18deg) scale(1.12)}}
+
+/* Enemy Rally uses the existing HUD row so the board keeps its size. */
+#app .handrow:has(> .rally-notice),#app .duelfoe:has(> .rally-notice){position:relative}
+#app .rally-notice{position:absolute;inset:0;z-index:5;display:grid;align-content:center;padding:0 8px;
+  background:#28221f;color:#ffdfa5;border-inline-start:3px solid #e2ad58;
+  font:700 clamp(11px,3.2vw,15px)/1.15 var(--body);pointer-events:none}
+#board .sq.rally-from{outline:2px dashed #784822;outline-offset:-4px}
+#board .sq.rally-to{box-shadow:inset 0 0 0 3px #ffcf78,inset 0 0 0 4px #694017}

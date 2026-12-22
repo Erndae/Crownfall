@@ -15,6 +15,11 @@ setup('greek',2,[['e1','K','me'],['e8','K','en'],['a6','P','en'],['b5','P','en']
 E('foePowerTick()');const b=JSON.parse(E(`JSON.stringify(['a5','b4','c5','h2','f3','f2'].map(s=>{const q=B.board[${'(s=>{const f=s.charCodeAt(0)-97,r=8-+s[1];return r*8+f;})'}(s)];return q&&q.t+q.side[0]}))`));
 assert.deepEqual(b,['Pe','Pe','Pe','Pe','Pe',null],'a6,b5 step; c5 blocked by c4; h2 would reach the last row; f3→f2 would give check');
 assert.equal(E("inCheck(B.board,'me')"),false);
+assert.deepEqual(JSON.parse(E("JSON.stringify(B.log.at(-1).x.rally)")).sort((a,b)=>a-b),[sq('a5'),sq('b4')]);
+assert.match(E("B.log.at(-1).n"),/Enemy Rally · 2 pawns advance one square/);
+setup('greek',2,[['e1','K','me'],['e8','K','en'],['c4','P','me'],['c5','P','en']],"B.fp={id:'rally',next:3,uses:0};");
+E('foePowerTick()');
+assert.equal(E('B.log.length'),0);assert.equal(E('B.fp.uses'),0);
 // Vampiric: the capturing piece gains Armor, 4 times, up to 2 layers
 assert(src.includes("if(lost && nw && nw.side === 'en' && nw.t !== 'K' && etHas('vampiric') && (et.vn || 0) < 4 && (nw.sh || 0) < 2){ nw.sh = (nw.sh || 0) + 1;"));
 for(const k of ["hasty:   {name:'Hasty'","vampiric:{name:'Vampiric'","rally: {name:'Rally'","<b>Rally</b> steps all its Pawns","<b>Hasty</b> lets its Pawns","  rally:   () =>"]) assert(src.includes(k),k);

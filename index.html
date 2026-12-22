@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=424"></script>
-<script src="piece-designs.js?v=424"></script>
-<script src="character-style.js?v=424"></script>
-<script src="campaign-opponents.js?v=424"></script>
-<script src="campaign-dialogue.js?v=424"></script>
-<link rel="stylesheet" href="character-style.css?v=424">
+<script src="gameplay-polish.js?v=425"></script>
+<script src="piece-designs.js?v=425"></script>
+<script src="character-style.js?v=425"></script>
+<script src="campaign-opponents.js?v=425"></script>
+<script src="campaign-dialogue.js?v=425"></script>
+<link rel="stylesheet" href="character-style.css?v=425">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=424">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=424">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=424">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=425">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=425">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=425">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=424">
-<link rel="stylesheet" href="ruler-style.css?v=424">
-<link rel="stylesheet" href="gameplay-polish.css?v=424">
-<link rel="stylesheet" href="storybook.css?v=424">
-<link rel="stylesheet" href="outfitter.css?v=424">
+<link rel="stylesheet" href="city-board.css?v=425">
+<link rel="stylesheet" href="ruler-style.css?v=425">
+<link rel="stylesheet" href="gameplay-polish.css?v=425">
+<link rel="stylesheet" href="storybook.css?v=425">
+<link rel="stylesheet" href="outfitter.css?v=425">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4102,7 +4102,7 @@ const FOE_POWERS = {
   call:  {name:'Backup',      icon:'⚑', first:5, every:0, uses:1, tip:'Calls in more pieces once. Their squares are marked on the board.'},
   shield:{name:'Shield Call', icon:'⛨', first:3, every:4, uses:3, tip:'Gives one of its threatened pieces 1 Armor.'},
   blink: {name:'Blink',       icon:'⇄', first:3, every:4, uses:3, tip:'One of its threatened pieces trades places with a safe one of its own.'},
-  rally: {name:'Rally',       icon:'⇡', first:3, every:4, uses:3, tip:'Every one of its Pawns that can step forward safely steps forward together.'},   // v404
+  rally: {name:'Rally',       icon:'⇡', first:3, every:4, uses:3, tip:'After its regular move, the enemy advances eligible Pawns one empty square together. Thralls stay put. No Pawn promotes or puts either King in check.'},   // v404
   bomb:  {name:'Powder Charge', icon:'✹', first:3, every:5, uses:2, tip:'Plants a charge on a square. It blows up 3 enemy moves later: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs.'}};
 const LAND_POWERS = {street:['call','bomb','shield','rally'], medieval:['shield','bomb','call','rally'], greek:['blink','call','shield','rally'], fantasy:['blink','bomb','call'], throne:['call','bomb','blink']};   // v404: + Rally   // v401: + Powder Charge
 /* v398 OLD SAVES: a fight saved before v398 has no B.rv. Resuming it must not bolt the newer rules onto a fight
@@ -4127,7 +4127,7 @@ function foePowerOn(){
     fgSeen('power_' + B.fp.id); return B.fp.uses < FOE_POWERS[B.fp.id].uses ? B.fp : null; }catch(e){ return null; } }
 const foePowLeft = fp => Math.max(1, fp.next - (B.enTurns || 0));
 function foePowChip(){ const fp = foePowerOn(); if(!fp) return ''; const P = FOE_POWERS[fp.id], n = foePowLeft(fp);
-  return `<small class="fpow${n <= 1 ? ' soon' : ''}" id="foePow" data-pow="${fp.id}" title="${P.tip}">${P.icon} ${P.name} in ${n}</small>`; }
+  return `<small class="fpow${n <= 1 ? ' soon' : ''}" id="foePow" data-pow="${fp.id}" title="${P.tip}">${P.icon} ${fp.id === 'rally' && n === 1 ? 'Rally next move' : P.name + ' in ' + n}</small>`; }
 function foePowRefresh(){ const el = document.getElementById('foePow'); if(!el) return; const h = foePowChip(); if(!h){ el.remove(); return; } el.outerHTML = h; }
 function foeCallPlan(b){   // where Backup's pieces will land (same squares the board marks ahead of time)
   const room = 16 - b.filter(q => q && q.side === 'en').length;   // an army never passes 16 pieces
@@ -4137,7 +4137,7 @@ function foeCallPlan(b){   // where Backup's pieces will land (same squares the 
 }
 async function foePowerTick(){
   const fp = foePowerOn(); if(!fp || B.done || B.won || (B.enTurns || 0) < fp.next) return foePowRefresh();
-  const P = FOE_POWERS[fp.id], b = B.board; let at = -1, msg = '';
+  const P = FOE_POWERS[fp.id], b = B.board, rally = []; let at = -1, msg = '';
   if(fp.id === 'call'){
     const plan = foeCallPlan(b); for(const {i, t} of plan){ b[i] = {t, side:'en', id:uid++, sh:0}; }
     if(plan.length){ at = plan[0].i; msg = `Backup arrives: ${plan.length} enemy pieces`; fp.landed = plan.map(x => x.i); }
@@ -4147,22 +4147,31 @@ async function foePowerTick(){
     if(fp.id === 'bomb'){ const i = chargeAim(b); if(i >= 0){ const fuse = ngSharp() >= 2 ? 2 : 3; (B.bombs = B.bombs || []).push({sq:i, at:(B.enTurns || 0) + fuse}); at = i; msg = `Powder Charge planted on ${sqName(i)}: it blows in ${fuse} enemy moves`;   // v403
       if(!coachSeen().bomb){ coachMark('bomb'); setTimeout(() => { try{ if(B && !B.done) showTip('<b>Powder in the Lands</b><br>Blasting powder has spread from the docks to every Land, and some enemies carry it. A charge blows up when its count runs out: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs. Kings are never destroyed, and Armor takes the hit. Move clear, or use the blast.'); }catch(e){} }, 900); }
       setTimeout(() => { try{ if(B && !B.done && !B.bombSaid){ B.bombSaid = 1; say('charge', true, CHARGE_LINES[land()] || CHARGE_LINES.street); } }catch(e){} }, 400); } }
-    else if(fp.id === 'rally'){ const moved = [];   // v404: every Pawn that can step safely steps one square together (never onto the last row, never giving check)
+    else if(fp.id === 'rally'){   // v404: every Pawn that can step safely steps one square together (never onto the last row, never giving check)
       for(let i = 55; i >= 0; i--){ const q = b[i]; if(!q || q.side !== 'en' || q.t !== 'P' || q.thrall) continue; const to = i + 8; if(to >= 56 || b[to]) continue;
-        b[to] = q; b[i] = null; if(inCheck(b, 'me') || inCheck(b, 'en')){ b[i] = q; b[to] = null; continue; } moved.push(to); }
-      if(moved.length){ at = moved[0]; msg = `Rally: ${moved.length} enemy Pawn${moved.length > 1 ? 's' : ''} step forward`; } }
+        b[to] = q; b[i] = null; if(inCheck(b, 'me') || inCheck(b, 'en')){ b[i] = q; b[to] = null; continue; } rally.push(to); }
+      if(rally.length){ at = rally[0]; msg = `Enemy Rally · ${rally.length} pawn${rally.length === 1 ? ' advances' : 's advance'} one square`; } }
     else if(fp.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: enemy ${TYPE[b[i].t].name} gains Armor`; } }
     else for(const i of hit){ const safe = b.map((q, j) => q && q.side === 'en' && q.t !== 'K' && j !== i && !mine.has(j) && val(q.t) < val(b[i].t) ? j : -1).filter(j => j >= 0);
       const j = safe.find(j => { const nb = b.slice(); [nb[i], nb[j]] = [nb[j], nb[i]]; return !inCheck(nb, 'me') && !attacksOn(nb, 'me').includes(j); });
       if(j != null){ [b[i], b[j]] = [b[j], b[i]]; at = j; msg = `Blink: enemy ${TYPE[b[j].t].name} trades places`; break; } }
   }
   if(at < 0){ fp.next = (B.enTurns || 0) + 1; save(); return foePowRefresh(); }   // nothing to do yet: it tries again next enemy move
-  if(POWER_LINES[fp.id]) foeSays('p_' + fp.id, POWER_LINES[fp.id][land()] || POWER_LINES[fp.id].street);   // v411
+  const speak = () => { if(POWER_LINES[fp.id]) foeSays('p_' + fp.id, POWER_LINES[fp.id][land()] || POWER_LINES[fp.id].street); };
+  if(!rally.length) speak();
   fp.uses++; fp.next = P.every ? (B.enTurns || 0) + Math.max(3, P.every - Math.min(2, ngSharp())) : Infinity;   // v403: New Game+ repeats sooner
-  { logPos(msg, -1, at, 'fx'); save(); drawBoard();
+  logPos(msg, -1, at, 'fx', rally.length ? {rally} : null); save();
+  if(rally.length){
+    try{ fxs.rally(); }catch(e){}
+    await showRally(rally, msg);
+    if(B?.board !== b) return;
+    speak();
+  } else {
+    drawBoard();
     if(fp.landed){ const L = fp.landed; delete fp.landed; try{ fxs.call(); }catch(e2){} try{ await arriveFx(L); }catch(e2){} }   // v400: they drop in
     else { const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } }
     pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; if(fp.id !== 'call'){ try{ (fp.id === 'bomb' ? fxs.fuse : fxs[fp.id])(); }catch(e2){} } await sleep(calm ? 250 : 600); }   // v396
+
   foePowRefresh();
 }
 /* v387 ELITE TRAITS: the Elite foe of each circuit rolls one trait (fixed per foe name and circuit), shown first in its chips.
@@ -4411,6 +4420,40 @@ const POWER_LINES = {
 const TRAIT_LINES = {split:'You think one blow ends me?', vengeful:'You will pay for that one.', vampiric:'Your strength is mine now.'};
 function foeSays(key, line){ try{ if(!B || B.done || !line) return; B.said = B.said || {}; if(B.said[key]) return; B.said[key] = 1; setTimeout(() => { try{ if(B && !B.done) say('pow', true, line); }catch(e){} }, 450); }catch(e){} }
 const CHARGE_LINES = {street:'A little present from the docks. Count to three.', medieval:'Siege powder. Mind your walls.', greek:'Hephaestus lent me his fire.', fantasy:'The rune is lit. Run, if you like.', throne:'Everything here breaks. Let me help.'};
+// Rally has already been saved. Show the order over the old position before revealing the new one.
+async function showRally(destinations, message){
+  const fight = B, board = document.getElementById('board');
+  if(!board?.isConnected){ drawBoard(); return; }
+  const row = document.getElementById('duelFoe') || document.querySelector('#app .handrow');
+  const notice = document.createElement('span');
+  notice.className = 'rally-notice';
+  notice.setAttribute('role','status');
+  row?.appendChild(notice);
+  notice.textContent = message;
+  const cell = i => board.querySelector(`.sq[data-i="${i}"]`);
+  for(const to of destinations) cell(to - 8)?.classList.add('rally-from');
+  try{
+    await sleep(fast ? 500 : 750);
+    if(B !== fight || !board.isConnected) return;
+    drawBoard();
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    for(const to of destinations){
+      const source = cell(to - 8), target = cell(to);
+      source?.classList.add('rally-from');
+      target?.classList.add('rally-to');
+      const pawn = target?.querySelector(':scope > .pc');
+      if(!still && pawn && source){
+        const dy = source.getBoundingClientRect().top - target.getBoundingClientRect().top;
+        pawn.animate?.([{transform:`translateY(${dy}px)`},{transform:'translateY(0)'}],
+          {duration:fast ? 260 : 450,easing:'ease-in-out'});
+      }
+    }
+    await sleep(fast ? 700 : 950);
+  }finally{
+    notice.remove();
+    board.querySelectorAll('.rally-from,.rally-to').forEach(el => el.classList.remove('rally-from','rally-to'));
+  }
+}
 async function arriveFx(list){
   const sqs = list.map(i => document.querySelector(`#board .sq[data-i="${i}"]`)).filter(Boolean); if(!sqs.length) return;
   if(calm){ sqs.forEach(q => q.classList.add('arr-calm')); await sleep(350); sqs.forEach(q => q.classList.remove('arr-calm')); return; }
@@ -5611,7 +5654,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 424;
+const GAME_VERSION = 425;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -14353,6 +14396,10 @@ function drawSnap(sn){
       const mk = {toll:'<span class="hz-mark toll">−$1</span>', arrow:'<span class="hz-mark arrow">➶</span>', altar:'<span class="hz-mark altar">✦</span>', crumble:'<span class="hz-mark crack"></span>'}[k]; if(mk) inner += mk; }
     if(sn.ch){ for(const [q, left] of sn.ch) if(q === i){ cls.push('charge'); inner += `<span class="charge-mark" role="img" aria-label="Powder Charge: blows up in ${left}">✹<b>${left}</b></span>`; } }
     if(sn.sh && sn.sh[i] > 0) inner += `<span class="shd">${sn.sh[i]}</span>`;
+    if(sn.x?.rally){
+      if(sn.x.rally.includes(i + 8)) cls.push('rally-from');
+      if(sn.x.rally.includes(i)) cls.push('rally-to');
+    }
     if(sn.x && sn.x.bl){ if(i === sn.x.bl.c){ cls.push('snap-blast'); inner += '<span class="snap-boom" role="img" aria-label="Blast">✹</span>'; } for(const [a, b] of sn.x.bl.mv){ if(i === a) cls.push('snap-thrownf'); if(i === b) cls.push('snap-thrownt'); } }
     if(c === 0) inner += `<span class="coord">${8-r}</span>`;
     h += `<div class="${cls.join(' ')}">${inner}</div>`; }
