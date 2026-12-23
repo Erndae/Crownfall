@@ -768,7 +768,6 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 .duelfoe .dfo small{font-size:12.5px;line-height:1.2;color:#e3d7c0}
 .duelfoe .mood{flex:none;align-self:flex-start;font-size:11.5px;padding:2px 9px;max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .duelme .dme-fig{flex:none;align-self:stretch;width:62px;min-height:78px;position:relative;overflow:hidden}
-.duelme .dme-fig .outfit-figure{position:absolute;width:104px;left:-21px;top:-1px}
 .duelme .dmo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
 .duelme .handrow .hand{color:#fff1b0}
 .play .duelme .relics{justify-content:start;gap:8px}
@@ -781,7 +780,6 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 #app.duelslim .duelfoe .mood{align-self:center}
 #app.duelslim .duelme{gap:6px}
 #app.duelslim .duelme .dme-fig{width:34px;min-height:0;border-radius:5px;border:1.5px solid #e8c25a;background:rgba(24,21,30,.9)}
-#app.duelslim .duelme .dme-fig .outfit-figure{width:60px;left:-14px;top:-2px}
 #app.duelslim .duelme .dmo{gap:0}
 @media (max-width:340px){ .play .duelme .relics{gap:5px} .duelfoe .mood{max-width:40%} }
 
