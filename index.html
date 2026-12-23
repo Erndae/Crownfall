@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=430"></script>
-<script src="piece-designs.js?v=430"></script>
-<script src="character-style.js?v=430"></script>
-<script src="campaign-opponents.js?v=430"></script>
-<script src="campaign-dialogue.js?v=430"></script>
-<link rel="stylesheet" href="character-style.css?v=430">
+<script src="gameplay-polish.js?v=431"></script>
+<script src="piece-designs.js?v=431"></script>
+<script src="character-style.js?v=431"></script>
+<script src="campaign-opponents.js?v=431"></script>
+<script src="campaign-dialogue.js?v=431"></script>
+<link rel="stylesheet" href="character-style.css?v=431">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=430">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=430">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=430">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=431">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=431">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=431">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=430">
-<link rel="stylesheet" href="ruler-style.css?v=430">
-<link rel="stylesheet" href="gameplay-polish.css?v=430">
-<link rel="stylesheet" href="storybook.css?v=430">
-<link rel="stylesheet" href="outfitter.css?v=430">
+<link rel="stylesheet" href="city-board.css?v=431">
+<link rel="stylesheet" href="ruler-style.css?v=431">
+<link rel="stylesheet" href="gameplay-polish.css?v=431">
+<link rel="stylesheet" href="storybook.css?v=431">
+<link rel="stylesheet" href="outfitter.css?v=431">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4242,7 +4242,39 @@ function objAfterMove(victim){   // after each of your moves: true = this fight 
   return false;
 }
 const PHASE_LINES = ['Enough games. Now I play for real.', 'You wanted my attention. You have it.', 'No more holding back.', 'Fine. Let’s finish this.'];
+/* v431 RULER SURPRISES: once per Ruler fight, when your score reaches half the target, the Ruler plays one dramatic card
+   (campaign Ruler fights only, not rematches/Practice). The chip on the opponent band names it from the start. */
+const RULER_SURPRISE = {
+  street:  {name:'The crew shows up', icon:'✪', tip:'At half your target, Kingpin Vex calls in a Knight and two Pawns.'},
+  medieval:{name:'Shield wall', icon:'⛨', tip:'At half your target, every piece King Aldric has left gains 1 Armor (up to 2).'},
+  greek:   {name:'Aegis', icon:'✦', tip:'At half your target, Athena’s King and Queen each gain 2 Armor.'},
+  fantasy: {name:'Shadows return', icon:'☾', tip:'At half your target, Morwen raises the two strongest pieces you took from her.'},
+  throne:  {name:'The throne remembers', icon:'♛', tip:'At half your target, the Crownless King rebuilds his three strongest lost pieces, each with 1 Armor.'}};
+const rulerSurpriseOn = () => { try{ return !!(B && RUN && RUN.circuit === 'ruler' && !RUN.gauntlet && !B.prac && !(typeof MATCH !== 'undefined' && MATCH) && RULER_SURPRISE[land()]); }catch(e){ return false; } };
+function rulerSurpriseChip(){ if(!rulerSurpriseOn() || B.rsDone) return ''; const S = RULER_SURPRISE[land()];
+  return `<small class="fpow" id="rulerSurp" title="${S.tip}">${S.icon} ${S.name} at ½</small>`; }
+function rulerMissing(){   // the Ruler's pieces taken so far, strongest first (from the army it started with)
+  const start = {}; ((B.ai && B.ai.comp) || '').split(' ').forEach(x => { if(x) start[x[0]] = +x.slice(1); });
+  const now = {}; B.board.forEach(q => { if(q && q.side === 'en') now[q.t] = (now[q.t] || 0) + 1; });
+  const out = []; for(const t of ['Q', 'R', 'B', 'N', 'P']) for(let k = (now[t] || 0); k < (start[t] || 0); k++) out.push(t);
+  return out; }
+async function rulerSurprise(){
+  try{ if(!rulerSurpriseOn() || B.rsDone || B.done || B.score < B.target / 2 || B.score >= B.target) return;
+    B.rsDone = 1; const L = land(), S = RULER_SURPRISE[L], room = () => 16 - B.board.filter(q => q && q.side === 'en').length, placed = [];
+    const drop = (t, file, sh) => { if(room() <= 0) return; const i = thrallSquare(B.board, t, file); if(i < 0) return; B.board[i] = {t, side:'en', id:uid++, sh:sh || 0}; placed.push(i); };
+    if(L === 'street'){ drop('N', 3); drop('P', 2); drop('P', 5); }
+    else if(L === 'medieval'){ B.board.forEach((q, i) => { if(q && q.side === 'en' && (q.sh || 0) < 2){ q.sh = (q.sh || 0) + 1; placed.push(i); } }); }
+    else if(L === 'greek'){ B.board.forEach((q, i) => { if(q && q.side === 'en' && (q.t === 'K' || q.t === 'Q')){ q.sh = (q.sh || 0) + 2; placed.push(i); } }); }
+    else if(L === 'fantasy'){ rulerMissing().slice(0, 2).forEach((t, k) => drop(t, [3, 4][k])); }
+    else if(L === 'throne'){ rulerMissing().slice(0, 3).forEach((t, k) => drop(t, [3, 4, 2][k], 1)); }
+    document.getElementById('rulerSurp')?.remove();
+    drawBoard();
+    if(placed.length){ try{ if(L === 'street' || L === 'fantasy' || L === 'throne') await arriveFx(placed); else { for(const i of placed) document.querySelector(`#board .sq[data-i="${i}"]`)?.animate?.([{boxShadow:'inset 0 0 0 0 #ffd36b'},{boxShadow:'inset 0 0 0 4px #ffd36b'},{boxShadow:'inset 0 0 0 0 #ffd36b'}], {duration:calm ? 200 : 700}); } }catch(e){} }
+    try{ const bd = document.getElementById('board'); if(!calm && bd && bd.animate) bd.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}], {duration:280}); }catch(e){}
+    pop(placed[0] ?? 28, S.name + '!', 'fxx');
+    logPos(`${RULERS[L].short || RULERS[L].name}: ${S.name}`, -1, -1, 'fx'); save(); updateHud(); }catch(e){} }
 function bossPhaseCheck(){
+  if(rulerSurpriseOn() && !B.rsDone && B.score >= B.target / 2 && B.score < B.target){ rulerSurprise(); return; }   // v431
   try{ if(!B || B.phase2 || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || RUN.ante !== 4 || !B.ai || B.score < B.target / 2 || B.score >= B.target) return;
     if(land() === 'street') return;   // v402: Crown City's Circuit Bosses keep their power but don't change halfway (too steep a wall this early)
     B.phase2 = true; B.ai.style = 'hunter'; B.ai.rating = Math.min(landAICap(), (B.ai.rating || 0) + 60);
@@ -5655,7 +5687,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 430;
+const GAME_VERSION = 431;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6599,6 +6631,18 @@ function salLayout(board, list, L){
 }
 const SAL_MODE = 'split6';
 SAL_LAYOUTS.split6 = SAL_LAYOUTS.split;   // beta 2 Skyline Sal layout ('b1' = Beta 1's)
+/* v431 SAL'S SECOND QUEEN (Normal and Easy): Skyline Sal starts with one Queen; the other drops in on her back row after
+   SAL_LATE_Q enemy turns (a chip counts it down), so both can't hunt your King from move one. Hard keeps both from the start. */
+const SAL_LATE_Q = 4;
+function salQChip(){ if(!B || !B.salQ || B.salQ.done) return ''; const n = Math.max(1, B.salQ.at - (B.enTurns || 0));
+  return `<small class="fpow${n <= 1 ? ' soon' : ''}" id="salQ" title="Sal's second Queen joins the fight on her side of the board.">♛ Second Queen in ${n}</small>`; }
+async function salQueenTick(){
+  try{ if(!B || !B.salQ || B.salQ.done || B.done || B.won) return; const el = document.getElementById('salQ');
+    if((B.enTurns || 0) < B.salQ.at){ if(el) el.outerHTML = salQChip(); return; }
+    if(B.board.filter(q => q && q.side === 'en').length >= 16) return;
+    const i = thrallSquare(B.board, 'Q', 3); if(i < 0) return;   // a back-row square that doesn't check you
+    B.board[i] = {t:'Q', side:'en', id:uid++}; B.salQ.done = 1; el?.remove(); drawBoard();
+    try{ await arriveFx([i]); }catch(e){} pop(i, 'Second Queen!', 'fxx'); logPos(`Skyline Sal: her second Queen joins on ${sqName(i)}`, -1, i, 'fx'); save(); }catch(e){} }
 const isSal = P => P && P.boss && P.id && P.land === 'street' && bossRuleName(P.id) === 'Skyline Sal';
 function placeArmy(board, list, P){
   if(P && P.salL){ const sb = salLayout(board, list, P.salL); if(sb){ screenLines(sb); return sb; } }
@@ -6828,7 +6872,7 @@ function setupEnemyArmy(board, test){
   if(P.sig && P.sig !== 'classic'){ const A = ARCHE[sigBase(P.sig)]; let list = signatureRoster(P.sig, P.n, aiSlot().prot);
     if(isSal(P) && SAL_LAYOUTS[SAL_MODE]){ const lean = SAL_MODE.endsWith('6'); list = lean ? ['K', 'Q', 'Q'] : ['K', 'Q', 'Q', 'N']; const n = lean ? P.n - 1 : P.n;
       while(list.length < n) list.push(list.filter(t => t === 'P').length < 6 ? 'P' : 'B'); P.salL = SAL_LAYOUTS[SAL_MODE];   // beta 2
-      if(cdiff() !== 'hard' && list.includes('P')) list.splice(list.lastIndexOf('P'), 1); }   // v430: on Normal and Easy, Skyline Sal brings one Pawn fewer (her two Queens stay)
+      if(cdiff() !== 'hard'){ list.splice(list.lastIndexOf('Q'), 1); P.salLateQ = 1; } }   // v431: on Normal and Easy, Sal's second Queen joins later (see salQueenTick); v430's missing Pawn is back
     P.pawns = A.pawns || null; P.rooksOpen = !!A.rooksOpen; P.sigList = list;
     for(let drop = 0; drop <= 2; drop++){ const l2 = list.slice(0, list.length - drop);
       const gateOnly = [];
@@ -9329,6 +9373,7 @@ function startBlind(){ try{ laClear(); }catch(e){} preloadOppSheets(); boardNote
   for(let gTry = 0; gTry < 6; gTry++){ if(gTry) B.board = deploy(RUN.roster); const P = setupEnemyArmy(B.board);   // enemy army progression (see ENEMY_ARMY / ARMY_SIZE)   (v152: a Gauntlet opening is checked, see gOpeningOK)
     const en = B.board.filter(q => q && q.side === 'en'), comp = 'KQRBNP'.split('').map(t => t + en.filter(q => q.t === t).length).filter(x => x[1] !== '0').join(' ');
     B.fallenArmy = !!(P && P.fallenArmy);   // v228: for 'Know Thyself'
+    B.salQ = P && P.salLateQ ? {at:SAL_LATE_Q} : null;   // v431
     B.ai = {rating: aiRating(), n: en.length, comp, style: P && P.style, prot: aiSlot().prot, sig: P && P.sig ? sigBase(P.sig) : null};
     B.cp = (P && P.cp) || null;   // v134
     if(P && P.sig && ARCHE[sigBase(P.sig)].tag && !coachSeen().sig){ coachMark('sig'); { const ftip = (() => { try{ return CrownfallPolish.formation(P.sig).tip; }catch(e){ return ''; } })(), tip = `<b>${ARCHE[sigBase(P.sig)].tag}</b><br>Some bosses build their army differently. ${(ftip || '').split('. ')[0].replace(/\.$/, '')}${ftip ? '.' : ''} Tap their portrait any time to see it again.`;   // v346: what the army is, not how to beat it let tries = 0;   // v315: say what this one does. v184: one message at a time, after the opponent card and any tutorial card (v331: the v315 comment had swallowed `let tries`)
@@ -9394,7 +9439,7 @@ function playBlind(resumed){
   if(!resumed && !calm && campaignGearActive()) app.animate?.([{opacity:.45},{opacity:1}],{duration:210,easing:'ease-out'});
   app.innerHTML = `
     <div class="phud">
-      <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.practice ? `<span class="rtag">Practice${MATCH.tough ? ' · Tough' : ''}</span><b>${(PRACTICE.find(x => x.id === MATCH.practice) || {}).name}</b><span class="ochips">${eliteChip()}${foePowChip()}</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}${eliteChip()}${foePowChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
+      <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.practice ? `<span class="rtag">Practice${MATCH.tough ? ' · Tough' : ''}</span><b>${(PRACTICE.find(x => x.id === MATCH.practice) || {}).name}</b><span class="ochips">${eliteChip()}${foePowChip()}</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}${eliteChip()}${foePowChip()}${rulerSurpriseChip()}${salQChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
       <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div>${campaignGearActive()?'<button class="tacbtn" id="growthBtn" aria-label="Army bonuses and legendary pieces"><small>Army</small><b>♛</b></button>':`<button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>`}${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
     </div>
     <div class="pscore">
@@ -11480,6 +11525,7 @@ async function enemyPhaseRun(to){
   await bombTick();   // v401 charges whose fuse ran out
   await eliteTick();   // v387 Elite traits
   await foePowerTick();   // v386 foe powers
+  await salQueenTick();   // v431
   // reinforcements
   if(!B.board.some(p => p && p.side === 'en' && p.t !== 'K')) await reinforce();   // (at most REINF_MAX waves; then the King must be checkmated)
   announceSignature();
@@ -14572,6 +14618,17 @@ const paceOK = () => { const p = recruitPace(); return !p || p.left > 0; };
 function recruitAdd(str){ RUN.roster.push(str); if(recruitPace()) RUN.recN = (RUN.recN | 0) + 1; }
 const betaCan = t => betaCount(t) < (BETA_CAP[t] || 0) && betaTotal() < Math.min(16, betaLand()[1]) && paceOK();   // normal recruitment only
 const armyCapTxt = () => { const n = betaTotal(), cap = Math.min(16, betaLand()[1]); return `${n}/${n > cap ? 16 : cap}`; };
+/* v431 SMARTER SHOP: what the next boss fight brings (its power, the dead rising, the Land's board hazard) picks the
+   card on offer, with a line that says why. Returns {id, why} or null. */
+function nextThreatCard(){
+  try{ if(!RUN || RUN.gauntlet || RUN.circuit === 'ruler' || !newRulesNext()) return null;
+    const ante = RUN.ante || 1, id = bossAt(ante), name = id ? bossName(id) : '', L = land(), ok = cid => { const c = CARDS.find(x => x.id === cid); return c && cardHere(c) && !RUN.cards?.includes?.(cid); };
+    if(name && UNDEAD_BOSS[name] && ok('gravesalt')) return {id:'gravesalt', why:`For ${name}: the dead rise in that fight`};
+    const pw = name && ante >= 2 && (L !== 'street' || ante === 4) && !UNDEAD_BOSS[name] ? foePowerFor(name) : null;
+    if(pw && ok('stall')) return {id:'stall', why:`For ${name}’s ${FOE_POWERS[pw].name}`};
+    if(ante >= 2 && HAZARDS[L] && ok('lantern')) return {id:'lantern', why:`For the ${HAZARDS[L].name.toLowerCase()}s on the next boards`};
+    return null; }catch(e){ return null; } }
+const newRulesNext = () => { try{ return !gentleStart(); }catch(e){ return true; } };   // (a brand-new player's first circuit has no new rules)
 function genShop(){
   const offers = [];
   const pool = RELICS.filter(r => !RUN.relics.includes(r.id));
@@ -14579,9 +14636,11 @@ function genShop(){
   // Queens are not in the ordinary recruit roll. A premium Queen recruit can replace the second offer (8% of shops), and only
   // while this army has never bought a Queen or currently has none. Promoted Queens are always earned through play.
   let rpool = ['P','P','N','N','B','B','R','R'].filter(t => betaCan(t)).filter(t => t !== RUN.lastRecruit || Math.random() < 0.3); if(!rpool.length) rpool = ['P','N','B','R'].filter(betaCan);
-  const t1 = rpool.length ? pick(rpool) : null; let t2 = pick(rpool.filter(t => t !== t1)) || (rpool.length > 1 || (t1 && betaCount(t1) + 1 < BETA_CAP[t1]) ? t1 : null);
+  // v431 smarter shop: the first recruit fills a gap in your army (a piece type you have none of), and says so
+  const haveT = t => RUN.roster.some(r => r && parseR(r).t === t), gap = ['R', 'B', 'N'].filter(t => rpool.includes(t) && !haveT(t));
+  const t1 = gap.length ? pick(gap) : rpool.length ? pick(rpool) : null; let t2 = pick(rpool.filter(t => t !== t1)) || (rpool.length > 1 || (t1 && betaCount(t1) + 1 < BETA_CAP[t1]) ? t1 : null);
   RUN.lastRecruit = t1; if(betaTotal() + 1 >= betaLand()[1]) t2 = null;   // only one more fits this Land
-  if(t1) offers.push({kind:'piece', t:t1, e: Math.random() < 0.35 ? pick(enchOK(t1, [])) : null});   // (v137: only enhancements that fit the piece)
+  if(t1) offers.push({kind:'piece', t:t1, e: Math.random() < 0.35 ? pick(enchOK(t1, [])) : null, why: gap.includes(t1) ? `Your army has no ${TYPE[t1].name}` : ''});   // (v137: only enhancements that fit the piece)
   const qOK = betaCan('Q') && (!(RUN.qBought > 0) || !RUN.roster.some(r => r && parseR(r).t === 'Q'));
   if(qOK && Math.random() < QUEEN_OFFER) offers.push({kind:'piece', t:'Q', e:null, premium:true});
   else if(t2) offers.push({kind:'piece', t:t2, e: Math.random() < 0.35 ? pick(enchOK(t2, [])) : null});
@@ -14589,7 +14648,8 @@ function genShop(){
   if(Math.random() < 0.6) offers.push({kind:'forge'});
   if(window.__eLog && offers.some(o => o.kind === 'forge')){ const t = forgeTargets(), n = t.map(x => eList(x.e).length); window.__eLog.push({k:'forgevisit', land:RUN.land, open:n.filter(v => v < MAX_POWERS).length, full:n.filter(v => v >= MAX_POWERS).length, money:RUN.money}); }
   const excl = CARDS.filter(c => c.circuit && c.circuit === RUN.circuit), gen = CARDS.filter(c => !c.circuit && cardHere(c));
-  offers.push({kind:'card', id:pick(excl.length && Math.random() < 0.55 ? excl : gen).id});
+  const nt = nextThreatCard();   // v431: a card that answers what the next fight brings, when one fits
+  offers.push(nt ? {kind:'card', id:nt.id, why:nt.why} : {kind:'card', id:pick(excl.length && Math.random() < 0.55 ? excl : gen).id});
   RUN.shop = offers; RUN.inShop = true; save();
 }
 /* ---------- Forge (v137 choice, v138 Reforge) ----------
@@ -14857,9 +14917,9 @@ function shop(){ purseSpill();   // v209
     const W = wide ? ' wide' : '';
     if(o.sold){const name=o.kind==='piece'?TYPE[o.t].name:o.kind==='relic'?R(o.id).name:o.kind==='card'?C(o.id).name:UI.forge;return `<div class="offer sold${W}"><h3>${name}</h3><small>Purchased ✓</small></div>`;}
     if(o.kind === 'relic'){ const r = R(o.id); return `<div class="offer tileo ${r.r}${W}"><span class="tagline">${r.r} ${UI.tile}${tileWears() ? ` · lasts ${tileMax(o.id)} fights` : ''}</span><h3>${r.name}<span class="tileprev"><span class="relics" style="display:block"><span class="relic ${r.r}" style="display:flex;align-items:center;justify-content:center;position:relative">${relicIcon(r)}<span class="fx fx${r.fc}">${r.fx}</span></span></span></span></h3><p>${r.desc}</p><button class="btn" data-buy="${k}" ${cash(offerCost(o)) || RUN.relics.length >= 5 ? 'disabled' : ''}>$${offerCost(o)}</button></div>`; }
-    if(o.kind === 'piece'){ const pc = offerCost(o); return `<div class="offer piece${W}" ${o.e ? `style="border-color:${ENCH[o.e].col}"` : o.premium ? 'style="border-color:#ffd23d"' : ''}><span class="tagline">${o.premium ? 'Rare · Queen for hire' : o.e ? UI.special : UI.recruit}</span><h3>${o.e ? `<span style="color:${ENCH[o.e].col}">${ENCH[o.e].name}</span> ` : ''}${TYPE[o.t].name}${pieceSVG(o.t,'me',o.e)}</h3><p>${o.e ? ENCH[o.e].desc : `Add a ${TYPE[o.t].name} to your army.`}</p><button class="btn" data-buy="${k}" ${cash(pc) || !betaCan(o.t) ? 'disabled' : ''}>${betaCan(o.t) ? `$${pc}` : betaTotal() >= Math.min(16, betaLand()[1]) ? 'Army full' : !paceOK() ? 'Used' : 'Type limit'}</button></div>`; }
+    if(o.kind === 'piece'){ const pc = offerCost(o); return `<div class="offer piece${W}" ${o.e ? `style="border-color:${ENCH[o.e].col}"` : o.premium ? 'style="border-color:#ffd23d"' : ''}>${o.why ? `<em class="why">${o.why}</em>` : ''}<span class="tagline">${o.premium ? 'Rare · Queen for hire' : o.e ? UI.special : UI.recruit}</span><h3>${o.e ? `<span style="color:${ENCH[o.e].col}">${ENCH[o.e].name}</span> ` : ''}${TYPE[o.t].name}${pieceSVG(o.t,'me',o.e)}</h3><p>${o.e ? ENCH[o.e].desc : `Add a ${TYPE[o.t].name} to your army.`}</p><button class="btn" data-buy="${k}" ${cash(pc) || !betaCan(o.t) ? 'disabled' : ''}>${betaCan(o.t) ? `$${pc}` : betaTotal() >= Math.min(16, betaLand()[1]) ? 'Army full' : !paceOK() ? 'Used' : 'Type limit'}</button></div>`; }
     if(o.kind === 'forge') return `<div class="offer forge wide"><span class="tagline">${UI.forge} · shop upgrade</span><h3><span>${UI.forgeAct}</span><span class="kind perm">Permanent</span></h3><p>Pick a piece (not the King), then choose 1 of 3 enhancements. Up to ${MAX_POWERS} per piece; a full piece can <b>Reforge</b>: swap one for a new one ($${price(STORE_PRICES.forge[2])}).</p>${forgeFrom() == null ? '<button class="btn" disabled>No pieces to enhance</button>' : `<button class="btn" data-buy="${k}" ${cash(offerCost(o)) ? 'disabled' : ''}>from $${offerCost(o)} · pick a piece</button>`}</div>`;
-    if(o.kind === 'card'){ const c = C(o.id); return `<div class="offer cardo wide">${cardIllustration(c.id)}<span class="tagline">${c.circuit ? `<b style="color:${c.col}">${CIR().name} exclusive</b> · ` : ''}${UI.card} · play it during a round · ${(RUN.cards||[]).length}/2 held</span><h3><span style="color:${c.col}">${c.name}</span><span class="kind once">One use</span></h3><p>${c.desc}</p><button class="btn" data-buy="${k}" ${cash(offerCost(o)) ? 'disabled' : ''}>$${offerCost(o)}${(RUN.cards||[]).length >= 2 ? ' · swap one out' : ''}</button></div>`; }
+    if(o.kind === 'card'){ const c = C(o.id); return `<div class="offer cardo wide">${cardIllustration(c.id)}${o.why ? `<em class="why">${o.why}</em>` : ''}<span class="tagline">${c.circuit ? `<b style="color:${c.col}">${CIR().name} exclusive</b> · ` : ''}${UI.card} · play it during a round · ${(RUN.cards||[]).length}/2 held</span><h3><span style="color:${c.col}">${c.name}</span><span class="kind once">One use</span></h3><p>${c.desc}</p><button class="btn" data-buy="${k}" ${cash(offerCost(o)) ? 'disabled' : ''}>$${offerCost(o)}${(RUN.cards||[]).length >= 2 ? ' · swap one out' : ''}</button></div>`; }
     if(o.t === 'max' || !TYPE[o.t]) return `<div class="offer train wide"><span class="tagline">${UI.training}</span><h3>Every piece type at Lv.${LV_MAX}</h3><p>Training is complete: each piece type is at its maximum level. Custom powers can still specialise your pieces.</p><button class="btn blue" disabled>MAX LEVEL</button></div>`;
     const t = o.t, L = effLv(t);
     if(L >= LV_MAX) return `<div class="offer train wide"><span class="tagline">${UI.training}</span><h3>${TYPE[t].name} ${UI.drill}${pieceSVG(t,'me')}</h3><p>${TYPE[t].name} is at <b>Lv.${LV_MAX} · MAX</b>.</p><button class="btn blue" disabled>MAX LEVEL</button></div>`;

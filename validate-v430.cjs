@@ -15,7 +15,7 @@ assert.deepEqual(arm('throne','downtown',2,'easy'),['K0','Q0','R0','B0','N0','.'
 assert.deepEqual(arm('greek','downtown',2),['K0','Q0','R0','B0','N0','.','.','.','P0'],'not before the last two Lands');
 assert(src.includes('lateArmor();   // v430\n  B.startVal'));
 // Sal
-assert(src.includes("if(cdiff() !== 'hard' && list.includes('P')) list.splice(list.lastIndexOf('P'), 1); }   // v430"));
+assert(src.includes("if(cdiff() !== 'hard'){ list.splice(list.lastIndexOf('Q'), 1); P.salLateQ = 1; } }"));   // (v431: the second Queen joins later instead)
 // Hardened
 assert(src.includes("{id:'sa_hardened', story:true, name:'Hardened', desc:'Win every Practice lesson on Tough.'}"));
 assert(src.includes("if(ACH.pracTough && PRACTICE.every(L => ACH.pracTough[L.id])) unlockAch('sa_hardened', false);"));
