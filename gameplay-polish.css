@@ -779,7 +779,7 @@ button.lrow{cursor:pointer}button.lrow:active{transform:translateY(1px)}
 #app.duelslim .duelfoe .handrow{flex:1 1 auto;min-width:0}
 #app.duelslim .duelfoe .mood{align-self:center}
 #app.duelslim .duelme{gap:6px}
-#app.duelslim .duelme .dme-fig{width:34px;min-height:0;border-radius:5px;border:1.5px solid #e8c25a;background:rgba(24,21,30,.9)}
+#app.duelslim .duelme .dme-fig{width:34px;min-height:0;border-radius:5px;border:1.5px solid #e8c25a;background:radial-gradient(ellipse at 43% 18%,#79664d,#302a2b 64%,#201c21)}   /* v429: the same lit backdrop as the full-size portrait (a dark cloak vanished on the old flat dark fill) */
 #app.duelslim .duelme .dmo{gap:0}
 @media (max-width:340px){ .play .duelme .relics{gap:5px} .duelfoe .mood{max-width:40%} }
 

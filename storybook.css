@@ -431,3 +431,6 @@ body[data-pack="throne"]{--realm-rim:repeating-linear-gradient(110deg,transparen
 
 body[data-pack] #app :is(.runner-portrait,.dme-fig){background:radial-gradient(ellipse at 43% 18%,#79664d,#302a2b 64%,#201c21)}
 body[data-pack] #app :is(.runner-portrait,.dme-fig)>.outfit-figure{position:absolute;top:-9%;left:50%;width:235%;height:auto;transform:translateX(-50%);filter:var(--stage-light,brightness(1)) drop-shadow(1px 3px 2px #19131c66)}
+/* v429: the battle portrait box (#duelMe) places the figure without transform or filter. iPhone Safari could drop a
+   filtered, transformed picture inside this small clipped box, leaving it empty; this matches how it was drawn up to v422. */
+body[data-pack] #app .dme-fig>.outfit-figure{left:-67.5%;transform:none;filter:none}
