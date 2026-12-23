@@ -18,7 +18,7 @@ const y=JSON.parse(E(`(()=>{const b=Array(64).fill(null);b[ix(7,4)]={t:'K',side:
 assert.equal(y.legal,true); assert.equal(y.ckb,E(`ix(1,5)`));
 for(const k of ["if(m >> 15 & 1 && ctx.spec[f * 64 + t].ckb != null){ const e = ctx.spec[f * 64 + t]; s[e.ckb] = v - 32; s[t] = 0; return; }",
   "if(m >> 15 & 1 && ctx.spec[f * 64 + t].ckb != null){ const e = ctx.spec[f * 64 + t]; s[t] = v; s[e.ckb] = 0; return; }",
-  "const eckb = lost && lost.sh > 0 && !armorCheck && mover.t !== 'K'",
+  "const eckb = lost && lost.sh > 0 && !armorCheck && (mover.t !== 'K' || kingKnocks)",
   "Knocked back! Your ${TYPE[lost.t].name} loses a layer and stops checking the enemy King",
   "This works both ways, for you and for the enemy."])assert(src.includes(k),k);
 // every check angle (v377 review): a Queen/Rook/Bishop/Knight/Pawn checker with Armor, on every square that checks the King,

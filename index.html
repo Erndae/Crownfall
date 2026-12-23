@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=427"></script>
-<script src="piece-designs.js?v=427"></script>
-<script src="character-style.js?v=427"></script>
-<script src="campaign-opponents.js?v=427"></script>
-<script src="campaign-dialogue.js?v=427"></script>
-<link rel="stylesheet" href="character-style.css?v=427">
+<script src="gameplay-polish.js?v=428"></script>
+<script src="piece-designs.js?v=428"></script>
+<script src="character-style.js?v=428"></script>
+<script src="campaign-opponents.js?v=428"></script>
+<script src="campaign-dialogue.js?v=428"></script>
+<link rel="stylesheet" href="character-style.css?v=428">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=427">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=427">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=427">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=428">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=428">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=428">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=427">
-<link rel="stylesheet" href="ruler-style.css?v=427">
-<link rel="stylesheet" href="gameplay-polish.css?v=427">
-<link rel="stylesheet" href="storybook.css?v=427">
-<link rel="stylesheet" href="outfitter.css?v=427">
+<link rel="stylesheet" href="city-board.css?v=428">
+<link rel="stylesheet" href="ruler-style.css?v=428">
+<link rel="stylesheet" href="gameplay-polish.css?v=428">
+<link rel="stylesheet" href="storybook.css?v=428">
+<link rel="stylesheet" href="outfitter.css?v=428">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5655,7 +5655,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 427;
+const GAME_VERSION = 428;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6956,7 +6956,7 @@ function specialMoves(side){
   const out = [];
   B.board.forEach((p, i) => { if(!p || p.side !== side) return;
     if(p.t === 'K') castleMoves(B.board, i).forEach(t => { if(!inCheck(applyMove(B.board, i, t), side)) out.push({from:i, to:t, rf:t > i ? (i & ~7) + 7 : i & ~7, rt:t > i ? t - 1 : t + 1}); });
-    if(p.t === 'K' && side === 'en') legalFor(B.board, i).forEach(t => { const v = B.board[t]; if(v && v.side === 'me' && armorHolds(B.board, t)){ const kb = kbPick(i, t); if(kb != null) out.push({from:i, to:t, kb, bonus:KING_STRIKE_BONUS}); } });   // King vs Armor: knocked back · v378: the enemy King likes knocking a shield off when it is safe
+    if(p.t === 'K' && side === 'en') legalFor(B.board, i).forEach(t => { const v = B.board[t]; if(v && v.side === 'me' && armorHolds(B.board, t)){ const ck = kingCkb(B.board, i, t); if(ck != null){ out.push({from:i, to:t, ckb:ck}); return; } const kb = kbPick(i, t); if(kb != null) out.push({from:i, to:t, kb, bonus:KING_STRIKE_BONUS}); } });   // King vs Armor: knocked back · v378: the enemy King likes knocking a shield off when it is safe
     if(p.t !== 'K' && side === 'en' && inCheck(B.board, 'en')) legalFor(B.board, i).forEach(t => { const v = B.board[t]; if(v && v.side === 'me' && armorHolds(B.board, t)){ const ckb = ckbSquare(B.board, i, t); if(ckb != null) out.push({from:i, to:t, ckb}); } });   // v377: knock your Armored checker back
     if(p.t === 'P') epMoves(B.board, i).forEach(t => { const cap = (i & ~7) | (t & 7); if(!inCheck(applyMove(B.board, i, t), side) && !(side === 'en' && armorHolds(B.board, cap))) out.push({from:i, to:t, cap}); }); });
   return out;
@@ -6964,6 +6964,10 @@ function specialMoves(side){
 /* King vs Armor (v114): a King may attack an Armored piece. One layer breaks, the piece stays, and the King is knocked
    back to an adjacent square that is empty and safe (not attacked once the layer is gone). No safe square: the attack
    can't happen (so it is never an escape from check). v254: both Kings (enemy pieces can carry Armor too). */
+// v428: a King that strikes an Armored piece CHECKING it knocks that piece back (one layer breaks), like any other attacker (v269/v377),
+// instead of only bouncing off. Still only a piece the King could legally capture (v359: not a defended one). Returns the knockback square or null.
+function kingCkb(b, k, t){ const K0 = b[k], v = b[t]; if(!K0 || K0.t !== 'K' || !v || v.side === K0.side || !(v.sh > 0)) return null;
+  if(inCheck(applyMove(b, k, t), K0.side)) return null; return ckbSquare(b, k, t); }
 function kbSquares(b, k, t){
   const K0 = b[k], v = b[t]; if(!K0 || !v) return [];
   if(inCheck(applyMove(b, k, t), K0.side)) return [];   // v359: a King can only strike a piece it could legally capture (not a defended one)
@@ -7024,7 +7028,7 @@ function legalFor(b, i){ const p = b[i]; if(!p) return [];
   return m.filter(t => {
     const v = b[t];
     if(v && v.side !== p.side && armorHolds(b, t)){                         // an attack on Armor never captures (v114), unless that piece is giving check (v121):
-      if(p.t === 'K') return kbSquares(b, i, t).length > 0;                 // a King is knocked back to a safe square, or it can't attack at all
+      if(p.t === 'K') return kingCkb(b, i, t) != null || kbSquares(b, i, t).length > 0;   // v428: or it knocks the checker back                 // a King is knocked back to a safe square, or it can't attack at all
       const nb = b.slice(); nb[t] = {...v, sh:v.sh - 1}; return !inCheck(nb, p.side) || ckbSquare(b, i, t) != null; }   // v377: the enemy can knock your Armored checker back too   // any other attacker stays put: legal only if that leaves its King safe (v269: or knocks the checker away)
     return !(v && v.t === 'K') && !inCheck(applyMove(b, i, t), p.side); }); }
 function anyLegal(b, side){ for(let i=0;i<64;i++){ const p = b[i]; if(p && p.side === side && legalFor(b, i).length) return true; } return false; }
@@ -11144,7 +11148,7 @@ async function doMove(from, to, pt){
 // v254: your attack on an Armored enemy piece bounces off (see armorBlockSq)
 async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){
   let kb = null;
-  if(mover.t === 'K'){ const sq = kbSquares(B.board, from, asq); if(!sq.length){ busy = false; drawBoard(); return; } kb = sq[0];
+  if(mover.t === 'K' && kingCkb(B.board, from, asq) == null){ const sq = kbSquares(B.board, from, asq); if(!sq.length){ busy = false; drawBoard(); return; } kb = sq[0];   // v428: (a King striking its Armored checker knocks it back instead, below)
     let best = null; for(const q of sq){ const nb = B.board.slice(); nb[asq] = {...nb[asq], sh:nb[asq].sh - 1}; nb[q] = nb[from]; nb[from] = null;
       const v = -CFAI.evalGame(nb, AI_MAX); if(!best || v > best.v) best = {q, v}; } kb = best.q; }   // the safest square for you (the engine's view, flipped)
   const nb0 = B.board.slice(); nb0[asq] = {...victim, sh:victim.sh - 1};
@@ -11616,7 +11620,9 @@ function defensePosition(state, from, to, side, pt){
     const p = B.board[from], lost = B.board[to] || epVictim(B.board,from,to);
     if(!p) return null;
     if(side === 'en' && lost && armorHolds(B.board,to)){
-      if(p.t === 'K'){ const kb = kbPick(from,to); if(kb == null) return null; B.board[from] = null; B.board[kb] = p; }
+      const ck = p.t === 'K' ? kingCkb(B.board, from, to) : null;   // v428
+      if(ck != null){ B.board[to] = null; B.board[ck] = lost; }
+      else if(p.t === 'K'){ const kb = kbPick(from,to); if(kb == null) return null; B.board[from] = null; B.board[kb] = p; }
       lost.sh--;
     } else {
       B.board = applyMove(B.board,from,to,pt);
@@ -11870,7 +11876,8 @@ async function enemyExec(plan, sub){
   await sleep(Math.max(0, T(260) - (plan.think || 0)));               // thinking time counts toward the usual beat (never added on top)
   enTest('exec');
   const armorCheck = !!(lost && lost.sh > 0 && !armorHolds(B.board, B.board[to] ? to : (from & ~7) | (to & 7)));   // v121: Armor can't save a piece that is giving check
-  if(lost && lost.sh > 0 && mover.t === 'K' && !armorCheck){   // King vs Armor: the layer breaks, the King is knocked back
+  const kingKnocks = !!(lost && lost.sh > 0 && mover.t === 'K' && !armorCheck && kingCkb(B.board, from, to) != null);   // v428: the King knocks your checking piece back
+  if(lost && lost.sh > 0 && mover.t === 'K' && !armorCheck && !kingKnocks){   // King vs Armor: the layer breaks, the King is knocked back
     const k = from, kb = kbPick(k, to);
     if(kb != null){
       await enSafe('kb anim', async () => { const a = document.querySelector(`.sq[data-i="${k}"] .pc`), sa = document.querySelector(`.sq[data-i="${k}"]`), sb = document.querySelector(`.sq[data-i="${to}"]`);
@@ -11886,7 +11893,7 @@ async function enemyExec(plan, sub){
       return true;
     }
   }
-  const eckb = lost && lost.sh > 0 && !armorCheck && mover.t !== 'K' && B.board[to] === lost && inCheck(B.board, 'en') ? ckbSquare(B.board, from, to) : null;   // v377: your Armored checker is knocked back
+  const eckb = lost && lost.sh > 0 && !armorCheck && (mover.t !== 'K' || kingKnocks) && B.board[to] === lost && inCheck(B.board, 'en') ? ckbSquare(B.board, from, to) : null;   // v377: your Armored checker is knocked back
   if(eckb != null){
     await enSafe('ckb anim', async () => { const a = document.querySelector(`.sq[data-i="${from}"] .pc`), sa = document.querySelector(`.sq[data-i="${from}"]`), sb = document.querySelector(`.sq[data-i="${to}"]`);
       if(a && sa && sb && !calm){ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
