@@ -1148,3 +1148,7 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 #board .sq.rally-to{box-shadow:inset 0 0 0 3px #ffcf78,inset 0 0 0 4px #694017}
 /* v431 smarter shop: why an offer is here */
 .offer>.why{display:block;margin:0 0 3px;font:italic 600 12px/1.25 system-ui,sans-serif;color:#ffd36b;text-shadow:0 1px 2px #000}
+/* v432 The Undead: your fallen piece's outline waits on its return square */
+#board .sq.grave.mygrave .grave-mark svg{opacity:.38;filter:grayscale(.4) brightness(1.3) drop-shadow(0 0 4px #c9a6ff)}
+#board .sq.grave.mygrave .grave-mark b{background:#2a1838;color:#e6d4ff;box-shadow:0 0 0 1.5px #c9a6ff,0 0 8px #c9a6ff88}
+#board .sq.grave.mygrave{box-shadow:inset 0 0 0 2px rgba(201,166,255,.7)}

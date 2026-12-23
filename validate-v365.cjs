@@ -33,10 +33,9 @@ assert.equal(E('RUN.lv.P'),1);
 assert.equal(E("armyCaptureReward('P');armyCaptureReward('P');RUN.lv.P"),2);
 assert.equal(E("delete B.armyTrained;RUN.lv.P=6;armyCaptureReward('P');RUN.lv.P"),6);
 E("ACH.cdraft.army='undead';globalThis.fallen={t:'R',side:'me',id:8,ri:3,co:'ks'}");
-assert.equal(E('armyRevive(fallen)'),59);
-assert.equal(E('B.board[59].ri'),3);
-assert(!E('B.board[59].co'));
-assert.equal(E("armyRevive(fallen)"),-1);
-assert.equal(E("delete B.armyRevived;B.board.fill({t:'P',side:'me'},56);armyRevive(fallen)"),-1);
-assert(!E("B.armyRevived"));
+// (v432: The Undead's return now waits 2 enemy moves on a marked square: armyGraveSet + armyGraveTick)
+assert.equal(E('B.enTurns=0;armyGraveSet(fallen)'),true);
+assert.equal(E('B.armyGrave.sq'),59);assert.equal(E('B.board[59]'),null,'not placed at once');
+assert(!E('B.armyGrave.p.co'));assert.equal(E('B.armyGrave.p.ri'),3);
+assert.equal(E("armyGraveSet(fallen)"),false,'once per fight');
 console.log('PASS: preset formations, campaign saves, all five perks, legacy and mode isolation');

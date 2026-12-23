@@ -4701,7 +4701,7 @@ const draftList = counts => ['K', ...DRAFT_ORDER.flatMap(t=>Array(counts[t] || 0
 const ARMIES = [
   {id:'cavalry',name:'The Cavalry',icon:'N',counts:{N:3,B:1,P:4},perk:'Knight captures score ×2.'},
   {id:'merchants',name:'The Merchants',icon:'B',counts:{R:1,B:2,N:1,P:3},perk:'Earn $1 on every capture.'},
-  {id:'undead',name:'The Undead',icon:'Q',counts:{Q:1,N:1,P:5},perk:'Once per battle, a fallen piece returns to your back rank if there’s room.'},
+  {id:'undead',name:'The Undead',icon:'Q',counts:{Q:1,N:1,P:5},perk:'Once per battle, your first fallen piece returns to your back rank 2 enemy moves later (its outline marks the square).'},
   {id:'outcasts',name:'The Outcasts',icon:'P',counts:{R:1,P:7},perk:'First Pawn capture each battle gives all Pawns +1 level, up to Lv. 6.'},
   {id:'guard',name:'The Royal Guard',icon:'R',counts:{R:2,B:1,N:1,P:4},perk:'Capture next to your King for +3 Brilliance.'}
 ];
@@ -5243,7 +5243,24 @@ function armyCaptureReward(type){
   }
   return 0;
 }
+/* v432 THE UNDEAD's return no longer happens at once: the fallen piece's outline waits on a back-rank square (a "grave")
+   with a countdown, and it rises after UNDEAD_RETURN enemy moves (on that square, or the next free back-rank one). */
+const UNDEAD_RETURN = 2;
+function undeadSq(){ for(const sq of [59,61,58,62,57,63,56,60]){ if(B.board[sq]) continue; const nb = B.board.slice(); nb[sq] = {t:B.armyGrave.p.t, side:'me'}; if(!inCheck(nb, 'en')) return sq; } return -1; }
+function armyGraveSet(lost){
+  if(!lost || lost.side !== 'me' || lost.t === 'K' || B.armyRevived || !armyIs('undead')) return false;
+  const p = {...lost}; delete p.co; B.armyGrave = {p, at:(B.enTurns || 0) + UNDEAD_RETURN, sq:-1}; B.armyRevived = true;
+  const sq = undeadSq(); if(sq < 0){ B.armyGrave.sq = 59; } else B.armyGrave.sq = sq; return true; }
+async function armyGraveTick(){
+  try{ const g = B && B.armyGrave; if(!g || g.done || B.done || B.won) return;
+    if((B.enTurns || 0) < g.at){ drawBoard(); return; }
+    let sq = g.sq; if(B.board[sq] || (() => { const nb = B.board.slice(); nb[sq] = {t:g.p.t, side:'me'}; return inCheck(nb, 'en'); })()) sq = undeadSq();
+    if(sq < 0) return;   // no room yet: it waits another move
+    B.board[sq] = {...g.p}; g.done = 1; drawBoard();
+    try{ tone({f:220, f2:440, type:'triangle', dur:.6, vol:.06}); }catch(e){} try{ await riseFx(sq, 'me'); }catch(e){} pop(sq, 'Rises again!', 'fxg');
+    logPos(`The Undead: your ${TYPE[g.p.t].name} rises again on ${sqName(sq)}`, -1, sq, 'fx'); armySignal(`${TYPE[g.p.t].name} returns on ${sqName(sq)}`); save(); }catch(e){} }
 function armyRevive(lost){
+  return -1;   // v432: replaced by armyGraveSet / armyGraveTick (the return waits a few moves)
   if(!lost || lost.side!=='me' || lost.t==='K' || B.armyRevived || !armyIs('undead')) return -1;
   // A returned piece may block check, but cannot leave the enemy King in check.
   for(const sq of [59,61,58,62,57,63,56,60]){
@@ -10401,6 +10418,7 @@ function drawBoard(){
     { const o = objOn(); if(o && !o.done){ if(o.k === 'mark' && p && p.id === o.id && p.side === 'en'){ cls.push('objpc'); inner += '<span class="obj-mark" role="img" aria-label="Marked piece: take it to win" title="Take it to win">⌖</span>'; }
       if(o.k === 'hold' && i === o.sq){ cls.push('objsq'); inner += `<span class="obj-hold" role="img" aria-label="Hold this square for 3 of your turns to win (${o.n} of 3)">${o.n}/3</span>`; } } }   // v388
     if(!p && graves[i] && graves[i].call){ const g = graves[i]; cls.push('grave', 'callsq'); inner += `<span class="grave-mark" role="img" aria-label="Enemy backup: a ${TYPE[g.t].name} arrives here in ${g.left} enemy move${g.left > 1 ? 's' : ''}" title="Backup in ${g.left}">${pieceSVG(g.t, 'en')}<b>${g.left}</b></span>`; }
+    else if(!p && B && B.armyGrave && !B.armyGrave.done && B.armyGrave.sq === i){ const g = B.armyGrave, n = Math.max(1, g.at - (B.enTurns || 0)); cls.push('grave', 'mygrave'); inner += `<span class="grave-mark" role="img" aria-label="Your fallen ${TYPE[g.p.t].name} rises here in ${n} enemy move${n > 1 ? 's' : ''}" title="Rises in ${n}">${pieceSVG(g.p.t, 'me')}<b>${n}</b></span>`; }   // v432
     else if(!p && graves[i]){ const g = graves[i]; cls.push('grave'); inner += `<span class="grave-mark" role="img" aria-label="A fallen enemy ${TYPE[g.t].name} rises here in ${g.left} enemy move${g.left > 1 ? 's' : ''}" title="Rises in ${g.left}">${pieceSVG(g.t, 'en')}<b>${g.left}</b></span>`; }   // v385
     if(p?.thrall && p.side === 'en'){ cls.push('thrall'); inner += '<span class="thrall-mark" role="img" aria-label="Thrall: risen from the dead. Worth no points. Take it again and it stays down" title="Thrall"></span>'; }   // v282
     if(p?.side === 'en' && B.guardIds?.includes(p.id)) inner += '<span class="guard-mark" role="img" aria-label="Marked defender: remove to unlock score victory" title="Marked defender">⛨</span>';
@@ -11564,6 +11582,7 @@ async function enemyPhaseRun(to){
   await eliteTick();   // v387 Elite traits
   await foePowerTick();   // v386 foe powers
   await salQueenTick();   // v431
+  await armyGraveTick();   // v432
   // reinforcements
   if(!B.board.some(p => p && p.side === 'en' && p.t !== 'K')) await reinforce();   // (at most REINF_MAX waves; then the King must be checkmated)
   announceSignature();
@@ -12046,18 +12065,18 @@ async function enemyExec(plan, sub){
     B.board[to] = {...here, t:pt}; promoted = pt;
   } else if(promo) (window.__promoLost = window.__promoLost || []).push({to, why:thorns ? 'thorns' : trapped ? (here && here.side === 'me' ? 'trap-turned' : 'trap') : 'gone'});
   enTest('post'); try{ setTimeout(() => { try{ laEnemyDone(); }catch(e){} }, 650); }catch(e){}
-  const revived=armyRevive(lost);
+  const revived = -1, graved = armyGraveSet(lost);   // v432: The Undead's return waits (see armyGraveTick)
   await enSafe('seen', () => { B.seenEn = B.seenEn || {}; B.seenEn[posKey(B.board)] = 1; });
   // 5. log and check
   if(revived >= 0) await enSafe('revive fx', async () => { drawBoard(); try{ tone({f:220, f2:440, type:'triangle', dur:.6, vol:.06}); }catch(e){} try{ await riseFx(revived, 'me'); }catch(e){} pop(revived, 'Rises again!', 'fxg'); });   // v399: your piece climbs back
   await enSafe('log', () => { drawBoard();
     { const nw = B.board[to], et = B.et; if(lost && nw && nw.side === 'en' && nw.t !== 'K' && etHas('vampiric') && (et.vn || 0) < 4 && (nw.sh || 0) < 2){ nw.sh = (nw.sh || 0) + 1; et.vn = (et.vn || 0) + 1; try{ pop(to, 'Vampiric', 'fxm'); fxs.trait(); }catch(e){} foeSays('t_vampiric', TRAIT_LINES.vampiric); } }   // v404
-    logPos(`Enemy: ${TYPE[attackerType].name} ${lost ? 'takes your ' + TYPE[lost.t].name + ' on ' + sqName(to) : 'to ' + sqName(to)}${promoted ? `, promotes to a ${TYPE[promoted].name}` : ''}${thorns ? ' (Thorns take it down)' : ''}${revived >= 0 && lost ? ` · The Undead: your ${TYPE[lost.t].name} rises again on ${sqName(revived)}` : ''}${inCheck(B.board, 'me') ? ', check' : ''}`, from, to, 'en'); });
+    logPos(`Enemy: ${TYPE[attackerType].name} ${lost ? 'takes your ' + TYPE[lost.t].name + ' on ' + sqName(to) : 'to ' + sqName(to)}${promoted ? `, promotes to a ${TYPE[promoted].name}` : ''}${thorns ? ' (Thorns take it down)' : ''}${graved && lost ? ` · The Undead: your ${TYPE[lost.t].name} will rise again on ${sqName(B.armyGrave.sq)} in ${UNDEAD_RETURN} moves` : ''}${inCheck(B.board, 'me') ? ', check' : ''}`, from, to, 'en'); });
   // 6. Score Damage and messages (each runs once; a failure here skips only that step)
   if(lost){
     await enSafe('damage', () => { B.lost++; B.streak = 0; showCombo(); chalEnemyCapture(); try{ laLost(lost); }catch(e){}
       const scoreBefore = B.score, dmg = applyScoreDamage(lost);   // Score Damage: one capture = one penalty
-      if(revived>=0) armySignal(TYPE[lost.t].name+' returns on '+sqName(revived));
+      if(graved) armySignal(TYPE[lost.t].name + ' rises on ' + sqName(B.armyGrave.sq) + ' in ' + UNDEAD_RETURN);
       if(dmg) scoreFly(to, dmg, 'loss');
       if(dmg && B.score < scoreBefore) coach('damage');
       sfx.bad(); pop(to, `Lost ${TYPE[lost.t].name}${dmg ? ` · −${dmg}` : ''}`, 'fxm'); });
