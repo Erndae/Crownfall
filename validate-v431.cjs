@@ -12,6 +12,8 @@ console.log('PASS: v431 Sal second Queen joins after 4 enemy turns (Normal/Easy)
   const r=JSON.parse(E(`(()=>{ const b=Array(64).fill(null); let id=1; const S=(sq,t,side,sh)=>{ const f=sq.charCodeAt(0)-97, r=8-(+sq[1]); b[r*8+f]={t,side,sh:sh||0,id:id++}; };
    S('c8','R','en',1);S('d8','R','en',1);S('e8','B','en',1);S('f8','K','en');S('h8','R','en',1);S('e7','R','en');S('g7','P','en');S('h7','P','en');S('e6','P','en');S('c5','P','en');S('d5','P','en');
    S('f7','Q','me',3);S('b2','N','me',1);S('c2','B','me',1);S('e2','N','me');S('f2','Q','me',1);S('a1','R','me');S('e1','K','me');
-   B={board:b,crates:[]}; return JSON.stringify({holds:armorHolds(b,13), en:anyLegal(b,'en')}); })()`));
-  assert.deepEqual(r,{holds:true,en:false},'your Armor holds and it is checkmate');
-  console.log('PASS: v431 your Armored checker is never captured through its Armor (no escape = checkmate).'); }
+   B={board:b,crates:[]}; const fs=finalStand(b,'en'); const used=(B.fs={en:1}, finalStand(b,'en')); B.fs=null;
+   return JSON.stringify({holds:armorHolds(b,13), en:anyLegal(b,'en'), fs:fs&&[sqName(fs.from),sqName(fs.to)], used:used}); })()`));
+  assert.equal(r.holds,true,'Armor holds');assert.equal(r.en,false,'no ordinary move saves the King');
+  assert.deepEqual(r.fs,['g7','f7'],'but a Final Stand does: the g7 Pawn rushes to f7');assert.equal(r.used,null,'only once per fight');
+  console.log('PASS: v431 Armor holds both ways; Final Stand (once per fight) lets a Pawn knock the Armored checker back and block.'); }

@@ -7053,7 +7053,7 @@ function armorOnlyEscape(b, t){   // true when capturing the piece on t is the d
       if(w && (w.t === 'K' || (w.side !== d && w.sh > 0))) continue;          // no capturing Kings; a bounce off Armor moves nothing
       if(!inCheck(applyMove(b, i, q), d)) return false; } }
   return true; }
-const armorHolds = (b, t) => { const v = b[t]; return !!(v && v.sh > 0 && v.t !== 'K' && !(v.side !== 'me' && checksKing(b, t) && armorOnlyEscape(b, t) && ckbPick(b, t, v.side === 'me' ? 'en' : 'me', () => 0, 8) == null)); };   // v431: YOUR Armor always holds: when it can't be knocked back (e.g. moving it would open another check) and nothing else saves the enemy King, that's checkmate   // v377: knocked back (anywhere) rather than captured; captured only when there is nowhere to knock it
+const armorHolds = (b, t) => { const v = b[t]; return !!(v && v.sh > 0 && v.t !== 'K'); };   // v431: Armor always holds, for both sides (no capturing through it). When nothing can knock it back, a Final Stand (once per fight) may still save the King; otherwise it's checkmate   // v377: knocked back (anywhere) rather than captured; captured only when there is nowhere to knock it
 /* v269 KNOCKBACK ON AN ARMORED CHECKER: when an Armored enemy piece is checking your King, your attack on it breaks one
    layer AND knocks it back one square, if that ends the check. It goes straight away from your attacker when it can,
    otherwise to the open neighbouring square nearest that line (never onto a piece or a crate). Your attacks only: the
@@ -7085,6 +7085,42 @@ function legalFor(b, i){ const p = b[i]; if(!p) return [];
       if(p.t === 'K') return kingCkb(b, i, t) != null || kbSquares(b, i, t).length > 0;   // v428: or it knocks the checker back                 // a King is knocked back to a safe square, or it can't attack at all
       const nb = b.slice(); nb[t] = {...v, sh:v.sh - 1}; return !inCheck(nb, p.side) || ckbSquare(b, i, t) != null; }   // v377: the enemy can knock your Armored checker back too   // any other attacker stays put: legal only if that leaves its King safe (v269: or knocks the checker away)
     return !(v && v.t === 'K') && !inCheck(applyMove(b, i, t), p.side); }); }
+/* v431 FINAL STAND (once per fight, each side): when a side is in check from an Armored piece and has no legal move left,
+   one of its Pawns (within two squares) rushes onto the checker's square: the checker is knocked back (one Armor layer breaks) and the Pawn
+   stands in its place, blocking the check. Only if that leaves the King safe. Returns {from, to, kb} or null. */
+function finalStand(b, side){
+  try{ if(!B || (B.fs && B.fs[side]) || (typeof MATCH !== 'undefined' && MATCH && MATCH.oldgame)) return null;
+    if(!inCheck(b, side) || anyLegal(b, side)) return null;
+    const opp = side === 'me' ? 'en' : 'me', k = kingIdx(b, side); if(k < 0) return null;
+    let best = null;
+    for(let t = 0; t < 64; t++){ const v = b[t]; if(!v || v.side !== opp || !(v.sh > 0) || !checksKing(b, t)) continue;
+      const [tr, tc] = rc(t);
+      for(let i = 0; i < 64; i++){ const p = b[i]; if(!p || p.side !== side || p.t !== 'P') continue;
+        for(let q = 0; q < 64; q++){ if(q === t || q === i || b[q] || (B.crates || []).includes(q)) continue;
+          const [qr, qc] = rc(q), d = Math.max(Math.abs(qr - tr), Math.abs(qc - tc)); if(d > 2) continue;
+          const nb = b.slice(); nb[t] = p; nb[i] = null; nb[q] = {...v, sh:v.sh - 1}; if(inCheck(nb, side)) continue;
+          const away = Math.max(Math.abs(qr - (k >> 3)), Math.abs(qc - (k & 7))), near = Math.max(Math.abs((i >> 3) - tr), Math.abs((i & 7) - tc));
+          if(near > 2) continue;   // a Pawn within two squares of the checker makes the stand
+          const score = d * 10 - away + near * .1; if(!best || score < best.score) best = {from:i, to:t, kb:q, score}; } } }
+    return best ? {from:best.from, to:best.to, kb:best.kb} : null; }catch(e){ return null; } }
+async function runFinalStand(side, fs){
+  B.fs = B.fs || {}; B.fs[side] = 1;
+  const pawn = B.board[fs.from], v = B.board[fs.to], who = side === 'me' ? 'Your' : 'Enemy';
+  B.board[fs.to] = null; B.board[fs.kb] = {...v, sh:v.sh - 1}; drawBoard();
+  try{ await knockFx(fs.kb, fs.to); }catch(e){}
+  B.board[fs.from] = null; B.board[fs.to] = pawn; drawBoard();
+  try{ fxs.arrow && fxs.arrow(); }catch(e){}
+  pop(fs.to, 'Final Stand!', side === 'me' ? 'fxg' : 'fxx');
+  logPos(`${who} Final Stand: Pawn ${sqName(fs.from)} rushes to ${sqName(fs.to)} and knocks the ${TYPE[v.t].name} back to ${sqName(fs.kb)}`, fs.from, fs.to, 'fx');
+  $('#hand').textContent = side === 'me' ? 'Final Stand! Your Pawn blocks the check' : 'Enemy Final Stand! A Pawn blocks your check';
+  save(); }
+let fsAsking = false;
+async function offerFinalStand(fs){
+  if(fsAsking || !B || (B.fs && B.fs.me) || B.done) return; fsAsking = true;
+  try{ const m = modal(`<h2>Final Stand</h2><p>Your King has nowhere to go. Once per fight, a Pawn can rush in: your Pawn on <b>${sqName(fs.from)}</b> takes the place of the Armored ${TYPE[B.board[fs.to].t].name} on <b>${sqName(fs.to)}</b> and knocks it back to <b>${sqName(fs.kb)}</b>.</p><button class="btn" id="fsGo">Make the Final Stand</button>`, null);
+    await new Promise(res => { m.querySelector('#fsGo').onclick = () => { m.remove(); res(); }; });
+    busy = true; await runFinalStand('me', fs); B.moveCount = (B.moveCount || 0) + 1; save(); updateHud(); busy = false; await enemyPhase(fs.to);
+  }finally{ fsAsking = false; } }
 function anyLegal(b, side){ for(let i=0;i<64;i++){ const p = b[i]; if(p && p.side === side && legalFor(b, i).length) return true; } return false; }
 // A legal move or a swap that frees a move counts as a way out.
 // v275: in check, no legal move, but a Swap can still free the King: the game waits for that Swap, so say so plainly
@@ -7094,6 +7130,7 @@ function swapOnly(){ try{ return !!(B && !B.done && B.board && (B.swaps || 0) > 
 function canPlay(){
   const any = () => B.board.some((p, i) => p && p.side === 'me' && legalMoves(i).length);
   if(any()) return true;
+  { const fs = finalStand(B.board, 'me'); if(fs){ setTimeout(() => offerFinalStand(fs), 300); return true; } }   // v431
   if((B.swaps || 0) > 0){ const real = B.board;
     for(let a = 0; a < 64; a++){ if(!real[a] || real[a].side !== 'me') continue; const [r1, c1] = rc(a);
       for(let b = a + 1; b < 64; b++){ if(!real[b] || real[b].side !== 'me') continue; const [r2, c2] = rc(b);
@@ -8737,7 +8774,7 @@ function fullGuide(){
     ${sec('Building your army', `
       <p>Win money, then buy <b>${UI.tiles}</b> that bend the rules (hold up to 5), new pieces, and training that levels up a piece type (up to Level ${LV_MAX}).</p>
       <p><b>Training:</b> train your Pawns, Knights, Bishops, Rooks and Queens to improve your army’s scoring potential. The King does not train. Your King grows through World Crowns.</p>
-      <p><b>Armored:</b> some ${UI.tiles.toLowerCase()} give a piece armor, so it can survive multiple captures. The number on the piece shows how many hits it can take. A King that attacks an Armored piece breaks one layer and is knocked back; like any King capture, it can only attack a piece that isn’t defended. When an Armored piece gives check, it keeps its Armor. The checked side can hit it with another piece: one layer breaks and the checker is <b>knocked back</b> one square, out of check. If every square next to it is taken, it is knocked to the nearest open square where it no longer gives check. This works both ways, for you and for the enemy. Only when there is nowhere at all to knock it, and capturing it is the only way out of check, is it captured.</p>
+      <p><b>Armored:</b> some ${UI.tiles.toLowerCase()} give a piece armor, so it can survive multiple captures. The number on the piece shows how many hits it can take. A King that attacks an Armored piece breaks one layer and is knocked back; like any King capture, it can only attack a piece that isn’t defended. When an Armored piece gives check, it keeps its Armor. The checked side can hit it with another piece: one layer breaks and the checker is <b>knocked back</b> one square, out of check. If every square next to it is taken, it is knocked to the nearest open square where it no longer gives check. This works both ways, for you and for the enemy. Armor is never captured through. When nothing can knock it back and the King has no other move, that side has one <b>Final Stand</b> per fight: a Pawn within two squares rushes onto the checker’s square, knocks it back (one layer breaks) and blocks the check. With no Final Stand left, it’s checkmate.</p>
       <p><b>Traps:</b> a trap ${UI.tile.toLowerCase()} lets you tap it during a round to hide a trap on the board.</p>
       <p><b>Promotion:</b> when a Pawn reaches the farthest rank, promote it to a Queen, Rook, Bishop or Knight. The promoted piece becomes part of your army. Queen is usually strongest, but another piece can sometimes create a better tactic.</p>
       <p><b>Special pieces</b> change material: ${ENCH.gold.name} pieces carry a coin, ${ENCH.iron.name} ones are riveted metal, ${ENCH.fire.name} ones burn, ${ENCH.crystal.name} ones are see-through and ${ENCH.thorn.name} ones grow spikes. Newer enhancements (Reinforced, Sharpened, Tactical, Royal, Ascendant) show as coloured dots. One piece can hold up to 2 enhancements; when you earn one you pick the piece and choose 1 of 3.</p>
@@ -11487,12 +11524,13 @@ async function enemyPhaseRun(to){
     if(!B.enPhase.plan){
       if(B.bonus > 0){ B.bonus--; $('#hand').innerHTML = '<span class="money">Bonus move!</span> Go again'; if(to >= 0) pop(to, 'Go again!', 'fxg'); break; }
       if(B.skip > 0){ B.skip--; $('#hand').textContent = `${C('fortress').name} holds: enemy skips its turn${B.skip ? ` (${B.skip} more)` : ''}`; break; }
-      if(!anyLegal(B.board, 'en')){ if(RUN && RUN.gauntlet && !MATCH && !inCheck(B.board, 'en') && !B.pendingWin){ busy = false; return gDraw('player'); }
+      if(!anyLegal(B.board, 'en') && !(B.enPhase.fs = finalStand(B.board, 'en'))){ if(RUN && RUN.gauntlet && !MATCH && !inCheck(B.board, 'en') && !B.pendingWin){ busy = false; return gDraw('player'); }
         if(oldGame() && !inCheck(B.board, 'en')){ busy = false; return matchEnd(false, 'STALEMATE'); }   // v339: stalemate is a draw   // v152: the enemy is stalemated: a draw (a pending winning capture still wins)
         if(staleIsMate()){ busy = false; return corneredWin(); }   // v397
         $('#hand').textContent = 'Enemy has no legal moves and passes'; break; }
       if(n) await sleep(T(150));
     }
+    if(B.enPhase.fs){ const fs = B.enPhase.fs; delete B.enPhase.fs; await runFinalStand('en', fs); } else   // v431
     await enemyMove(n, true);
     B.enPhase.n = n + 1; B.enPhase.plan = null; save();                    // this move is done: a refresh continues with the next one
     if(trapEnded()) return;
@@ -12039,7 +12077,7 @@ async function enemyExec(plan, sub){
   await enSafe('check msg', () => { if(lost && inCheck(B.board, 'me')) $('#hand').textContent += ' · Check!'; });
   if(armorCheck) await enSafe('armor check msg', () => { $('#hand').textContent = `${inCheck(B.board, 'me') ? 'Check! · ' : ''}Capturing it was the only way out of check · your ${TYPE[lost.t].name} was taken`; pop(to, 'Only way out · Armor can’t hold', 'fxx'); });   // beta 4
   if(armorCheck) await enSafe('armor check tip', () => { logPos(`Your ${TYPE[lost.t].name} was giving check and capturing it was the only way out, so its Armor could not stop the capture`, from, to, 'fx');
-    if(!coachSeen().armorcheck){ coachMark('armorcheck'); showTip('<b>ARMOR AND CHECK</b><br>A checking piece keeps its Armor, but when capturing it is the only way out of check, the capture goes through.'); } });
+    if(!coachSeen().armorcheck){ coachMark('armorcheck'); showTip('<b>ARMOR AND CHECK</b><br>A checking piece keeps its Armor. When nothing can knock it back, a Pawn can make a Final Stand once per fight.'); } });
   return true;
 }
 // a single enemy move outside the normal reply (Swap, Castle Ambush): same safety, same order
@@ -13094,7 +13132,7 @@ async function throneCrumbles(){
    armorBreakOnCheck runs before) and no legal reply = checkmate. It wins at once (pending bonus moves, Momentum offers,
    a pending winning-capture check and the enemy reply are all skipped), or opens the Crownless King's scripted Phase 2.
    A stalemate (no legal reply, not in check) is never a mate. */
-function enemyMated(){ return !!(B && !B.done && Array.isArray(B.board) && kingIdx(B.board, 'en') >= 0 && inCheck(B.board, 'en') && !anyLegal(B.board, 'en')); }
+function enemyMated(){ return !!(B && !B.done && Array.isArray(B.board) && kingIdx(B.board, 'en') >= 0 && inCheck(B.board, 'en') && !anyLegal(B.board, 'en') && !finalStand(B.board, 'en')); }   // (v431: not while a Final Stand can save it)
 let mateB = null, mateCk = null;                                           // one resolution per fight (and per Crownless phase)
 function mateNow(){ if(!enemyMated() || (mateB === B && mateCk === !!B.ckFinal)) return false; busy = false; checkmateWin(); return true; }
 /* v397 CORNERED: in campaign fights an enemy with no legal move (not in check) no longer just passes while you move

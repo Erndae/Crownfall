@@ -85,6 +85,6 @@ const O=JSON.parse(E(`(()=>{let b=Array(64).fill(null); b[ix(0,7)]={t:'K',side:'
   B={board:b,ep:[],crates:[]}; return JSON.stringify({only:armorOnlyEscape(b,ix(0,2)),holds:armorHolds(b,ix(0,2)),to:sqName(ckbSquare(b,ix(3,2),ix(0,2)))})})()`));
 assert.deepEqual(O,{only:true,holds:true,to:'c7'});
 // captured only when there is nowhere on the board to knock it
-assert(src.includes("&& ckbPick(b, t, v.side === 'me' ? 'en' : 'me', () => 0, 8) == null)); };"));
+assert(src.includes("const armorHolds = (b, t) => { const v = b[t]; return !!(v && v.sh > 0 && v.t !== 'K'); };"))   // (v431: Armor always holds; Final Stand replaces capture-through-Armor);
 assert(src.includes("If every square next to it is taken, it is knocked to the nearest open square where it no longer gives check."));
 console.log('PASS: v377 an enemy piece knocks back your Armored checker (both sides now), checked from every angle; engine and rules text; version.');
