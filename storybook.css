@@ -120,8 +120,8 @@ body[data-pack] #app.play :is(.pblind,.pstats,.pscore,.pinfo) {
   background:var(--book-ink);color:#f4e8d3;border-color:var(--book-rule);
 }
 body[data-pack] #board {--light:var(--board-pale);--dark:var(--board-deep)}
-body[data-pack] #board .sq:is(.l,.d):not(.sel,.lastf,.lastt,.lastte,.check) {
-  background-image:none!important;
+body[data-pack] #board .sq:is(.l,.d):not(.sel,.lastf,.lastt,.lastte,.check,.chk,.snap-blast,.charge,.objsq,.preview-target) {
+  background-image:var(--realm-grain,none)!important;
 }
 body[data-pack] #board .sq.l:not(.sel,.lastf,.lastt,.lastte,.check){background-color:var(--board-pale)!important}
 body[data-pack] #board .sq.d:not(.sel,.lastf,.lastt,.lastte,.check){background-color:var(--board-deep)!important}
@@ -301,7 +301,7 @@ body[data-pack] #app.play .scoring-sequence {background:var(--ink-panel);border-
 body[data-pack] #app.play .scoring-sequence small {color:#ecdbbb}
 body[data-pack] #app.play .scoring-record {border-color:#ffe49b}
 body[data-pack] #app.play .boardWrap::before {
-  background:linear-gradient(135deg,#704c2d,#e0bf80 25%,#705337 58%,#c9a161 90%,#715132)!important;
+  background:var(--realm-rim,linear-gradient(135deg,#704c2d,#e0bf80 25%,#705337 58%,#c9a161 90%,#715132))!important;
   box-shadow:inset 0 0 0 1px #281d13,inset 0 0 0 3px #f5ddaa59,0 3px 9px #100b0bdd!important;
 }
 body[data-pack] .bridge-dialog .bridge-board {border-color:var(--book-rule);box-shadow:0 0 0 2px #23180e,0 0 0 3px #b9965c}
@@ -404,3 +404,30 @@ body[data-pack] #app .campaign-slot .tmaincta{min-height:44px;padding:9px 12px!i
 .pinfo .armor-info span{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:18px;height:20px;background:#ffe375;color:#231c11;clip-path:polygon(50% 0,97% 15%,92% 65%,50% 100%,8% 65%,3% 15%);font:700 12px/1 system-ui}
 .pinfo .armor-info.exposed span{background:#ffacaa}
 .pinfo .armor-info:focus-visible{outline:2px solid #efca80;outline-offset:-2px}
+
+/* Keep the chess profile clear. A target with a score gets a separate baseline. */
+#board .sq>.shd{left:1px;bottom:1px;width:clamp(11px,3vw,15px);height:clamp(13px,3.4vw,17px);font:750 10px/1 system-ui}
+#board .sq>.legend-star{top:1px;right:1px;width:clamp(9px,2.5vw,13px);height:clamp(9px,2.5vw,13px);font-size:9px}
+#board .sq>.edots{inset:27% auto auto 1px;flex-direction:column;gap:1px}
+#board .sq>.edots i{box-sizing:border-box;width:5px;height:4px;border:1px solid #302830;box-shadow:none}
+#board .sq:has(>.pv)>.pc{align-self:flex-start;height:calc(100% - 11px)}
+#board .sq>.pv{inset:auto 1px 0 auto;width:max-content;max-width:calc(100% - 2px);box-sizing:border-box;
+  padding:0 2px;border-radius:2px;background:#241f20ed;color:#ffe5a6;
+  font:700 clamp(9px,2.4vw,11px)/1.1 system-ui;font-variant-numeric:tabular-nums;text-shadow:none;z-index:5}
+#board .sq>.capture-bonus-mark{border-width:1px;box-shadow:none}
+#board .sq:has(>.legend-star)>.preview-warning{right:auto;left:1px}
+.tile-thorn{--ink:#b6e891}
+@media(prefers-reduced-motion:no-preference){
+  .tile-thorn::after{inset:15%;border-radius:54% 16% 52% 18%;border-width:2px 4px;animation:thorn-catch .52s ease-out both}
+}
+@keyframes thorn-catch{0%{transform:rotate(-25deg) scale(.65);opacity:0}30%{opacity:1}100%{transform:rotate(18deg) scale(1.1);opacity:0}}
+
+/* Wear, iron bands and marble veins are strongest on the rim. */
+body[data-pack="street"]{--realm-rim:repeating-linear-gradient(105deg,transparent 0 41px,#382d25aa 42px 44px),linear-gradient(130deg,#534942,#ba9e7c 30%,#675951 62%,#9b8774);--realm-grain:linear-gradient(155deg,transparent 61%,#4a382309 62%,transparent 65%)}
+body[data-pack="medieval"]{--realm-rim:repeating-linear-gradient(90deg,transparent 0 47px,#303339 48px,#b0a598 50px,#535860 52px),linear-gradient(145deg,#484d53,#a49c8a 31%,#45484a 65%,#878275);--realm-grain:repeating-linear-gradient(170deg,transparent 0 11px,#39323908 12px,transparent 13px)}
+body[data-pack="greek"]{--realm-rim:repeating-linear-gradient(124deg,transparent 0 24px,#877e7055 25px,transparent 27px),linear-gradient(145deg,#aa9d82,#f4e9cf 34%,#8f9187 66%,#e6dcc1);--realm-grain:linear-gradient(124deg,transparent 35%,#6a687313 36%,transparent 39%,transparent 71%,#a998710e 72%,transparent 73%)}
+body[data-pack="fantasy"]{--realm-rim:linear-gradient(116deg,#40394b,#a493a7 25%,#51485c 28%,#88738b 61%,#584861);--realm-grain:linear-gradient(58deg,transparent 72%,#43364d0e 73%,transparent 74%)}
+body[data-pack="throne"]{--realm-rim:repeating-linear-gradient(110deg,transparent 0 65px,#a0794959 66px,transparent 68px),linear-gradient(120deg,#403b41,#776767 33%,#493e43 65%,#a18765);--realm-grain:linear-gradient(103deg,transparent 58%,#3027310c 59%,transparent 61%)}
+
+body[data-pack] #app :is(.runner-portrait,.dme-fig){background:radial-gradient(ellipse at 43% 18%,#79664d,#302a2b 64%,#201c21)}
+body[data-pack] #app :is(.runner-portrait,.dme-fig)>.outfit-figure{position:absolute;top:-9%;left:50%;width:235%;height:auto;transform:translateX(-50%);filter:var(--stage-light,brightness(1)) drop-shadow(1px 3px 2px #19131c66)}

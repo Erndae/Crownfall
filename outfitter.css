@@ -278,11 +278,11 @@ body[data-pack="throne"]{--stage-scene:url('assets/intro/bg-throne.webp')}
 .hung-crown::before{left:48%;width:5%;height:calc(var(--chain-length,18%) + 3%)}
 .outfit-figure .hung-crown img{top:var(--chain-length,18%);left:-9%;width:100%;height:79%;object-position:center top}
 
-[data-story-land=street]{--stage-light:sepia(.13) saturate(.9) brightness(.91)}
-[data-story-land=medieval]{--stage-light:sepia(.22) saturate(.94) brightness(1.03)}
-[data-story-land=greek]{--stage-light:sepia(.17) saturate(.94) brightness(1.12)}
-[data-story-land=fantasy]{--stage-light:sepia(.10) hue-rotate(318deg) saturate(.86) brightness(.88)}
-[data-story-land=throne]{--stage-light:sepia(.12) saturate(.74) brightness(.85)}
+body[data-pack=street],[data-story-land=street]{--stage-light:sepia(.13) saturate(.9) brightness(.91)}
+body[data-pack=medieval],[data-story-land=medieval]{--stage-light:sepia(.22) saturate(.94) brightness(1.03)}
+body[data-pack=greek],[data-story-land=greek]{--stage-light:sepia(.17) saturate(.94) brightness(1.12)}
+body[data-pack=fantasy],[data-story-land=fantasy]{--stage-light:sepia(.10) hue-rotate(318deg) saturate(.86) brightness(.88)}
+body[data-pack=throne],[data-story-land=throne]{--stage-light:sepia(.12) saturate(.74) brightness(.85)}
 .lwalk .lw-fig>.outfit-figure{filter:var(--stage-light) drop-shadow(1px 3px 2px #19131c66)}
 .city-handoff .handoff-stage[data-frame]{background:var(--frame-art) center 45%/cover}
 .exchange-actor{position:absolute;inset:0;filter:var(--stage-light) drop-shadow(2px 4px 3px #241b1e70)}
