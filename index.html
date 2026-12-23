@@ -7053,7 +7053,7 @@ function armorOnlyEscape(b, t){   // true when capturing the piece on t is the d
       if(w && (w.t === 'K' || (w.side !== d && w.sh > 0))) continue;          // no capturing Kings; a bounce off Armor moves nothing
       if(!inCheck(applyMove(b, i, q), d)) return false; } }
   return true; }
-const armorHolds = (b, t) => { const v = b[t]; return !!(v && v.sh > 0 && v.t !== 'K' && !(checksKing(b, t) && armorOnlyEscape(b, t) && ckbPick(b, t, v.side === 'me' ? 'en' : 'me', () => 0, 8) == null)); };   // v377: knocked back (anywhere) rather than captured; captured only when there is nowhere to knock it
+const armorHolds = (b, t) => { const v = b[t]; return !!(v && v.sh > 0 && v.t !== 'K' && !(v.side !== 'me' && checksKing(b, t) && armorOnlyEscape(b, t) && ckbPick(b, t, v.side === 'me' ? 'en' : 'me', () => 0, 8) == null)); };   // v431: YOUR Armor always holds: when it can't be knocked back (e.g. moving it would open another check) and nothing else saves the enemy King, that's checkmate   // v377: knocked back (anywhere) rather than captured; captured only when there is nowhere to knock it
 /* v269 KNOCKBACK ON AN ARMORED CHECKER: when an Armored enemy piece is checking your King, your attack on it breaks one
    layer AND knocks it back one square, if that ends the check. It goes straight away from your attacker when it can,
    otherwise to the open neighbouring square nearest that line (never onto a piece or a crate). Your attacks only: the
