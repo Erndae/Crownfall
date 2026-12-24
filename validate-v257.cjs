@@ -15,7 +15,7 @@ assert(saveQ>=2,`without Armor the AI saves its attacked Queen (${saveQ}/3)`);
 assert(grab>=2,`with Armor it trusts the Armor and takes your hanging Rook (${grab}/3)`);
 // the AI knows your attacks on its Armored pieces bounce: in its search your Pawn's hit on the Queen is not a capture
 assert(src.includes("if((v & 96) && armorHolds(t)){ if(!capsOnly && (s[f] & 7) !== K) out.push(f | t << 6 | 4 << 12); return false; }"));
-assert(src.includes("if(p.sh > 0 && p.t !== 'K') c |= Math.min(3, p.sh) << 5;")&&src.includes("matEn += VAL[t] + ((x >> 5) & 3) * 60 /* v257"));
+assert(src.includes("if(p.sh > 0 && p.t !== 'K') c |= Math.min(3, p.sh) << 5;")&&src.includes("matEn += VAL[t] + ((x >> 5) & 3) * ARMV[t] /* v257"));
 // and it still answers checks legally with Armor on either side (v255 rule, both directions)
 const b2=`(()=>{const b=Array(64).fill(null);b[60]={t:'K',side:'me',id:1};b[48]={t:'P',side:'me',id:9};b[20]={t:'N',side:'me',id:2,sh:1};b[3]={t:'K',side:'en'};b[11]={t:'P',side:'en'};b[10]={t:'P',side:'en'};b[12]={t:'P',side:'en'};b[2]={t:'R',side:'en',sh:1};b[4]={t:'R',side:'en'};b[27]={t:'B',side:'en',sh:2};return b})()`;
 E(`B={board:${b2}}`);const m=choose(b2,5);
