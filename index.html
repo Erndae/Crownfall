@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=432"></script>
-<script src="piece-designs.js?v=432"></script>
-<script src="character-style.js?v=432"></script>
-<script src="campaign-opponents.js?v=432"></script>
-<script src="campaign-dialogue.js?v=432"></script>
-<link rel="stylesheet" href="character-style.css?v=432">
+<script src="gameplay-polish.js?v=433"></script>
+<script src="piece-designs.js?v=433"></script>
+<script src="character-style.js?v=433"></script>
+<script src="campaign-opponents.js?v=433"></script>
+<script src="campaign-dialogue.js?v=433"></script>
+<link rel="stylesheet" href="character-style.css?v=433">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=432">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=432">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=432">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=433">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=433">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=433">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=432">
-<link rel="stylesheet" href="ruler-style.css?v=432">
-<link rel="stylesheet" href="gameplay-polish.css?v=432">
-<link rel="stylesheet" href="storybook.css?v=432">
-<link rel="stylesheet" href="outfitter.css?v=432">
+<link rel="stylesheet" href="city-board.css?v=433">
+<link rel="stylesheet" href="ruler-style.css?v=433">
+<link rel="stylesheet" href="gameplay-polish.css?v=433">
+<link rel="stylesheet" href="storybook.css?v=433">
+<link rel="stylesheet" href="outfitter.css?v=433">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4155,13 +4155,14 @@ async function foePowerTick(){
     else if(fp.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: enemy ${TYPE[b[i].t].name} gains Armor`; } }
     else for(const i of hit){ const safe = b.map((q, j) => q && q.side === 'en' && q.t !== 'K' && j !== i && !mine.has(j) && val(q.t) < val(b[i].t) ? j : -1).filter(j => j >= 0);
       const j = safe.find(j => { const nb = b.slice(); [nb[i], nb[j]] = [nb[j], nb[i]]; return !inCheck(nb, 'me') && !attacksOn(nb, 'me').includes(j); });
-      if(j != null){ [b[i], b[j]] = [b[j], b[i]]; at = j; msg = `Blink: enemy ${TYPE[b[j].t].name} trades places`; break; } }
+      if(j != null){ [b[i], b[j]] = [b[j], b[i]]; at = j; fp.swap = [i, j]; msg = `Blink: enemy ${TYPE[b[j].t].name} on ${sqName(i)} trades places with its ${TYPE[b[i].t].name} on ${sqName(j)}`; break; } }   // v433: says which two pieces and squares
   }
   if(at < 0){ fp.next = (B.enTurns || 0) + 1; save(); return foePowRefresh(); }   // nothing to do yet: it tries again next enemy move
   const speak = () => { if(POWER_LINES[fp.id]) foeSays('p_' + fp.id, POWER_LINES[fp.id][land()] || POWER_LINES[fp.id].street); };
   if(!rally.length) speak();
   fp.uses++; fp.next = P.every ? (B.enTurns || 0) + Math.max(3, P.every - Math.min(2, ngSharp())) : Infinity;   // v403: New Game+ repeats sooner
-  logPos(msg, -1, at, 'fx', rally.length ? {rally} : null); save();
+  const swap = fp.swap; delete fp.swap;
+  logPos(msg, swap ? swap[0] : -1, at, 'fx', rally.length ? {rally} : swap ? {mv:[[swap[0], swap[1]], [swap[1], swap[0]]]} : null); save();   // v433: the review draws the swap
   if(rally.length){
     try{ fxs.rally(); }catch(e){}
     await showRally(rally, msg);
@@ -4170,7 +4171,7 @@ async function foePowerTick(){
   } else {
     drawBoard();
     if(fp.landed){ const L = fp.landed; delete fp.landed; try{ fxs.call(); }catch(e2){} try{ await arriveFx(L); }catch(e2){} }   // v400: they drop in
-    else { const e = document.querySelector(`#board .sq[data-i="${at}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } }
+    else { for(const q of (swap || [at])){ const e = document.querySelector(`#board .sq[data-i="${q}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } } }   // v433: both Blink squares flash
     pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; if(fp.id !== 'call'){ try{ (fp.id === 'bomb' ? fxs.fuse : fxs[fp.id])(); }catch(e2){} } await sleep(calm ? 250 : 600); }   // v396
 
   foePowRefresh();
@@ -5704,7 +5705,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 432;
+const GAME_VERSION = 433;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -14531,11 +14532,13 @@ function drawSnap(sn){
       if(sn.x.rally.includes(i + 8)) cls.push('rally-from');
       if(sn.x.rally.includes(i)) cls.push('rally-to');
     }
+    if(sn.x && sn.x.mv && sn.x.mv.some(([a, b]) => a === i || b === i)) cls.push('snap-thrownt');   // v433 Blink swap squares
     if(sn.x && sn.x.bl){ if(i === sn.x.bl.c){ cls.push('snap-blast'); inner += '<span class="snap-boom" role="img" aria-label="Blast">✹</span>'; } for(const [a, b] of sn.x.bl.mv){ if(i === a) cls.push('snap-thrownf'); if(i === b) cls.push('snap-thrownt'); } }
     if(c === 0) inner += `<span class="coord">${8-r}</span>`;
     h += `<div class="${cls.join(' ')}">${inner}</div>`; }
-  if(sn.x && sn.x.bl && sn.x.bl.mv.length){ const ctr = i => { const [r, c] = rc(i); return [c + .5, r + .5]; };   // arrows from where each thrown piece stood to where it landed
-    h += `<svg class="snap-arrows" viewBox="0 0 8 8" aria-hidden="true">${sn.x.bl.mv.map(([a, b]) => { const [x1, y1] = ctr(a), [x2, y2] = ctr(b), d = Math.hypot(x2 - x1, y2 - y1) || 1, k = .34 / d;
+  const snapMv = (sn.x && (sn.x.mv || (sn.x.bl && sn.x.bl.mv))) || [];   // v433: blast throws and Blink swaps
+  if(snapMv.length){ const ctr = i => { const [r, c] = rc(i); return [c + .5, r + .5]; };   // arrows from where each thrown piece stood to where it landed
+    h += `<svg class="snap-arrows" viewBox="0 0 8 8" aria-hidden="true">${snapMv.map(([a, b]) => { const [x1, y1] = ctr(a), [x2, y2] = ctr(b), d = Math.hypot(x2 - x1, y2 - y1) || 1, k = .34 / d;
       return `<line x1="${x1}" y1="${y1}" x2="${x2 - (x2 - x1) * k}" y2="${y2 - (y2 - y1) * k}" marker-end="url(#snapHead)"/>`; }).join('')}<defs><marker id="snapHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a3c"/></marker></defs></svg>`; }
   el.innerHTML = h;
 }
