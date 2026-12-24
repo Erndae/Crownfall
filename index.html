@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=434"></script>
-<script src="piece-designs.js?v=434"></script>
-<script src="character-style.js?v=434"></script>
-<script src="campaign-opponents.js?v=434"></script>
-<script src="campaign-dialogue.js?v=434"></script>
-<link rel="stylesheet" href="character-style.css?v=434">
+<script src="gameplay-polish.js?v=435"></script>
+<script src="piece-designs.js?v=435"></script>
+<script src="character-style.js?v=435"></script>
+<script src="campaign-opponents.js?v=435"></script>
+<script src="campaign-dialogue.js?v=435"></script>
+<link rel="stylesheet" href="character-style.css?v=435">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=434">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=434">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=434">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=435">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=435">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=435">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=434">
-<link rel="stylesheet" href="ruler-style.css?v=434">
-<link rel="stylesheet" href="gameplay-polish.css?v=434">
-<link rel="stylesheet" href="storybook.css?v=434">
-<link rel="stylesheet" href="outfitter.css?v=434">
+<link rel="stylesheet" href="city-board.css?v=435">
+<link rel="stylesheet" href="ruler-style.css?v=435">
+<link rel="stylesheet" href="gameplay-polish.css?v=435">
+<link rel="stylesheet" href="storybook.css?v=435">
+<link rel="stylesheet" href="outfitter.css?v=435">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4327,7 +4327,8 @@ function hzScan(){   // after each move (yours or the enemy's): pieces that just
    held square: knock you off it (+260 for taking your piece there, +70 for attacking it), or sit on it first (+45);
    crumbling squares: an Armored piece won't step on one (−70 per layer); fog: likes to hide a piece in it (+15). */
 function enemyRootBias(){
-  const o = objOn(), z = hzOn(); if((!o || o.done) && !z && !(B.bombs && B.bombs.length)) return null;
+  const o = objOn(), z = hzOn(), ug = B.armyGrave && !B.armyGrave.done && B.armyGrave.at - (B.enTurns || 0) <= 1 ? B.armyGrave : null;   // v435: your Undead piece is about to rise
+  if((!o || o.done) && !z && !(B.bombs && B.bombs.length) && !ug) return null;
   const memo = new Map(), b0 = B.board;
   return (from, to) => { const key = from * 64 + to; if(memo.has(key)) return memo.get(key);
     const p = b0[from]; let v = 0; if(!p){ memo.set(key, 0); return 0; }
@@ -4348,6 +4349,8 @@ function enemyRootBias(){
         if(!cover) v -= p.sh > 0 ? 40 : ({Q:9, R:5, B:3, N:3, P:1}[p.t] || 0) * 100; } }   // v410: never walks into an open volley, likes an altar
     for(const bm of (B.bombs || [])){ if(bm.at - (B.enTurns || 0) > 1 || p.t === 'K') continue; const val = ({Q:9, R:5, B:3, N:3, P:1}[p.t] || 0) * 100, zone = j => j === bm.sq ? (p.sh > 0 ? .25 : 1) : BLAST_RING(bm.sq).includes(j) ? (p.sh > 0 ? .1 : .3) : 0;
       v += (zone(from) - zone(to)) * val; }   // v401: get clear of a charge about to blow, never step into it
+    if(ug && p.t !== 'K' && !nb[ug.sq]){ const nb3 = nb.slice(); nb3[ug.sq] = {...ug.p}; if(attacksOn(nb3, 'me').includes(to) && !attacksOn(nb3, 'en').includes(to) && !(p.sh > 0))
+        v -= ({Q:9, R:5, B:3, N:3, P:1}[p.t] || 0) * 60; }   // v435: don't park a loose piece where your rising piece will hit it
     memo.set(key, v); return v; };
 }
 function thrallDown(){
@@ -5711,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 434;
+const GAME_VERSION = 435;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -5949,6 +5952,7 @@ const CFAI = (() => {
   const P = 1, N = 2, BI = 3, R = 4, Q = 5, K = 6, ME = 8, THN = 16, ARM = 32;
   const T2C = {P, N, B:BI, R, Q, K}, C2T = ['', 'P', 'N', 'B', 'R', 'Q', 'K'];
   const VAL = [0, 100, 320, 330, 500, 900, 0];
+  const ARMV = [0, 60, 70, 75, 115, 200, 0];   // v435: an Armor layer is worth more on a bigger piece (was a flat 60), so breaking one on a Queen or Rook is worth going for
   const MATE = 100000, LONE = 60000, INF = 1e9;
   const KN = [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]], KG = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
   const ORTH = [[1,0],[-1,0],[0,1],[0,-1]], DIAG = [[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -6099,8 +6103,8 @@ const CFAI = (() => {
     const pawnsEn = new Int8Array(8), pawnsMe = new Int8Array(8);        // pawn counts per file
     let kEn = -1, kMe = -1;
     for(let i = 0; i < 64; i++){ const x = s[i]; if(!x) continue; const t = x & 7;
-      if(x & ME){ if(t === K){ kMe = i; continue; } matMe += VAL[t] + ((x >> 5) & 3) * 60; if(t !== P) heavyMe += VAL[t]; if(t === Q) qMe = i; if(t === P) pawnsMe[i & 7]++; }
-      else { if(t === K){ kEn = i; continue; } matEn += VAL[t] + ((x >> 5) & 3) * 60 /* v257: its own Armor counts */; if(t !== P) heavyEn += VAL[t]; if(t === Q) qEn = i; if(t === P) pawnsEn[i & 7]++; } }
+      if(x & ME){ if(t === K){ kMe = i; continue; } matMe += VAL[t] + ((x >> 5) & 3) * ARMV[t]; if(t !== P) heavyMe += VAL[t]; if(t === Q) qMe = i; if(t === P) pawnsMe[i & 7]++; }
+      else { if(t === K){ kEn = i; continue; } matEn += VAL[t] + ((x >> 5) & 3) * ARMV[t] /* v257: its own Armor counts (v435: by piece) */; if(t !== P) heavyEn += VAL[t]; if(t === Q) qEn = i; if(t === P) pawnsEn[i & 7]++; } }
     if(kMe >= 0 && matMe === 0) return LONE;                                // Lone King: the player's army is gone
     const endgame = heavyEn + heavyMe < 2600;
     // piece squares + passed pawns
