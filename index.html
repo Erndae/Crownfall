@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=433"></script>
-<script src="piece-designs.js?v=433"></script>
-<script src="character-style.js?v=433"></script>
-<script src="campaign-opponents.js?v=433"></script>
-<script src="campaign-dialogue.js?v=433"></script>
-<link rel="stylesheet" href="character-style.css?v=433">
+<script src="gameplay-polish.js?v=434"></script>
+<script src="piece-designs.js?v=434"></script>
+<script src="character-style.js?v=434"></script>
+<script src="campaign-opponents.js?v=434"></script>
+<script src="campaign-dialogue.js?v=434"></script>
+<link rel="stylesheet" href="character-style.css?v=434">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=433">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=433">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=433">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=434">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=434">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=434">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=433">
-<link rel="stylesheet" href="ruler-style.css?v=433">
-<link rel="stylesheet" href="gameplay-polish.css?v=433">
-<link rel="stylesheet" href="storybook.css?v=433">
-<link rel="stylesheet" href="outfitter.css?v=433">
+<link rel="stylesheet" href="city-board.css?v=434">
+<link rel="stylesheet" href="ruler-style.css?v=434">
+<link rel="stylesheet" href="gameplay-polish.css?v=434">
+<link rel="stylesheet" href="storybook.css?v=434">
+<link rel="stylesheet" href="outfitter.css?v=434">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4334,8 +4334,14 @@ function enemyRootBias(){
     const nb = b0.slice(); nb[to] = p; nb[from] = null;
     if(o && !o.done && o.k === 'mark'){ const at = nb.findIndex(q => q && q.side === 'en' && q.id === o.id);
       if(at >= 0 && attacksOn(nb, 'me').includes(at)) v -= attacksOn(nb, 'en').includes(at) ? 110 : 260; }
-    if(o && !o.done && o.k === 'hold'){ const mine = b0[o.sq] && b0[o.sq].side === 'me';
-      if(mine && to === o.sq) v += 260; else if(mine && attacksOn(nb, 'en').includes(o.sq)) v += 70; else if(!b0[o.sq] && to === o.sq) v += 45; }
+    if(o && !o.done && o.k === 'hold'){ const mine = b0[o.sq] && b0[o.sq].side === 'me', n = Math.min(2, o.n || 0);
+      // v434: the enemy knows the hold count. With your piece on the square it must get it off (capture or knock it back),
+      // and the closer you are to winning the more it will pay for that; at 2 of 3 it does it at any price.
+      if(mine && to === o.sq) v += [600, 1500, 9000][n];
+      else if(mine && attacksOn(nb, 'en').includes(o.sq)) v += [90, 200, 400][n];
+      else if(!b0[o.sq]){ const yoursNear = attacksOn(b0, 'me').includes(o.sq) || b0.some((q, i) => q && q.side === 'me' && q.t === 'P' && i - 8 === o.sq);
+        if(to === o.sq) v += yoursNear ? 220 : 60;   // stand on it itself so you can't
+        else if(yoursNear && attacksOn(nb, 'en').includes(o.sq)) v += 80; } }   // or guard it before you step in
     if(z && z.sq.includes(to) && !z.gone.includes(to)){ if(z.k === 'crumble') v -= 70 * (p.sh || 0); if(z.k === 'fog') v += 15; if(z.k === 'altar') v += 60;
       if(z.k === 'arrow' && p.t !== 'K'){ const nb2 = b0.slice(); nb2[to] = p; nb2[from] = null; const [r, c] = rc(to); let cover = false;
         for(let dr = -1; dr <= 1; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if((dr || dc) && rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && nb2[rr * 8 + cc] && nb2[rr * 8 + cc].side === p.side) cover = true; }
@@ -5705,7 +5711,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 433;
+const GAME_VERSION = 434;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
