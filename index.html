@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=445"></script>
-<script src="piece-designs.js?v=445"></script>
-<script src="character-style.js?v=445"></script>
-<script src="campaign-opponents.js?v=445"></script>
-<script src="campaign-dialogue.js?v=445"></script>
-<link rel="stylesheet" href="character-style.css?v=445">
+<script src="gameplay-polish.js?v=446"></script>
+<script src="piece-designs.js?v=446"></script>
+<script src="character-style.js?v=446"></script>
+<script src="campaign-opponents.js?v=446"></script>
+<script src="campaign-dialogue.js?v=446"></script>
+<link rel="stylesheet" href="character-style.css?v=446">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=445">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=445">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=445">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=446">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=446">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=446">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=445">
-<link rel="stylesheet" href="ruler-style.css?v=445">
-<link rel="stylesheet" href="gameplay-polish.css?v=445">
-<link rel="stylesheet" href="storybook.css?v=445">
-<link rel="stylesheet" href="outfitter.css?v=445">
+<link rel="stylesheet" href="city-board.css?v=446">
+<link rel="stylesheet" href="ruler-style.css?v=446">
+<link rel="stylesheet" href="gameplay-polish.css?v=446">
+<link rel="stylesheet" href="storybook.css?v=446">
+<link rel="stylesheet" href="outfitter.css?v=446">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5714,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 445;
+const GAME_VERSION = 446;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8265,6 +8265,7 @@ async function olHost(lobby, rm){
       poll = setInterval(async () => { if(done) return; let o = null; try{ o = await olReq(`${rm.id}/moves/rm_${opp}`, 'GET'); }catch(e){}
         if(o && o.id && o.id !== id && rm.role === 'guest' && !done){ close(true); olJoin(o.id, true); } }, 3000); }
     const url = olLink(id);
+    if(olIOSBrowser()) m.querySelector('.olwait').insertAdjacentHTML('beforebegin', '<p class="muted oltip">Tip: play from Crownfall on your Home Screen to get “your move” alerts.</p>');   // v446
     m.querySelector('.olmsg').textContent = rm ? 'Rematch sent. It starts when your friend accepts. If they closed the game, send them this link.' : 'Send your friend this link. They pick a build, and the match starts when they join.';
     m.querySelector('.ollink').hidden = false; m.querySelector('#olurl').value = url;
     m.querySelector('.olsum').innerHTML = olVsCard(pick.build, null) + olBoardCard(pick.board, hz);
@@ -8279,8 +8280,34 @@ async function olHost(lobby, rm){
   }catch(e){ if(done) return; m.querySelector('.olmsg').textContent = olFail(e); m.querySelector('.ollink').hidden = true; (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
 // guest: opened a link
-async function olJoin(id, rematch){
+/* v446: iPhone opens a match link in Safari, never in the Home Screen app, and only the app gets "your move" alerts.
+   So in Safari the link shows a join code to enter in the app (Play a friend > Join with a code), or you can play right there without alerts. */
+const olIOSBrowser = () => { try{ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return ios && !(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }catch(e){ return false; } };
+const olCodeShow = id => id.slice(0, 5) + ' ' + id.slice(5);
+const olCodeRead = t => { t = String(t || '').toLowerCase(); const m = t.match(/join=([a-z0-9]{6,20})/); return m ? m[1] : t.replace(/[^a-z0-9]/g, ''); };
+function olHandoff(id){
+  const m = modal(`<h2>Crown Match</h2><p class="olmsg">Your friend challenged you! To get “your move” alerts on iPhone, play from the Crownfall app on your Home Screen.</p>
+    <div class="olcode" aria-label="Join code">${olCodeShow(id)}</div>
+    <ol class="olsteps"><li>Tap <b>Copy code</b>.</li><li>No Crownfall icon on your Home Screen yet? In Safari tap <b>Share → Add to Home Screen</b>.</li><li>Open Crownfall from your Home Screen, tap <b>Play a friend → Join with a code</b>, and paste.</li></ol>
+    <button class="btn" id="olcp">Copy code</button><button class="btn ghost" id="olhere">Play here without alerts</button><button class="btn ghost" id="olno">Close</button>`, '#olno');
+  m.classList.add('olmodal');
+  m.querySelector('#olcp').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(id); b.textContent = 'Copied'; }catch(_){ b.textContent = 'Code: ' + olCodeShow(id); } };
+  m.querySelector('#olhere').onclick = () => { m.remove(); olJoin(id, false, true); };
+}
+function olCodeJoin(){
+  const m = modal(`<h2>Join with a code</h2><p class="olmsg">Paste or type the code from your friend’s link.</p><input id="olcin" class="olcin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="abcde fghjk" aria-label="Join code">
+    <div class="olbtns"><button class="btn ghost" id="olpaste">Paste</button><button class="btn" id="olgo">Join</button></div><p class="muted olerr" role="status"></p><button class="btn ghost" id="olno">Cancel</button>`, '#olno');
+  m.classList.add('olmodal');
+  const inp = m.querySelector('#olcin'), err = m.querySelector('.olerr');
+  const go = () => { const id = olCodeRead(inp.value); if(!/^[a-z0-9]{6,20}$/.test(id)){ err.textContent = 'That doesn’t look like a join code.'; return; } m.remove(); olJoin(id, false, true); };
+  m.querySelector('#olgo').onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+  m.querySelector('#olpaste').onclick = async () => { try{ inp.value = olCodeShow(olCodeRead(await navigator.clipboard.readText())); }catch(e){ err.textContent = 'Couldn’t paste. Press and hold the box and tap Paste.'; inp.focus(); } };
+  setTimeout(() => { try{ inp.focus(); }catch(e){} }, 50);
+}
+async function olJoin(id, rematch, here){
   const st = olOpen(); if(st && st.M.online.id === id) return olResume();
+  if(!rematch && !here && olIOSBrowser()) return olHandoff(id);   // v446
   const m = modal(`<h2>Crown Match</h2><p class="olmsg">Finding the match…</p><button class="btn ghost" id="olno">Close</button>`, null);
   m.classList.add('olmodal');
   let gone = false; m.querySelector('#olno').onclick = () => { gone = true; m.remove(); };
@@ -8428,7 +8455,7 @@ function olPickSet(p){ try{ localStorage.setItem('crownfall-ol-pick', JSON.strin
 function olPicker(host, intro){
   return new Promise(res => {
     const p = olPickGet();
-    const m = modal(`<h2>${host ? 'Play a friend' : 'Crown Match'}</h2>${intro || (host ? '<p class="olmsg">The board is drawn at random when you make the link.</p>' : '')}<div class="olpick"></div><div class="olact"><button class="btn" id="olok">${host ? 'Make the match link' : 'Join the match'}</button><button class="btn ghost" id="olno">${host ? 'Cancel' : 'Not now'}</button></div>`, null);
+    const m = modal(`<h2>${host ? 'Play a friend' : 'Crown Match'}</h2>${intro || (host ? '<p class="olmsg">The board is drawn at random when you make the link.</p>' : '')}<div class="olpick"></div><div class="olact"><button class="btn" id="olok">${host ? 'Make the match link' : 'Join the match'}</button>${host ? '<button class="btn ghost" id="olcode">Join with a code</button>' : ''}<button class="btn ghost" id="olno">${host ? 'Cancel' : 'Not now'}</button></div>`, null);
     m.classList.add('olmodal', 'olpickmodal');
     const draw = () => { m.querySelector('.olpick').innerHTML = olPickHTML(p.build, p.board, host);
       m.querySelectorAll('.olb').forEach(b => b.onclick = () => { p.build = b.dataset.b; olPickSet(p); draw(); });
@@ -8436,6 +8463,7 @@ function olPicker(host, intro){
     draw();
     m.querySelector('#olok').onclick = () => { m.remove(); res(p); };
     m.querySelector('#olno').onclick = () => { m.remove(); res(null); };
+    { const c = m.querySelector('#olcode'); if(c) c.onclick = () => { m.remove(); res(null); olCodeJoin(); }; }   // v446
   });
 }
 /* v441 CROWN METER (Play a friend only). Online, the win is checkmate (or your friend's army or moves running out, or a concession);

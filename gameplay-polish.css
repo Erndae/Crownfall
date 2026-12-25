@@ -1282,3 +1282,10 @@ body[data-online] #pbar{display:none!important}
 /* v443 friend away */
 #olAway{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:25;width:min(360px,calc(100% - 24px));box-sizing:border-box;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:10px 12px;border-radius:12px;background:rgba(20,14,30,.95);border:1px solid #ffe14d;color:#f4ead2;font-size:14px;box-shadow:0 8px 24px #000a}
 #olAway .btn{margin:0;width:100%}
+/* v446 join code hand-off */
+.olmodal .olcode{margin:6px auto 10px;padding:10px 14px;border-radius:10px;border:1px dashed #ffe14d;background:rgba(0,0,0,.4);color:#ffe9a8;font:700 24px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;user-select:all}
+.olmodal .olsteps{margin:0 0 10px;padding-left:20px;font-size:13.5px;line-height:1.4;color:#e8dfc6}
+.olmodal .olsteps li{margin:3px 0}
+.olmodal .olcin{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(255,225,77,.5);background:rgba(0,0,0,.45);color:#ffe9a8;font:700 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;margin:0 0 10px}
+.olmodal .oltip{margin:8px 0 0;text-align:center;font-size:12.5px}
+.olmodal .olerr{min-height:1em;margin:6px 0 0;text-align:center}
