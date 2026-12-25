@@ -4,7 +4,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=406&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 assert.equal(E('PRACTICE.length'),12);   // v410: + arrow slits, altars
-assert(src.includes('<button class="trow" id="pracb"><span>Practice</span>')&&src.includes("if(pb) pb.onclick = () => practiceMenu();"));
+assert((src.includes('<button class="trow" id="pracb"><span>Practice</span>')||src.includes('<button class="tplaybtn" id="pracb">'))&&src.includes("if(pb) pb.onclick = () => practiceMenu();"));
 assert(src.includes("function matchWrite(){ if(MATCH && (MATCH.ruler || MATCH.oldgame || MATCH.practice)) return;"),'practice is never saved');
 assert(src.includes("if(MATCH.practice) return practiceResult();"));
 assert(src.includes("if(MATCH && !MATCH.practice){ box.innerHTML = ''; return; }"),'practice shows its cards');

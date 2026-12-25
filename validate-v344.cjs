@@ -5,7 +5,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=344&&sw.includes("'c
 const t=src.slice(src.indexOf('function title(){'),src.indexOf('/* v262 SAVE CODE'));
 assert(t.includes('<section class="screen tsheet-screen"'));
 assert(t.includes('<button class="btn contbtn tmaincta" id="cont">')&&t.includes("${camp.cont ? '' : `<button class=\"btn contbtn tmaincta\" id=\"new\">New Campaign"));
-assert(t.includes('<div class="tsheet">'));
+assert(t.includes('<div class="tsheet">')||t.includes('<div class="tgrid">'));   // (v440: a 2x2 collection grid)
 for(const id of ['new','lands','achb','customCharacter','how','tsettings'])assert(t.includes(`id="${id}"`),id);
 assert(!/modecard|titlenav|gbtns/.test(t),'the old boxes are gone');
 assert(t.includes('<div class="tfoot"><button class="tlink" id="how">How to play</button>'));

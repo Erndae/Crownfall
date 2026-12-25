@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=439"></script>
-<script src="piece-designs.js?v=439"></script>
-<script src="character-style.js?v=439"></script>
-<script src="campaign-opponents.js?v=439"></script>
-<script src="campaign-dialogue.js?v=439"></script>
-<link rel="stylesheet" href="character-style.css?v=439">
+<script src="gameplay-polish.js?v=440"></script>
+<script src="piece-designs.js?v=440"></script>
+<script src="character-style.js?v=440"></script>
+<script src="campaign-opponents.js?v=440"></script>
+<script src="campaign-dialogue.js?v=440"></script>
+<link rel="stylesheet" href="character-style.css?v=440">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=439">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=439">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=439">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=440">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=440">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=440">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=439">
-<link rel="stylesheet" href="ruler-style.css?v=439">
-<link rel="stylesheet" href="gameplay-polish.css?v=439">
-<link rel="stylesheet" href="storybook.css?v=439">
-<link rel="stylesheet" href="outfitter.css?v=439">
+<link rel="stylesheet" href="city-board.css?v=440">
+<link rel="stylesheet" href="ruler-style.css?v=440">
+<link rel="stylesheet" href="gameplay-polish.css?v=440">
+<link rel="stylesheet" href="storybook.css?v=440">
+<link rel="stylesheet" href="outfitter.css?v=440">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5714,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 439;
+const GAME_VERSION = 440;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8717,18 +8717,19 @@ function title(){
       </div><button class="btn contbtn tmaincta" id="cont">Continue Campaign</button>` : ''}
       ${camp.cont ? '' : `<button class="btn contbtn tmaincta" id="new">New Campaign<small>Five lands · claim the crowns</small></button>`}
     </div>
-    <div class="tsheet">
-      <button class="trow landsbtn" id="lands"><span>${inC ? `${crownRow(PACK)} Journey` : 'Campaign Journey'}</span><i>${inC ? `${worldCrowns()} of ${WORLD_TOTAL} crowns ›` : '›'}</i></button>
-      <button class="trow" id="pracb"><span>Practice</span><i>Try the rules ›</i></button>   <!-- v406 -->
-      <button class="trow" id="olb"><span>Play a friend</span><i>${olOpen() ? 'Back to your match ›' : 'Online ›'}</i></button>   <!-- v437 -->
-      <button class="trow" id="fgb"><span>Field guide</span><i>${(() => { try{ return Object.keys(ACH.fg || {}).length; }catch(e){ return 0; } })()} found ›</i></button>   <!-- v407 -->
-      <button class="trow" id="achb"><span>Achievements</span><i>${inC ? `${Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length} / ${ACHS.length} ›` : '›'}</i></button>
-      <button class="trow character-menu" id="customCharacter"><span><span class="runner-portrait" aria-hidden="true">${runnerPortrait()}</span><span class="character-label">${inC?'Character':'Customize'}${inC && worldCrowns() ? `<small>${runnerTitle()}</small>` : ''}</span></span><i aria-hidden="true">›</i></button>
-      ${camp.cont ? `<button class="trow new-campaign-row" id="new"><span>New Campaign</span><i aria-hidden="true">›</i></button>` : ''}
+    <div class="tplay">   <!-- v440: the ways to play, then your collection -->
+      <button class="tplaybtn${olOpen() ? ' live' : ''}" id="olb"><span class="tic">${TICON.duel}</span><b>Play a friend</b><small>${olOpen() ? 'Back to your match' : 'Challenge a friend'}</small></button>
+      <button class="tplaybtn" id="pracb"><span class="tic">${TICON.prac}</span><b>Practice</b><small>Try the rules</small></button>
+    </div>
+    <div class="tgrid">
+      <button class="ttile" id="lands"><span class="tic">${TICON.crown}</span><b>Journey</b><small>${inC ? `${worldCrowns()} of ${WORLD_TOTAL} crowns` : 'Campaign'}</small></button>
+      <button class="ttile" id="fgb"><span class="tic">${TICON.book}</span><b>Field guide</b><small>${(() => { try{ return Object.keys(ACH.fg || {}).length; }catch(e){ return 0; } })()} found</small></button>
+      <button class="ttile" id="achb"><span class="tic">${TICON.trophy}</span><b>Achievements</b><small>${inC ? `${Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length} / ${ACHS.length}` : 'See them all'}</small></button>
+      <button class="ttile character-menu" id="customCharacter"><span class="runner-portrait" aria-hidden="true">${runnerPortrait()}</span><b>${inC ? 'Character' : 'Customize'}</b><small>${inC && worldCrowns() ? runnerTitle() : 'Your runner'}</small></button>
     </div>
     ${inC && hardWon() ? `<p class="titlehard">${hardMarkHTML()}</p>` : ''}
-    <div class="tfoot"><button class="tlink" id="how">How to play</button><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button><button class="tlink" id="campaign-record">Records</button></div>
-    <p class="savebadge">${saveBadgeText()} · ${backupAgo()}</p>
+    <div class="tfoot"><button class="tlink" id="how">How to play</button><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button><button class="tlink" id="campaign-record">Records</button></div>${camp.cont ? '<button class="tlink tnew" id="new">Start a new campaign</button>' : ''}
+    ${inC && hasCampaign() && backupStale() ? `<button class="tbacknudge" id="tback">Back up now<small>${saveBadgeText()} · ${backupAgo()}</small></button>` : `<p class="savebadge">${saveBadgeText()} · ${backupAgo()}</p>`}
     <div class="gver" id="gver">Crownfall ${VERSION_LABEL()}</div>
   </section>`;
   { const c = $('#cont'); if(c) c.onclick = () => inC ? continueCampaign() : goMode('campaign', 'cont'); }
@@ -8741,6 +8742,7 @@ function title(){
   { const fb = $('#fgb'); if(fb) fb.onclick = () => fgGuide(); }   // v407
   setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
   $('#campaign-record').onclick = () => campaignRecord();
+  { const tb = $('#tback'); if(tb) tb.onclick = () => saveCodeScreen(); }   // v440
   $('#how').onclick = () => howTo(false);
   $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
   setTimeout(backupNudge, 900);   // v285
@@ -8812,6 +8814,15 @@ const bkGet = () => { try{ const x = JSON.parse(localStorage.getItem(BK_KEY) || 
 const bkSet = x => { try{ localStorage.setItem(BK_KEY, JSON.stringify(x)); }catch(e){} };
 function backupMark(){ const b = bkGet(); b.at = Date.now(); delete b.due; bkSet(b); }
 function backupDue(why){ try{ if(MATCH || (RUN && RUN.gauntlet)) return; }catch(e){} const b = bkGet(); if(b.off) return; b.due = {why, ts:Date.now()}; bkSet(b); }
+const backupStale = () => { const at = +bkGet().at || 0; return !at || Date.now() - at > 7 * 864e5; };   // v440: a week or more since your last backup
+// v440 title icons (drawn here in the game's gold, no image files)
+const TICON = (() => { const g = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  return {
+    crown:g('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path d="M5 21h14"/>'),
+    book:g('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5c-.8 0-1.5.5-1.5 1.2z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.5 1.5 1.2z"/><path d="M7 8h2M15 8h2M7 11h2M15 11h2"/>'),
+    trophy:g('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/>'),
+    duel:g('<path d="M4 4l9 9M4 4v3.5M4 4h3.5"/><path d="M20 4l-9 9M20 4v3.5M20 4h-3.5"/><path d="M7 14l3 3M17 14l-3 3M5.5 18.5l2-2M18.5 18.5l-2-2"/>'),
+    prac:g('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>')}; })();
 function backupAgo(){ const at = +bkGet().at || 0; if(!at) return 'never backed up'; const d = Math.floor((Date.now() - at) / 864e5);
   return d < 1 ? 'backed up today' : d === 1 ? 'backed up yesterday' : `backed up ${d} days ago`; }
 function backupNudge(){
