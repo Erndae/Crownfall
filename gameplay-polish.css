@@ -1359,3 +1359,27 @@ body[data-online] #pbar{display:none!important}
 /* v450 locked army colors */
 .character-option.locked{opacity:.55}
 .character-option.locked .character-swatch{display:flex;align-items:center;justify-content:center;font-size:12px}
+/* v451 quick reactions */
+.olhud{position:relative}
+.olrxt{display:block;margin:3px auto 0;width:44px;height:30px;border-radius:15px;border:1px solid rgba(255,225,77,.45);background:rgba(0,0,0,.35);font-size:15px;line-height:1;cursor:pointer;padding:0}
+.olrx{position:fixed;left:50%;transform:translateX(-50%);z-index:60;max-width:calc(100vw - 12px);box-sizing:border-box;display:flex;gap:6px;padding:6px;border-radius:14px;background:rgba(20,14,30,.96);border:1px solid #ffe14d;box-shadow:0 8px 20px #000a;white-space:nowrap}
+.olrxb{min-height:40px;padding:0 9px;flex:0 1 auto;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f4ead2;font:600 13.5px/1 var(--body,system-ui,sans-serif);cursor:pointer}
+.olbub{position:fixed;z-index:59;max-width:46vw;padding:7px 11px;border-radius:14px;background:#fff6dc;color:#2a1a00;font:700 14px/1.2 var(--body,system-ui,sans-serif);box-shadow:0 6px 16px #000a;animation:olbubin .25s ease-out;transition:opacity .4s}
+.olbub.me{border-top-left-radius:4px}
+.olbub.en{border-top-right-radius:4px;background:#ffe0ee}
+.olbub.out{opacity:0}
+@keyframes olbubin{from{transform:translateY(-6px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.olbub{animation:none}}
+/* v451 your matches */
+.olgh{margin:4px 0 6px;font-size:15px;color:#ffe14d}
+.olgames{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.olgame{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;text-align:left;cursor:pointer}
+.olgame .olfrn{flex:1}
+.olgame.mine{border-color:#ffe14d;background:rgba(255,225,77,.1)}
+.olgame.mine .olturn{color:#ffe14d;font-weight:700}
+.olgo{font-size:22px;opacity:.6}
+.olch.olon{min-width:0}
+.olch[disabled]{opacity:.45}
+.olgame .olcrest{width:34px;height:34px;flex:none}.olgame .olcrest svg{width:100%;height:100%}
+.olgame .olpfp{box-shadow:0 0 0 1.5px rgba(255,61,154,.6)}
+.olgame b{font-family:var(--display);font-weight:400;font-size:16px}

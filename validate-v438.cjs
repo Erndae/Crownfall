@@ -5,7 +5,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=438&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 const armies=JSON.parse(E(`JSON.stringify(Object.keys(OL_BUILDS).map(k=>{ const a=olArmyBoard(k,'iron'); const mine=a.b.filter(p=>p&&p.side==='me'); return [k, mine.length, mine.filter(p=>p.sh).map(p=>p.t).join(''), a.roster.length, a.b[60].t, a.b[4].t]; }))`));
-assert.deepEqual(armies,[['iron',16,'RQR',16,'K','K'],['cavalry',16,'',16,'K','K'],['storm',16,'PP',16,'K','K'],['twin',12,'',12,'K','K']]);
+assert.deepEqual(armies,[['iron',16,'Q',16,'K','K'],['cavalry',16,'NNNN',16,'K','K'],['storm',16,'PP',16,'K','K'],['twin',14,'',14,'K','K']]);   // (v451 balance)
 // the same power, computed on the host (its own) and on the guest (the friend's), lands on the same squares
 const run=E(`(async()=>{ const out=[];
   for(const pw of ['shield','blink','rally','call']){

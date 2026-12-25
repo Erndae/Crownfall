@@ -7,7 +7,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=439&&sw.includes("'c
 const r=JSON.parse(E(`JSON.stringify({army:(olArmyMini('twin').match(/<i /g)||[]).length, pcs:(olArmyMini('twin').match(/<svg/g)||[]).length, arm:(olArmyMini('iron').match(/ arm"/g)||[]).length,
   board:(olBoardMini('arrow',[17,41]).match(/ hz arrow/g)||[]).length, vs:olVsCard('iron',null).includes('Picking a build'),
   hud:(()=>{ MATCH={online:{builds:{me:'cavalry',en:'storm'},bd:'altar',oppSc:340}}; const h=olHud(); return [h.includes('Cavalry'),h.includes('Pawn Storm'),h.includes('Temple altars'),h.includes('id="olOpp">340'),h.includes('olPwMe'),h.includes('olPwEn')]; })()})`));
-assert.equal(r.army,16); assert.equal(r.pcs,12,'Twin Queens: 8 back + 4 Pawns'); assert.equal(r.arm,3,'Iron Guard: Queen and Rooks armored');
+assert.equal(r.army,16); assert.equal(r.pcs,14,'Twin Queens: 8 back + 6 Pawns (v451)'); assert.equal(r.arm,1,'Iron Guard: Queen armored (v451)');
 assert.equal(r.board,2); assert(r.vs); assert.deepEqual(r.hud,[true,true,true,true,true,true]);
 assert(src.includes('class="olvs olfin"'),'head-to-head result');
 console.log('PASS: v439 Play a friend look: army previews, challenge card with board, versus bar, head-to-head result, version.');
