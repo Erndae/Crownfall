@@ -8,5 +8,5 @@ assert(src.includes('<button class="trow" id="pracb"><span>Practice</span>')&&sr
 assert(src.includes("function matchWrite(){ if(MATCH && (MATCH.ruler || MATCH.oldgame || MATCH.practice)) return;"),'practice is never saved');
 assert(src.includes("if(MATCH.practice) return practiceResult();"));
 assert(src.includes("if(MATCH && !MATCH.practice){ box.innerHTML = ''; return; }"),'practice shows its cards');
-for(const f of ['foePowerOn','eliteTrait','objOn','hzOn']) assert(src.includes(`function ${f}(){\n  if(typeof B !== 'undefined' && B && B.prac)`),f+' reads the lesson');
+for(const f of ['foePowerOn','eliteTrait','objOn','hzOn']) assert(src.includes(`function ${f}(){\n  if(typeof B !== 'undefined' && B && B.prac)`)||src.includes(`function ${f}(){\n  if(typeof B !== 'undefined' && B && (B.prac ||`),f+' reads the lesson');   // (v438: hzOn also online)
 console.log('PASS: v406 practice board (10 lessons, title row, never saved, own result screen, cards shown, lesson rules), version.');

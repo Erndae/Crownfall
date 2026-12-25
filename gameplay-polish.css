@@ -1164,3 +1164,17 @@ body[data-pack] #app .shopscr .stall .relics .relic .rn{color:#efe4cf!important;
 body[data-online] .pstats>div:has(#sw),body[data-online] #tacBtn{display:none}
 body[data-online] #swapBtn{display:none}
 body[data-online] .actions #quit{grid-column:1/-1;width:100%}
+/* v438 online builds */
+.olpickmodal{max-height:calc(100dvh - 24px);overflow-y:auto}
+.olmodal .olh{margin:10px 0 6px;font-size:15px}
+.olmodal .olbuilds,.olmodal .olboards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.olmodal .olb,.olmodal .olbd{min-height:44px;padding:7px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);color:#f4ead2;text-align:left;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
+.olmodal .olb b{display:block;font-size:14px}
+.olmodal .olb small{display:block;margin-top:2px;color:#cfc4a8;font-size:12px;font-weight:500}
+.olmodal .olb.on,.olmodal .olbd.on{border-color:#ffe14d;box-shadow:0 0 0 1px #ffe14d inset;background:rgba(255,225,77,.12)}
+.olmodal .oldesc{margin:6px 0 2px;font-size:13px;line-height:1.35;color:#e8dfc6}
+.olmodal .olpow{display:block;margin-top:3px;color:#cfe6ff}
+.olmodal .olsum{margin:6px 0 2px;text-align:center;font-size:13px}
+.olmodal .olpick+.btn{margin-top:12px}
+#olPw{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+#olPw .olpw.me{border-color:#7fe3a0;color:#bff5d0}

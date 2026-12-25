@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=437"></script>
-<script src="piece-designs.js?v=437"></script>
-<script src="character-style.js?v=437"></script>
-<script src="campaign-opponents.js?v=437"></script>
-<script src="campaign-dialogue.js?v=437"></script>
-<link rel="stylesheet" href="character-style.css?v=437">
+<script src="gameplay-polish.js?v=438"></script>
+<script src="piece-designs.js?v=438"></script>
+<script src="character-style.js?v=438"></script>
+<script src="campaign-opponents.js?v=438"></script>
+<script src="campaign-dialogue.js?v=438"></script>
+<link rel="stylesheet" href="character-style.css?v=438">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=437">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=437">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=437">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=438">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=438">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=438">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=437">
-<link rel="stylesheet" href="ruler-style.css?v=437">
-<link rel="stylesheet" href="gameplay-polish.css?v=437">
-<link rel="stylesheet" href="storybook.css?v=437">
-<link rel="stylesheet" href="outfitter.css?v=437">
+<link rel="stylesheet" href="city-board.css?v=438">
+<link rel="stylesheet" href="ruler-style.css?v=438">
+<link rel="stylesheet" href="gameplay-polish.css?v=438">
+<link rel="stylesheet" href="storybook.css?v=438">
+<link rel="stylesheet" href="outfitter.css?v=438">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4292,7 +4292,7 @@ const HAZARDS = {street:{k:'toll', n:2, name:'Toll square', tip:'You pay $1 each
   fantasy:{k:'fog', n:4, name:'Fog', tip:'An enemy piece in the fog stays hidden until one of your pieces is next to it.'},
   throne:{k:'crumble', n:3, name:'Crumbling square', tip:'The first piece to stop here loses all its Armor, and the square crumbles.'}};
 function hzOn(){
-  if(typeof B !== 'undefined' && B && B.prac){ if(B.hz) fgSeen('hz_' + B.hz.k); return B.hz || null; }   // v406 practice
+  if(typeof B !== 'undefined' && B && (B.prac || (typeof MATCH !== 'undefined' && MATCH && MATCH.online))){ if(B.hz) fgSeen('hz_' + B.hz.k); return B.hz || null; }   // v406 practice (v438: and online)
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || oldGame() || (RUN.ante || 1) < 2) return null;
     if(B.hz !== undefined) return B.hz; const H = HAZARDS[land()]; if(!H || !newRules()){ B.hz = null; return null; }
     let h = 5; for(const ch of (RUN.circuit || '') + RUN.ante + (B.target || 0)) h = (h * 41 + ch.charCodeAt(0)) >>> 0;
@@ -5714,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 437;
+const GAME_VERSION = 438;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7150,7 +7150,7 @@ async function offerFinalStand(fs){
   try{ const m = modal(`<h2>Final Stand</h2><p>Your King has nowhere to go. Once per fight, a Pawn can rush in: your Pawn on <b>${sqName(fs.from)}</b> takes the place of the Armored ${TYPE[B.board[fs.to].t].name} on <b>${sqName(fs.to)}</b> and knocks it back to <b>${sqName(fs.kb)}</b>.</p><button class="btn" id="fsGo">Make the Final Stand</button>`, null);
     await new Promise(res => { m.querySelector('#fsGo').onclick = () => { m.remove(); res(); }; });
     fs = finalStand(B.board, 'me'); if(!fs){ return; }   // v436: still valid when tapped?
-    busy = true; if(olOn()) B.olOut = {fs:1}; await runFinalStand('me', fs); B.moveCount = (B.moveCount || 0) + 1; save(); updateHud(); busy = false; await enemyPhase(fs.to);
+    busy = true; if(olOn()) B.olOut = {fs:1, pre:olSnap()}; await runFinalStand('me', fs); B.moveCount = (B.moveCount || 0) + 1; save(); updateHud(); busy = false; await enemyPhase(fs.to);
   }finally{ fsAsking = false; } }
 function anyLegal(b, side){ for(let i=0;i<64;i++){ const p = b[i]; if(p && p.side === side && legalFor(b, i).length) return true; } return false; }
 // A legal move or a swap that frees a move counts as a way out.
@@ -8089,15 +8089,16 @@ function olPump(){
   const m = OL.m, O = MATCH.online, opp = olOpp();
   if(m.end && m.end.by === opp && !MATCH.result) return olRemoteEnd(m.end);
   if(OL.wait){ const mv = m.moves && m.moves['m' + O.n];
-    if(mv && mv.by === opp){ const w = OL.wait; OL.wait = null; O.n++; if(typeof mv.sc === 'number') O.oppSc = mv.sc; olOppShow(); w(mv); }
+    if(mv && mv.by === opp){ const w = OL.wait; OL.wait = null; O.n++; if(typeof mv.sc === 'number') O.oppSc = mv.sc; if(B && typeof mv.b === 'string') B.olSnap = mv.b; olOppShow(); w(mv); }
     else if(mv && mv.by !== opp) olDesync('order'); }
 }
 function olOppShow(){ const el = document.getElementById('olOpp'); if(el && olOn()) el.textContent = olOppLine(); }
-const olOppLine = () => `Friend’s score ${Math.max(0, MATCH.online.oppSc || 0).toLocaleString()}`;
+const olOppLine = () => { const b = MATCH.online.builds && OL_BUILDS[MATCH.online.builds.en]; return `${b ? b.name + ' · ' : ''}friend’s score ${Math.max(0, MATCH.online.oppSc || 0).toLocaleString()}`; };
 // the enemy's next move is your friend's: wait for it, then turn it into a plan in this phone's view
 async function olPlan(){
   const h = $('#hand'); if(h) h.textContent = 'Your friend’s move…';
   const mv = await new Promise(res => { OL.wait = res; olPump(); });
+  if(typeof mv.pre === 'string') olFix(mv.pre);   // v438: start from the board your friend moved on
   if(mv.fs) return {fs:1, think:0, trap:0};
   return {from:(mv.f & 63) ^ 56, to:(mv.t & 63) ^ 56, pt:'QRBN'.includes(mv.pt) && mv.pt ? mv.pt : null, think:0, trap:0, ol:1};
 }
@@ -8160,34 +8161,39 @@ function olLobby(){ try{ const x = JSON.parse(localStorage.getItem(OL_LOBBY_KEY)
 // host: make the match, share the link, wait for your friend (a refresh while waiting comes back here)
 async function olHost(lobby){
   if(olOpen()) return olResume();
-  const m = modal(`<h2>Play a friend</h2><p class="olmsg">Setting up your match…</p><div class="ollink" hidden><input readonly id="olurl" aria-label="Match link"><div class="olbtns"><button class="btn" id="olshare">Share link</button><button class="btn ghost" id="olcopy">Copy link</button></div><p class="muted olwait">Waiting for your friend to open the link…</p></div><button class="btn ghost" id="olno">Cancel</button>`, null);
+  let pick = lobby && lobby.pick;
+  if(!lobby){ pick = await olPicker(true); if(!pick) return; }   // v438: your build and the board first
+  pick = pick || {build:'iron', board:'plain'};
+  const m = modal(`<h2>Play a friend</h2><p class="olmsg">Setting up your match…</p><div class="ollink" hidden><input readonly id="olurl" aria-label="Match link"><div class="olbtns"><button class="btn" id="olshare">Share link</button><button class="btn ghost" id="olcopy">Copy link</button></div><p class="muted olsum"></p><p class="muted olwait">Waiting for your friend to open the link…</p></div><button class="btn ghost" id="olno">Cancel</button>`, null);
   m.classList.add('olmodal');
-  let id = lobby && lobby.id, roll = lobby && lobby.roll, done = false;
+  let id = lobby && lobby.id, roll = lobby && lobby.roll, hz = (lobby && lobby.hz) || [], done = false;
   const close = cancel => { if(done) return; done = true; OL.onData = null; if(!olOn()) olStop(); m.remove();
     if(cancel && id){ try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olReq(`${id}/end`, 'PUT', {by:'host', loser:'host', how:'CANCELLED'}).catch(() => {}); } };
   m.querySelector('#olno').onclick = () => close(true);
   try{
     await olAuth();
-    if(!id){ id = olNewId(); roll = diceDraw();
-      await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION});
-      try{ localStorage.setItem(OL_LOBBY_KEY, JSON.stringify({id, roll, at:Date.now()})); }catch(e){} }
+    if(!id){ id = olNewId(); roll = diceDraw(); hz = olHzSquares(pick.board);
+      await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION, hb:pick.build, bd:pick.board, hz});
+      try{ localStorage.setItem(OL_LOBBY_KEY, JSON.stringify({id, roll, pick, hz, at:Date.now()})); }catch(e){} }
     if(done) return;
     const url = olLink(id);
-    m.querySelector('.olmsg').textContent = 'Send this link to your friend. The match starts as soon as they open it.';
+    m.querySelector('.olmsg').textContent = 'Send this link to your friend. They pick their build, and the match starts as soon as they join.';
     m.querySelector('.ollink').hidden = false; m.querySelector('#olurl').value = url;
+    m.querySelector('.olsum').textContent = `You: ${OL_BUILDS[pick.build].name} · Board: ${OL_BOARDS[pick.board].name}`;
     const sh = m.querySelector('#olshare');
     if(!navigator.share) sh.remove(); else sh.onclick = () => navigator.share({title:'Crownfall', text:'I challenge you to a Crown Match in Crownfall.', url}).catch(() => {});
     m.querySelector('#olcopy').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(url); }catch(_){ const i = m.querySelector('#olurl'); i.select(); try{ document.execCommand('copy'); }catch(__){} } b.textContent = 'Copied'; setTimeout(() => { if(b.isConnected) b.textContent = 'Copy link'; }, 1600); };
     OL.onData = d => { if(done) return;
       if(d.end && d.end.how === 'CANCELLED'){ close(false); return; }
-      if(d.guest){ done = true; OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll); } };
+      const gb = d.moves && d.moves.gb;
+      if(d.guest && gb){ done = true; OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll, {mine:pick.build, theirs:gb.b, bd:pick.board, hz}); } };
     olListen(id);
   }catch(e){ if(done) return; m.querySelector('.olmsg').textContent = olFail(e); m.querySelector('.ollink').hidden = true; (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
 // guest: opened a link
 async function olJoin(id){
   const st = olOpen(); if(st && st.M.online.id === id) return olResume();
-  const m = modal(`<h2>Crown Match</h2><p class="olmsg">Finding the match…</p><div class="oljoin" hidden><button class="btn" id="olgo">Join the match</button></div><button class="btn ghost" id="olno">Not now</button>`, null);
+  const m = modal(`<h2>Crown Match</h2><p class="olmsg">Finding the match…</p><button class="btn ghost" id="olno">Close</button>`, null);
   m.classList.add('olmodal');
   let gone = false; m.querySelector('#olno').onclick = () => { gone = true; m.remove(); };
   const msg = t => { if(!gone) m.querySelector('.olmsg').textContent = t; };
@@ -8197,18 +8203,134 @@ async function olJoin(id){
     if(gone) return;
     if(!d || !d.host || !d.roll) return msg('This link doesn’t lead to a match.');
     if(d.end) return msg('This match is over. Ask your friend for a new link.');
-    if(d.host === OL.uid) return msg('This is your own match link. Send it to a friend, and the match starts when they open it.');
+    if(d.host === OL.uid) return msg('This is your own match link. Send it to a friend, and the match starts when they join.');
     if(d.guest && d.guest !== OL.uid) return msg('This match already has two players. Ask your friend for a new link.');
-    msg('Your friend challenged you to a Crown Match: full 16-piece armies, Crownfall rules. Score 1,000 or checkmate to win.');
-    m.querySelector('.oljoin').hidden = false;
-    m.querySelector('#olgo').onclick = async e => { const b = e.currentTarget; if(b.disabled) return; b.disabled = true; b.textContent = 'Joining…';
-      try{ if(d.guest !== OL.uid) await olReq(`${id}/guest`, 'PUT', OL.uid);
-        const r = d.roll; m.remove();
-        olBegin(id, 'guest', {first:r.first === 'me' ? 'en' : 'me', me:r.en, en:r.me, rounds:Object.values(r.rounds || {}).map(x => ({me:x.en, en:x.me}))}); }
-      catch(err){ b.disabled = false; b.textContent = 'Join the match'; msg(olFail(err)); } };
+    const hb = OL_BUILDS[d.hb] ? d.hb : 'iron', bd = OL_BOARDS[d.bd] ? d.bd : 'plain';
+    const old = d.guest === OL.uid && d.moves && d.moves.gb && d.moves.gb.b;   // joined already (a refresh before the match was saved)
+    gone = true; m.remove();
+    const pick = old ? {build:old} : await olPicker(false, `<p class="olmsg">Your friend challenged you to a Crown Match. Score 1,000 or checkmate to win.</p><p class="olsum">Their build: <b>${OL_BUILDS[hb].name}</b> (${OL_POW[OL_BUILDS[hb].pow].icon} ${OL_POW[OL_BUILDS[hb].pow].name}) · Board: <b>${OL_BOARDS[bd].name}</b></p>`);
+    if(!pick) return;
+    const w = modal(`<h2>Crown Match</h2><p class="olmsg">Joining…</p>`, null); w.classList.add('olmodal');
+    try{ if(d.guest !== OL.uid) await olReq(`${id}/guest`, 'PUT', OL.uid);
+      if(!old) await olReq(`${id}/moves/gb`, 'PUT', {by:'guest', b:pick.build});
+      const r = d.roll; w.remove();
+      olBegin(id, 'guest', {first:r.first === 'me' ? 'en' : 'me', me:r.en, en:r.me, rounds:Object.values(r.rounds || {}).map(x => ({me:x.en, en:x.me}))}, {mine:pick.build, theirs:hb, bd, hz:d.hz || []}); }
+    catch(err){ w.querySelector('.olmsg').textContent = olFail(err); w.insertAdjacentHTML('beforeend', '<button class="btn ghost" id="olx">Close</button>'); w.querySelector('#olx').onclick = () => w.remove(); }
   }catch(e){ msg(olFail(e)); (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
-function olBegin(id, role, roll){
+/* v438 PRESET BUILDS for Play a friend. Each player picks a build (army, Armor, levels and one power); the host picks the board.
+   Powers fire on each side's own move count and work the same on both phones (ties broken by the host's square numbers).
+   Each move also carries the sender's board after the move, its board squares and its power; the other phone checks its own
+   result against it and quietly adopts the sender's if a tie was broken differently (window.__olFix counts it). */
+const OL_BUILDS = {
+  iron:   {name:'Iron Guard',  back:'RNBQKBNR', pawns:'11111111', armor:{Q:1, R:1}, lv:{}, pow:'shield', desc:'The standard army. Your Queen and Rooks start with 1 Armor.'},
+  cavalry:{name:'Cavalry',     back:'NNBQKBNN', pawns:'11111111', armor:{}, lv:{N:3}, pow:'blink', desc:'Four Knights and no Rooks. Knight captures score at Lv.3.'},
+  storm:  {name:'Pawn Storm',  back:'RNBQKBNR', pawns:'11111111', armor:{}, pawnArmor:[3, 4], lv:{P:3}, pow:'rally', desc:'The standard army. Pawn captures score at Lv.3, and your d and e Pawns start with 1 Armor.'},
+  twin:   {name:'Twin Queens', back:'RNBQKQNR', pawns:'00111100', armor:{}, lv:{}, pow:'call', desc:'Two Queens, one Bishop and only four Pawns.'}};
+const OL_POW = {
+  shield:{name:'Shield Call', icon:'⛨', first:3, every:4, uses:3, tip:'Every 4 of its moves (3 times): its most valuable unarmored piece under attack gains 1 Armor.'},
+  blink: {name:'Blink',       icon:'⇄', first:3, every:4, uses:3, tip:'Every 4 of its moves (3 times): its most valuable piece under attack trades places with a safe, cheaper piece of its own.'},
+  rally: {name:'Rally',       icon:'⇡', first:3, every:4, uses:3, tip:'Every 4 of its moves (3 times): its Pawns step forward one empty square together. Never onto the last row, never giving check.'},
+  call:  {name:'Backup',      icon:'⚑', first:6, every:0, uses:1, tip:'Once, after its 6th move: two Pawns join the army on its second row.'}};
+const OL_BOARDS = {
+  plain:  {name:'Open Arena'},
+  arrow:  {name:'Arrow slits', k:'arrow', pairs:2},
+  altar:  {name:'Temple altars', k:'altar', pairs:1},
+  crumble:{name:'Crumbling floors', k:'crumble', pairs:2}};
+const olBoardTip = k => { const B0 = OL_BOARDS[k]; if(!B0 || !B0.k) return 'No special squares. Just the two armies.'; const H = Object.values(HAZARDS).find(h => h.k === B0.k); return H ? H.tip : ''; };
+const olCi = i => MATCH && MATCH.online && MATCH.online.role === 'guest' ? i ^ 56 : i;   // the host's square number: the same square on both phones
+function olArmyBoard(mine, theirs){
+  const b = Array(64).fill(null), roster = [];
+  const put = (B0, side) => { for(let c = 0; c < 8; c++){ const t = B0.back[c], i = side === 'me' ? 56 + c : c;
+      b[i] = side === 'me' ? {t, side, id:uid++, e:null, ri:roster.push(t) - 1, rt:t} : {t, side, id:uid++};
+      if(B0.armor[t]) b[i].sh = B0.armor[t]; }
+    for(let c = 0; c < 8; c++){ if(B0.pawns[c] !== '1') continue; const i = side === 'me' ? 48 + c : 8 + c;
+      b[i] = side === 'me' ? {t:'P', side, id:uid++, e:null, ri:roster.push('P') - 1, rt:'P'} : {t:'P', side, id:uid++};
+      if((B0.pawnArmor || []).includes(c)) b[i].sh = 1; } };
+  put(OL_BUILDS[mine] || OL_BUILDS.iron, 'me'); put(OL_BUILDS[theirs] || OL_BUILDS.iron, 'en');
+  return {b, roster};
+}
+// hazard squares: mirror pairs (a square on rows 6-5 from the host's side and its twin on rows 3-4), so both sides meet the same board
+function olHzSquares(k){
+  const B0 = OL_BOARDS[k]; if(!B0 || !B0.k) return [];
+  const pool = []; for(let i = 16; i < 32; i++) pool.push(i); const out = [];
+  while(out.length < B0.pairs * 2 && pool.length){ const a = new Uint32Array(1); crypto.getRandomValues(a); const i = pool.splice(a[0] % pool.length, 1)[0]; out.push(i, i ^ 56); }
+  return out;
+}
+const olPowLine = (side, P) => { const D = P && OL_POW[P.id]; if(!D) return ''; const left = Math.max(1, (P.next || 0) - (P.n || 0));
+  return `<small class="fpow olpw ${side}" title="${D.tip}">${D.icon} ${side === 'me' ? 'Your' : 'Their'} ${D.name}${P.uses >= D.uses ? ' · used up' : ' in ' + left}</small>`; };
+function olPowShow(){ const el = document.getElementById('olPw'); if(!el || !olOn() || !B || !B.olPw) return; el.innerHTML = olPowLine('me', B.olPw.me) + olPowLine('en', B.olPw.en); }
+async function olPowerTick(side){
+  const P = B && B.olPw && B.olPw[side]; if(!P || B.done) return;
+  P.n = (P.n || 0) + 1; const D = OL_POW[P.id];
+  if(!D || P.uses >= D.uses || P.n < P.next){ olPowShow(); return; }
+  const b = B.board, opp = side === 'me' ? 'en' : 'me', foe = new Set(attacksOn(b, opp)), val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0);
+  const own = b.map((q, i) => q && q.side === side && q.t !== 'K' ? i : -1).filter(i => i >= 0);
+  const hit = own.filter(i => foe.has(i)).sort((x, y) => val(b[y].t) - val(b[x].t) || olCi(x) - olCi(y));
+  const whose = side === 'me' ? 'your' : 'your friend’s';
+  let at = -1, msg = '', swap = null; const rally = [];
+  if(P.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: ${whose} ${TYPE[b[i].t].name} gains Armor`; } }
+  else if(P.id === 'blink'){
+    for(const i of hit){ const safe = own.filter(j => j !== i && !foe.has(j) && val(b[j].t) < val(b[i].t)).sort((x, y) => olCi(x) - olCi(y));
+      const j = safe.find(j => { const nb = b.slice(); [nb[i], nb[j]] = [nb[j], nb[i]]; return !inCheck(nb, opp) && !inCheck(nb, side) && !attacksOn(nb, opp).includes(j); });
+      if(j != null){ [b[i], b[j]] = [b[j], b[i]]; swap = [i, j]; at = j; msg = `Blink: ${whose} ${TYPE[b[j].t].name} on ${sqName(i)} trades places with the ${TYPE[b[i].t].name} on ${sqName(j)}`; break; } } }
+  else if(P.id === 'rally'){
+    const dir = side === 'me' ? -8 : 8, adv = i => side === 'me' ? 7 - (i >> 3) : (i >> 3);
+    const pawns = own.filter(i => b[i].t === 'P').sort((x, y) => adv(y) - adv(x) || (x & 7) - (y & 7));
+    for(const i of pawns){ const to = i + dir; if(to < 8 || to >= 56 || b[to]) continue; const q = b[i]; b[to] = q; b[i] = null;
+      if(inCheck(b, 'me') || inCheck(b, 'en')){ b[i] = q; b[to] = null; continue; } rally.push(to); }
+    if(rally.length){ at = rally[0]; msg = `Rally: ${rally.length} of ${whose} Pawn${rally.length === 1 ? '' : 's'} step${rally.length === 1 ? 's' : ''} forward`; } }
+  else if(P.id === 'call'){ const row = side === 'me' ? 48 : 8; let n = 0;
+    for(const f of [3, 4, 2, 5, 1, 6, 0, 7]){ if(n >= 2) break; const i = row + f; if(b[i]) continue;
+      b[i] = side === 'me' ? {t:'P', side, id:uid++, e:null, sh:0} : {t:'P', side, id:uid++, sh:0};
+      if(inCheck(b, opp)){ b[i] = null; continue; } n++; if(at < 0) at = i; rally.push(i); }
+    if(n) msg = `Backup: ${n} Pawn${n === 1 ? '' : 's'} join ${whose} army`; }
+  if(at < 0){ P.next = P.n + 1; olPowShow(); return; }   // nothing to do yet: it tries again on the next move
+  P.uses++; P.next = D.every ? P.n + D.every : 999;
+  crSync(); logPos(msg, swap ? swap[0] : -1, at, 'fx', swap ? {mv:[[swap[0], swap[1]], [swap[1], swap[0]]]} : rally.length ? {rally} : null);
+  try{ drawBoard(); for(const q of (swap || (rally.length ? rally : [at]))){ const e = document.querySelector(`#board .sq[data-i="${q}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } }
+    pop(at, D.name, side === 'me' ? 'fxg' : 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; }catch(e){}
+  olPowShow(); save(); await sleep(calm ? 250 : 650);
+}
+// the board as the sender saw it after its move: 3 characters a square (side m/e, type, Armor)
+const olSnap = () => B.board.map(p => p ? (p.side === 'me' ? 'm' : 'e') + p.t + Math.min(9, p.sh || 0) : '...').join('');
+function olFix(s){
+  if(!s || s.length !== 192 || !B || B.done) return 0;
+  const want = []; for(let i = 0; i < 64; i++){ const c = s.substr((i ^ 56) * 3, 3); want[i] = c === '...' ? null : {side:c[0] === 'm' ? 'en' : 'me', t:c[1], sh:+c[2] || 0}; }
+  const b = B.board, bad = []; let n = 0;
+  for(let i = 0; i < 64; i++){ const w = want[i], p = b[i]; if(!w && !p) continue;
+    if(w && p && p.side === w.side && p.t === w.t){ if((p.sh || 0) !== w.sh){ p.sh = w.sh; n++; } continue; } bad.push(i); }
+  if(bad.length){ const pool = bad.map(i => b[i]).filter(Boolean), nb = b.slice(); bad.forEach(i => nb[i] = null);
+    for(const i of bad){ const w = want[i]; if(!w) continue;
+      let k = pool.findIndex(p => p.side === w.side && p.t === w.t); if(k < 0) k = pool.findIndex(p => p.side === w.side);
+      const p = k >= 0 ? pool.splice(k, 1)[0] : {side:w.side, id:uid++, ...(w.side === 'me' ? {e:null} : {})};
+      nb[i] = {...p, t:w.t, sh:w.sh}; }
+    B.board = nb; n += bad.length; }
+  if(n){ (window.__olFix = window.__olFix || []).push(n); try{ const L = window.__olFixLog = window.__olFixLog || []; L.push({mc:B.moveCount, bad, log:(B.log || []).slice(-3).map(x => x.note || x.msg || x.t || '')}); if(L.length > 8) L.shift(); }catch(e){} crSync(); try{ drawBoard(); }catch(e){} }
+  return n;
+}
+// the build and board pickers (host: both; guest: the build)
+function olPickHTML(build, board, host){
+  return `<h3 class="olh">Your build</h3><div class="olbuilds">${Object.entries(OL_BUILDS).map(([k, x]) => `<button class="olb${k === build ? ' on' : ''}" data-b="${k}"><b>${x.name}</b><small>${OL_POW[x.pow].icon} ${OL_POW[x.pow].name}</small></button>`).join('')}</div>
+    <p class="oldesc"><b>${OL_BUILDS[build].name}.</b> ${OL_BUILDS[build].desc} <span class="olpow">${OL_POW[OL_BUILDS[build].pow].icon} <b>${OL_POW[OL_BUILDS[build].pow].name}:</b> ${OL_POW[OL_BUILDS[build].pow].tip.replace(/\bits\b/g, 'your').replace(/\bit\b/g, 'you')}</span></p>
+    ${host ? `<h3 class="olh">Board</h3><div class="olboards">${Object.entries(OL_BOARDS).map(([k, x]) => `<button class="olbd${k === board ? ' on' : ''}" data-bd="${k}">${x.name}</button>`).join('')}</div><p class="oldesc">${olBoardTip(board)}</p>` : ''}`;
+}
+function olPickGet(){ try{ const x = JSON.parse(localStorage.getItem('crownfall-ol-pick') || '{}'); return {build:OL_BUILDS[x.build] ? x.build : 'iron', board:OL_BOARDS[x.board] ? x.board : 'plain'}; }catch(e){ return {build:'iron', board:'plain'}; } }
+function olPickSet(p){ try{ localStorage.setItem('crownfall-ol-pick', JSON.stringify(p)); }catch(e){} }
+function olPicker(host, intro){
+  return new Promise(res => {
+    const p = olPickGet();
+    const m = modal(`<h2>${host ? 'Play a friend' : 'Crown Match'}</h2>${intro || ''}<div class="olpick"></div><button class="btn" id="olok">${host ? 'Make the match link' : 'Join the match'}</button><button class="btn ghost" id="olno">${host ? 'Cancel' : 'Not now'}</button>`, null);
+    m.classList.add('olmodal', 'olpickmodal');
+    const draw = () => { m.querySelector('.olpick').innerHTML = olPickHTML(p.build, p.board, host);
+      m.querySelectorAll('.olb').forEach(b => b.onclick = () => { p.build = b.dataset.b; olPickSet(p); draw(); });
+      m.querySelectorAll('.olbd').forEach(b => b.onclick = () => { p.board = b.dataset.bd; olPickSet(p); draw(); }); };
+    draw();
+    m.querySelector('#olok').onclick = () => { m.remove(); res(p); };
+    m.querySelector('#olno').onclick = () => { m.remove(); res(null); };
+  });
+}
+function olBegin(id, role, roll, cfg){
   if(RUN && !MATCH) save();   // the campaign in memory is safe in storage first
   if(MATCH) matchLeave();
   sceneMusic('menu'); setLandBg(null); leaveBoard(); onTitle = false; arenaOn();
@@ -8219,15 +8341,21 @@ function olBegin(id, role, roll){
     restocks:0, best:0, won:false, circuit:'match', tier:'medium', stats:{kingCaps:0, knightCaps:0, spent:0}, land:'arena',
     lives:3, livesBought:0, journeys:1, armyStages:0, bonusSwaps:0};
   enSnap = null; enCommitted = false;
-  const board = matchStandardBoard();
+  cfg = cfg || {mine:'iron', theirs:'iron', bd:'plain', hz:[]};
+  const mine = OL_BUILDS[cfg.mine] ? cfg.mine : 'iron', theirs = OL_BUILDS[cfg.theirs] ? cfg.theirs : 'iron';
+  MATCH.online.builds = {me:mine, en:theirs}; MATCH.online.bd = OL_BOARDS[cfg.bd] ? cfg.bd : 'plain';
+  const army = olArmyBoard(mine, theirs), board = army.b;   // v438: each side's build
+  RUN.roster = army.roster; RUN.lv = {P:1, N:1, B:1, R:1, Q:1, K:1, ...OL_BUILDS[mine].lv};
   B = {board, score:0, moves:999, movesStart:999, par:999, moveLimit:null, moveCount:0, swaps:0, caps:0, lost:0, streak:0, target:MATCH_TARGET, wave:REINF_MAX + 1, capBy:[]};
+  { const k = OL_BOARDS[MATCH.online.bd].k, sq = (cfg.hz || []).map(i => (role === 'guest' ? i ^ 56 : i) & 63); B.hz = k && sq.length ? {k, sq, seen:{}, gone:[]} : null; }
+  B.olPw = {me:{id:OL_BUILDS[mine].pow, n:0, next:OL_POW[OL_BUILDS[mine].pow].first, uses:0}, en:{id:OL_BUILDS[theirs].pow, n:0, next:OL_POW[OL_BUILDS[theirs].pow].first, uses:0}};
   B.ai = {rating:1200, n:16, comp:'K1 Q1 R2 B2 N2 P8', style:null, prot:0, sig:null};
   B.aiRef = CFAI.material(B.board); B.startVal = enemyValue(B.board);
   B.seen = {}; B.seenEn = {}; B.checks = 0; B.log = []; B.tac = null; tacState(); B.shadow = null; crInit();
   B.roll = {state:'pending'};
   B.trapSq = []; B.trapsLeft = 0; B.openDone = true;
-  logPos('Crown Match · vs your friend', -1, -1, 'fx');
-  olListen(id); save(); playBlind(false);
+  logPos(`Crown Match · vs your friend · ${OL_BUILDS[mine].name} vs ${OL_BUILDS[theirs].name}`, -1, -1, 'fx');
+  olListen(id); save(); playBlind(false); olPowShow();
 }
 function olResume(){
   const x = olStored(); if(!x) return false;
@@ -8235,7 +8363,7 @@ function olResume(){
   leaveBoard(); onTitle = false; arenaOn();
   document.querySelectorAll('.modal,.peekbar').forEach(q => q.remove());
   MATCH = x.M; MATCH.active = true; RUN = x.RUN; RUN.land = 'arena'; B = x.B; enSnap = null; enCommitted = false;
-  matchWrite(); olListen(MATCH.online.id); playBlind(true); olFlush();
+  matchWrite(); olListen(MATCH.online.id); playBlind(true); olPowShow(); olFlush();
   if(B && B.done && MATCH.result) setTimeout(() => matchResultShow(), 350);
   return true;
 }
@@ -9745,7 +9873,7 @@ function playBlind(resumed){
   if(!resumed && !calm && campaignGearActive()) app.animate?.([{opacity:.45},{opacity:1}],{duration:210,easing:'ease-out'});
   app.innerHTML = `
     <div class="phud">
-      <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.practice ? `<span class="rtag">Practice${MATCH.tough ? ' · Tough' : ''}</span><b>${(PRACTICE.find(x => x.id === MATCH.practice) || {}).name}</b><span class="ochips">${eliteChip()}${foePowChip()}</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH && MATCH.online ? `<b>Crown Match</b><span id="olOpp">${olOppLine()}</span><small class="mhudtag">Online · vs your friend</small>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}${eliteChip()}${foePowChip()}${rulerSurpriseChip()}${salQChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
+      <div class="pblind">${MATCH && MATCH.oldgame ? `<span class="rtag">The old game</span><b>${OLD_GAME[MATCH.oldgame].who}</b><span>Plain chess · checkmate wins</span>` : MATCH && MATCH.practice ? `<span class="rtag">Practice${MATCH.tough ? ' · Tough' : ''}</span><b>${(PRACTICE.find(x => x.id === MATCH.practice) || {}).name}</b><span class="ochips">${eliteChip()}${foePowChip()}</span>` : MATCH && MATCH.ruler ? `<span class="rtag">Rematch</span><b>${RULER().name}</b><span>${MATCH.diff === 'easy' ? 'Easy' : MATCH.diff === 'hard' ? 'Hard' : 'Normal'} · practice</span>` : MATCH && MATCH.online ? `<b>Crown Match</b><span id="olOpp">${olOppLine()}</span><small class="mhudtag">Online · ${(OL_BUILDS[(MATCH.online.builds || {}).me] || {name:"vs your friend"}).name}${MATCH.online.bd && MATCH.online.bd !== "plain" ? " · " + OL_BOARDS[MATCH.online.bd].name : ""}</small><span class="ochips" id="olPw"></span>` : MATCH ? `<b>Crown Match</b><span>${matchDiff().name} · AI ${matchDiff().rating}</span><small class="mhudtag">Crown Arena · 16 vs 16</small>` : `${boss && boss.ruler && land() !== 'throne' ? '<span class="rtag">Ruler</span>' : ''}<b>${RUN.gauntlet ? gFoeTag() : boss ? bossName(boss.id) : roundName(RUN.blind)}</b><span>${RUN.gauntlet ? (gBossWave(RUN.gWave) ? '' : '') : boss && !boss.ruler ? `<i class="otag">${boss.mini ? 'Circuit Boss' : (['Intro', 'Rival', 'Elite'][RUN.ante - 1] || 'Boss')}</i> ` : ''}${RUN.gauntlet ? `<b class="gwavehud">Wave ${RUN.gWave}</b>` : rulerRoad() ? 'The Ruler’s Road' : `Stage ${RUN.ante}<i class="sof"> of ${nStages()}</i><i class="sofs">/${nStages()}</i>`} ${hearts(lives())}</span>${boss ? `<span class="ochips">${RUN.gauntlet && gBossWave(RUN.gWave) ? '<i class="otag gbt">Boss wave</i>' : ''}${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${bossChips(boss.id).filter(c => !/^Blitz|Shadow Step|· 1$/.test(c)).map(c => `<small class="mchip">${c}</small>`).join('')}${sigChip()}${eliteChip()}${foePowChip()}${rulerSurpriseChip()}${salQChip()}</span>` : `${dblRule() ? `<small class="shadowtag" id="shadowTag">${dblLabel()} · ${shadowState().left}</small>` : ''}${doubleMarch() ? '<small class="shadowtag dmtag" id="dmTag" title="This army’s Pawns can advance two squares on any move.">Double March</small>' : ''}${blitzOn() ? `<small class="blitztag">Blitz · ${B.movesStart}-move limit</small>` : ''}`}`}</div>
       <div class="pstats">${blitzOn() ? `<div class="blitzmv${B.moves <= 3 ? ' low' : ''}"><small>Moves left</small><b id="mv">${B.moves}</b></div>` : ''}<div><small>Swaps</small><b id="sw">${B.swaps}</b></div>${campaignGearActive()?'<button class="tacbtn" id="growthBtn" aria-label="Army bonuses and legendary pieces"><small>Army</small><b>♛</b></button>':`<button class="tacbtn" id="tacBtn" aria-label="Tactic"><small>Tactic</small><span class="tacpips" id="tacPips">${pips(tacState().n)}</span></button>`}${MATCH ? '' : `<div><small>${RUN.gauntlet && !RUN.daily ? 'Tokens' : 'Cash'}</small><b class="money" id="cash">$${RUN.money}</b></div>`}</div>
     </div>
     <div class="pscore">
@@ -11410,7 +11538,7 @@ function springDockCrate(at){
 async function doMove(from, to, pt){
   if(!pt && isPromo(B.board, from, to)){ busy = true; pt = await askPromo(from, to, B.cmdMove === 'strike' ? 'strike' : 'move'); }
   busy = true; sel = null;
-  if(olOn()) B.olOut = {f:from, t:to, pt:pt || null};   // v437: sent to your friend when your turn ends
+  if(olOn()) B.olOut = {f:from, t:to, pt:pt || null, pre:olSnap()};   // v437: sent to your friend when your turn ends
   const guardBefore = guardsLeft();
   const mover = B.board[from], victim = B.board[to] || epVictim(B.board, from, to), score0 = B.score, castle = isCastle(B.board, from, to);
   const laCk = !MATCH && inCheck(B.board, 'me'), laThr = MATCH ? null : new Set(attacksOn(B.board, 'en'));   // v147 (chatter only)
@@ -11784,7 +11912,7 @@ async function enemyPhase(to){
   catch(e){ enLog('phase', e); return enemyPhaseRecover(e); }
 }
 async function enemyPhaseRun(to){
-  if(olOn() && B.olOut){ olCommitOut(); save(); olFlush(); }   // v437: your move goes out before anything else
+  if(olOn() && B.olOut){ if(!B.olOut.pw){ B.olOut.pw = 1; await olPowerTick('me'); } if(B.done) return; B.olOut.b = olSnap(); delete B.olOut.pw; olCommitOut(); save(); olFlush(); }   // v437: your move goes out before anything else (v438: after your power, with your board)
   if(enemyMated()){ mateNow(); return; }                                    // v156: a mated enemy never replies
   // enemy response
   await sleep(T(180));
@@ -11839,6 +11967,7 @@ async function enemyPhaseRun(to){
   await bombTick();   // v401 charges whose fuse ran out
   await eliteTick();   // v387 Elite traits
   await foePowerTick();   // v386 foe powers
+  if(olOn()){ await olPowerTick('en'); if(B.olSnap){ olFix(B.olSnap); delete B.olSnap; } }   // v438: your friend's power, then their board
   await salQueenTick();   // v431
   await armyGraveTick();   // v432
   // reinforcements

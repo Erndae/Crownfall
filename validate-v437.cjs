@@ -5,7 +5,7 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=437&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 assert(src.includes("plan = olOn() ? await olPlan() : attempt ? enemyFallback(sub, H().bad) : enemyPlan(sub);"),'the enemy move is your friend\'s');
-assert(src.includes("if(olOn()) B.olOut = {f:from, t:to, pt:pt || null};"),'your move is recorded');
+assert(src.includes("if(olOn()) B.olOut = {f:from, t:to, pt:pt || null"),'your move is recorded');
 assert(src.includes('id="olb"'),'title row');
 // the stream: a root put, a child put, a patch and a delete
 const m=E(`(()=>{ OL.m=null; olApply('put','/',{host:'a',moves:{m0:{by:'host',f:52,t:36}}}); olApply('put','/guest','b'); olApply('put','/moves/m1',{by:'guest',f:12,t:28}); olApply('patch','/',{end:{by:'host'}}); olApply('put','/end',null); return JSON.stringify(OL.m); })()`);
