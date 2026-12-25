@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=447"></script>
-<script src="piece-designs.js?v=447"></script>
-<script src="character-style.js?v=447"></script>
-<script src="campaign-opponents.js?v=447"></script>
-<script src="campaign-dialogue.js?v=447"></script>
-<link rel="stylesheet" href="character-style.css?v=447">
+<script src="gameplay-polish.js?v=448"></script>
+<script src="piece-designs.js?v=448"></script>
+<script src="character-style.js?v=448"></script>
+<script src="campaign-opponents.js?v=448"></script>
+<script src="campaign-dialogue.js?v=448"></script>
+<link rel="stylesheet" href="character-style.css?v=448">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=447">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=447">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=447">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=448">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=448">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=448">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=447">
-<link rel="stylesheet" href="ruler-style.css?v=447">
-<link rel="stylesheet" href="gameplay-polish.css?v=447">
-<link rel="stylesheet" href="storybook.css?v=447">
-<link rel="stylesheet" href="outfitter.css?v=447">
+<link rel="stylesheet" href="city-board.css?v=448">
+<link rel="stylesheet" href="ruler-style.css?v=448">
+<link rel="stylesheet" href="gameplay-polish.css?v=448">
+<link rel="stylesheet" href="storybook.css?v=448">
+<link rel="stylesheet" href="outfitter.css?v=448">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5714,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 447;
+const GAME_VERSION = 448;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8643,7 +8643,7 @@ async function olHub(){
     ${fr.length ? `<div class="olfriends">${fr.map(([uid, f]) => `<button class="olfr" data-u="${olEsc(uid)}"><span class="olcrest">${pieceSVG('K', 'en')}</span><b>${olEsc(f.name)}</b><small>Challenge ›</small></button>`).join('')}</div>`
       : '<p class="muted">No friends yet. Trade friend codes once, then challenge each other from here.</p>'}
     <button class="btn ghost" id="oladd">Add a friend</button>
-    <div class="olme"><span>You are <b>${olEsc(p.name)}</b> <button class="ollink2" id="olname">Change</button></span><span>Your friend code <b class="olfc">${olCodeFmt(p.code)}</b> <button class="ollink2" id="olcopyfc">Copy</button></span></div>
+    <div class="olme"><span>You are <b>${olEsc(p.name)}</b> <button class="ollink2" id="olname">Change</button></span><span>Your friend code <b class="olfc">${olCodeFmt(p.code)}</b></span><div class="olbtns"><button class="btn" id="olsharefc">${navigator.share ? 'Text it to a friend' : 'Copy invite message'}</button><button class="btn ghost" id="olcopyfc">Copy code</button></div></div>
     ${alerts === 'default' ? '<button class="btn ghost" id="olalerts">Turn on challenge alerts</button>' : alerts === 'denied' ? '<p class="muted oltip">Challenge alerts are off for Crownfall in your phone’s settings.</p>' : ''}
     ${olIOSBrowser() ? '<p class="muted oltip">On iPhone, alerts only reach Crownfall opened from your Home Screen.</p>' : ''}
     <div class="olbtns"><button class="btn ghost" id="ollinkb">Send a link</button><button class="btn ghost" id="olcode2">Join with a code</button></div>
@@ -8652,7 +8652,10 @@ async function olHub(){
   q('#olno').onclick = () => m.remove();
   q('#oladd').onclick = () => { m.remove(); olAddFriend(); };
   q('#olname').onclick = () => { m.remove(); olNameAsk(() => olHub()); };
-  q('#olcopyfc').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(`My Crownfall friend code: ${olCodeFmt(p.code)}`); b.textContent = 'Copied'; }catch(_){ b.textContent = olCodeFmt(p.code); } };
+  q('#olcopyfc').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(olCodeFmt(p.code)); b.textContent = 'Copied'; }catch(_){ b.textContent = olCodeFmt(p.code); } };
+  q('#olsharefc').onclick = async e => { const b = e.currentTarget, msg = olFriendMsg(p);   // v448: one message they can paste as is
+    if(navigator.share){ try{ await navigator.share({title:'Crownfall', text:msg}); return; }catch(err){ if(err && err.name === 'AbortError') return; } }
+    try{ await navigator.clipboard.writeText(msg); b.textContent = 'Copied. Paste it in a text.'; }catch(_){ b.textContent = olCodeFmt(p.code); } };
   q('#ollinkb').onclick = () => { m.remove(); olHost(); };
   q('#olcode2').onclick = () => { m.remove(); olCodeJoin(); };
   { const b = q('#olalerts'); if(b) b.onclick = async () => { try{ const r = await Notification.requestPermission(); if(r === 'granted'){ await olUserPush(); b.replaceWith(Object.assign(document.createElement('p'), {className:'muted oltip', textContent:'Challenge alerts are on.'})); } else b.textContent = 'Alerts are off'; }catch(e){} }; }
@@ -8668,15 +8671,23 @@ function olNameAsk(then){
   m.querySelector('#olok').onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
   setTimeout(() => { try{ inp.focus(); }catch(e){} }, 50);
 }
-function olAddFriend(){
-  const m = modal(`<h2>Add a friend</h2><p class="olmsg">Type the friend code they sent you, like ABC-DEFG.</p><input id="olfc" class="olcin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEFG" aria-label="Friend code">
-    <div class="olbtns"><button class="btn ghost" id="olpaste">Paste</button><button class="btn" id="olgo">Add</button></div><p class="muted olerr" role="status"></p><button class="btn ghost" id="olno">Back</button>`, '#olno');
+const olFriendLink = c => location.origin + location.pathname + '?friend=' + c;
+const olFriendMsg = p => `Add me on Crownfall! My friend code is ${olCodeFmt(p.code)}\n\nCopy this whole message, then in Crownfall tap Play a friend → Add a friend → Paste.\n${olFriendLink(p.code)}`;
+function olFriendCodeRead(t){   // a code alone, with or without the dash, or picked out of a whole pasted message or link
+  t = String(t || '').toUpperCase(); let m = t.match(/FRIEND=([A-Z0-9]{7})\b/) || t.match(/\b([A-Z0-9]{3})-([A-Z0-9]{4})\b/);
+  if(m) return m[2] ? m[1] + m[2] : m[1];
+  const u = t.replace(/[^A-Z0-9]/g, ''); return u.length === 7 ? u : '';
+}
+function olAddFriend(pre){
+  const m = modal(`<h2>Add a friend</h2><p class="olmsg">Copy the message your friend texted you, then tap <b>Paste</b>. Or type their code, like ABC-DEFG.</p><input id="olfc" class="olcin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEFG" aria-label="Friend code">
+    <div class="olbtns"><button class="btn" id="olpaste">Paste</button><button class="btn" id="olgo">Add</button></div><p class="muted olerr" role="status"></p><button class="btn ghost" id="olno">Back</button>`, '#olno');
   m.classList.add('olmodal');
   const inp = m.querySelector('#olfc'), err = m.querySelector('.olerr');
-  const read = t => { const u = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return u.length > 7 ? u.slice(-7) : u; };
+  const read = olFriendCodeRead;
   m.querySelector('#olno').onclick = () => { m.remove(); olHub(); };
-  m.querySelector('#olpaste').onclick = async () => { try{ inp.value = olCodeFmt(read(await navigator.clipboard.readText())); }catch(e){ err.textContent = 'Couldn’t paste. Press and hold the box and tap Paste.'; inp.focus(); } };
-  const go = async () => { const c = read(inp.value); if(c.length !== 7){ err.textContent = 'A friend code has 7 letters and numbers.'; return; }
+  m.querySelector('#olpaste').onclick = async () => { try{ const c = read(await navigator.clipboard.readText()); if(!c){ err.textContent = 'No friend code in what you copied. Copy your friend’s whole message and try again.'; return; } inp.value = olCodeFmt(c); go(); }catch(e){ err.textContent = 'Couldn’t paste. Press and hold the box and tap Paste.'; inp.focus(); } };
+  if(pre) inp.value = olCodeFmt(pre);
+  const go = async () => { const c = read(inp.value); if(c.length !== 7){ err.textContent = 'Paste the message your friend sent, or type their 7-letter code.'; return; }
     err.textContent = 'Looking…';
     try{ const p = await olProfile(); if(c === p.code){ err.textContent = 'That’s your own code.'; return; }
       const uid = await olReq(`/codes/${c}`, 'GET'); if(!uid){ err.textContent = 'No player has that code. Check it and try again.'; return; }
@@ -8685,6 +8696,7 @@ function olAddFriend(){
       m.remove(); olHub(); }
     catch(e){ err.textContent = olFail(e); } };
   m.querySelector('#olgo').onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+  inp.addEventListener('paste', () => setTimeout(() => { const c = read(inp.value); if(c) inp.value = olCodeFmt(c); }, 0));
   setTimeout(() => { try{ inp.focus(); }catch(e){} }, 50);
 }
 // challenges waiting for you: shown in the hub, and on their own when the app opens or comes back
@@ -8714,6 +8726,11 @@ function olBoot(){
   try{
     const q = new URLSearchParams(location.search), id = (q.get('join') || '').toLowerCase().trim();
     if(id){ q.delete('join'); try{ history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }catch(e){} return olJoin(id); }
+    const fc = olFriendCodeRead(q.get('friend') ? 'friend=' + q.get('friend') : '');   // v448: a friend's invite link
+    if(fc){ q.delete('friend'); try{ history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }catch(e){}
+      if(olIOSBrowser()){ const m = modal(`<h2>Add a friend</h2><p class="olmsg">Your friend wants to play Crownfall with you! On iPhone, add them in the Crownfall app on your Home Screen so you get their challenges.</p><div class="olcode">${olCodeFmt(fc)}</div><ol class="olsteps"><li>Tap <b>Copy code</b>.</li><li>No Crownfall icon on your Home Screen yet? In Safari tap <b>Share → Add to Home Screen</b>.</li><li>Open Crownfall from your Home Screen, tap <b>Play a friend → Add a friend → Paste</b>.</li></ol><button class="btn" id="olcp">Copy code</button><button class="btn ghost" id="olno">Close</button>`, '#olno');
+        m.classList.add('olmodal'); m.querySelector('#olcp').onclick = async e => { try{ await navigator.clipboard.writeText(olCodeFmt(fc)); e.currentTarget.textContent = 'Copied'; }catch(_){} }; return; }
+      return olAddFriend(fc); }
     const x = olOpen(); if(x && x.M.active) return olResume();
     const l = olLobby(); if(l) return olHost(l);
     setTimeout(olInviteCheck, 1500);   // v447: a friend's challenge waiting for you
