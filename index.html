@@ -8172,14 +8172,14 @@ async function olHost(lobby){
   m.querySelector('#olno').onclick = () => close(true);
   try{
     await olAuth();
-    if(!id){ id = olNewId(); roll = diceDraw(); hz = olHzSquares(pick.board);
+    if(!id){ id = olNewId(); roll = diceDraw(); { const ks = Object.keys(OL_BOARDS), a = new Uint32Array(1); crypto.getRandomValues(a); pick = {...pick, board:ks[a[0] % ks.length]}; } hz = olHzSquares(pick.board);   // v438: the board is random
       await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION, hb:pick.build, bd:pick.board, hz});
       try{ localStorage.setItem(OL_LOBBY_KEY, JSON.stringify({id, roll, pick, hz, at:Date.now()})); }catch(e){} }
     if(done) return;
     const url = olLink(id);
     m.querySelector('.olmsg').textContent = 'Send this link to your friend. They pick their build, and the match starts as soon as they join.';
     m.querySelector('.ollink').hidden = false; m.querySelector('#olurl').value = url;
-    m.querySelector('.olsum').textContent = `You: ${OL_BUILDS[pick.build].name} · Board: ${OL_BOARDS[pick.board].name}`;
+    m.querySelector('.olsum').innerHTML = `You: <b>${OL_BUILDS[pick.build].name}</b> · Board: <b>${OL_BOARDS[pick.board].name}</b><br>${olBoardTip(pick.board)}`;
     const sh = m.querySelector('#olshare');
     if(!navigator.share) sh.remove(); else sh.onclick = () => navigator.share({title:'Crownfall', text:'I challenge you to a Crown Match in Crownfall.', url}).catch(() => {});
     m.querySelector('#olcopy').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(url); }catch(_){ const i = m.querySelector('#olurl'); i.select(); try{ document.execCommand('copy'); }catch(__){} } b.textContent = 'Copied'; setTimeout(() => { if(b.isConnected) b.textContent = 'Copy link'; }, 1600); };
@@ -8313,14 +8313,14 @@ function olFix(s){
 function olPickHTML(build, board, host){
   return `<h3 class="olh">Your build</h3><div class="olbuilds">${Object.entries(OL_BUILDS).map(([k, x]) => `<button class="olb${k === build ? ' on' : ''}" data-b="${k}"><b>${x.name}</b><small>${OL_POW[x.pow].icon} ${OL_POW[x.pow].name}</small></button>`).join('')}</div>
     <p class="oldesc"><b>${OL_BUILDS[build].name}.</b> ${OL_BUILDS[build].desc} <span class="olpow">${OL_POW[OL_BUILDS[build].pow].icon} <b>${OL_POW[OL_BUILDS[build].pow].name}:</b> ${OL_POW[OL_BUILDS[build].pow].tip.replace(/\bits\b/g, 'your').replace(/\bit\b/g, 'you')}</span></p>
-    ${host ? `<h3 class="olh">Board</h3><div class="olboards">${Object.entries(OL_BOARDS).map(([k, x]) => `<button class="olbd${k === board ? ' on' : ''}" data-bd="${k}">${x.name}</button>`).join('')}</div><p class="oldesc">${olBoardTip(board)}</p>` : ''}`;
+    ${false ? `<h3 class="olh">Board</h3><div class="olboards">${Object.entries(OL_BOARDS).map(([k, x]) => `<button class="olbd${k === board ? ' on' : ''}" data-bd="${k}">${x.name}</button>`).join('')}</div><p class="oldesc">${olBoardTip(board)}</p>` : ''}`;
 }
 function olPickGet(){ try{ const x = JSON.parse(localStorage.getItem('crownfall-ol-pick') || '{}'); return {build:OL_BUILDS[x.build] ? x.build : 'iron', board:OL_BOARDS[x.board] ? x.board : 'plain'}; }catch(e){ return {build:'iron', board:'plain'}; } }
 function olPickSet(p){ try{ localStorage.setItem('crownfall-ol-pick', JSON.stringify(p)); }catch(e){} }
 function olPicker(host, intro){
   return new Promise(res => {
     const p = olPickGet();
-    const m = modal(`<h2>${host ? 'Play a friend' : 'Crown Match'}</h2>${intro || ''}<div class="olpick"></div><button class="btn" id="olok">${host ? 'Make the match link' : 'Join the match'}</button><button class="btn ghost" id="olno">${host ? 'Cancel' : 'Not now'}</button>`, null);
+    const m = modal(`<h2>${host ? 'Play a friend' : 'Crown Match'}</h2>${intro || (host ? '<p class="olmsg">The board is drawn at random when you make the link.</p>' : '')}<div class="olpick"></div><button class="btn" id="olok">${host ? 'Make the match link' : 'Join the match'}</button><button class="btn ghost" id="olno">${host ? 'Cancel' : 'Not now'}</button>`, null);
     m.classList.add('olmodal', 'olpickmodal');
     const draw = () => { m.querySelector('.olpick').innerHTML = olPickHTML(p.build, p.board, host);
       m.querySelectorAll('.olb').forEach(b => b.onclick = () => { p.build = b.dataset.b; olPickSet(p); draw(); });
