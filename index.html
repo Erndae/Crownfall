@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=444"></script>
-<script src="piece-designs.js?v=444"></script>
-<script src="character-style.js?v=444"></script>
-<script src="campaign-opponents.js?v=444"></script>
-<script src="campaign-dialogue.js?v=444"></script>
-<link rel="stylesheet" href="character-style.css?v=444">
+<script src="gameplay-polish.js?v=445"></script>
+<script src="piece-designs.js?v=445"></script>
+<script src="character-style.js?v=445"></script>
+<script src="campaign-opponents.js?v=445"></script>
+<script src="campaign-dialogue.js?v=445"></script>
+<link rel="stylesheet" href="character-style.css?v=445">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=444">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=444">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=444">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=445">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=445">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=445">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=444">
-<link rel="stylesheet" href="ruler-style.css?v=444">
-<link rel="stylesheet" href="gameplay-polish.css?v=444">
-<link rel="stylesheet" href="storybook.css?v=444">
-<link rel="stylesheet" href="outfitter.css?v=444">
+<link rel="stylesheet" href="city-board.css?v=445">
+<link rel="stylesheet" href="ruler-style.css?v=445">
+<link rel="stylesheet" href="gameplay-polish.css?v=445">
+<link rel="stylesheet" href="storybook.css?v=445">
+<link rel="stylesheet" href="outfitter.css?v=445">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5714,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 444;
+const GAME_VERSION = 445;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8028,7 +8028,7 @@ function matchBoot(){ const x = matchStored(); return !!(x && x.M.active && matc
    The match saves under its own key (OL_KEY), never over a Crown Match or the Campaign, and a refresh comes back to it. */
 const OL_CFG = {apiKey:'AIzaSyBZnN_JIB5bnHpDvM9RHqAJoamvoaFTS1U', db:'https://crownfall-3e4c1-default-rtdb.firebaseio.com',
   auth:'https://identitytoolkit.googleapis.com/v1', token:'https://securetoken.googleapis.com/v1',
-  push:'', vapid:'BH0XdwqXgH7jd6SdCKXFtMyyMp4uu-NfIG7DBUJO8GrvjmIL9c7Gjw8Lihfqx1DHiguKUFErinM4FCepUseqGuM'};   // v444: push = the Cloudflare sender's address (empty: alerts only while the game is open)
+  push:'https://crownfall-push.ernestoclark34.workers.dev', vapid:'BH0XdwqXgH7jd6SdCKXFtMyyMp4uu-NfIG7DBUJO8GrvjmIL9c7Gjw8Lihfqx1DHiguKUFErinM4FCepUseqGuM'};   // v444: push = the Cloudflare sender's address (empty: alerts only while the game is open)
 const OL_KEY = 'crownfall-online', OL_AUTH_KEY = 'crownfall-ol-auth', OL_LOBBY_KEY = 'crownfall-ol-lobby';
 const OL = {tok:null, exp:0, uid:null, es:null, id:null, mid:null, m:null, wait:null, onData:null, flushing:false};
 const olOn = () => !!(typeof MATCH !== 'undefined' && MATCH && MATCH.online);
