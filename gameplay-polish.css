@@ -1333,3 +1333,29 @@ body[data-online] #pbar{display:none!important}
 .olcodeline .olfc{white-space:nowrap}
 .olcodeline>span:first-child{white-space:nowrap}
 @media (max-width:360px){.olcodeline .olcb{width:100%}.olcodeline .olcb .olsm{flex:1}.olhubmodal .olch{padding:0 12px}}
+/* v450 profile pictures */
+.olpfp{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:radial-gradient(ellipse at 43% 18%,#79664d,#302a2b 64%,#201c21);box-shadow:0 0 0 1.5px rgba(255,225,77,.55)}
+.olside.en .olpfp,.olh.en .olpfp,.olfr .olpfp,.olinvcard .olpfp{box-shadow:0 0 0 1.5px rgba(255,61,154,.6)}
+.olpfp img{width:100%;height:100%;object-fit:cover;display:block}
+.olpfp.ruler img{object-position:50% 6%;transform:scale(1.55);transform-origin:50% 12%}
+.olpfp.face>span{position:absolute;inset:0;background-size:400% 400%;background-repeat:no-repeat}
+.olpfp.king{background:rgba(0,0,0,.35)}
+.olpfp.king svg{width:86%;height:86%;margin:7%}
+.olside .olcrest{width:40px;height:40px}
+.olh .olcrest{flex-basis:30px;width:30px;height:30px}
+.olfr .olcrest{width:34px;height:34px}
+.olhubmodal .olfr{grid-template-columns:34px 1fr auto}
+.olwho{display:flex;align-items:center;gap:10px;margin:-2px 0 12px;font-size:13.5px;color:#cfc4a8;line-height:1.5}
+.olmepic{position:relative;flex:0 0 52px;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.olmepic i{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#ffe14d;color:#2a1a00;font-style:normal;font-size:12px;line-height:20px;text-align:center;box-shadow:0 1px 3px #000a}
+.olpicrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.olpicrow .btn{margin:0}
+.olupl{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.olpicgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 2px}
+.olpicopt{aspect-ratio:1;padding:3px;border-radius:50%;border:2px solid transparent;background:none;cursor:pointer;min-height:44px}
+.olpicopt.on{border-color:#ffe14d}
+.olpicmodal .olerr{min-height:1.2em}
+@media (max-width:360px){.olpicgrid{grid-template-columns:repeat(3,1fr)}}
+/* v450 locked army colors */
+.character-option.locked{opacity:.55}
+.character-option.locked .character-swatch{display:flex;align-items:center;justify-content:center;font-size:12px}

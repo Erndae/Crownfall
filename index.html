@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=449"></script>
-<script src="piece-designs.js?v=449"></script>
-<script src="character-style.js?v=449"></script>
-<script src="campaign-opponents.js?v=449"></script>
-<script src="campaign-dialogue.js?v=449"></script>
-<link rel="stylesheet" href="character-style.css?v=449">
+<script src="gameplay-polish.js?v=450"></script>
+<script src="piece-designs.js?v=450"></script>
+<script src="character-style.js?v=450"></script>
+<script src="campaign-opponents.js?v=450"></script>
+<script src="campaign-dialogue.js?v=450"></script>
+<link rel="stylesheet" href="character-style.css?v=450">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=449">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=449">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=449">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=450">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=450">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=450">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=449">
-<link rel="stylesheet" href="ruler-style.css?v=449">
-<link rel="stylesheet" href="gameplay-polish.css?v=449">
-<link rel="stylesheet" href="storybook.css?v=449">
-<link rel="stylesheet" href="outfitter.css?v=449">
+<link rel="stylesheet" href="city-board.css?v=450">
+<link rel="stylesheet" href="ruler-style.css?v=450">
+<link rel="stylesheet" href="gameplay-polish.css?v=450">
+<link rel="stylesheet" href="storybook.css?v=450">
+<link rel="stylesheet" href="outfitter.css?v=450">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2316,6 +2316,8 @@ function pieceSVG(t, side, e){
   if(el.includes('iron')) front += '<g fill="#1b2230"><circle cx="12.5" cy="33" r="1.1"/><circle cx="20" cy="33" r="1.1"/><circle cx="27.5" cy="33" r="1.1"/></g><path d="M13 27 H27" stroke="#1b2230" stroke-width="1.4" stroke-dasharray="2 1.6"/>';
   if(el.includes('gold')) front += '<g><circle cx="32.5" cy="8" r="5.6" fill="#ffd23d" stroke="#4a2a00" stroke-width="1.5"/><text x="32.5" y="11.1" text-anchor="middle" font-size="8.5" font-weight="900" font-family="Arial Black,Arial" fill="#4a2a00">$</text></g>';
   const glow = el.length ? ` style="filter:var(--pcf) drop-shadow(0 0 3px ${ENCH[el[0]].col})"` : '';
+  const fl = !me && !mat && typeof olOn === 'function' && olOn() && MATCH.online.oppLookC;   // v450: your friend's army in their colors
+  if(fl) return `<svg class="pc en ollook${el.length ? ' ench' : ''}"${glow} viewBox="0 0 40 40" aria-hidden="true">${back}${CrownfallCharacter.art(t,'me',fl.look,{fill:fl.fill,stroke:fl.stroke})}${front}</svg>`;
   return `<svg class="pc ${me?'me':'en'}${el.length ? ' ench' : ''}"${glow} viewBox="0 0 40 40" aria-hidden="true">${back}${CrownfallCharacter.art(t,side,undefined,{fill,stroke})}${front}</svg>`;
 }
 
@@ -5714,7 +5716,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 449;
+const GAME_VERSION = 450;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8164,9 +8166,10 @@ function olPump(){
 }
 function olOppShow(){ const el = document.getElementById('olOpp'); if(el && olOn()) el.textContent = Math.max(0, MATCH.online.oppSc || 0).toLocaleString(); }
 function olHud(){ const O = MATCH.online, bl = O.builds || {}, me = OL_BUILDS[bl.me] || OL_BUILDS.iron, en = OL_BUILDS[bl.en] || OL_BUILDS.iron;
-  return `<div class="olhud"><div class="olh me"><span class="olcrest">${pieceSVG('K', 'me')}</span><span><b>You</b><small>${me.name}</small><span class="olpwc" id="olPwMe"></span></span></div>
+  return `<div class="olhud"><div class="olh me"><span class="olcrest" id="olPicMe">${olPicHTML(O.myPic, 'me')}</span><span><b>You</b><small>${me.name}</small><span class="olpwc" id="olPwMe"></span></span></div>
     <span class="olhvs"><small>${OL_BOARDS[O.bd] && O.bd !== 'plain' ? OL_BOARDS[O.bd].name : 'Online'}</small><i>VS</i></span>
-    <div class="olh en"><span><b>Friend <i class="olsc" id="olOpp">${Math.max(0, O.oppSc || 0).toLocaleString()}</i></b><small>${en.name}</small><span class="olpwc" id="olPwEn"></span></span><span class="olcrest">${pieceSVG('K', 'en')}</span></div></div>`; }
+    <div class="olh en"><span><b>Friend <i class="olsc" id="olOpp">${Math.max(0, O.oppSc || 0).toLocaleString()}</i></b><small>${en.name}</small><span class="olpwc" id="olPwEn"></span></span><span class="olcrest" id="olPicEn">${olPicHTML(O.oppPic, 'en')}</span></div></div>`; }
+function olPicsShow(){ try{ const O = MATCH.online, a = document.getElementById('olPicMe'), b = document.getElementById('olPicEn'); if(a) a.innerHTML = olPicHTML(O.myPic, 'me'); if(b) b.innerHTML = olPicHTML(O.oppPic, 'en'); }catch(e){} }
 const olOppLine = () => { const b = MATCH.online.builds && OL_BUILDS[MATCH.online.builds.en]; return `${b ? b.name + ' · ' : ''}friend’s score ${Math.max(0, MATCH.online.oppSc || 0).toLocaleString()}`; };
 // the enemy's next move is your friend's: wait for it, then turn it into a plan in this phone's view
 async function olPlan(){
@@ -8220,7 +8223,7 @@ function olResult(){
   const m = modal(`<p class="muted" style="margin:0;text-align:center">Crown Match · vs your friend</p>
     <h2 class="mres ${r.win ? 'w' : 'l'}">${sync ? 'Match stopped' : r.how === 'DRAW' ? 'Draw' : r.win ? 'Victory' : 'Defeat'}</h2>
     ${sync ? '<p>Your two games got out of step, so this match can’t go on. Start a new one with a fresh link.</p>' :
-    `<div class="olvs olfin">${olSide('me', 'You', (MATCH.online.builds || {}).me, `<strong>${Math.round(r.score).toLocaleString()}</strong>`).replace('olside me', 'olside me' + (r.win ? ' won' : ''))}<span class="olvsx">VS</span>${olSide('en', 'Your friend', (MATCH.online.builds || {}).en, `<strong>${Math.max(0, MATCH.online.oppSc || 0).toLocaleString()}</strong>`).replace('olside en', 'olside en' + (r.win ? '' : ' won'))}</div>
+    `<div class="olvs olfin">${olSide('me', 'You', (MATCH.online.builds || {}).me, `<strong>${Math.round(r.score).toLocaleString()}</strong>`).replace('olside me', 'olside me' + (r.win ? ' won' : ''))}<span class="olvsx">VS</span>${olSide('en', 'Your friend', (MATCH.online.builds || {}).en, `<strong>${Math.max(0, MATCH.online.oppSc || 0).toLocaleString()}</strong>`, MATCH.online.oppPic).replace('olside en', 'olside en' + (r.win ? '' : ' won'))}</div>
     <div class="kv"><span>Your moves</span><b>${r.moves}</b></div>
     <div class="kv"><span>${r.win ? 'Won by' : 'Lost by'}</span><b>${(r.win ? OL_HOW_WIN : OL_HOW_LOSS)[r.how] || r.how}</b></div>`}
     <button class="btn" id="olrm">Rematch</button><button class="btn ghost" id="mpeek">View the board</button><button class="btn ghost" id="olnew">New link</button><button class="btn ghost" id="mhome">Main menu</button>`, null);
@@ -8255,7 +8258,7 @@ async function olHost(lobby, rm, inv){
   try{
     await olAuth();
     if(!id){ id = olNewId(); roll = diceDraw(); { const ks = Object.keys(OL_BOARDS), a = new Uint32Array(1); crypto.getRandomValues(a); pick = {...pick, board:ks[a[0] % ks.length]}; } hz = olHzSquares(pick.board);   // v438: the board is random
-      await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION, hb:pick.build, bd:pick.board, hz});
+      await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION, hb:pick.build, bd:pick.board, hz, hl:olLook()});   // (v450: hl, your look)
       try{ localStorage.setItem(OL_LOBBY_KEY, JSON.stringify({id, roll, pick, hz, at:Date.now()})); }catch(e){} }
     olPushSub(id, 'host');   // v444: so 'your friend joined' can reach you
     if(done) return;
@@ -8282,7 +8285,7 @@ async function olHost(lobby, rm, inv){
     OL.onData = d => { if(done) return;
       if(d.end && d.end.how === 'CANCELLED'){ close(false); return; }
       const gb = d.moves && d.moves.gb;
-      if(d.guest && gb){ done = true; clearInterval(poll); if(inv) olReq(`/invites/${inv.uid}/${id}`, 'PUT', null).catch(() => {}); OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll, {mine:pick.build, theirs:gb.b, bd:pick.board, hz}); } };
+      if(d.guest && gb){ done = true; clearInterval(poll); if(inv) olReq(`/invites/${inv.uid}/${id}`, 'PUT', null).catch(() => {}); OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll, {mine:pick.build, theirs:gb.b, bd:pick.board, hz, look:gb.l, opp:d.guest}); } };
     olListen(id);
   }catch(e){ if(done) return; m.querySelector('.olmsg').textContent = olFail(e); m.querySelector('.ollink').hidden = true; (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
@@ -8335,10 +8338,10 @@ async function olJoin(id, rematch, here){
     olAskNotify();   // v443
     const w = modal(`<h2>Crown Match</h2><p class="olmsg">Joining…</p>`, null); w.classList.add('olmodal');
     try{ if(d.guest !== OL.uid) await olReq(`${id}/guest`, 'PUT', OL.uid);
-      if(!old) await olReq(`${id}/moves/gb`, 'PUT', {by:'guest', b:pick.build});
+      if(!old) await olReq(`${id}/moves/gb`, 'PUT', {by:'guest', b:pick.build, l:olLook()});
       olPing('join', d.push && d.push.host, id);
       const r = d.roll; w.remove();
-      olBegin(id, 'guest', {first:r.first === 'me' ? 'en' : 'me', me:r.en, en:r.me, rounds:Object.values(r.rounds || {}).map(x => ({me:x.en, en:x.me}))}, {mine:pick.build, theirs:hb, bd, hz:d.hz || []}); }
+      olBegin(id, 'guest', {first:r.first === 'me' ? 'en' : 'me', me:r.en, en:r.me, rounds:Object.values(r.rounds || {}).map(x => ({me:x.en, en:x.me}))}, {mine:pick.build, theirs:hb, bd, hz:d.hz || [], look:d.hl, opp:d.host}); }
     catch(err){ w.querySelector('.olmsg').textContent = olFail(err); w.insertAdjacentHTML('beforeend', '<button class="btn ghost" id="olx">Close</button>'); w.querySelector('#olx').onclick = () => w.remove(); }
   }catch(e){ msg(olFail(e)); (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
@@ -8377,8 +8380,9 @@ function olBoardMini(k, sq){
   for(let i = 0; i < 64; i++){ const r = i >> 3, c = i & 7; h += `<i class="${(r + c) & 1 ? 'dk' : 'lt'}${set.has(i) ? ' hz ' + (B0.k || '') : ''}"></i>`; }
   return `<span class="olbmini" aria-hidden="true">${h}</span>`;
 }
-const olSide = (side, who, build, extra) => { const x = OL_BUILDS[build], P = x && OL_POW[x.pow];
-  return `<div class="olside ${side}${x ? '' : ' wait'}"><span class="olcrest">${pieceSVG('K', side)}</span><b>${who}</b><small>${x ? x.name : 'Picking a build…'}</small>${P ? `<em>${P.icon} ${P.name}</em>` : ''}${extra || ''}</div>`; };
+const olSide = (side, who, build, extra, pic) => { const x = OL_BUILDS[build], P = x && OL_POW[x.pow];
+  if(pic === undefined && side === 'me'){ try{ pic = olMe().pic; }catch(e){} }
+  return `<div class="olside ${side}${x ? '' : ' wait'}"><span class="olcrest">${olPicHTML(pic, side)}</span><b>${who}</b><small>${x ? x.name : 'Picking a build…'}</small>${P ? `<em>${P.icon} ${P.name}</em>` : ''}${extra || ''}</div>`; };
 const olVsCard = (myBuild, theirBuild, theirWho) => (theirWho = theirWho && olEsc(theirWho), 0) || `<div class="olvs">${olSide('me', 'You', myBuild)}<span class="olvsx">VS</span>${olSide('en', theirWho || 'Your friend', theirBuild)}</div>`;
 const olBoardCard = (k, sq) => `<div class="olbcard">${olBoardMini(k, sq)}<div><b>${(OL_BOARDS[k] || OL_BOARDS.plain).name}</b><small>${olBoardTip(k)}</small></div></div>`;
 function olArmyBoard(mine, theirs){
@@ -8580,6 +8584,8 @@ function olBegin(id, role, roll, cfg){
   cfg = cfg || {mine:'iron', theirs:'iron', bd:'plain', hz:[]};
   const mine = OL_BUILDS[cfg.mine] ? cfg.mine : 'iron', theirs = OL_BUILDS[cfg.theirs] ? cfg.theirs : 'iron';
   MATCH.online.builds = {me:mine, en:theirs}; MATCH.online.bd = OL_BOARDS[cfg.bd] ? cfg.bd : 'plain';
+  MATCH.online.oppLookC = olLookColors(cfg.look); MATCH.online.oppUid = cfg.opp || null; MATCH.online.myPic = olMe().pic || null;   // v450
+  if(cfg.opp) olReq(`/users/${cfg.opp}/pic`, 'GET').then(pic => { if(MATCH && MATCH.online && MATCH.online.id === id){ MATCH.online.oppPic = pic || null; olPicsShow(); save(); } }).catch(() => {});
   const army = olArmyBoard(mine, theirs), board = army.b;   // v438: each side's build
   RUN.roster = army.roster; RUN.lv = {P:1, N:1, B:1, R:1, Q:1, K:1, ...OL_BUILDS[mine].lv};
   B = {board, score:0, moves:999, movesStart:999, par:999, moveLimit:null, moveCount:0, swaps:0, caps:0, lost:0, streak:0, target:MATCH_TARGET, wave:REINF_MAX + 1, capBy:[]};
@@ -8605,6 +8611,75 @@ function olResume(){
   return true;
 }
 
+/* v450 PROFILE PICTURES, UNLOCKED COLORS AND YOUR LOOK ONLINE.
+   A picture for Play a friend: your Character portrait (drawn to a small image), a portrait from the game, or a photo from your phone,
+   kept at /users/{uid}/pic. Your army look rides along with the match (host: hl, guest: gb.l), so your friend sees your colors;
+   if both armies would look alike, their phone keeps its usual enemy look for yours. */
+window.CrownfallUnlocks = {
+  ok(k){ try{
+    const wins = (() => { try{ const x = JSON.parse(localStorage.getItem(OL_PROFILE_KEY) || '{}'); return Object.values(x.rec || {}).reduce((n, r) => n + (r.w || 0), 0); }catch(e){ return 0; } })();
+    const ach = Object.keys(ACH).filter(id => ACHS.some(a => a.id === id)).length, crowns = worldCrowns();
+    return {w1:wins >= 1, w5:wins >= 5, w10:wins >= 10, ach20:ach >= 20, crown2:crowns >= 2, crown4:crowns >= WORLD_TOTAL}[k] || false; }catch(e){ return false; } },
+  why(k){ return {w1:'win a friend match', w5:'win 5 friend matches', w10:'win 10 friend matches', ach20:'earn 20 achievements', crown2:'earn 2 crowns', crown4:'earn all 4 crowns'}[k] || 'keep playing'; }
+};
+const OL_FACES = ['Sir Swiftblade', 'Prince Garran the Red', 'Bran Horse-Lord', 'Master Corvin', 'Atalanta the Swift', 'Heracles', 'Hector of Troy', 'Laurelkeeper Ione',
+  'Zephyra the Stormborn', 'Goblin King Grubnik', 'Galeweaver Eira', 'Bazaar Witch Velka'];
+const OL_RULERS = {fox:'Kingpin Vex', lion:'Lion', owl:'Owl', raven:'Raven'};
+function olPicHTML(pic, side){   // a round profile picture; falls back to a King in that side's colors
+  try{
+    if(pic && (pic.k === 'photo' || pic.k === 'runner') && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(pic.v || '')) return `<span class="olpfp"><img alt="" src="${pic.v}"></span>`;
+    if(pic && pic.k === 'ruler' && OL_RULERS[pic.v]) return `<span class="olpfp ruler"><img alt="" src="assets/rulers/${pic.v}.webp"></span>`;
+    if(pic && pic.k === 'face' && OL_FACES.includes(pic.v)){ const f = typeof campaignOpponentFace === 'function' && campaignOpponentFace(pic.v), pp = f && f.painting;
+      if(pp){ preloadOppSheet(pp.sheet); return `<span class="olpfp face"><span style="background-image:url('assets/opponents/${pp.sheet}.webp');background-position:${pp.x}% ${pp.y}%"></span></span>`; } }
+  }catch(e){}
+  return `<span class="olpfp king">${pieceSVG('K', side || 'me')}</span>`;
+}
+// your Character portrait, drawn into a small square picture (the same crop as the Character tile)
+async function olRunnerPic(){
+  const app = document.getElementById('app') || document.body, box = document.createElement('div');
+  box.className = 'runner-portrait'; box.style.cssText = 'position:fixed;left:-10000px;top:0;width:192px;height:192px;overflow:hidden;border-radius:0';
+  box.innerHTML = runnerPortrait(); app.appendChild(box);
+  try{
+    const imgs = [...box.querySelectorAll('img')]; await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null));
+    const c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d'), r0 = box.getBoundingClientRect();
+    const g = x.createRadialGradient(83, 35, 4, 96, 96, 150); g.addColorStop(0, '#79664d'); g.addColorStop(.64, '#302a2b'); g.addColorStop(1, '#201c21'); x.fillStyle = g; x.fillRect(0, 0, 192, 192);
+    for(const im of imgs){ if(/dye/.test(im.className) || !im.naturalWidth) continue; const r = im.getBoundingClientRect(); if(!r.width) continue;
+      const f = getComputedStyle(im).filter; x.filter = f && f !== 'none' && 'filter' in x ? f : 'none'; x.drawImage(im, r.left - r0.left, r.top - r0.top, r.width, r.height); }
+    x.filter = 'none';
+    const out = document.createElement('canvas'); out.width = out.height = 128; out.getContext('2d').drawImage(c, 0, 0, 128, 128);
+    return out.toDataURL('image/jpeg', .82);
+  }finally{ box.remove(); }
+}
+function olPhotoPic(file){   // a photo, cut to the middle square and made small
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { try{ const s = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 128;
+        c.getContext('2d').drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 128, 128); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .82)); }catch(e){ rej(e); } };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('That picture could not be opened.')); }; im.src = u; });
+}
+async function olPicSave(pic){ const p = olMe(); p.pic = pic; olMeSave(p); try{ await olReq(`/users/${OL.uid}/pic`, 'PUT', pic); }catch(e){} }
+function olPicPick(then){
+  const p = olMe(), cur = JSON.stringify(p.pic || null);
+  const opt = (pic, label) => `<button class="olpicopt${JSON.stringify(pic) === cur ? ' on' : ''}" data-p='${olEsc(JSON.stringify(pic))}' aria-label="${olEsc(label)}" title="${olEsc(label)}">${olPicHTML(pic)}</button>`;
+  const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Your picture</h2><p class="olmsg">Friends see it next to your name.</p>
+    <div class="olpicrow"><button class="btn" id="olrunner">Use my Character</button><label class="btn ghost olupl">Upload a photo<input type="file" accept="image/*" id="olfile" hidden></label></div>
+    <p class="muted olerr" role="status"></p>
+    <h3 class="olh">Or pick a portrait</h3>
+    <div class="olpicgrid">${Object.entries(OL_RULERS).map(([k, n]) => opt({k:'ruler', v:k}, n)).join('')}${OL_FACES.map(n => opt({k:'face', v:n}, n)).join('')}</div>`, '#olno', () => { if(then) then(); });
+  m.classList.add('olmodal', 'olpicmodal');
+  const err = m.querySelector('.olerr'), done = async pic => { err.textContent = 'Saving…'; await olPicSave(pic); m.remove(); if(then) then(); };
+  m.querySelector('#olrunner').onclick = async () => { try{ err.textContent = 'Drawing your Character…'; await done({k:'runner', v:await olRunnerPic()}); }catch(e){ err.textContent = 'Couldn’t draw your Character. Try a portrait instead.'; } };
+  m.querySelector('#olfile').onchange = async e => { const f = e.target.files && e.target.files[0]; if(!f) return; try{ err.textContent = 'Loading…'; await done({k:'photo', v:await olPhotoPic(f)}); }catch(x){ err.textContent = 'That picture could not be opened. Try another.'; } };
+  m.querySelectorAll('.olpicopt').forEach(b => b.onclick = () => { try{ done(JSON.parse(b.dataset.p)); }catch(e){} });
+}
+// your army look, small enough to send with the match
+function olLook(){ try{ const v = CrownfallCharacter.get(); return {palette:v.palette, outline:v.outline, crown:v.crown, crest:v.crest, pieceSet:v.pieceSet, size:v.size, finish:v.finish, pieces:v.pieces || {}}; }catch(e){ return null; } }
+function olLookColors(look){   // fill and ink for a look, or null when it would look like your own army
+  try{ if(!look || !CrownfallCharacter.paletteOf) return null; const c = CrownfallCharacter.clean(look), pal = CrownfallCharacter.paletteOf(c.palette), mine = CrownfallCharacter.get();
+    const myFill = mine.palette === 'gold' ? '#ffe14d' : CrownfallCharacter.palette().fill;
+    if((pal.fill || '').toLowerCase() === myFill.toLowerCase()) return null;
+    return {look:c, fill:pal.fill, stroke:CrownfallCharacter.outlineOf(c.outline) || pal.trim || '#111'}; }catch(e){ return null; }
+}
+
 /* v447 FRIENDS: a name and a permanent friend code (/users/{uid}: name, push, friends; /codes/{CODE} = uid). Add a friend once by
    their code, then challenge them from the app: the challenge waits at /invites/{theirUid}/{matchId} and their phone gets a
    notification. Opening the app shows it with Accept / Not now. Accepting adds the challenger to your friends too. */
@@ -8620,6 +8695,7 @@ async function olProfile(){
     for(let k = 0; k < 6 && !p.code; k++){ const a = new Uint32Array(7); crypto.getRandomValues(a); const c = [...a].map(x => OL_CODE_ABC[x % OL_CODE_ABC.length]).join('');
       try{ await olReq(`/codes/${c}`, 'PUT', OL.uid); p.code = c; }catch(e){ if(!e.denied) throw e; } } }
   if(p.name) olReq(`/users/${OL.uid}/name`, 'PUT', p.name).catch(() => {});
+  if(p.pic && !p.picSent){ olReq(`/users/${OL.uid}/pic`, 'PUT', p.pic).then(() => { const q = olMe(); q.picSent = 1; olMeSave(q); }).catch(() => {}); }
   olMeSave(p); return p;
 }
 const olCodeFmt = c => c ? c.slice(0, 3) + '-' + c.slice(3) : '';
@@ -8640,9 +8716,9 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   const alerts = 'Notification' in window ? Notification.permission : 'unsupported';
   const recLine = uid => { const r = rec[uid]; return r && (r.w || r.l) ? `You ${r.w || 0} – ${r.l || 0}` : 'No games yet'; };
   m.querySelector('.olhub').innerHTML = `
-    <p class="olwho">Playing as <b>${olEsc(p.name)}</b> · <button class="ollink2" id="olname">Change</button></p>
+    <div class="olwho"><button class="olmepic" id="olpic" aria-label="Change your picture">${olPicHTML(p.pic, 'me')}<i aria-hidden="true">✎</i></button><span>Playing as <b>${olEsc(p.name)}</b><br><button class="ollink2" id="olname">Change name</button> · <button class="ollink2" id="olpic2">Change picture</button></span></div>
     <div class="olinv"></div>
-    ${fr.length ? `<div class="olfriends">${fr.map(([uid, f]) => `<div class="olfr"><span class="olcrest">${pieceSVG('K', 'en')}</span><span class="olfrn"><b>${olEsc(f.name)}</b><small>${recLine(uid)}</small></span><button class="btn olch" data-u="${olEsc(uid)}" aria-label="Challenge ${olEsc(f.name)}">Challenge</button></div>`).join('')}</div>`
+    ${fr.length ? `<div class="olfriends">${fr.map(([uid, f]) => `<div class="olfr"><span class="olcrest" data-pic="${olEsc(uid)}">${olPicHTML(f.pic, 'en')}</span><span class="olfrn"><b>${olEsc(f.name)}</b><small>${recLine(uid)}</small></span><button class="btn olch" data-u="${olEsc(uid)}" aria-label="Challenge ${olEsc(f.name)}">Challenge</button></div>`).join('')}</div>`
       : '<p class="muted olnone">No friends yet. Text your code to a friend, or add theirs below.</p>'}
     <button class="oladdrow" id="oladd"><span aria-hidden="true">+</span> Add a friend</button>
     <div class="olcodeline"><span>Your code <b class="olfc">${olCodeFmt(p.code)}</b></span><span class="olcb"><button class="btn ghost olsm" id="olsharefc">${navigator.share ? 'Share' : 'Copy invite'}</button><button class="btn ghost olsm" id="olcopyfc">Copy</button></span></div>
@@ -8652,6 +8728,9 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   const q = sel => m.querySelector(sel);
   q('#oladd').onclick = () => { m.remove(); olAddFriend(); };
   q('#olname').onclick = () => { m.remove(); olNameAsk(() => olHub()); };
+  q('#olpic').onclick = q('#olpic2').onclick = () => { m.remove(); olPicPick(() => olHub()); };
+  fr.forEach(([uid]) => olReq(`/users/${uid}/pic`, 'GET').then(pic => { const pp = olMe(); if(pp.friends && pp.friends[uid] && JSON.stringify(pp.friends[uid].pic || null) !== JSON.stringify(pic || null)){ pp.friends[uid].pic = pic || null; olMeSave(pp); }
+    const el = m.querySelector(`[data-pic="${CSS.escape(uid)}"]`); if(el) el.innerHTML = olPicHTML(pic, 'en'); }).catch(() => {}));
   q('#olcopyfc').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(olCodeFmt(p.code)); b.textContent = 'Copied'; }catch(_){ b.textContent = olCodeFmt(p.code); } };
   q('#olsharefc').onclick = async e => { const b = e.currentTarget, msg = olFriendMsg(p);   // (v448) one message they can paste as is
     if(navigator.share){ try{ await navigator.share({title:'Crownfall', text:msg}); return; }catch(err){ if(err && err.name === 'AbortError') return; } }
@@ -8712,7 +8791,8 @@ async function olInvites(box){
     for(const [id, v] of Object.entries(all)) if(v && v.at && now - v.at >= 864e5) olReq(`/invites/${OL.uid}/${id}`, 'PUT', null).catch(() => {});
     if(!list.length) return;
     const [id, v] = list[0], name = olCleanName(v.name) || 'A friend';
-    const html = `<div class="olinvcard"><span class="olcrest">${pieceSVG('K', 'en')}</span><div><b>${olEsc(name)}</b><small>challenged you to a Crown Match</small></div></div><div class="olbtns"><button class="btn" id="olacc2">Accept</button><button class="btn ghost" id="olnah2">Not now</button></div>`;
+    let ipic = null; try{ ipic = await olReq(`/users/${v.from}/pic`, 'GET'); }catch(e){}
+    const html = `<div class="olinvcard"><span class="olcrest">${olPicHTML(ipic, 'en')}</span><div><b>${olEsc(name)}</b><small>challenged you to a Crown Match</small></div></div><div class="olbtns"><button class="btn" id="olacc2">Accept</button><button class="btn ghost" id="olnah2">Not now</button></div>`;
     let m = null, host = box;
     if(!host){ if(olOn() || document.querySelector('.modal')) return; m = modal(`<h2>Challenge!</h2><div class="olinv"></div>`, null); m.classList.add('olmodal'); host = m.querySelector('.olinv'); }
     host.innerHTML = html;

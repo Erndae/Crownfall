@@ -8,7 +8,13 @@
   emerald:{name:'Emerald',fill:'#38c486',accent:'#21945f',trim:'#06291a'},royal:{name:'Royal Gold',fill:'#f2c440',accent:'#c99a1e',trim:'#3a2405'},
   violet:{name:'Violet',fill:'#a173f2',accent:'#7a4dd0',trim:'#1f0d45'},copper:{name:'Copper',fill:'#e08a45',accent:'#b8652a',trim:'#341503'},
   rose:{name:'Rose',fill:'#f57fae',accent:'#d45a8c',trim:'#3d0a22'},silver:{name:'Silver',fill:'#cdd6e0',accent:'#9aa8b8',trim:'#17212e'},
-  ivory:{name:'Ivory',fill:'#f0e5cf',accent:'#d8c6a3'},coral:{name:'Coral',fill:'#ffad94',accent:'#f28283'},mint:{name:'Mint',fill:'#9de0be',accent:'#70cbb0'},sky:{name:'Sky',fill:'#9bd5f1',accent:'#6cbada'},lilac:{name:'Lilac',fill:'#cfb5f3',accent:'#b193df'}};
+  ivory:{name:'Ivory',fill:'#f0e5cf',accent:'#d8c6a3'},coral:{name:'Coral',fill:'#ffad94',accent:'#f28283'},mint:{name:'Mint',fill:'#9de0be',accent:'#70cbb0'},sky:{name:'Sky',fill:'#9bd5f1',accent:'#6cbada'},lilac:{name:'Lilac',fill:'#cfb5f3',accent:'#b193df'},
+  // v450 unlockable banners (CrownfallUnlocks in the game says which are earned)
+  frost:{name:'Frost',fill:'#c9efff',accent:'#8fcfe8',trim:'#0c3550',lock:'w1'},midnight:{name:'Midnight',fill:'#4a5bc4',accent:'#2f3d94',trim:'#ffe14d',lock:'crown2'},
+  inferno:{name:'Inferno',fill:'#ff6b2c',accent:'#d14512',trim:'#3a0c00',lock:'w5'},jade:{name:'Jade Dynasty',fill:'#2fb38f',accent:'#1e8a6c',trim:'#f0c24a',lock:'ach20'},
+  amethyst:{name:'Amethyst',fill:'#b56cff',accent:'#8a45d6',trim:'#ffe9a8',lock:'w10'},champion:{name:'Champion',fill:'#f7d56b',accent:'#d6a93a',trim:'#7a1020',lock:'crown4'}};
+ const unlocked=id=>{const l=palettes[id]&&palettes[id].lock;if(!l)return true;try{return !!(window.CrownfallUnlocks&&window.CrownfallUnlocks.ok(l));}catch{return false;}};
+ const unlockWhy=id=>{try{return window.CrownfallUnlocks?window.CrownfallUnlocks.why(palettes[id].lock):'';}catch{return '';}};
  const crowns={classic:{name:'Classic',shape:'<path d="M19 9V7Q15 9 15.5 6.5Q15.5 4.5 19 6V4Q16.5 1 20 1Q23.5 1 21 4V6Q24.5 4.5 24.5 6.5Q25 9 21 7V9Z"/>'},street:{name:'Street',shape:'<path d="M12 9L16 13L20 7L24 13L28 9L26 17H14Z"/><path d="M20 3V7M17.5 4.5H22.5" fill="none"/>'},regal:{name:'Regal',shape:'<path d="M12 10L15 14L17 9L20 14L23 9L25 14L28 10L26 18H14Z"/><path d="M20 3V10M17 5H23" fill="none"/>'},runic:{name:'Runic',shape:'<path d="M20 3L25 8L20 15L15 8ZM12 11L15 15H25L28 11L26 19H14Z"/>'}};
  const crests={none:{name:'None',shape:''},diamond:{name:'Diamond',shape:'M20 22L23 26L20 29L17 26Z'},bolt:{name:'Spark',shape:'M21 21L17 26H20L19 30L24 24H21Z'},star:{name:'Star',shape:'M20 21L21.3 24L24.5 24.4L22 26.5L22.7 29.5L20 28L17.3 29.5L18 26.5L15.5 24.4L18.7 24Z'}};
  const designs=window.CrownfallPieceDesigns;
@@ -56,7 +62,7 @@
    <div class="army-style-preview" aria-label="Your army preview"></div><p class="piece-hint">Changes apply to your pieces only.</p>
    ${field('armyStyle','Piece style',designs.sets,draft.pieceSet)}
    <p class="mixed-look-note" hidden>Individual piece styles are active. Choosing a set applies it to your whole army.</p>
-   <fieldset class="look-colors"><legend>Banner colors</legend><div class="character-colors">${Object.entries(palettes).map(([id,color])=>`<button type="button" class="character-option" data-color="${id}" aria-label="${color.name}" title="${color.name}" style="--swatch:${color.fill};--trim:${color.trim||'transparent'}"><i class="character-swatch" aria-hidden="true"></i><span>${color.name}</span></button>`).join('')}</div></fieldset>
+   <fieldset class="look-colors"><legend>Banner colors</legend><div class="character-colors">${Object.entries(palettes).map(([id,color])=>`<button type="button" class="character-option${unlocked(id)?'':' locked'}" data-color="${id}" aria-label="${color.name}${unlocked(id)?'':' (locked: '+escape(unlockWhy(id))+')'}" title="${unlocked(id)?color.name:escape(unlockWhy(id))}" style="--swatch:${color.fill};--trim:${color.trim||'transparent'}"><i class="character-swatch" aria-hidden="true">${unlocked(id)?'':'🔒'}</i><span>${color.name}</span></button>`).join('')}</div></fieldset>
    <fieldset class="look-colors look-outline"><legend>Outline</legend><div class="character-colors">${Object.entries(outlines).map(([id,o])=>`<button type="button" class="character-option" data-outline="${id}" aria-label="${o.name}" title="${o.name}" style="--swatch:transparent;--trim:${o.ink||'#888'}"><i class="character-swatch outline-swatch${id==='auto'?' auto':''}" aria-hidden="true"></i><span>${o.name}</span></button>`).join('')}</div></fieldset>
    ${field('armySize','Piece size',sizes,draft.size)}
    <details class="look-more"><summary>More options</summary>
@@ -76,14 +82,15 @@
   dialog.querySelector('.character-close').onclick=close;dialog.querySelector('.character-cancel').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   dialog.querySelector('#armyStyle').onchange=e=>{draft.pieceSet=e.target.value;draft.pieces={};dialog.querySelectorAll('[data-piece]').forEach(select=>select.value='');preview();};
   for(const [id,key]of [['armySize','size'],['armyFinish','finish'],['kingCrown','crown'],['kingCrest','crest']])dialog.querySelector('#'+id).onchange=e=>{draft[key]=e.target.value;preview();};
-  dialog.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{draft.palette=b.dataset.color;preview();});
+  dialog.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{const id=b.dataset.color;if(!unlocked(id)){const st=dialog.querySelector('.character-status');st.hidden=false;st.textContent=`${palettes[id].name} unlocks when you ${unlockWhy(id)}.`;return;}dialog.querySelector('.character-status').hidden=true;draft.palette=id;preview();});
   dialog.querySelectorAll('[data-outline]').forEach(b=>b.onclick=()=>{draft.outline=b.dataset.outline;preview();});
   dialog.querySelector('#characterName').oninput=e=>{draft.name=e.target.value;};
   dialog.querySelectorAll('[data-piece]').forEach(select=>{select.value=draft.pieces[select.dataset.piece]||'';select.onchange=e=>{const t=e.target.dataset.piece;if(e.target.value)draft.pieces[t]=e.target.value;else delete draft.pieces[t];preview();};});
   dialog.querySelector('form').onsubmit=e=>{e.preventDefault();if(!save(draft)){const status=dialog.querySelector('.character-status');status.hidden=false;status.textContent='Your browser could not save this look. Try again.';return;}close();};
   document.body.append(dialog);preview();dialog.showModal();dialog.querySelector('.character-close').focus();
  }
- window.CrownfallCharacter={get,save,shape,crest,svg,piece,art,designId,palette:()=>palettes[get().palette],outline:()=>outlines[get().outline].ink,open};
+ window.CrownfallCharacter={get,save,shape,crest,svg,piece,art,designId,palette:()=>palettes[get().palette],outline:()=>outlines[get().outline].ink,open,
+  clean,paletteOf:id=>palettes[id]||palettes.gold,outlineOf:id=>(outlines[id]||outlines.auto).ink,unlocked};   // v450
  window.addEventListener('storage',e=>{if(!e.key||e.key.endsWith(KEY)){refresh();window.dispatchEvent(new CustomEvent('crownfall-character-changed'));}});
  document.addEventListener('DOMContentLoaded',refresh);
 })();
