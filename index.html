@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=446"></script>
-<script src="piece-designs.js?v=446"></script>
-<script src="character-style.js?v=446"></script>
-<script src="campaign-opponents.js?v=446"></script>
-<script src="campaign-dialogue.js?v=446"></script>
-<link rel="stylesheet" href="character-style.css?v=446">
+<script src="gameplay-polish.js?v=447"></script>
+<script src="piece-designs.js?v=447"></script>
+<script src="character-style.js?v=447"></script>
+<script src="campaign-opponents.js?v=447"></script>
+<script src="campaign-dialogue.js?v=447"></script>
+<link rel="stylesheet" href="character-style.css?v=447">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=446">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=446">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=446">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=447">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=447">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=447">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=446">
-<link rel="stylesheet" href="ruler-style.css?v=446">
-<link rel="stylesheet" href="gameplay-polish.css?v=446">
-<link rel="stylesheet" href="storybook.css?v=446">
-<link rel="stylesheet" href="outfitter.css?v=446">
+<link rel="stylesheet" href="city-board.css?v=447">
+<link rel="stylesheet" href="ruler-style.css?v=447">
+<link rel="stylesheet" href="gameplay-polish.css?v=447">
+<link rel="stylesheet" href="storybook.css?v=447">
+<link rel="stylesheet" href="outfitter.css?v=447">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5714,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 446;
+const GAME_VERSION = 447;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8051,7 +8051,8 @@ async function olReq(path, method, body){
   for(let k = 0; ; k++){
     let r;
     try{ const tok = await olAuth();
-      r = await fetch(`${olBase('db')}/matches/${path}.json?auth=${encodeURIComponent(tok)}`, {method:method || 'GET', body:body === undefined ? undefined : JSON.stringify(body)}); }
+      r = await fetch(`${olBase('db')}/${path[0] === '/' ? path.slice(1) : 'matches/' + path}.json?auth=${encodeURIComponent(tok)}`,   // (v447: a path starting with / is from the top)
+ {method:method || 'GET', body:body === undefined ? undefined : JSON.stringify(body)}); }
     catch(e){ if(k >= 3) throw e; await sleep(700 * (k + 1)); continue; }
     if(r.ok) return r.json();
     const t = await r.text().catch(() => '');
@@ -8120,9 +8121,9 @@ function olAskNotify(){ try{ if('Notification' in window && Notification.permiss
 // v444: real push. Your phone's push address goes on the match (/matches/{id}/push/{role}); after a move, a rematch offer, a join
 // or the end, your phone asks the Cloudflare sender to alert your friend's (on iPhone: Crownfall added to the Home Screen).
 const olB64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
-function olPing(kind, sub, id){   // ask the sender to alert your friend (quietly skipped when it isn't set up or they have no push address)
+function olPing(kind, sub, id, name){   // ask the sender to alert your friend (quietly skipped when it isn't set up or they have no push address)
   try{ const url = olBase('push'); if(!url || !sub || !sub.endpoint) return;
-    fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({kind, sub, tag:'crownfall-' + (id || '')}), keepalive:true}).catch(() => {}); }catch(e){}
+    fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({kind, sub, tag:'crownfall-' + (id || ''), name:name || ''}), keepalive:true}).catch(() => {}); }catch(e){}
 }
 const olFriendSub = () => OL.m && OL.m.push && OL.m.push[olOpp()];
 async function olPushSub(id, role){
@@ -8238,10 +8239,10 @@ function olStored(){ try{ const x = JSON.parse(localStorage.getItem(OL_KEY) || '
 const olOpen = () => { const x = olStored(); return x && !x.B.done && !x.M.result ? x : null; };
 function olLobby(){ try{ const x = JSON.parse(localStorage.getItem(OL_LOBBY_KEY) || 'null'); return x && x.id && Date.now() - x.at < 6 * 3600e3 ? x : null; }catch(e){ return null; } }
 // host: make the match, share the link, wait for your friend (a refresh while waiting comes back here)
-async function olHost(lobby, rm){
+async function olHost(lobby, rm, inv){
   if(olOpen()) return olResume();
   let pick = lobby && lobby.pick;
-  if(!lobby){ pick = await olPicker(true, rm ? '<p class="olmsg">Rematch! Pick your build. A new board is drawn.</p>' : ''); if(!pick) return; }   // v438: your build and the board first
+  if(!lobby){ pick = await olPicker(true, rm ? '<p class="olmsg">Rematch! Pick your build. A new board is drawn.</p>' : inv ? `<p class="olmsg">Challenge ${olEsc(inv.name)}. Pick your build. The board is drawn at random.</p>` : '', !!inv); if(!pick) return; }   // v438: your build and the board first
   olAskNotify();   // v443
   pick = pick || {build:'iron', board:'plain'};
   const m = modal(`<h2>Play a friend</h2><p class="olmsg">Setting up your match…</p><div class="ollink" hidden><div class="olsum"></div><input readonly id="olurl" aria-label="Match link"><div class="olbtns"><button class="btn" id="olshare">Share link</button><button class="btn ghost" id="olcopy">Copy link</button></div><p class="muted olwait">Waiting for your friend to join…</p></div><button class="btn ghost" id="olno">Cancel</button>`, null);
@@ -8249,7 +8250,7 @@ async function olHost(lobby, rm){
   let id = lobby && lobby.id, roll = lobby && lobby.roll, hz = (lobby && lobby.hz) || [], done = false;
   let poll = null;
   const close = cancel => { if(done) return; done = true; clearInterval(poll); OL.onData = null; if(!olOn()) olStop(); m.remove();
-    if(cancel && id){ try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olReq(`${id}/end`, 'PUT', {by:'host', loser:'host', how:'CANCELLED'}).catch(() => {}); } };
+    if(cancel && id){ try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olReq(`${id}/end`, 'PUT', {by:'host', loser:'host', how:'CANCELLED'}).catch(() => {}); if(inv) olReq(`/invites/${inv.uid}/${id}`, 'PUT', null).catch(() => {}); } };
   m.querySelector('#olno').onclick = () => close(true);
   try{
     await olAuth();
@@ -8264,18 +8265,24 @@ async function olHost(lobby, rm){
       const opp = rm.role === 'host' ? 'guest' : 'host';
       poll = setInterval(async () => { if(done) return; let o = null; try{ o = await olReq(`${rm.id}/moves/rm_${opp}`, 'GET'); }catch(e){}
         if(o && o.id && o.id !== id && rm.role === 'guest' && !done){ close(true); olJoin(o.id, true); } }, 3000); }
+    if(inv){   // v447: a challenge to a friend in your list: it waits in their app, and their phone gets a notification
+      await olReq(`/invites/${inv.uid}/${id}`, 'PUT', {from:OL.uid, name:olMe().name || 'A friend', at:{'.sv':'timestamp'}});
+      olReq(`/users/${inv.uid}/push`, 'GET').then(sub => olPing('invite', sub, id, olMe().name)).catch(() => {});
+      poll = setInterval(async () => { if(done) return; let x = 1; try{ x = await olReq(`/invites/${inv.uid}/${id}`, 'GET'); }catch(e){ if(e.denied) x = null; }   // (once it's gone, the rules stop you reading it)
+        if(x === null && !done && !(OL.m && OL.m.guest)){ clearInterval(poll); m.querySelector('.olmsg').textContent = `${inv.name} said not now. Try again later, or send a link instead.`; const w = m.querySelector('.olwait'); if(w) w.remove(); } }, 5000); }
     const url = olLink(id);
     if(olIOSBrowser()) m.querySelector('.olwait').insertAdjacentHTML('beforebegin', '<p class="muted oltip">Tip: play from Crownfall on your Home Screen to get “your move” alerts.</p>');   // v446
-    m.querySelector('.olmsg').textContent = rm ? 'Rematch sent. It starts when your friend accepts. If they closed the game, send them this link.' : 'Send your friend this link. They pick a build, and the match starts when they join.';
+    m.querySelector('.olmsg').textContent = inv ? `Challenge sent to ${inv.name}. It starts when they accept. They also got a notification.` : rm ? 'Rematch sent. It starts when your friend accepts. If they closed the game, send them this link.' : 'Send your friend this link. They pick a build, and the match starts when they join.';
     m.querySelector('.ollink').hidden = false; m.querySelector('#olurl').value = url;
-    m.querySelector('.olsum').innerHTML = olVsCard(pick.build, null) + olBoardCard(pick.board, hz);
+    if(inv){ m.querySelector('#olurl').hidden = true; m.querySelector('.olbtns').hidden = true; m.querySelector('.olwait').textContent = `Waiting for ${inv.name}…`; }
+    m.querySelector('.olsum').innerHTML = olVsCard(pick.build, null, inv && inv.name) + olBoardCard(pick.board, hz);
     const sh = m.querySelector('#olshare');
     if(!navigator.share) sh.remove(); else sh.onclick = () => navigator.share({title:'Crownfall', text:'I challenge you to a Crown Match in Crownfall.', url}).catch(() => {});
     m.querySelector('#olcopy').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(url); }catch(_){ const i = m.querySelector('#olurl'); i.select(); try{ document.execCommand('copy'); }catch(__){} } b.textContent = 'Copied'; setTimeout(() => { if(b.isConnected) b.textContent = 'Copy link'; }, 1600); };
     OL.onData = d => { if(done) return;
       if(d.end && d.end.how === 'CANCELLED'){ close(false); return; }
       const gb = d.moves && d.moves.gb;
-      if(d.guest && gb){ done = true; clearInterval(poll); OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll, {mine:pick.build, theirs:gb.b, bd:pick.board, hz}); } };
+      if(d.guest && gb){ done = true; clearInterval(poll); if(inv) olReq(`/invites/${inv.uid}/${id}`, 'PUT', null).catch(() => {}); OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll, {mine:pick.build, theirs:gb.b, bd:pick.board, hz}); } };
     olListen(id);
   }catch(e){ if(done) return; m.querySelector('.olmsg').textContent = olFail(e); m.querySelector('.ollink').hidden = true; (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
@@ -8372,7 +8379,7 @@ function olBoardMini(k, sq){
 }
 const olSide = (side, who, build, extra) => { const x = OL_BUILDS[build], P = x && OL_POW[x.pow];
   return `<div class="olside ${side}${x ? '' : ' wait'}"><span class="olcrest">${pieceSVG('K', side)}</span><b>${who}</b><small>${x ? x.name : 'Picking a build…'}</small>${P ? `<em>${P.icon} ${P.name}</em>` : ''}${extra || ''}</div>`; };
-const olVsCard = (myBuild, theirBuild, theirWho) => `<div class="olvs">${olSide('me', 'You', myBuild)}<span class="olvsx">VS</span>${olSide('en', theirWho || 'Your friend', theirBuild)}</div>`;
+const olVsCard = (myBuild, theirBuild, theirWho) => (theirWho = theirWho && olEsc(theirWho), 0) || `<div class="olvs">${olSide('me', 'You', myBuild)}<span class="olvsx">VS</span>${olSide('en', theirWho || 'Your friend', theirBuild)}</div>`;
 const olBoardCard = (k, sq) => `<div class="olbcard">${olBoardMini(k, sq)}<div><b>${(OL_BOARDS[k] || OL_BOARDS.plain).name}</b><small>${olBoardTip(k)}</small></div></div>`;
 function olArmyBoard(mine, theirs){
   const b = Array(64).fill(null), roster = [];
@@ -8452,10 +8459,10 @@ function olPickHTML(build, board, host){
 }
 function olPickGet(){ try{ const x = JSON.parse(localStorage.getItem('crownfall-ol-pick') || '{}'); return {build:OL_BUILDS[x.build] ? x.build : 'iron', board:OL_BOARDS[x.board] ? x.board : 'plain'}; }catch(e){ return {build:'iron', board:'plain'}; } }
 function olPickSet(p){ try{ localStorage.setItem('crownfall-ol-pick', JSON.stringify(p)); }catch(e){} }
-function olPicker(host, intro){
+function olPicker(host, intro, noCode){
   return new Promise(res => {
     const p = olPickGet();
-    const m = modal(`<h2>${host ? 'Play a friend' : 'Crown Match'}</h2>${intro || (host ? '<p class="olmsg">The board is drawn at random when you make the link.</p>' : '')}<div class="olpick"></div><div class="olact"><button class="btn" id="olok">${host ? 'Make the match link' : 'Join the match'}</button>${host ? '<button class="btn ghost" id="olcode">Join with a code</button>' : ''}<button class="btn ghost" id="olno">${host ? 'Cancel' : 'Not now'}</button></div>`, null);
+    const m = modal(`<h2>${host ? 'Play a friend' : 'Crown Match'}</h2>${intro || (host ? '<p class="olmsg">The board is drawn at random when you make the link.</p>' : '')}<div class="olpick"></div><div class="olact"><button class="btn" id="olok">${host ? 'Make the match link' : 'Join the match'}</button>${host && !noCode ? '<button class="btn ghost" id="olcode">Join with a code</button>' : ''}<button class="btn ghost" id="olno">${host ? 'Cancel' : 'Not now'}</button></div>`, null);
     m.classList.add('olmodal', 'olpickmodal');
     const draw = () => { m.querySelector('.olpick').innerHTML = olPickHTML(p.build, p.board, host);
       m.querySelectorAll('.olb').forEach(b => b.onclick = () => { p.build = b.dataset.b; olPickSet(p); draw(); });
@@ -8597,6 +8604,111 @@ function olResume(){
   if(B && B.done && MATCH.result) setTimeout(() => matchResultShow(), 350);
   return true;
 }
+
+/* v447 FRIENDS: a name and a permanent friend code (/users/{uid}: name, push, friends; /codes/{CODE} = uid). Add a friend once by
+   their code, then challenge them from the app: the challenge waits at /invites/{theirUid}/{matchId} and their phone gets a
+   notification. Opening the app shows it with Accept / Not now. Accepting adds the challenger to your friends too. */
+const OL_PROFILE_KEY = 'crownfall-ol-profile', OL_CODE_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const olEsc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const olCleanName = t => String(t || '').replace(/[^\p{L}\p{N} '._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+function olMe(){ try{ const x = JSON.parse(localStorage.getItem(OL_PROFILE_KEY) || 'null'); if(x && x.uid === OL.uid) return x; }catch(e){} return {uid:OL.uid, name:'', code:'', friends:{}}; }
+function olMeSave(p){ try{ localStorage.setItem(OL_PROFILE_KEY, JSON.stringify(p)); }catch(e){} }
+async function olProfile(){
+  await olAuth(); const p = olMe(); p.friends = p.friends || {};
+  if(!p.name){ let n = ''; try{ n = bearerName(); }catch(e){} p.name = olCleanName(n) || ''; }
+  if(!p.code){
+    for(let k = 0; k < 6 && !p.code; k++){ const a = new Uint32Array(7); crypto.getRandomValues(a); const c = [...a].map(x => OL_CODE_ABC[x % OL_CODE_ABC.length]).join('');
+      try{ await olReq(`/codes/${c}`, 'PUT', OL.uid); p.code = c; }catch(e){ if(!e.denied) throw e; } } }
+  if(p.name) olReq(`/users/${OL.uid}/name`, 'PUT', p.name).catch(() => {});
+  olMeSave(p); return p;
+}
+const olCodeFmt = c => c ? c.slice(0, 3) + '-' + c.slice(3) : '';
+async function olUserPush(){   // your phone's push address for challenges (not tied to one match)
+  try{ if(!('Notification' in window) || Notification.permission !== 'granted' || !('PushManager' in window)) return false;
+    const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:olB64(OL_CFG.vapid)});
+    await olReq(`/users/${OL.uid}/push`, 'PUT', sub.toJSON()); return true; }catch(e){ (window.__olErr = window.__olErr || []).push('upush: ' + (e && e.message)); return false; }
+}
+async function olHub(){
+  if(olOpen()) return olResume();
+  const m = modal(`<h2>Play a friend</h2><div class="olhub"><p class="olmsg">Loading your friends…</p></div>`, null);
+  m.classList.add('olmodal', 'olhubmodal');
+  let p; try{ p = await olProfile(); }catch(e){ m.querySelector('.olhub').innerHTML = `<p class="olmsg">${olEsc(olFail(e))}</p><button class="btn ghost" id="olno">Close</button>`; m.querySelector('#olno').onclick = () => m.remove(); return; }
+  if(!p.name){ m.remove(); return olNameAsk(() => olHub()); }
+  const fr = Object.entries(p.friends || {}).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+  const alerts = 'Notification' in window ? Notification.permission : 'unsupported';
+  m.querySelector('.olhub').innerHTML = `
+    <div class="olinv"></div>
+    <h3 class="olh">Challenge a friend</h3>
+    ${fr.length ? `<div class="olfriends">${fr.map(([uid, f]) => `<button class="olfr" data-u="${olEsc(uid)}"><span class="olcrest">${pieceSVG('K', 'en')}</span><b>${olEsc(f.name)}</b><small>Challenge ›</small></button>`).join('')}</div>`
+      : '<p class="muted">No friends yet. Trade friend codes once, then challenge each other from here.</p>'}
+    <button class="btn ghost" id="oladd">Add a friend</button>
+    <div class="olme"><span>You are <b>${olEsc(p.name)}</b> <button class="ollink2" id="olname">Change</button></span><span>Your friend code <b class="olfc">${olCodeFmt(p.code)}</b> <button class="ollink2" id="olcopyfc">Copy</button></span></div>
+    ${alerts === 'default' ? '<button class="btn ghost" id="olalerts">Turn on challenge alerts</button>' : alerts === 'denied' ? '<p class="muted oltip">Challenge alerts are off for Crownfall in your phone’s settings.</p>' : ''}
+    ${olIOSBrowser() ? '<p class="muted oltip">On iPhone, alerts only reach Crownfall opened from your Home Screen.</p>' : ''}
+    <div class="olbtns"><button class="btn ghost" id="ollinkb">Send a link</button><button class="btn ghost" id="olcode2">Join with a code</button></div>
+    <button class="btn ghost" id="olno">Close</button>`;
+  const q = sel => m.querySelector(sel);
+  q('#olno').onclick = () => m.remove();
+  q('#oladd').onclick = () => { m.remove(); olAddFriend(); };
+  q('#olname').onclick = () => { m.remove(); olNameAsk(() => olHub()); };
+  q('#olcopyfc').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(`My Crownfall friend code: ${olCodeFmt(p.code)}`); b.textContent = 'Copied'; }catch(_){ b.textContent = olCodeFmt(p.code); } };
+  q('#ollinkb').onclick = () => { m.remove(); olHost(); };
+  q('#olcode2').onclick = () => { m.remove(); olCodeJoin(); };
+  { const b = q('#olalerts'); if(b) b.onclick = async () => { try{ const r = await Notification.requestPermission(); if(r === 'granted'){ await olUserPush(); b.replaceWith(Object.assign(document.createElement('p'), {className:'muted oltip', textContent:'Challenge alerts are on.'})); } else b.textContent = 'Alerts are off'; }catch(e){} }; }
+  m.querySelectorAll('.olfr').forEach(b => b.onclick = () => { const f = p.friends[b.dataset.u]; m.remove(); olHost(null, null, {uid:b.dataset.u, name:f.name}); });
+  olUserPush(); olInvites(m.querySelector('.olinv'));
+}
+function olNameAsk(then){
+  const m = modal(`<h2>Your name</h2><p class="olmsg">Friends see this when you challenge them.</p><input id="olnm" class="olcin" maxlength="16" autocomplete="nickname" value="${olEsc(olMe().name || '')}" aria-label="Your name"><p class="muted olerr" role="status"></p><button class="btn" id="olok">Save</button><button class="btn ghost" id="olno">Cancel</button>`, '#olno');
+  m.classList.add('olmodal');
+  const inp = m.querySelector('#olnm');
+  const go = async () => { const n = olCleanName(inp.value); if(n.length < 2){ m.querySelector('.olerr').textContent = 'Use at least 2 letters.'; return; }
+    const p = olMe(); p.name = n; olMeSave(p); m.remove(); try{ await olProfile(); }catch(e){} if(then) then(); };
+  m.querySelector('#olok').onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+  setTimeout(() => { try{ inp.focus(); }catch(e){} }, 50);
+}
+function olAddFriend(){
+  const m = modal(`<h2>Add a friend</h2><p class="olmsg">Type the friend code they sent you, like ABC-DEFG.</p><input id="olfc" class="olcin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEFG" aria-label="Friend code">
+    <div class="olbtns"><button class="btn ghost" id="olpaste">Paste</button><button class="btn" id="olgo">Add</button></div><p class="muted olerr" role="status"></p><button class="btn ghost" id="olno">Back</button>`, '#olno');
+  m.classList.add('olmodal');
+  const inp = m.querySelector('#olfc'), err = m.querySelector('.olerr');
+  const read = t => { const u = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return u.length > 7 ? u.slice(-7) : u; };
+  m.querySelector('#olno').onclick = () => { m.remove(); olHub(); };
+  m.querySelector('#olpaste').onclick = async () => { try{ inp.value = olCodeFmt(read(await navigator.clipboard.readText())); }catch(e){ err.textContent = 'Couldn’t paste. Press and hold the box and tap Paste.'; inp.focus(); } };
+  const go = async () => { const c = read(inp.value); if(c.length !== 7){ err.textContent = 'A friend code has 7 letters and numbers.'; return; }
+    err.textContent = 'Looking…';
+    try{ const p = await olProfile(); if(c === p.code){ err.textContent = 'That’s your own code.'; return; }
+      const uid = await olReq(`/codes/${c}`, 'GET'); if(!uid){ err.textContent = 'No player has that code. Check it and try again.'; return; }
+      const name = olCleanName(await olReq(`/users/${uid}/name`, 'GET')) || 'Friend';
+      p.friends[uid] = {name, at:Date.now()}; olMeSave(p); olReq(`/users/${OL.uid}/friends/${uid}`, 'PUT', name).catch(() => {});
+      m.remove(); olHub(); }
+    catch(e){ err.textContent = olFail(e); } };
+  m.querySelector('#olgo').onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+  setTimeout(() => { try{ inp.focus(); }catch(e){} }, 50);
+}
+// challenges waiting for you: shown in the hub, and on their own when the app opens or comes back
+async function olInvites(box){
+  if(OL.invBusy) return; OL.invBusy = true;
+  try{ await olAuth(); const all = await olReq(`/invites/${OL.uid}`, 'GET') || {};
+    const now = Date.now(), list = Object.entries(all).filter(([id, v]) => v && v.from && (!v.at || now - v.at < 864e5)).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+    for(const [id, v] of Object.entries(all)) if(v && v.at && now - v.at >= 864e5) olReq(`/invites/${OL.uid}/${id}`, 'PUT', null).catch(() => {});
+    if(!list.length) return;
+    const [id, v] = list[0], name = olCleanName(v.name) || 'A friend';
+    const html = `<div class="olinvcard"><span class="olcrest">${pieceSVG('K', 'en')}</span><div><b>${olEsc(name)}</b><small>challenged you to a Crown Match</small></div></div><div class="olbtns"><button class="btn" id="olacc2">Accept</button><button class="btn ghost" id="olnah2">Not now</button></div>`;
+    let m = null, host = box;
+    if(!host){ if(olOn() || document.querySelector('.modal')) return; m = modal(`<h2>Challenge!</h2><div class="olinv"></div>`, null); m.classList.add('olmodal'); host = m.querySelector('.olinv'); }
+    host.innerHTML = html;
+    host.querySelector('#olacc2').onclick = async () => {
+      olReq(`/invites/${OL.uid}/${id}`, 'PUT', null).catch(() => {});
+      const p = olMe(); p.friends = p.friends || {}; p.friends[v.from] = {name, at:Date.now()}; olMeSave(p); olReq(`/users/${OL.uid}/friends/${v.from}`, 'PUT', name).catch(() => {});
+      document.querySelectorAll('.modal').forEach(x => x.remove()); olJoin(id, false, true); };
+    host.querySelector('#olnah2').onclick = () => { olReq(`/invites/${OL.uid}/${id}`, 'PUT', null).catch(() => {}); if(m) m.remove(); else host.innerHTML = ''; };
+  }catch(e){} finally{ OL.invBusy = false; }
+}
+function olInviteCheck(){ try{ if(olOn() || document.visibilityState === 'hidden' || !localStorage.getItem(OL_AUTH_KEY)) return; olInvites(null); }catch(e){} }
+setInterval(olInviteCheck, 20e3);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') setTimeout(olInviteCheck, 600); });
 // at launch: a match link opens the join screen; a match that was on screen when the page closed comes back
 function olBoot(){
   try{
@@ -8604,6 +8716,7 @@ function olBoot(){
     if(id){ q.delete('join'); try{ history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }catch(e){} return olJoin(id); }
     const x = olOpen(); if(x && x.M.active) return olResume();
     const l = olLobby(); if(l) return olHost(l);
+    setTimeout(olInviteCheck, 1500);   // v447: a friend's challenge waiting for you
   }catch(e){}
 }
 function matchSetup(){
@@ -8946,7 +9059,7 @@ function title(){
   $('#new').onclick = () => inC ? (hasCampaign() ? newGameAsk() : startNewGame()) : goMode('campaign', 'new');   // NEW CAMPAIGN always replaces the whole campaign
   // v405: no Daily Run buttons any more
   { const pb = $('#pracb'); if(pb) pb.onclick = () => practiceMenu(); }   // v406
-  { const ob = $('#olb'); if(ob) ob.onclick = () => olOpen() ? olResume() : olHost(); }   // v437
+  { const ob = $('#olb'); if(ob) ob.onclick = () => olOpen() ? olResume() : olHub(); }   // v437 (v447: the friends hub)
   { const fb = $('#fgb'); if(fb) fb.onclick = () => fgGuide(); }   // v407
   setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
   $('#campaign-record').onclick = () => campaignRecord();

@@ -1,5 +1,5 @@
 // Crownfall "your move" notifications (Cloudflare Worker).
-// The game posts {kind, sub} after a move: kind is move | rematch | join | end, sub is your friend's push address.
+// The game posts {kind, sub, name} after a move: kind is move | rematch | join | end | invite, sub is your friend's push address.
 // This signs and encrypts a short, fixed message (Web Push: VAPID + aes128gcm) and hands it to their phone's push service.
 const VAPID_PUBLIC = 'BH0XdwqXgH7jd6SdCKXFtMyyMp4uu-NfIG7DBUJO8GrvjmIL9c7Gjw8Lihfqx1DHiguKUFErinM4FCepUseqGuM';
 // The private half of the key is a Worker secret named VAPID_PRIVATE (Settings > Variables and Secrets), never in this file.
@@ -44,7 +44,8 @@ export default {
     if(req.method === 'GET') return new Response('Crownfall notifications are on.', {headers:CORS});
     if(req.method !== 'POST') return new Response('no', {status:405, headers:CORS});
     let d; try{ d = await req.json(); }catch(e){ return new Response('bad json', {status:400, headers:CORS}); }
-    const sub = d && d.sub, text = TEXT[d && d.kind];
+    const who = String((d && d.name) || '').replace(/[^\p{L}\p{N} '._-]/gu, '').trim().slice(0, 16) || 'A friend';
+    const sub = d && d.sub, text = d && d.kind === 'invite' ? `${who} challenged you to a Crown Match.` : TEXT[d && d.kind];   // a friend's challenge names them
     if(!text || !sub || typeof sub.endpoint !== 'string' || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) return new Response('bad request', {status:400, headers:CORS});
     let u; try{ u = new URL(sub.endpoint); }catch(e){ return new Response('bad endpoint', {status:400, headers:CORS}); }
     if(u.protocol !== 'https:' || !PUSH_HOSTS.test(u.hostname)) return new Response('not a push service', {status:400, headers:CORS});

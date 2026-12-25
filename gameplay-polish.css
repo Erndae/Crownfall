@@ -1289,3 +1289,17 @@ body[data-online] #pbar{display:none!important}
 .olmodal .olcin{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(255,225,77,.5);background:rgba(0,0,0,.45);color:#ffe9a8;font:700 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;margin:0 0 10px}
 .olmodal .oltip{margin:8px 0 0;text-align:center;font-size:12.5px}
 .olmodal .olerr{min-height:1em;margin:6px 0 0;text-align:center}
+/* v447 friends hub */
+.olhubmodal .olfriends{display:grid;gap:6px;margin:0 0 8px}
+.olfr{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,61,154,.4);background:rgba(0,0,0,.35);color:#f4ead2;text-align:left;cursor:pointer}
+.olfr .olcrest{width:26px;height:26px}.olfr .olcrest svg{width:100%;height:100%}
+.olfr b{font-family:var(--display);font-weight:400;font-size:16px}
+.olfr small{color:#ffd0e4;font-size:12.5px}
+.olme{display:flex;flex-direction:column;gap:4px;margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);font-size:13.5px}
+.olme .olfc{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#ffe9a8}
+.ollink2{background:none;border:0;color:#9fd3ff;text-decoration:underline;font:inherit;cursor:pointer;padding:4px 2px;min-height:32px}
+.olinvcard{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid #ffe14d;background:rgba(255,225,77,.1);margin:0 0 8px}
+.olinvcard .olcrest{width:30px;height:30px;flex:0 0 30px}.olinvcard .olcrest svg{width:100%;height:100%}
+.olinvcard b{display:block;font-family:var(--display);font-weight:400;font-size:17px}
+.olinvcard small{color:#e8dfc6}
+.olinv .olbtns{margin-bottom:8px}
