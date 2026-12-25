@@ -1303,3 +1303,33 @@ body[data-online] #pbar{display:none!important}
 .olinvcard b{display:block;font-family:var(--display);font-weight:400;font-size:17px}
 .olinvcard small{color:#e8dfc6}
 .olinv .olbtns{margin-bottom:8px}
+/* v449 friends screen layout */
+.olhubmodal .box,.modal.olhubmodal>div{position:relative}
+.olmodal .olx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#f4ead2;font-size:18px;line-height:1;cursor:pointer;z-index:3}
+.olhubmodal h2{padding-right:48px}
+.olwho{margin:-4px 0 10px;font-size:13.5px;color:#cfc4a8}
+.olwho .ollink2{min-height:0;padding:0 2px}
+.olhubmodal .olfriends{gap:8px}
+.olhubmodal .olfr{grid-template-columns:28px 1fr auto;cursor:default;border-color:rgba(255,255,255,.14);padding:8px 8px 8px 12px}
+.olfrn{display:flex;flex-direction:column;min-width:0}
+.olfrn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.olfrn small{color:#cfc4a8!important;font-size:12px}
+.olhubmodal .olch{margin:0;min-height:44px;padding:0 16px;font-size:15px}
+.oladdrow{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:8px 0 0;border-radius:12px;border:1px dashed rgba(255,225,77,.45);background:transparent;color:#ffe9a8;font:600 15px/1.2 var(--body,system-ui,sans-serif);cursor:pointer}
+.oladdrow span{font-size:20px;line-height:1}
+.oladdrow.olalert{border-style:solid;border-color:rgba(159,211,255,.45);color:#cfe6ff}
+.olcodeline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;padding:8px 8px 8px 12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);font-size:13.5px}
+.olcodeline .olfc{display:block;font-size:17px;margin-top:1px}
+.olcb{display:flex;gap:6px}
+.olmodal .olsm{margin:0;min-height:44px;padding:0 12px;font-size:14px;width:auto}
+.olmore{margin:12px 0 0;font-size:13.5px;color:#cfc4a8}
+.olmore summary{cursor:pointer;min-height:32px;display:flex;align-items:center;justify-content:center;list-style:none}
+.olmore summary::-webkit-details-marker{display:none}
+.olmore summary::after{content:" ▾";margin-left:4px}
+.olmore[open] summary::after{content:" ▴"}
+.olmorebtns{display:flex;justify-content:center;gap:18px}
+.olnone{margin:0 0 4px}
+.olcodeline{flex-wrap:wrap}
+.olcodeline .olfc{white-space:nowrap}
+.olcodeline>span:first-child{white-space:nowrap}
+@media (max-width:360px){.olcodeline .olcb{width:100%}.olcodeline .olcb .olsm{flex:1}.olhubmodal .olch{padding:0 12px}}
