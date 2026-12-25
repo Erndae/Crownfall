@@ -1264,3 +1264,18 @@ body[data-online] .actions #quit{grid-column:1/-1;width:100%}
 .tfoot .tlink{padding-top:6px;padding-bottom:6px}
 .tbacknudge{margin-top:6px}
 .tlink.tnew{display:block;margin:-4px auto 0;padding:4px 10px;font-size:13.5px;opacity:.75}
+/* v441 Crown Meter (online) */
+body[data-online] #pbar{display:none!important}
+.play .pbar #olmeter{background:repeating-linear-gradient(135deg,#9fd3ff 0 8px,#4a7bd8 8px 16px)}
+.pbar.olfull{box-shadow:0 0 0 2px #ffe14d,0 0 16px rgba(255,225,77,.6);animation:olglow 1.4s ease-in-out infinite}
+.play .pbar.olfull #olmeter{background:repeating-linear-gradient(135deg,#ffe14d 0 8px,#ffb21c 8px 16px)}
+@keyframes olglow{50%{box-shadow:0 0 0 2px #ffe14d,0 0 4px rgba(255,225,77,.3)}}
+@media (prefers-reduced-motion:reduce){.pbar.olfull{animation:none}}
+.olcards{display:grid;gap:8px;margin:8px 0}
+.olcard{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,225,77,.5);background:linear-gradient(160deg,rgba(70,52,24,.9),rgba(20,16,26,.92));color:#f4ead2;cursor:pointer;min-height:56px}
+.olcard .olci{grid-row:1/3;font-size:24px;color:#ffd77a;text-align:center}
+.olcard b{font-family:var(--display);font-weight:400;font-size:16px}
+.olcard small{font-size:12.5px;line-height:1.3;color:#e8dfc6}
+.olcard:active{transform:translateY(1px)}
+.olpwc .olpw{white-space:nowrap!important}
+.olpwc .olpw span,.olpwc .olpw .pwn{display:inline!important}
