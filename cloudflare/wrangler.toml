@@ -1,0 +1,4 @@
+# Cloudflare builds the Crownfall notification sender from this folder (root directory: cloudflare).
+name = "crownfall-push"
+main = "crownfall-push.js"
+compatibility_date = "2024-12-01"
