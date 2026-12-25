@@ -1279,3 +1279,6 @@ body[data-online] #pbar{display:none!important}
 .olcard:active{transform:translateY(1px)}
 .olpwc .olpw{white-space:nowrap!important}
 .olpwc .olpw span,.olpwc .olpw .pwn{display:inline!important}
+/* v443 friend away */
+#olAway{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:25;width:min(360px,calc(100% - 24px));box-sizing:border-box;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:10px 12px;border-radius:12px;background:rgba(20,14,30,.95);border:1px solid #ffe14d;color:#f4ead2;font-size:14px;box-shadow:0 8px 24px #000a}
+#olAway .btn{margin:0;width:100%}
