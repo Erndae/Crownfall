@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=443"></script>
-<script src="piece-designs.js?v=443"></script>
-<script src="character-style.js?v=443"></script>
-<script src="campaign-opponents.js?v=443"></script>
-<script src="campaign-dialogue.js?v=443"></script>
-<link rel="stylesheet" href="character-style.css?v=443">
+<script src="gameplay-polish.js?v=444"></script>
+<script src="piece-designs.js?v=444"></script>
+<script src="character-style.js?v=444"></script>
+<script src="campaign-opponents.js?v=444"></script>
+<script src="campaign-dialogue.js?v=444"></script>
+<link rel="stylesheet" href="character-style.css?v=444">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=443">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=443">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=443">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=444">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=444">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=444">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=443">
-<link rel="stylesheet" href="ruler-style.css?v=443">
-<link rel="stylesheet" href="gameplay-polish.css?v=443">
-<link rel="stylesheet" href="storybook.css?v=443">
-<link rel="stylesheet" href="outfitter.css?v=443">
+<link rel="stylesheet" href="city-board.css?v=444">
+<link rel="stylesheet" href="ruler-style.css?v=444">
+<link rel="stylesheet" href="gameplay-polish.css?v=444">
+<link rel="stylesheet" href="storybook.css?v=444">
+<link rel="stylesheet" href="outfitter.css?v=444">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5714,7 +5714,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 443;
+const GAME_VERSION = 444;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8027,7 +8027,8 @@ function matchBoot(){ const x = matchStored(); return !!(x && x.M.active && matc
    are the only thing sent. Plain moves only: no Swap and no Tactic, so a turn is always exactly one move (or a Final Stand).
    The match saves under its own key (OL_KEY), never over a Crown Match or the Campaign, and a refresh comes back to it. */
 const OL_CFG = {apiKey:'AIzaSyBZnN_JIB5bnHpDvM9RHqAJoamvoaFTS1U', db:'https://crownfall-3e4c1-default-rtdb.firebaseio.com',
-  auth:'https://identitytoolkit.googleapis.com/v1', token:'https://securetoken.googleapis.com/v1'};
+  auth:'https://identitytoolkit.googleapis.com/v1', token:'https://securetoken.googleapis.com/v1',
+  push:'', vapid:'BH0XdwqXgH7jd6SdCKXFtMyyMp4uu-NfIG7DBUJO8GrvjmIL9c7Gjw8Lihfqx1DHiguKUFErinM4FCepUseqGuM'};   // v444: push = the Cloudflare sender's address (empty: alerts only while the game is open)
 const OL_KEY = 'crownfall-online', OL_AUTH_KEY = 'crownfall-ol-auth', OL_LOBBY_KEY = 'crownfall-ol-lobby';
 const OL = {tok:null, exp:0, uid:null, es:null, id:null, mid:null, m:null, wait:null, onData:null, flushing:false};
 const olOn = () => !!(typeof MATCH !== 'undefined' && MATCH && MATCH.online);
@@ -8115,7 +8116,27 @@ function olAwayCheck(){
 setInterval(() => { try{ olBeat(); }catch(e){} }, 25e3);
 setInterval(() => { try{ olAwayCheck(); }catch(e){} }, 5e3);
 document.addEventListener('visibilitychange', () => { try{ if(document.visibilityState === 'visible'){ olBeat(); if(olOn() && !OL.wait && !MATCH.result) document.title = 'Crownfall'; } }catch(e){} });
-function olAskNotify(){ try{ if('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {}); }catch(e){} }
+function olAskNotify(){ try{ if('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(p => { if(p === 'granted') olPushSub(); }).catch(() => {}); }catch(e){} }
+// v444: real push. Your phone's push address goes on the match (/matches/{id}/push/{role}); after a move, a rematch offer, a join
+// or the end, your phone asks the Cloudflare sender to alert your friend's (on iPhone: Crownfall added to the Home Screen).
+const olB64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+function olPing(kind, sub, id){   // ask the sender to alert your friend (quietly skipped when it isn't set up or they have no push address)
+  try{ const url = olBase('push'); if(!url || !sub || !sub.endpoint) return;
+    fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({kind, sub, tag:'crownfall-' + (id || '')}), keepalive:true}).catch(() => {}); }catch(e){}
+}
+const olFriendSub = () => OL.m && OL.m.push && OL.m.push[olOpp()];
+async function olPushSub(id, role){
+  try{
+    id = id || (olOn() && MATCH.online.id); role = role || (olOn() && MATCH.online.role);
+    if(!id || !role || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window) || Notification.permission !== 'granted') return false;
+    OL.vapid = OL_CFG.vapid;
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if(sub && sub.options && sub.options.applicationServerKey){ const a = new Uint8Array(sub.options.applicationServerKey), b = olB64(OL.vapid); if(a.length !== b.length || a.some((x, i) => x !== b[i])){ await sub.unsubscribe(); sub = null; } }
+    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:olB64(OL.vapid)});
+    await olReq(`${id}/push/${role}`, 'PUT', sub.toJSON()); return true;
+  }catch(e){ (window.__olErr = window.__olErr || []).push('push: ' + (e && e.message)); return false; }
+}
 function olNotifyTurn(text){
   try{ if(document.visibilityState !== 'hidden') return; document.title = '● Your move · Crownfall'; if(navigator.vibrate) navigator.vibrate(120);
     if('Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker)
@@ -8167,7 +8188,7 @@ async function olFlush(){
       catch(e){ if(!e.denied){ setTimeout(olFlush, 3000); break; }   // denied: it is already there (sent before a refresh) …
         let have = null; try{ have = await olReq(`${O.id}/moves/${x.k}`, 'GET'); }catch(_){}
         if(have && have.by && have.by !== O.role){ OL.flushing = false; olDesync('slot ' + x.k); return; } }   // … unless your friend's move took that slot (v441)
-      if(O.out[0] === x) O.out.shift(); if(MATCH && MATCH.online === O) matchWrite(); } }
+      if(O.out[0] === x){ O.out.shift(); if(/^m\d+$/.test(x.k) && !x.v.card) olPing('move', olFriendSub(), O.id); } if(MATCH && MATCH.online === O) matchWrite(); } }
   finally{ OL.flushing = false; }
 }
 const OL_HOW_WIN = {LEFT:'Your friend left the match', LIMIT:'Bigger army at 100 moves', SCORE:'Score', CHECKMATE:'Checkmate', CONCEDED:'Your friend conceded', LONEKING:'Their army is gone', STALEMATE:'They had no moves'};
@@ -8175,7 +8196,7 @@ const OL_HOW_LOSS = {LEFT:'You were away too long', LIMIT:'Smaller army at 100 m
 function olSendEnd(win, how){
   const O = MATCH.online; olCommitOut();
   const end = {by:O.role, loser:how === 'DESYNC' || how === 'DRAW' ? null : win ? olOpp() : O.role, how};
-  (async () => { try{ await olFlush(); await olReq(`${O.id}/end`, 'PUT', end); }catch(e){} })();
+  (async () => { try{ await olFlush(); await olReq(`${O.id}/end`, 'PUT', end); olPing('end', olFriendSub(), O.id); }catch(e){} })();
 }
 function olRemoteEnd(end){
   OL.wait = null;
@@ -8235,9 +8256,11 @@ async function olHost(lobby, rm){
     if(!id){ id = olNewId(); roll = diceDraw(); { const ks = Object.keys(OL_BOARDS), a = new Uint32Array(1); crypto.getRandomValues(a); pick = {...pick, board:ks[a[0] % ks.length]}; } hz = olHzSquares(pick.board);   // v438: the board is random
       await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION, hb:pick.build, bd:pick.board, hz});
       try{ localStorage.setItem(OL_LOBBY_KEY, JSON.stringify({id, roll, pick, hz, at:Date.now()})); }catch(e){} }
+    olPushSub(id, 'host');   // v444: so 'your friend joined' can reach you
     if(done) return;
     if(rm){   // v443 rematch: tell your friend's phone through the match you just played, and watch for their own offer
       await olReq(`${rm.id}/moves/rm_${rm.role}`, 'PUT', {by:rm.role, id}).catch(() => {});
+      olReq(`${rm.id}/push/${rm.role === 'host' ? 'guest' : 'host'}`, 'GET').then(sub => olPing('rematch', sub, rm.id)).catch(() => {});
       const opp = rm.role === 'host' ? 'guest' : 'host';
       poll = setInterval(async () => { if(done) return; let o = null; try{ o = await olReq(`${rm.id}/moves/rm_${opp}`, 'GET'); }catch(e){}
         if(o && o.id && o.id !== id && rm.role === 'guest' && !done){ close(true); olJoin(o.id, true); } }, 3000); }
@@ -8279,6 +8302,7 @@ async function olJoin(id, rematch){
     const w = modal(`<h2>Crown Match</h2><p class="olmsg">Joining…</p>`, null); w.classList.add('olmodal');
     try{ if(d.guest !== OL.uid) await olReq(`${id}/guest`, 'PUT', OL.uid);
       if(!old) await olReq(`${id}/moves/gb`, 'PUT', {by:'guest', b:pick.build});
+      olPing('join', d.push && d.push.host, id);
       const r = d.roll; w.remove();
       olBegin(id, 'guest', {first:r.first === 'me' ? 'en' : 'me', me:r.en, en:r.me, rounds:Object.values(r.rounds || {}).map(x => ({me:x.en, en:x.me}))}, {mine:pick.build, theirs:hb, bd, hz:d.hz || []}); }
     catch(err){ w.querySelector('.olmsg').textContent = olFail(err); w.insertAdjacentHTML('beforeend', '<button class="btn ghost" id="olx">Close</button>'); w.querySelector('#olx').onclick = () => w.remove(); }
@@ -8533,7 +8557,7 @@ function olBegin(id, role, roll, cfg){
   B.roll = {state:'pending'};
   B.trapSq = []; B.trapsLeft = 0; B.openDone = true;
   logPos(`Crown Match · vs your friend · ${OL_BUILDS[mine].name} vs ${OL_BUILDS[theirs].name}`, -1, -1, 'fx');
-  olListen(id); save(); playBlind(false); olPowShow(); OL.offerSeen = null; olBeat();   // v443
+  olListen(id); save(); playBlind(false); olPowShow(); OL.offerSeen = null; olBeat(); olPushSub();   // v443 (v444: push)
 }
 function olResume(){
   const x = olStored(); if(!x) return false;
@@ -8541,7 +8565,7 @@ function olResume(){
   leaveBoard(); onTitle = false; arenaOn();
   document.querySelectorAll('.modal,.peekbar').forEach(q => q.remove());
   MATCH = x.M; MATCH.active = true; RUN = x.RUN; RUN.land = 'arena'; B = x.B; enSnap = null; enCommitted = false;
-  matchWrite(); olListen(MATCH.online.id); playBlind(true); olPowShow(); olFlush(); olBeat();
+  matchWrite(); olListen(MATCH.online.id); playBlind(true); olPowShow(); olFlush(); olBeat(); olPushSub();
   if(B && B.done && MATCH.result) setTimeout(() => matchResultShow(), 350);
   return true;
 }
