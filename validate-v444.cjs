@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8'),wk=fs.readFileSync(__dirname+'/cloudflare/crownfall-push.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=444&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 assert(src.includes("await olReq(`${id}/push/${role}`, 'PUT', sub.toJSON())"),'your push address goes on the match');
-assert(src.includes("if(/^m\\d+$/.test(x.k) && !x.v.card) olPing('move', olFriendSub(), O.id);"),'a move alerts your friend');
+assert(src.includes("if(/^m\\d+$/.test(x.k) && !x.v.card) olPingMove(O);"),'a move alerts your friend');
 for(const k of ["olPing('end'","olPing('rematch'","olPing('join'"])assert(src.includes(k),k);
 assert(src.includes("const url = olBase('push'); if(!url || !sub || !sub.endpoint) return;"),'quiet until set up');
 assert(sw.includes("self.addEventListener('push'")&&sw.includes("addEventListener('notificationclick'"));

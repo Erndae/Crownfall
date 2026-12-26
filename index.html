@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=457"></script>
-<script src="piece-designs.js?v=457"></script>
-<script src="character-style.js?v=457"></script>
-<script src="campaign-opponents.js?v=457"></script>
-<script src="campaign-dialogue.js?v=457"></script>
-<link rel="stylesheet" href="character-style.css?v=457">
+<script src="gameplay-polish.js?v=458"></script>
+<script src="piece-designs.js?v=458"></script>
+<script src="character-style.js?v=458"></script>
+<script src="campaign-opponents.js?v=458"></script>
+<script src="campaign-dialogue.js?v=458"></script>
+<link rel="stylesheet" href="character-style.css?v=458">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=457">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=457">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=457">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=458">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=458">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=458">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=457">
-<link rel="stylesheet" href="ruler-style.css?v=457">
-<link rel="stylesheet" href="gameplay-polish.css?v=457">
-<link rel="stylesheet" href="storybook.css?v=457">
-<link rel="stylesheet" href="outfitter.css?v=457">
+<link rel="stylesheet" href="city-board.css?v=458">
+<link rel="stylesheet" href="ruler-style.css?v=458">
+<link rel="stylesheet" href="gameplay-polish.css?v=458">
+<link rel="stylesheet" href="storybook.css?v=458">
+<link rel="stylesheet" href="outfitter.css?v=458">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5582,7 +5582,8 @@ function musicFadeOut(v, secs){
   setTimeout(() => { try{ v.gain.disconnect(); }catch(e){} }, (secs + 0.2) * 1000);
 }
 // Ask for a context: 'menu' | a land id | 'crownless' | 'silence'. Same context = nothing happens (no restarts).
-function setMusicContext(ctx){ MM.want = ctx || 'silence'; if(MUSIC.tracks[MM.want]) musicFetch(MM.want); musicSync(); }
+function setMusicContext(ctx){ let quiet = false; try{ quiet = olOn(); }catch(e){} MM.want = quiet ? 'silence' : ctx || 'silence';   // v458: friend matches are played without music
+  if(MUSIC.tracks[MM.want]) musicFetch(MM.want); musicSync(); }
 async function musicSync(){
   const key = MM.want;
   if(!musicOn || key === 'silence' || !MUSIC.tracks[key]){ const c = MM.cur, fo = MM.outFade || 1.6; MM.outFade = 0; MM.cur = null; MM.token++; musicFadeOut(c, key === 'silence' ? fo : MUSIC.fade); return; }
@@ -5752,7 +5753,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 457;
+const GAME_VERSION = 458;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8179,6 +8180,11 @@ function olPing(kind, sub, id, name){   // ask the sender to alert your friend (
     fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({kind, sub, tag:'crownfall-' + (id || ''), name:name || ''}), keepalive:true}).catch(() => {}); }catch(e){}
 }
 const olFriendSub = () => OL.m && OL.m.push && OL.m.push[olOpp()];
+function olPingMove(O){   // v458: no alert while your friend has this match open; if they leave it before answering, the alert goes then
+  if(!olFriendHere()) return olPing('move', olFriendSub(), O.id);
+  const n = O.n; setTimeout(() => { try{ if(olOn() && MATCH.online === O && O.n === n && !MATCH.result && !olFriendHere()) olPing('move', olFriendSub(), O.id); }catch(e){} }, 45e3);
+}
+const olFriendHere = () => { try{ const s = OL.m && OL.m.seen && OL.m.seen[olOpp()]; return typeof s === 'number' && Date.now() + (OL.skew || 0) - s < 40e3; }catch(e){ return false; } };   // v458: they have this match open
 async function olPushSub(id, role){
   try{
     id = id || (olOn() && MATCH.online.id); role = role || (olOn() && MATCH.online.role);
@@ -8224,6 +8230,7 @@ function olPicsShow(){ try{ const O = MATCH.online, a = document.getElementById(
 const olOppLine = () => { const b = MATCH.online.builds && OL_BUILDS[MATCH.online.builds.en]; return `${b ? b.name + ' · ' : ''}friend’s score ${Math.max(0, MATCH.online.oppSc || 0).toLocaleString()}`; };
 // the enemy's next move is your friend's: wait for it, then turn it into a plan in this phone's view
 async function olPlan(){
+  try{ if(OL.peekClose && document.querySelector('.olpeek')) OL.peekClose(); }catch(e){}
   if(olSolo()) return olSoloPlan();   // v454
   const h = $('#hand'); if(h) h.textContent = 'Your friend’s move…';
   OL.waitAt = Date.now(); let mv = await new Promise(res => { OL.wait = res; olPump(); });
@@ -8244,7 +8251,7 @@ async function olFlush(){
       catch(e){ if(!e.denied){ setTimeout(olFlush, 3000); break; }   // denied: it is already there (sent before a refresh) …
         let have = null; try{ have = await olReq(`${O.id}/moves/${x.k}`, 'GET'); }catch(_){}
         if(have && have.by && have.by !== O.role){ OL.flushing = false; olDesync('slot ' + x.k); return; } }   // … unless your friend's move took that slot (v441)
-      if(O.out[0] === x){ O.out.shift(); if(/^m\d+$/.test(x.k) && !x.v.card) olPing('move', olFriendSub(), O.id); } if(MATCH && MATCH.online === O) matchWrite(); } }
+      if(O.out[0] === x){ O.out.shift(); if(/^m\d+$/.test(x.k) && !x.v.card) olPingMove(O); } if(MATCH && MATCH.online === O) matchWrite(); } }
   finally{ OL.flushing = false; }
 }
 const OL_HOW_WIN = {LEFT:'Your friend left the match', LIMIT:'Bigger army at 100 moves', SCORE:'Score', CHECKMATE:'Checkmate', CONCEDED:'Your friend conceded', LONEKING:'Their army is gone', STALEMATE:'They had no moves'};
@@ -8471,7 +8478,24 @@ function olHzSquares(k){
   return out;
 }
 const olPowLine = (side, P) => { const D = P && OL_POW[P.id]; if(!D) return ''; const left = Math.max(1, (P.next || 0) - (P.n || 0));
-  return `<button type="button" class="olpw ${side}${P.uses >= D.uses ? ' done' : left <= 1 ? ' soon' : ''}" data-pw="${side}" aria-label="${D.name}: what it does">${D.icon} <span class="pwn">${D.name}</span>${P.uses >= D.uses ? '<span class="pwn"> ·</span> used up' : ' in ' + left}</button>`; };
+  return `<button type="button" class="olpw ${side}${P.uses >= D.uses ? ' done' : left <= 1 ? ' soon' : ''}" data-pw="${side}" aria-label="${D.name}: what it does">${D.icon} ${P.uses >= D.uses ? 'Used up' : `<span class="pwn">${D.name}</span> in ${left}`}</button>`; };
+function olLastMove(){   // v458: step back to the opponent's last move on the board itself (read-only), then back to the match
+  const L = (B && B.log) || []; let k = -1; for(let i = L.length - 1; i > 0; i--) if(L[i].k === 'en'){ k = i; break; }
+  if(k < 0){ showTip(`${olSolo() ? 'The computer hasn’t' : 'Your friend hasn’t'} moved yet.`); return; }
+  if(document.querySelector('.peekbar')) return;
+  document.body.classList.add('peeking'); let j = k, timer = null;
+  const bar = document.createElement('div'); bar.className = 'peekbar replay olpeek';
+  bar.innerHTML = `<div class="rnote" id="rnote"></div><div class="rctl"><button class="btn ghost" id="rprev" aria-label="Earlier">‹</button><span class="rcount" id="rcount"></span><button class="btn ghost" id="rnext" aria-label="Later">›</button><button class="btn ghost" id="ragain">Again</button><button class="btn" id="unpeek">Back</button></div>`;
+  document.body.appendChild(bar);
+  const show = () => { drawSnap(L[j]); $('#rnote').textContent = L[j].n; $('#rcount').textContent = j === k ? 'Their last move' : j < k ? `${k - j} earlier` : `${j - k} later`; };
+  const play = () => { clearTimeout(timer); j = k; drawSnap(L[k - 1]); $('#rnote').textContent = L[k].n; $('#rcount').textContent = 'Their last move'; timer = setTimeout(() => { if(!bar.isConnected) return; show(); try{ sfx.move(); }catch(e){} }, 650); };
+  const close = () => { clearTimeout(timer); bar.remove(); document.body.classList.remove('peeking'); try{ drawBoard(); }catch(e){} };
+  bar._stop = close;
+  bar.querySelector('#rprev').onclick = () => { clearTimeout(timer); j = Math.max(1, j - 1); show(); };
+  bar.querySelector('#rnext').onclick = () => { clearTimeout(timer); j = Math.min(L.length - 1, j + 1); show(); };
+  bar.querySelector('#ragain').onclick = play; bar.querySelector('#unpeek').onclick = close;
+  OL.peekClose = close; play();
+}
 function olPowInfo(side){   // v456: tap a power to see what it does and when it fires
   const P = B && B.olPw && B.olPw[side], D = P && OL_POW[P.id]; if(!D) return;
   const mine = side === 'me', who = mine ? 'your' : olSolo() ? 'the computer’s' : 'your friend’s', bl = OL_BUILDS[((MATCH.online || {}).builds || {})[side]];
@@ -8515,7 +8539,7 @@ async function olPowerTick(side){
   const b = B.board, opp = side === 'me' ? 'en' : 'me', foe = new Set(attacksOn(b, opp)), val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0);
   const own = b.map((q, i) => q && q.side === side && q.t !== 'K' ? i : -1).filter(i => i >= 0);
   const hit = own.filter(i => foe.has(i)).sort((x, y) => val(b[y].t) - val(b[x].t) || olCi(x) - olCi(y));
-  const whose = side === 'me' ? 'your' : 'your friend’s';
+  const whose = side === 'me' ? 'your' : olSolo() ? 'the computer’s' : 'your friend’s';
   let at = -1, msg = '', swap = null; const rally = [];
   if(P.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: ${whose} ${TYPE[b[i].t].name} gains Armor`; } }
   else if(P.id === 'blink'){
@@ -13530,7 +13554,9 @@ const MOVES_TXT = {P:'Moves forward, captures diagonally', N:'Jumps in an L shap
 function pieceInfo(p){
   const el = $('#pinfo'); if(!el) return;
   if(!p){ const marks = B && !B.done ? boardMarks() : [];
-    el.className = 'pinfo idle'; el.innerHTML = `<span class="muted">${marks.length ? 'Tap a mark for details' : 'Tap any piece to see its level and powers'}</span>${marks.length ? `<button class="btn ghost keybtn" id="keyBtn" aria-label="Board key: what the marks on the board do">Board key</button>` : ''}`;
+    const ol = olOn();   // v458: in a friend match, see their last move again
+    el.className = 'pinfo idle'; el.innerHTML = `<span class="muted">${ol ? '' : marks.length ? 'Tap a mark for details' : 'Tap any piece to see its level and powers'}</span>${ol ? `<button class="btn ghost keybtn" id="olLastBtn" aria-label="Show ${olSolo() ? 'the computer’s' : 'your friend’s'} last move">↺ Their last move</button>` : ''}${marks.length ? `<button class="btn ghost keybtn" id="keyBtn" aria-label="Board key: what the marks on the board do">Board key</button>` : ''}`;
+    { const lb = el.querySelector('#olLastBtn'); if(lb) lb.onclick = e => { e.stopPropagation(); olLastMove(); }; }
     const kb = el.querySelector('#keyBtn'); if(kb) kb.onclick = e => { e.stopPropagation(); boardKey(); }; return; }
   const T0 = TYPE[p.t];
   if(p.side === 'me' && p.t === 'K' && !MATCH){                       // the Crownrunner
