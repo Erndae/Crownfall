@@ -1411,3 +1411,7 @@ body[data-online] #pbar{display:none!important}
 .olrctl .btn{flex:0 0 auto;min-width:64px;margin:0}
 #rpS{width:100%;margin:10px 0 0;accent-color:#ffe14d}
 #olAway .btn{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:40px;padding:0 18px;margin:8px 4px 0;font-size:15px}
+/* v454 practice picker */
+.olchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.olchips .btn.olsm{flex:1 1 auto;width:auto;min-height:40px;margin:0;padding:0 10px;font-size:14px}
+.olsolo{border-style:solid;border-color:rgba(255,255,255,.14);font-size:15px}

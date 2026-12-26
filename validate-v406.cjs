@@ -5,7 +5,7 @@ const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__d
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=406&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 assert.equal(E('PRACTICE.length'),12);   // v410: + arrow slits, altars
 assert((src.includes('<button class="trow" id="pracb"><span>Practice</span>')||src.includes('<button class="tplaybtn" id="pracb">'))&&src.includes("if(pb) pb.onclick = () => practiceMenu();"));
-assert(src.includes("function matchWrite(){ if(MATCH && (MATCH.ruler || MATCH.oldgame || MATCH.practice)) return;"),'practice is never saved');
+assert(src.includes("function matchWrite(){ if(MATCH && (MATCH.ruler || MATCH.oldgame || MATCH.practice || (MATCH.online && /^solo/.test(MATCH.online.id || '')))) return;"),'practice is never saved');
 assert(src.includes("if(MATCH.practice) return practiceResult();"));
 assert(src.includes("if(MATCH && !MATCH.practice){ box.innerHTML = ''; return; }"),'practice shows its cards');
 for(const f of ['foePowerOn','eliteTrait','objOn','hzOn']) assert(src.includes(`function ${f}(){\n  if(typeof B !== 'undefined' && B && B.prac)`)||src.includes(`function ${f}(){\n  if(typeof B !== 'undefined' && B && (B.prac ||`),f+' reads the lesson');   // (v438: hzOn also online)

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallCharacter={get:()=>({name:'Ernesto',palette:'gold'}),art:()=>'',save:()=>true,palette:()=>({})};
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=443&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
-assert(src.includes('<button class="btn" id="olrm">Rematch</button>'));
+assert(src.includes('id="olrm">Rematch</button>'));   // (v454: gold unless Share your win leads)
 assert(src.includes("await olReq(`${rm.id}/moves/rm_${rm.role}`, 'PUT', {by:rm.role, id})"),'the offer rides on the old match');
 assert(src.includes("if(o && o.id && o.id !== id && rm.role === 'guest' && !done){ close(true); olJoin(o.id, true); }"),'both at once: the guest joins the host\'s');
 assert(sw.includes("addEventListener('notificationclick'"));
