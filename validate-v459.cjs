@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=459&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
-assert(src.includes("try{ if(olOn()) olExplain(B.log[B.log.length - 1]); }catch(err){}"),'every logged event is checked');
+assert(src.includes("try{ olExplain(B.log[B.log.length - 1]); }catch(err){}"),'every logged event is checked');
 const r=JSON.parse(E(`(()=>{ const t=n=>{ const h=OL_WHY.find(([re])=>re.test(n)); return h?h[2]:null; };
   return JSON.stringify([t('Shield Call: your Pawn gains Armor'),t('Blink: your friend’s Queen on d4 trades places with the Pawn on c3'),t('Rally: 3 of your Pawns step forward'),
     t('Backup: 2 Pawns join your army'),t('Arrows: your Knight is shot down'),t('Altar: your Rook is blessed with Armor'),t('The floor crumbles. Once that piece leaves, the square is a hole'),

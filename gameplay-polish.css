@@ -1441,3 +1441,12 @@ button.olpw{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:trans
 .olwt span{font-size:13.5px;line-height:1.25}
 .olwt small{font-size:12px;line-height:1.25;opacity:.75}
 @media (prefers-reduced-motion:reduce){#olWhy{animation:none}}
+#olWhy.top{animation-name:olwtop}@keyframes olwtop{from{opacity:0;transform:translate(-50%,-10px)}}
+/* v460 install nudge */
+.tinstall{display:flex;align-items:stretch;gap:6px;margin:8px 0 2px}
+.tinsgo{flex:1;display:flex;align-items:center;gap:10px;text-align:left;min-height:54px;padding:6px 12px;border-radius:12px;border:2px dashed rgba(255,225,77,.6);background:rgba(255,225,77,.08);color:#f4ead2;cursor:pointer}
+.tinsgo>span:first-child{font-size:22px;color:#ffe14d}
+.tinsgo b{display:block;font-family:var(--display);font-weight:400;font-size:16px;color:#ffe14d}
+.tinsgo small{display:block;font-size:12.5px;opacity:.8}
+.tinsx{flex:none;width:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#f4ead2;font-size:16px;cursor:pointer}
+.inshare{display:inline-block;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:12px}

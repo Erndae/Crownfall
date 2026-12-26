@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=459"></script>
-<script src="piece-designs.js?v=459"></script>
-<script src="character-style.js?v=459"></script>
-<script src="campaign-opponents.js?v=459"></script>
-<script src="campaign-dialogue.js?v=459"></script>
-<link rel="stylesheet" href="character-style.css?v=459">
+<script src="gameplay-polish.js?v=460"></script>
+<script src="piece-designs.js?v=460"></script>
+<script src="character-style.js?v=460"></script>
+<script src="campaign-opponents.js?v=460"></script>
+<script src="campaign-dialogue.js?v=460"></script>
+<link rel="stylesheet" href="character-style.css?v=460">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=459">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=459">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=459">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=460">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=460">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=460">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=459">
-<link rel="stylesheet" href="ruler-style.css?v=459">
-<link rel="stylesheet" href="gameplay-polish.css?v=459">
-<link rel="stylesheet" href="storybook.css?v=459">
-<link rel="stylesheet" href="outfitter.css?v=459">
+<link rel="stylesheet" href="city-board.css?v=460">
+<link rel="stylesheet" href="ruler-style.css?v=460">
+<link rel="stylesheet" href="gameplay-polish.css?v=460">
+<link rel="stylesheet" href="storybook.css?v=460">
+<link rel="stylesheet" href="outfitter.css?v=460">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5753,7 +5753,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 459;
+const GAME_VERSION = 460;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7030,7 +7030,7 @@ function logPos(note, f, t, kind, x){
   let ch = null; try{ const bl = bombList(); if(bl.length) ch = bl.map(bm => [bm.sq, bombLeft(bm)]); }catch(err){}
   B.log.push({s: posKey(B.board), e, sh, hz, ch, x: x || null, f: f ?? -1, t: t ?? -1, n: note, k: kind || ''});
   if(B.log.length > 400) B.log.shift();
-  try{ if(olOn()) olExplain(B.log[B.log.length - 1]); }catch(err){}   // v459: a small board card says what just happened
+  try{ olExplain(B.log[B.log.length - 1]); }catch(err){}   // v459/v460: a small board card says what just happened (every mode)
 }
 const kingIdx = (b, side) => b.findIndex(p => p && p.side === side && p.t === 'K');
 function inCheck(b, side){ const k = kingIdx(b, side); if(k < 0) return false; const opp = side === 'me' ? 'en' : 'me';
@@ -8367,6 +8367,35 @@ async function olHost(lobby, rm, inv){
 // guest: opened a link
 /* v446: iPhone opens a match link in Safari, never in the Home Screen app, and only the app gets "your move" alerts.
    So in Safari the link shows a join code to enter in the app (Play a friend > Join with a code), or you can play right there without alerts. */
+/* v460 INSTALL NUDGE: in a browser tab (not the Home Screen app), from the second visit, the main menu offers to add Crownfall
+   to the Home Screen: on iPhone with Share > Add to Home Screen steps (alerts only work there), on Android with the browser's own Install.
+   "Not now" waits a week; after three of those it stops asking. */
+const INSTALL_KEY = 'crownfall-install';
+let installEvt = null; try{ addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; }); addEventListener('appinstalled', () => { installEvt = null; installSnooze(3650); }); }catch(e){}
+const isStandalone = () => { try{ return !!(navigator.standalone || (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches))); }catch(e){ return false; } };
+const isIOS = () => { try{ return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }catch(e){ return false; } };
+function installState(){ try{ return JSON.parse(localStorage.getItem(INSTALL_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function installSnooze(days){ const st = installState(); st.until = Date.now() + days * 864e5; st.n = (st.n || 0) + 1; try{ localStorage.setItem(INSTALL_KEY, JSON.stringify(st)); }catch(e){} }
+function installNudgeOn(){
+  if(isStandalone() || !(isIOS() || installEvt)) return false;
+  const st = installState(); if(!st.visits){ st.visits = 1; try{ localStorage.setItem(INSTALL_KEY, JSON.stringify(st)); }catch(e){} }
+  if((st.n || 0) >= 3 || (st.until && Date.now() < st.until)) return false;
+  if(!sessionStorage.getItem('cf-visit')){ try{ sessionStorage.setItem('cf-visit', '1'); st.visits = (st.visits || 1) + (st.counted ? 1 : 0); st.counted = 1; localStorage.setItem(INSTALL_KEY, JSON.stringify(st)); }catch(e){} }
+  return (st.visits || 1) >= 2;
+}
+function installHelp(){
+  if(installEvt){ const ev = installEvt; installEvt = null; try{ ev.prompt(); ev.userChoice.then(c => { if(c && c.outcome === 'accepted'){ installSnooze(3650); $('#tinst')?.remove(); } }).catch(() => {}); }catch(e){} return; }
+  const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Add Crownfall to your Home Screen</h2>
+    <p class="olmsg">It opens full screen like an app, keeps working offline, and it’s the only way an iPhone can give you “your move” alerts.</p>
+    <ol class="olsteps"><li>In Safari, tap the <b>Share</b> button <span class="inshare" aria-hidden="true">⬆</span> at the bottom of the screen.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Open Crownfall from the new icon on your Home Screen. Your saves come with you.</li></ol>
+    <p class="muted oltip">Using Chrome or another app on iPhone? Open erndae.github.io/Crownfall in Safari first.</p>
+    <button class="btn" id="olgot">Got it</button><button class="btn ghost" id="olnever">Don’t ask again</button>`, null);
+  m.classList.add('olmodal', 'olhubmodal');
+  m.querySelector('#olno').onclick = m.querySelector('#olgot').onclick = () => { installSnooze(7); m.remove(); $('#tinst')?.remove(); };
+  m.querySelector('#olnever').onclick = () => { installSnooze(3650); const st = installState(); st.n = 3; try{ localStorage.setItem(INSTALL_KEY, JSON.stringify(st)); }catch(e){} m.remove(); $('#tinst')?.remove(); };
+}
 const olIOSBrowser = () => { try{ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   return ios && !(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }catch(e){ return false; } };
 const olCodeShow = id => id.slice(0, 5) + ' ' + id.slice(5);
@@ -8511,7 +8540,42 @@ const OL_WHY = [
   [/gives check: its Armor breaks/, '♚', 'Check breaks Armor', () => 'A piece that gives check loses its Armor, so the King can always fight back.'],
   [/played (Iron Oath|Shield Wall|Recall|Rook’s Writ|Second Wind)|Card:/, '🂠', 'Crown card', n => { const c = Object.values(OL_CARDS).find(c => n.includes(c.name)); return c ? `${c.name}: ${c.tip}` : 'A Crown Meter card was played.'; }],
   [/bounces off|one layer breaks|its Armor breaks|knocks .* back/, '⛨', 'Armor holds', () => 'Hitting an Armored piece doesn’t capture it: one layer of Armor breaks and the attacker stays where it was.']];
+const EV_SKIP = /^(Crown Match|Initiative|Practice|Rematch ·|The old game ·|Start of the round|The King does not fall|The throne is crumbling)/;
+const EV_WHY = [   // v460: the campaign's events
+  [/^Backup arrives/, '⚑', 'Backup', () => FOE_POWERS.call.tip],
+  [/^Shield Call/, '⛨', 'Shield Call', () => 'Enemy power: one of its threatened pieces gains 1 Armor. Armor stops one hit.'],
+  [/^Blink/, '⇄', 'Blink', () => 'Enemy power: ' + FOE_POWERS.blink.tip.charAt(0).toLowerCase() + FOE_POWERS.blink.tip.slice(1)],
+  [/^Enemy Rally/, '⇡', 'Rally', () => 'Enemy power: its Pawns step forward one empty square together.'],
+  [/^Powder Charge planted/, '✹', 'Powder Charge', () => FOE_POWERS.bomb.tip],
+  [/^(?!Card:).*(blows up|thrown aside)/, '✹', 'Blast', () => 'A charge went off: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs.'],
+  [/^Splitting/, '★', 'Splitting', () => ELITE_TRAITS.split.tip],
+  [/^Vengeful/, '★', 'Vengeful', () => ELITE_TRAITS.vengeful.tip],
+  [/^Vampiric/, '★', 'Vampiric', () => ELITE_TRAITS.vampiric.tip],
+  [/Thrall/, '☠', 'Thrall', () => 'The dead rise: a Thrall joins the enemy where its grave mark was. Thralls can’t move on the turn they rise.'],
+  [/^The Undead/, '☠', 'The Undead', () => 'Your piece came back from its grave mark.'],
+  [/^Trap!/, '⚠', 'Trap', () => 'An enemy piece stepped onto your trap square.'],
+  [/^Card:/, '🂠', 'Card', n => { const c = CARDS.find(c => n.includes(c.name)); return c ? (c.desc || c.text || '').replace(/<[^>]+>/g, '') : ''; }],
+  [/reinforcements/, '⚑', 'Reinforcements', () => 'More enemy pieces join the fight on its back rows.'],
+  [/^Cornered/, '♚', 'Cornered', () => 'No legal move counts as checkmate.'],
+  [/marked piece|You held|banner|bounty|vantage|crate|light on/, '◎', 'Objective', () => '']];
 function olExplain(en){
+  if(!en || !en.n) return;
+  if(!olOn()){   // v460: the campaign (not the last fight of the Fallen Throne, nor the old game)
+    if(en.k !== 'fx' && !/bounces off|one layer breaks|its Armor breaks|knocks .* back/.test(en.n)) return;
+    if(EV_SKIP.test(en.n) || document.body.classList.contains('peeking')) return;
+    try{ if(oldGame() || (typeof RUN !== 'undefined' && RUN && RUN.circuit === 'ruler' && land() === 'throne')) return; }catch(e){}
+    const hit = EV_WHY.find(([re]) => re.test(en.n)) || OL_WHY.find(([re]) => re.test(en.n) && !/power/.test(String(re))) || [null, '✦', en.n.split(/[:·]/)[0].slice(0, 28), () => ''];
+    return olWhyPush(en, hit, en.n);
+  }
+  olExplainOl(en);
+}
+function olWhyPush(en, hit, txt){
+  const mark = [en.f, en.t].filter(i => i >= 0); if(en.x && en.x.rally) mark.push(...en.x.rally); if(en.x && en.x.mv) en.x.mv.forEach(m => mark.push(...m)); if(en.x && en.x.bl) mark.push(en.x.bl.c);
+  (OL.why = OL.why || []).push({icon:hit[1], title:hit[2], txt, why:(hit[3] && hit[3](en.n)) || '', s:en.s, sh:en.sh || {}, mark});
+  if(OL.why.length > 4) OL.why.splice(0, OL.why.length - 4);
+  if(!OL.whyOn) olWhyNext();
+}
+function olExplainOl(en){
   if(!en || !en.n || /^(Crown Match|Initiative|Practice)/.test(en.n) || document.body.classList.contains('peeking')) return;
   const hit = OL_WHY.find(([re]) => re.test(en.n)); if(!hit) return;
   const who = olSolo() ? 'The computer' : 'Your friend', txt = en.n.replace(/^Enemy:\s*/, who + ': ').replace(/\benemy\b/g, olSolo() ? 'the computer’s' : 'your friend’s').replace(/your friend’s Final Stand/i, who + '’s Final Stand').replace(/^Enemy /, olSolo() ? 'The computer’s ' : 'Your friend’s ');
@@ -8522,12 +8586,14 @@ function olExplain(en){
 }
 function olWhyNext(){
   const e = OL.why && OL.why.shift(); const old = document.getElementById('olWhy'); if(old) old.remove();
-  if(!e || !olOn()){ OL.whyOn = false; return; } OL.whyOn = true;
+  if(!e || !B || B.done){ OL.whyOn = false; if(OL.why) OL.why.length = 0; return; } OL.whyOn = true;
   let mini = ''; for(let i = 0; i < 64; i++){ const ch = e.s[i], dark = ((i >> 3) + (i & 7)) % 2 === 1, pc = ch && ch !== '.' ? pieceSVG(ch.toUpperCase(), ch === ch.toUpperCase() ? 'me' : 'en') : '';
     mini += `<i class="${dark ? 'dk' : ''}${e.mark.includes(i) ? ' hi' : ''}">${pc}${e.sh[i] ? `<em>${e.sh[i]}</em>` : ''}</i>`; }
   const el = document.createElement('div'); el.id = 'olWhy'; el.setAttribute('role', 'status');
   el.innerHTML = `<div class="olwb">${mini}</div><div class="olwt"><b>${e.icon} ${olEsc(e.title)}</b><span>${olEsc(e.txt)}</span><small>${olEsc(e.why)}</small></div>`;
   document.body.appendChild(el);
+  try{ const bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(), h = el.getBoundingClientRect().height;   // v460: never over the board
+    if(r && innerHeight - r.bottom < h + 8){ el.style.bottom = 'auto'; el.style.top = `calc(env(safe-area-inset-top,0px) + 6px)`; el.classList.add('top'); } }catch(err){}
   const next = () => { clearTimeout(OL.whyT); if(el.isConnected){ el.classList.add('out'); setTimeout(() => { el.remove(); olWhyNext(); }, 220); } };
   el.onclick = next; OL.whyT = setTimeout(next, 5200);
 }
@@ -9595,6 +9661,7 @@ function title(){
       <button class="ttile character-menu" id="customCharacter"><span class="runner-portrait" aria-hidden="true">${runnerPortrait()}</span><b>${inC ? 'Character' : 'Customize'}</b><small>${inC && worldCrowns() ? runnerTitle() : 'Your runner'}</small></button>
     </div>
     ${inC && hardWon() ? `<p class="titlehard">${hardMarkHTML()}</p>` : ''}
+    ${installNudgeOn() ? `<div class="tinstall" id="tinst"><button class="tinsgo" id="tinsgo"><span aria-hidden="true">⬇</span><span><b>Add Crownfall to your Home Screen</b><small>Full screen, works offline, and your-move alerts</small></span></button><button class="tinsx" id="tinsx" aria-label="Not now">✕</button></div>` : ''}
     <div class="tfoot"><button class="tlink" id="how">How to play</button><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button><button class="tlink" id="campaign-record">Records</button></div>${camp.cont ? '<button class="tlink tnew" id="new">Start a new campaign</button>' : ''}
     ${inC && hasCampaign() && backupStale() ? `<button class="tbacknudge" id="tback">Back up now<small>${saveBadgeText()} · ${backupAgo()}</small></button>` : `<p class="savebadge">${saveBadgeText()} · ${backupAgo()}</p>`}
     <div class="gver" id="gver">Crownfall ${VERSION_LABEL()}</div>
@@ -9610,6 +9677,7 @@ function title(){
   setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
   $('#campaign-record').onclick = () => campaignRecord();
   { const tb = $('#tback'); if(tb) tb.onclick = () => saveCodeScreen(); }   // v440
+  { const g = $('#tinsgo'), x = $('#tinsx'); if(g) g.onclick = () => installHelp(); if(x) x.onclick = () => { installSnooze(7); $('#tinst')?.remove(); }; }   // v460
   $('#how').onclick = () => howTo(false);
   $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
   setTimeout(backupNudge, 900);   // v285
