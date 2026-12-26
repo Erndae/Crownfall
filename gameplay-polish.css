@@ -1450,3 +1450,6 @@ button.olpw{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:trans
 .tinsgo small{display:block;font-size:12.5px;opacity:.8}
 .tinsx{flex:none;width:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#f4ead2;font-size:16px;cursor:pointer}
 .inshare{display:inline-block;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:12px}
+/* v462 small phones: power chips keep the countdown, code buttons stay on one line */
+@media (max-width:360px){.olpwc .olpw .pwn{display:none!important}.olpw{padding-left:6px;padding-right:6px}}
+.olcb .btn.olsm{white-space:nowrap;font-size:14px;padding:0 10px}
