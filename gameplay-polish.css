@@ -1420,3 +1420,8 @@ body[data-online] #pbar{display:none!important}
 #board .sq .shield-ring{position:absolute;inset:-14%;border-radius:50%;border:3px solid #bfe3ff;box-shadow:0 0 16px #bfe3ff,inset 0 0 12px #bfe3ff;pointer-events:none;z-index:8;animation:shring .8s ease-out forwards}
 @keyframes shring{from{transform:scale(1.7);opacity:0}35%{opacity:1}to{transform:scale(.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){#board .sq .shield-ring{animation-duration:.01s}}
+/* v456 tap a power or the arena name for an explanation */
+button.olpw{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.olhvs small[data-bd]{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+/* v456 a crumbled square is a hole */
+#board .sq .hz-hole{position:absolute;inset:9%;border-radius:38% 46% 42% 50%;background:radial-gradient(circle at 50% 45%,#000 0,#0b0705 55%,#2a1b12 78%,rgba(60,40,25,.6) 100%);box-shadow:inset 0 4px 8px #000,0 0 0 2px rgba(40,25,15,.55);pointer-events:none}

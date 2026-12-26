@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=455"></script>
-<script src="piece-designs.js?v=455"></script>
-<script src="character-style.js?v=455"></script>
-<script src="campaign-opponents.js?v=455"></script>
-<script src="campaign-dialogue.js?v=455"></script>
-<link rel="stylesheet" href="character-style.css?v=455">
+<script src="gameplay-polish.js?v=456"></script>
+<script src="piece-designs.js?v=456"></script>
+<script src="character-style.js?v=456"></script>
+<script src="campaign-opponents.js?v=456"></script>
+<script src="campaign-dialogue.js?v=456"></script>
+<link rel="stylesheet" href="character-style.css?v=456">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=455">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=455">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=455">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=456">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=456">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=456">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=455">
-<link rel="stylesheet" href="ruler-style.css?v=455">
-<link rel="stylesheet" href="gameplay-polish.css?v=455">
-<link rel="stylesheet" href="storybook.css?v=455">
-<link rel="stylesheet" href="outfitter.css?v=455">
+<link rel="stylesheet" href="city-board.css?v=456">
+<link rel="stylesheet" href="ruler-style.css?v=456">
+<link rel="stylesheet" href="gameplay-polish.css?v=456">
+<link rel="stylesheet" href="storybook.css?v=456">
+<link rel="stylesheet" href="outfitter.css?v=456">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4293,7 +4293,7 @@ const HAZARDS = {street:{k:'toll', n:2, name:'Toll square', tip:'You pay $1 each
   medieval:{k:'arrow', n:3, name:'Arrow slit', tip:'A piece that stops here with no friendly piece next to it is shot: it loses a layer of Armor, or is taken out if it has none. Kings are safe.'},   // v410
   greek:{k:'altar', n:2, name:'Temple altar', tip:'The first piece to stop here is blessed with 1 Armor, then the altar goes dark.'},   // v410
   fantasy:{k:'fog', n:4, name:'Fog', tip:'An enemy piece in the fog stays hidden until one of your pieces is next to it.'},
-  throne:{k:'crumble', n:3, name:'Crumbling square', tip:'The first piece to stop here loses all its Armor, and the square crumbles.'}};
+  throne:{k:'crumble', n:3, name:'Crumbling square', tip:'The first piece to stop here loses all its Armor and breaks the floor. Once it leaves, the square is a hole: no piece can stop there.'}};
 function hzOn(){
   if(typeof B !== 'undefined' && B && (B.prac || (typeof MATCH !== 'undefined' && MATCH && MATCH.online))){ if(B.hz) fgSeen('hz_' + B.hz.k); return B.hz || null; }   // v406 practice (v438: and online)
   try{ if(!B || !RUN || RUN.gauntlet || (typeof MATCH !== 'undefined' && MATCH) || RUN.circuit === 'ruler' || oldGame() || (RUN.ante || 1) < 2) return null;
@@ -4305,6 +4305,10 @@ function hzOn(){
     B.hz = {k:H.k, sq, seen:{}, gone:[]};
     if(sq.length && !coachSeen()['hz_' + H.k]){ coachMark('hz_' + H.k); setTimeout(() => { try{ if(B && !B.done) showTip(`<b>${H.name}${H.n > 1 ? 's' : ''} on this board</b><br>${H.tip}`); }catch(e){} }, 2600); }
     if(B.hz && B.hz.sq.length) fgSeen('hz_' + B.hz.k); return B.hz; }catch(e){ return null; } }
+function cfPits(){   // v456: crumbled squares are holes (an empty one can't be stopped on)
+  try{ const z = typeof B !== 'undefined' && B && B.hz; if(!z || z.k !== 'crumble' || !(z.gone || []).length) return null;
+    if(!z._pit || z._pitN !== z.gone.length){ Object.defineProperty(z, '_pit', {value:new Set(z.gone), writable:true, configurable:true, enumerable:false}); Object.defineProperty(z, '_pitN', {value:z.gone.length, writable:true, configurable:true, enumerable:false}); }
+    return z._pit; }catch(e){ return null; } }
 function hzActive(i){ const z = hzOn(); return !!(z && !B.hzOff && z.sq.includes(i) && !z.gone.includes(i)); }
 function hzHidden(i, b){   // fog: is the enemy piece on i hidden from you?
   const z = hzOn(); if(!z || B.hzOff || z.k !== 'fog' || !z.sq.includes(i)) return false; const p = b[i]; if(!p || p.side !== 'en') return false;
@@ -4314,7 +4318,7 @@ function hzScan(){   // after each move (yours or the enemy's): pieces that just
   const z = hzOn(); if(!z || z.k === 'fog' || !B || B.done || B.hzOff) return; let at = -1, msg = '';
   for(const i of z.sq){ if(z.gone.includes(i)) continue; const p = B.board[i]; if(!p){ delete z.seen[i]; continue; } if(z.seen[i] === p.id) continue; z.seen[i] = p.id;
     if(z.k === 'toll' && p.side === 'me'){ if(RUN.money > 0){ RUN.money--; at = i; msg = 'Toll: −$1'; } }
-    if(z.k === 'crumble'){ const had = p.sh || 0; p.sh = 0; z.gone.push(i); at = i; msg = had ? `The floor crumbles: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} loses its Armor` : 'The floor crumbles'; }
+    if(z.k === 'crumble'){ const had = p.sh || 0; p.sh = 0; z.gone.push(i); at = i; msg = had ? `The floor crumbles: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} loses its Armor. Once it leaves, that square is a hole` : 'The floor crumbles. Once that piece leaves, the square is a hole'; }
     if(z.k === 'altar'){ p.sh = Math.min(3, (p.sh || 0) + 1); z.gone.push(i); at = i; msg = `Altar: ${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name} is blessed with Armor`; }   // v410
     if(z.k === 'arrow' && p.t !== 'K'){ const [r, c] = rc(i); let cover = false;   // v410: a friendly piece next to it covers it
       for(let dr = -1; dr <= 1 && !cover; dr++) for(let dc = -1; dc <= 1; dc++){ const rr = r + dr, cc = c + dc; if((dr || dc) && rr >= 0 && rr < 8 && cc >= 0 && cc < 8){ const q = B.board[rr * 8 + cc]; if(q && q.side === p.side){ cover = true; break; } } }
@@ -4324,7 +4328,7 @@ function hzScan(){   // after each move (yours or the enemy's): pieces that just
           if(p.side === 'me'){ B.lost = (B.lost || 0) + 1; try{ applyScoreDamage(p); }catch(e){} } try{ shatter(i, p.t, p.side, 2); }catch(e){} } } }
     if(at === i) tileActivation(i, z.k);
   }
-  if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ fxs[z.k](); }catch(e){} try{ drawBoard(); }catch(e){} try{ pop(at, msg.split(':')[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
+  if(at < 0) return; logPos(msg, -1, at, 'fx'); save(); try{ fxs[z.k](); }catch(e){} try{ drawBoard(); }catch(e){} try{ pop(at, msg.split(/[:.]/)[0], 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; updateHud(); }catch(e){} }
 /* v392 the enemy plays to the new rules (root moves only, in centipawns):
    marked piece: keep it out of your reach (−260 if you'd attack it undefended, −110 if defended);
    held square: knock you off it (+260 for taking your piece there, +70 for attacking it), or sit on it first (+45);
@@ -5748,7 +5752,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 455;
+const GAME_VERSION = 456;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6127,7 +6131,9 @@ const CFAI = (() => {
   }
   function legal(s, me, ctx, capsOnly){
     const out = [];
-    for(const m of gen(s, me, ctx, capsOnly)){ const ns = make(s, m); if(inCheck(ns, me)) continue;
+    const pit = typeof cfPits === 'function' ? cfPits() : null;
+    for(const m of gen(s, me, ctx, capsOnly)){ if(pit && pit.has((m >> 6) & 63) && !s[(m >> 6) & 63]) continue;   // v456: never onto a hole
+      const ns = make(s, m); if(inCheck(ns, me)) continue;
       if((m >> 12) === 4){ const f = m & 63, t = (m >> 6) & 63, a = s.slice(); a[f] = 0; if(inCheck(a, me)){ a[t] = 0; if(inCheck(a, me)) continue; } }   // v442: a pinned piece can't strike Armor
       out.push(m); }
     return out;
@@ -7144,8 +7150,10 @@ function ckbPick(b, t, side, offOf, reach){
 function armorPinOk(b, i, t){ const side = b[i].side, a = b.slice(); a[i] = null; if(!inCheck(a, side)) return true; a[t] = null; return !inCheck(a, side); }
 function legalFor(b, i){ const p = b[i]; if(!p) return [];
   const m = movesFor(b, i, false); if(B && b === B.board){ if(p.t === 'K') m.push(...castleMoves(b, i)); if(p.t === 'P') m.push(...epMoves(b, i)); }
+  const pit = cfPits();
   return m.filter(t => {
     const v = b[t];
+    if(!v && pit && pit.has(t)) return false;   // v456: a hole in the floor
     if(v && v.side !== p.side && armorHolds(b, t)){                         // an attack on Armor never captures (v114), unless that piece is giving check (v121):
       if(p.t === 'K') return kingCkb(b, i, t) != null || kbSquares(b, i, t).length > 0;   // v428: or it knocks the checker back                 // a King is knocked back to a safe square, or it can't attack at all
       if(!armorPinOk(b, i, t)) return false;   // v442: a pinned piece can't strike Armor (it would leave the pin line), unless it strikes its own pinner
@@ -7748,7 +7756,7 @@ function matchStart(dk){
 const PRACTICE = [
   {id:'bomb',    land:'medieval', name:'Bombs',              desc:'You hold two Powder Kegs, and the enemy plants Powder Charges. Watch the fuse and use the blast.'},
   {id:'armor',   land:'medieval', name:'Armor & knockback',  desc:'Queens and Rooks on both sides wear Armor. Hit it to see it hold, and give check with an Armored piece to see a knockback.'},
-  {id:'crumble', land:'throne',   name:'Crumbling floors',   desc:'The first piece to stop on a cracked square loses all its Armor, and the square breaks away.'},
+  {id:'crumble', land:'throne',   name:'Crumbling floors',   desc:'The first piece to stop on a cracked square loses all its Armor and breaks it. Once it leaves, nothing can stop on that hole.'},
   {id:'fog',     land:'fantasy',  name:'Fog',                desc:'Enemy pieces in the fog stay hidden until one of your pieces is next to them.'},
   {id:'arrow',   land:'medieval', name:'Arrow slits',        desc:'A piece that stops on an arrow slit with no friend next to it is shot. Keep your pieces together.'},
   {id:'altar',   land:'greek',    name:'Temple altars',      desc:'The first piece to reach an altar gains 1 Armor. Race the enemy to them.'},
@@ -8210,7 +8218,7 @@ function olPump(){
 function olOppShow(){ const el = document.getElementById('olOpp'); if(el && olOn()) el.textContent = Math.max(0, MATCH.online.oppSc || 0).toLocaleString(); }
 function olHud(){ const O = MATCH.online, bl = O.builds || {}, me = OL_BUILDS[bl.me] || OL_BUILDS.iron, en = OL_BUILDS[bl.en] || OL_BUILDS.iron;
   return `<div class="olhud"><div class="olh me"><span class="olcrest" id="olPicMe">${olPicHTML(O.myPic, 'me')}</span><span><b>You</b><small>${me.name}</small><span class="olpwc" id="olPwMe"></span></span></div>
-    <span class="olhvs"><small>${OL_BOARDS[O.bd] && O.bd !== 'plain' ? OL_BOARDS[O.bd].name : 'Online'}</small><i>VS</i>${/^solo/.test(O.id || '') ? '' : '<button class="olrxt" id="olRxT" aria-label="Send a reaction">💬</button>'}</span>
+    <span class="olhvs"><small data-bd="1" role="button" tabindex="0">${OL_BOARDS[O.bd] && O.bd !== 'plain' ? OL_BOARDS[O.bd].name : 'Online'}</small><i>VS</i>${/^solo/.test(O.id || '') ? '' : '<button class="olrxt" id="olRxT" aria-label="Send a reaction">💬</button>'}</span>
     <div class="olh en"><span><b>${/^solo/.test(O.id || '') ? 'Computer' : 'Friend'} <i class="olsc" id="olOpp">${Math.max(0, O.oppSc || 0).toLocaleString()}</i></b><small>${en.name}</small><span class="olpwc" id="olPwEn"></span></span><span class="olcrest" id="olPicEn">${olPicHTML(O.oppPic, 'en')}</span></div></div>`; }
 function olPicsShow(){ try{ const O = MATCH.online, a = document.getElementById('olPicMe'), b = document.getElementById('olPicEn'); if(a) a.innerHTML = olPicHTML(O.myPic, 'me'); if(b) b.innerHTML = olPicHTML(O.oppPic, 'en'); }catch(e){} }
 const olOppLine = () => { const b = MATCH.online.builds && OL_BUILDS[MATCH.online.builds.en]; return `${b ? b.name + ' · ' : ''}friend’s score ${Math.max(0, MATCH.online.oppSc || 0).toLocaleString()}`; };
@@ -8463,7 +8471,19 @@ function olHzSquares(k){
   return out;
 }
 const olPowLine = (side, P) => { const D = P && OL_POW[P.id]; if(!D) return ''; const left = Math.max(1, (P.next || 0) - (P.n || 0));
-  return `<span class="olpw ${side}${P.uses >= D.uses ? ' done' : left <= 1 ? ' soon' : ''}" title="${D.tip}">${D.icon} <span class="pwn">${D.name}</span>${P.uses >= D.uses ? '<span class="pwn"> ·</span> used up' : ' in ' + left}</span>`; };
+  return `<button type="button" class="olpw ${side}${P.uses >= D.uses ? ' done' : left <= 1 ? ' soon' : ''}" data-pw="${side}" aria-label="${D.name}: what it does">${D.icon} <span class="pwn">${D.name}</span>${P.uses >= D.uses ? '<span class="pwn"> ·</span> used up' : ' in ' + left}</button>`; };
+function olPowInfo(side){   // v456: tap a power to see what it does and when it fires
+  const P = B && B.olPw && B.olPw[side], D = P && OL_POW[P.id]; if(!D) return;
+  const mine = side === 'me', who = mine ? 'your' : olSolo() ? 'the computer’s' : 'your friend’s', bl = OL_BUILDS[((MATCH.online || {}).builds || {})[side]];
+  const left = Math.max(1, (P.next || 0) - (P.n || 0)), usesLeft = Math.max(0, D.uses - (P.uses || 0));
+  const what = D.tip.replace(/^[^:]*:\s*/, '').replace(/\bits\b/g, mine ? 'your' : 'their');
+  const when = usesLeft <= 0 ? 'It has been used up for this match.'
+    : `It fires by itself after ${left === 1 ? `${who} next move` : `${left} more of ${who} moves`}${D.every ? `, then every ${D.every} moves after that` : ''}. ${usesLeft === 1 ? 'One use left' : usesLeft + ' uses left'}${mine ? '. You don’t need to tap anything.' : '.'}`;
+  const skip = P.id === 'shield' || P.id === 'blink' ? ' If nothing of ' + (mine ? 'yours' : 'theirs') + ' is under attack then, it waits and tries again after the next move.' : P.id === 'rally' ? ' If no Pawn can step, it waits and tries again after the next move.' : '';
+  showTip(`<b>${D.icon} ${D.name}</b>${bl ? ` · ${olEsc(bl.name)}` : ''}<br>${what.charAt(0).toUpperCase() + what.slice(1)}<br><small>${when}${skip}</small>`);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.olpw[data-pw]'); if(b){ e.stopPropagation(); olPowInfo(b.dataset.pw); return; }
+  const h = e.target.closest && e.target.closest('.olhvs small[data-bd]'); if(h && olOn()){ e.stopPropagation(); const k = MATCH.online.bd; showTip(`<b>${(OL_BOARDS[k] || {}).name || 'Arena'}</b><br>${olBoardTip(k)}`); } }, true);
 function olPowShow(){ { const t = document.getElementById('olRxT'); if(t && !t.onclick) t.onclick = e => { e.stopPropagation(); olRxToggle(); }; }   // v451
   if(!olOn() || !B || !B.olPw) return; const a = document.getElementById('olPwMe'), b = document.getElementById('olPwEn'); if(a) a.innerHTML = olPowLine('me', B.olPw.me); if(b) b.innerHTML = olPowLine('en', B.olPw.en); }
 async function olPowerTick(side){
@@ -11589,11 +11609,12 @@ function drawBoard(){
     if(p && p.t === 'K' && inCheck(displayBoard, p.side)) cls.push('threat', 'chk');
     let inner = p && !(REINF_HIDE && REINF_HIDE.has(i)) ? pieceSVG(p.t, p.side, p.e) : '';
     const hzK = hzActive(i) ? B.hz.k : null;   // v389
+    if(!hzK && !p && B.hz && B.hz.k === 'crumble' && (B.hz.gone || []).includes(i)){ cls.push('hz-pit'); inner = '<span class="hz-hole" role="img" aria-label="Hole in the floor: no piece can stop here"></span>'; }   // v456
     if(hzK){ cls.push('hz-' + hzK); inner = `<span class="hz-fx hz-fx-${hzK}" aria-hidden="true"></span>` + inner; if(hzK === 'fog' && hzHidden(i, displayBoard)){ inner = '<span class="hz-fx hz-fx-fog" aria-hidden="true"></span><span class="fog-hid" role="img" aria-label="Something stands in the fog">?</span>'; }
       else if(hzK === 'toll') inner += '<span class="hz-mark toll" role="img" aria-label="Toll square: you pay $1 when a piece of yours stops here">−$1</span>';
       else if(hzK === 'arrow') inner += '<span class="hz-mark arrow" role="img" aria-label="Arrow slit: a piece that stops here with no friendly piece next to it is shot">➶</span>';
       else if(hzK === 'altar') inner += '<span class="hz-mark altar" role="img" aria-label="Temple altar: the first piece to stop here gains 1 Armor">✦</span>';
-      else if(hzK === 'crumble') inner += '<span class="hz-mark crack" role="img" aria-label="Crumbling square: the first piece to stop here loses all its Armor"></span>'; }
+      else if(hzK === 'crumble') inner += '<span class="hz-mark crack" role="img" aria-label="Crumbling square: the first piece to stop here loses all its Armor and breaks it into a hole"></span>'; }
     if(inner&&p?.side==='me'&&campaignGearActive()){
       const earned=titles(laOfRi(p.ri));
       if(earned.length)inner=inner.replace('</svg>',legendFittings(earned)+'</svg>')+`<span class="legend-star" role="img" aria-label="${earned.map(k=>LEGENDS[k][0]).join(', ')}">★</span>`;
