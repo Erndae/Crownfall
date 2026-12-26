@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallCharacter={get:()=>({name:'Ernesto',palette:'gold'}),art:()=>'',save:()=>true,palette:()=>({})};
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8'),wk=fs.readFileSync(__dirname+'/cloudflare/crownfall-push.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=447&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
-assert(src.includes("if(ob) ob.onclick = () => olMatches().length === 1 && olOpen() ? olResume() : olHub(); }"),'Play a friend opens the friends hub');
+assert(src.includes("if(ob) ob.onclick = () => olHub(); }"),'Play a friend opens the friends hub');
 assert(src.includes("await olReq(`/invites/${inv.uid}/${id}`, 'PUT', {from:OL.uid, name:olMe().name || 'A friend', at:{'.sv':'timestamp'}});"),'the challenge waits for them');
 assert(src.includes("olPing('invite', sub, id, olMe().name)"),'their phone gets an alert naming you');
 assert(src.includes("document.querySelectorAll('.modal').forEach(x => x.remove()); olJoin(id, false, true); };"),'Accept joins');

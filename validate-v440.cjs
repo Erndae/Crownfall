@@ -6,7 +6,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=440&&sw.includes("'c
 const t=src.slice(src.indexOf('function title(){'),src.indexOf('/* v262 SAVE CODE'));
 assert(t.includes('<div class="tplay">')&&t.includes('<div class="tgrid">'));
 for(const id of ['olb','pracb','lands','fgb','achb','customCharacter','new','how','tsettings','campaign-record'])assert(t.includes(`id="${id}"`),id);
-assert(t.includes("n > 1 ? n + ' matches going' : n ? 'Back to your match' : 'Challenge a friend'"));
+assert(t.includes("n > 1 ? n + ' matches going' : n ? '1 match going' : 'Challenge a friend'"));
 assert(t.includes(`<button class="tlink tnew" id="new">`),'New Campaign under the footer');
 assert(!t.includes('new-campaign-row'),'no New Campaign row');
 assert(t.includes("backupStale()")&&t.includes("$('#tback')")&&src.includes('const backupStale = () =>'));
