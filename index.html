@@ -15990,7 +15990,7 @@ function gameOver(why){ try{ laClear(); }catch(e){}
   clearRun(); setCarry(restored);
   (window.__cp = window.__cp || []).push({land:gl, failed, restart:restartC, carry:clone(restored)});   // test log
   const cName = CIRCUITS.findIndex(c => c.id === restartC) + 1;
-  const gm = modal(`${quote}<h2 style="color:var(--mult)">${rulerFall ? 'The Ruler holds the throne' : 'The run has fallen'}</h2><p>${why}</p>
+  const gm = modal(`${quote}<h2 style="color:var(--mult)">${rulerFall ? 'The Ruler holds the throne' : 'Out of lives'}</h2><p>${why}</p>
     <p class="rbnote"><b>${rulerFall ? 'Return to the circuit.' : 'The circuit begins again.'}</b><span>Your army returns to the strength it had ${rulerFall ? 'before this circuit began' : 'when you entered this circuit'}.${rulerFall ? ` Clear ${CIRCUITS.find(c => c.id === restartC).name} again to face ${rulerShort(gl)}.` : ''}</span></p>
     <div class="kv"><span>Reached</span><b>Stage ${reached}: ${stageName(reached)}</b></div>
     <div class="kv"><span>Best capture ever</span><b>${BEST.hand.toLocaleString()}</b></div>${tip}
@@ -16016,7 +16016,7 @@ function midGameOver(why, quote, log, reached, rulerFall, gl, cp, mid, tip = '')
   RUN = run; B = null; save();                               // saved before anything is shown: a refresh resumes at Stage 3
   (window.__cp = window.__cp || []).push({land:gl, failed:rulerFall ? 'ruler' : mid.circuit, restart:mid.circuit, mid:true, ante:run.ante, money:run.money});
   const cName = CIRCUITS.find(c => c.id === mid.circuit).name;
-  const gm = modal(`${quote}<h2 style="color:var(--mult)">${rulerFall ? 'The Ruler holds the throne' : 'The run has fallen'}</h2><p>${why}</p>
+  const gm = modal(`${quote}<h2 style="color:var(--mult)">${rulerFall ? 'The Ruler holds the throne' : 'Out of lives'}</h2><p>${why}</p>
     <p class="rbnote"><b>Back to the halfway checkpoint.</b><span>${rulerFall ? `Return to ${cName}, Stage 3. Clear Stages 3 and 4 again to face ${rulerShort(gl)}.` : `${cName} resumes at Stage 3.`} Your army returns to the strength it had when Stage 3 first began.</span></p>
     <div class="kv"><span>Reached</span><b>${rulerFall ? 'The Ruler' : `Stage ${reached}: ${stageName(reached)}`}</b></div>
     <div class="kv"><span>Best capture ever</span><b>${BEST.hand.toLocaleString()}</b></div>${tip}

@@ -9,3 +9,5 @@ for(const part of ["await runFinalStand('me', fs);","B.moveCount = (B.moveCount 
 // no recent note anywhere swallows code after it
 for(const l of src.split('\n')){ const m=l.match(/\/\/\s*\(?v4[4-6]\d.*$/); if(!m) continue; const tail=m[0]; assert(!/\bawait |save\(\);|drawBoard\(\);/.test(tail),'code hidden after a note: '+tail.slice(0,80)); }
 console.log('PASS: v463 Final Stand runs again (no code hidden behind notes).');
+// (and: running out of lives sends you to a checkpoint, so the screen says "Out of lives", not "The run has fallen")
+assert(!src.includes("'The run has fallen'")&&src.split("'Out of lives'").length===3); console.log('PASS: v463 out-of-lives wording.');
