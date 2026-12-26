@@ -1,6 +1,6 @@
 // Crownfall offline cache. Bump VERSION when you upload a new index.html.
 // Music in soundtrack/ is cached on demand.
-const VERSION = 'crownfall-v460';
+const VERSION = 'crownfall-v461';
 // v229: the first visit downloads only what the first session needs (the page once, scripts, icons, land and crown art,
 // portraits, Crown City's walk-in). Later art (the other Lands' walk-ins, the ending paintings) is cached the first time
 // it is shown, and topped up quietly a little after launch on a good connection, so the game still works offline.
@@ -15,21 +15,22 @@ const FILES = [
   './assets/intro/outfit/oak.webp',
   './assets/intro/outfit/raven.webp',
   './assets/intro/outfit/slate.webp',
-  './outfitter.css?v=460', './storybook.css?v=460', './assets/cards/commonwealth.webp', './assets/relics/mythic.webp',
-  './assets/relics/commonwealth.webp', './assets/relics/medieval.webp', './assets/relics/greek.webp',
-  './assets/relics/fantasy.webp', './assets/relics/throne.webp',
-  './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/road-opponents.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp', './assets/intro/bg-street.webp',
+  './outfitter.css?v=461', './storybook.css?v=461', './assets/cards/commonwealth.webp', './assets/relics/mythic.webp',
+  './assets/relics/commonwealth.webp',
+  './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/road-opponents.webp', './assets/intro/bg-street.webp',
   './assets/intro/fig-city.webp', './assets/splash/crown-city-night.webp', './assets/splash/royal-courtyard.webp', './assets/splash/road-to-the-crown.webp',
-  './gameplay-polish.js?v=460', './gameplay-polish.css?v=460', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
-  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=460',
-  './character-style.js?v=460', './character-style.css?v=460', './campaign-opponents.js?v=460', './campaign-dialogue.js?v=460',
-  './city-board.css?v=460', './ruler-style.css?v=460', './downtown-journey.webp', './index.html',
-  './manifest.webmanifest?v=5', './cf-icon-192.png?v=460', './cf-icon-512.png?v=460', './cf-touch-180.png?v=460',
-  './cf-favicon-32.png?v=460', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
+  './gameplay-polish.js?v=461', './gameplay-polish.css?v=461', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
+  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=461',
+  './character-style.js?v=461', './character-style.css?v=461', './campaign-opponents.js?v=461', './campaign-dialogue.js?v=461',
+  './city-board.css?v=461', './ruler-style.css?v=461', './downtown-journey.webp', './index.html',
+  './manifest.webmanifest?v=5', './cf-icon-192.png?v=461', './cf-icon-512.png?v=461', './cf-touch-180.png?v=461',
+  './cf-favicon-32.png?v=461', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
   './olympian-court.webp', './shattered-realm.webp', './fallen-throne.webp', './spray-paint-crown.webp',
   './iron-circlet.webp', './olive-wreath.webp', './moonstone-tiara.webp'
 ];
 const LATER = [
+  // v461: the later Lands' opponent faces come after the first session (each Land's faces are also fetched when first shown)
+  './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp',
   './assets/intro/outfit/charm-street.webp',   // v460: only shown once the Crown City crown is earned
   './assets/intro/outfit/charm-medieval.webp',   // v456: only shown once the Iron Kingdom crown is earned
   './assets/intro/outfit/charm-greek.webp',   // v454: only shown once the Greek crown is earned
@@ -185,7 +186,7 @@ const redrawnArt = [
   ...['street','medieval','greek','fantasy'].map(n => './assets/intro/outfit/charm-'+n+'.webp')
 ];
 self.addEventListener('install', e => {
-  const replaceArt = caches.open(ART).then(cache => cache.addAll(redrawnArt.map(path => new Request(new URL(path,self.location.href),{cache:'reload'}))));
+  const replaceArt = caches.open(ART).then(cache => cache.addAll(redrawnArt.filter(path => FILES.includes(path)).map(path => new Request(new URL(path,self.location.href),{cache:'reload'}))));   // v461: only art the first download needs
   e.waitUntil(Promise.all([replaceArt,cacheAll(FILES.filter(f => !redrawnArt.includes(f)))]).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => /^crownfall-v\d+$/.test(k) && k !== VERSION).map(k => caches.open(k).then(old =>
