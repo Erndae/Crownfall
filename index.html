@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=454"></script>
-<script src="piece-designs.js?v=454"></script>
-<script src="character-style.js?v=454"></script>
-<script src="campaign-opponents.js?v=454"></script>
-<script src="campaign-dialogue.js?v=454"></script>
-<link rel="stylesheet" href="character-style.css?v=454">
+<script src="gameplay-polish.js?v=455"></script>
+<script src="piece-designs.js?v=455"></script>
+<script src="character-style.js?v=455"></script>
+<script src="campaign-opponents.js?v=455"></script>
+<script src="campaign-dialogue.js?v=455"></script>
+<link rel="stylesheet" href="character-style.css?v=455">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=454">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=454">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=454">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=455">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=455">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=455">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=454">
-<link rel="stylesheet" href="ruler-style.css?v=454">
-<link rel="stylesheet" href="gameplay-polish.css?v=454">
-<link rel="stylesheet" href="storybook.css?v=454">
-<link rel="stylesheet" href="outfitter.css?v=454">
+<link rel="stylesheet" href="city-board.css?v=455">
+<link rel="stylesheet" href="ruler-style.css?v=455">
+<link rel="stylesheet" href="gameplay-polish.css?v=455">
+<link rel="stylesheet" href="storybook.css?v=455">
+<link rel="stylesheet" href="outfitter.css?v=455">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4166,15 +4166,16 @@ async function foePowerTick(){
   const swap = fp.swap; delete fp.swap;
   logPos(msg, swap ? swap[0] : -1, at, 'fx', rally.length ? {rally} : swap ? {mv:[[swap[0], swap[1]], [swap[1], swap[0]]]} : null); save();   // v433: the review draws the swap
   if(rally.length){
-    try{ fxs.rally(); }catch(e){}
     await showRally(rally, msg);
     if(B?.board !== b) return;
     speak();
   } else {
     drawBoard();
     if(fp.landed){ const L = fp.landed; delete fp.landed; try{ fxs.call(); }catch(e2){} try{ await arriveFx(L); }catch(e2){} }   // v400: they drop in
-    else { for(const q of (swap || [at])){ const e = document.querySelector(`#board .sq[data-i="${q}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } } }   // v433: both Blink squares flash
-    pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; if(fp.id !== 'call'){ try{ (fp.id === 'bomb' ? fxs.fuse : fxs[fp.id])(); }catch(e2){} } await sleep(calm ? 250 : 600); }   // v396
+    else if(swap){ pop(at, P.name, 'fxm'); await swapFx(swap[0], swap[1]); }   // v455: the two pieces trade places in a flash
+    else if(fp.id === 'shield'){ pop(at, P.name, 'fxm'); await shieldFx(at); }
+    else { for(const q of [at]){ const e = document.querySelector(`#board .sq[data-i="${q}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } } }
+    if(!swap && fp.id !== 'shield') pop(at, P.name, 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; if(!['call', 'blink', 'shield'].includes(fp.id)){ try{ (fp.id === 'bomb' ? fxs.fuse : fxs[fp.id])(); }catch(e2){} } await sleep(calm ? 200 : 380); }   // v396
 
   foePowRefresh();
 }
@@ -4466,7 +4467,7 @@ const TRAIT_LINES = {split:'You think one blow ends me?', vengeful:'You will pay
 function foeSays(key, line){ try{ if(!B || B.done || !line) return; B.said = B.said || {}; if(B.said[key]) return; B.said[key] = 1; setTimeout(() => { try{ if(B && !B.done) say('pow', true, line); }catch(e){} }, 450); }catch(e){} }
 const CHARGE_LINES = {street:'A little present from the docks. Count to three.', medieval:'Siege powder. Mind your walls.', greek:'Hephaestus lent me his fire.', fantasy:'The rune is lit. Run, if you like.', throne:'Everything here breaks. Let me help.'};
 // Rally has already been saved. Show the order over the old position before revealing the new one.
-async function showRally(destinations, message){
+async function showRally(destinations, message, dir = 8){   // v455: dir = how far each Pawn came (8: down the screen, -8: up)
   const fight = B, board = document.getElementById('board');
   if(!board?.isConnected){ drawBoard(); return; }
   const row = document.getElementById('duelFoe') || document.querySelector('#app .handrow');
@@ -4476,28 +4477,59 @@ async function showRally(destinations, message){
   row?.appendChild(notice);
   notice.textContent = message;
   const cell = i => board.querySelector(`.sq[data-i="${i}"]`);
-  for(const to of destinations) cell(to - 8)?.classList.add('rally-from');
+  for(const to of destinations) cell(to - dir)?.classList.add('rally-from');
   try{
-    await sleep(fast ? 500 : 750);
+    try{ kit.snare(0, .16); kit.snare(.09, .12); }catch(e){}   // the drummer counts in
+    await sleep(fast ? 420 : 620);
     if(B !== fight || !board.isConnected) return;
     drawBoard();
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-    for(const to of destinations){
-      const source = cell(to - 8), target = cell(to);
-      source?.classList.add('rally-from');
-      target?.classList.add('rally-to');
+    const still = calm || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    const order = destinations.slice().sort((x, y) => (x & 7) - (y & 7)), gap = fast ? 70 : 115, hop = fast ? 230 : 340;
+    order.forEach((to, k) => {
+      const source = cell(to - dir), target = cell(to), at = k * gap;
+      source?.classList.add('rally-from'); target?.classList.add('rally-to');
       const pawn = target?.querySelector(':scope > .pc');
+      try{ kit.kick((at + hop * .82) / 1000, .34); kit.hat((at + hop * .82) / 1000, .1); }catch(e){}   // a drum as each Pawn lands
       if(!still && pawn && source){
-        const dy = source.getBoundingClientRect().top - target.getBoundingClientRect().top;
-        pawn.animate?.([{transform:`translateY(${dy}px)`},{transform:'translateY(0)'}],
-          {duration:fast ? 260 : 450,easing:'ease-in-out'});
+        const dy = source.getBoundingClientRect().top - target.getBoundingClientRect().top, lift = target.getBoundingClientRect().height * .34;
+        pawn.style.zIndex = 6;
+        const a = pawn.animate?.([
+          {transform:`translateY(${dy}px)`},
+          {transform:`translateY(${dy * .45 - lift}px) scale(1.1)`, offset:.5},
+          {transform:'translateY(0) scale(1.12,.86)', offset:.84},
+          {transform:'translateY(0) scale(1)'}], {duration:hop, delay:at, easing:'cubic-bezier(.3,.7,.4,1)', fill:'backwards'});
+        a?.finished?.then(() => { pawn.style.zIndex = ''; const d = document.createElement('span'); d.className = 'kb-dust'; target.appendChild(d); setTimeout(() => d.remove(), 600); }).catch(() => {});
       }
-    }
-    await sleep(fast ? 700 : 950);
+    });
+    const end = (order.length - 1) * gap + hop;
+    try{ tone({f:196, f2:262, type:'square', dur:.22, vol:.035, at:(end + 60) / 1000}); tone({f:262, f2:330, type:'square', dur:.3, vol:.035, at:(end + 200) / 1000}); }catch(e){}   // a short horn when the line is set
+    await sleep(end + (fast ? 450 : 650));
   }finally{
     notice.remove();
     board.querySelectorAll('.rally-from,.rally-to').forEach(el => el.classList.remove('rally-from','rally-to'));
   }
+}
+async function swapFx(i, j){   // v455 Blink: the two pieces vanish in a flash and reappear in each other's places
+  const a = document.querySelector(`#board .sq[data-i="${i}"]`), b = document.querySelector(`#board .sq[data-i="${j}"]`); try{ fxs.blink(); }catch(e){}
+  if(!a || !b) return; if(calm){ a.classList.add('arrive'); b.classList.add('arrive'); await sleep(300); a.classList.remove('arrive'); b.classList.remove('arrive'); return; }
+  const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  const fly = (sq, dx, dy, up) => { const pc = sq.querySelector('.pc'); if(!pc) return Promise.resolve(); pc.style.zIndex = 7;
+    const r = sq.getBoundingClientRect(), arc = r.height * (up ? -.7 : .7);
+    return pc.animate([{transform:`translate(${dx}px,${dy}px) scale(1)`, opacity:1, filter:'brightness(1)'},
+      {transform:`translate(${dx * .8}px,${dy * .8}px) scale(.25)`, opacity:.15, filter:'brightness(3) drop-shadow(0 0 10px #9ff)', offset:.3},
+      {transform:`translate(${dx * .2}px,${dy * .2 + arc * .3}px) scale(.25)`, opacity:.15, filter:'brightness(3) drop-shadow(0 0 10px #9ff)', offset:.62},
+      {transform:'translate(0,0) scale(1.15)', opacity:1, filter:'brightness(1.8)', offset:.86},
+      {transform:'translate(0,0) scale(1)', opacity:1, filter:'none'}], {duration:T(620), easing:'ease-in-out'}).finished.then(() => { pc.style.zIndex = ''; }).catch(() => {}); };
+  const spark = sq => { const d = document.createElement('span'); d.className = 'kb-burst blink-ring'; sq.appendChild(d); setTimeout(() => d.remove(), 650); };
+  spark(a); spark(b);
+  await Promise.all([fly(a, rb.left - ra.left, rb.top - ra.top, true), fly(b, ra.left - rb.left, ra.top - rb.top, false)]);
+  try{ tone({f:1040, f2:1560, type:'sine', dur:.12, vol:.035}); }catch(e){}
+}
+async function shieldFx(i){   // v455 Shield Call: a ring of light closes on the piece with a metal ring
+  const sq = document.querySelector(`#board .sq[data-i="${i}"]`); try{ fxs.shield(); }catch(e){}
+  if(!sq) return; const d = document.createElement('span'); d.className = 'shield-ring'; sq.appendChild(d); setTimeout(() => d.remove(), 900);
+  const pc = sq.querySelector('.pc'); if(pc && !calm) try{ await pc.animate([{transform:'scale(1)', filter:'none'}, {transform:'scale(1.16)', filter:'brightness(1.9) drop-shadow(0 0 8px #bfe3ff)', offset:.45}, {transform:'scale(1)', filter:'none'}], {duration:T(560), easing:'ease-out'}).finished; }catch(e){}
+  else await sleep(250);
 }
 async function arriveFx(list){
   const sqs = list.map(i => document.querySelector(`#board .sq[data-i="${i}"]`)).filter(Boolean); if(!sqs.length) return;
@@ -5716,7 +5748,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 454;
+const GAME_VERSION = 455;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8462,9 +8494,13 @@ async function olPowerTick(side){
   if(at < 0){ P.next = P.n + 1; olPowShow(); return; }   // nothing to do yet: it tries again on the next move
   P.uses++; P.next = D.every ? P.n + D.every : 999;
   crSync(); logPos(msg, swap ? swap[0] : -1, at, 'fx', swap ? {mv:[[swap[0], swap[1]], [swap[1], swap[0]]]} : rally.length ? {rally} : null);
-  try{ drawBoard(); for(const q of (swap || (rally.length ? rally : [at]))){ const e = document.querySelector(`#board .sq[data-i="${q}"]`); if(e){ e.classList.add('arrive'); setTimeout(() => e.classList.remove('arrive'), 900); } }
-    pop(at, D.name, side === 'me' ? 'fxg' : 'fxm'); const h = $('#hand'); if(h) h.textContent = msg; }catch(e){}
-  olPowShow(); save(); await sleep(calm ? 250 : 650);
+  try{ const h = $('#hand'); if(h) h.textContent = msg;
+    if(P.id === 'rally'){ await showRally(rally, msg, side === 'me' ? -8 : 8); }   // v455: march with drums
+    else { drawBoard(); pop(at, D.name, side === 'me' ? 'fxg' : 'fxm');
+      if(P.id === 'blink' && swap) await swapFx(swap[0], swap[1]);
+      else if(P.id === 'call'){ try{ fxs.call(); }catch(e){} await arriveFx(rally); }
+      else if(P.id === 'shield') await shieldFx(at); } }catch(e){ try{ drawBoard(); }catch(_){} }
+  olPowShow(); save(); await sleep(calm ? 150 : 300);
 }
 // the board as the sender saw it after its move: 3 characters a square (side m/e, type, Armor)
 const olSnap = () => B.board.map(p => p ? (p.side === 'me' ? 'm' : 'e') + p.t + Math.min(9, p.sh || 0) : '...').join('');

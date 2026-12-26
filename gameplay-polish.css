@@ -1415,3 +1415,8 @@ body[data-online] #pbar{display:none!important}
 .olchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
 .olchips .btn.olsm{flex:1 1 auto;width:auto;min-height:40px;margin:0;padding:0 10px;font-size:14px}
 .olsolo{border-style:solid;border-color:rgba(255,255,255,.14);font-size:15px}
+/* v455 power effects */
+#board .sq .blink-ring{border-color:#8ff3ff!important;box-shadow:0 0 14px #8ff3ff}
+#board .sq .shield-ring{position:absolute;inset:-14%;border-radius:50%;border:3px solid #bfe3ff;box-shadow:0 0 16px #bfe3ff,inset 0 0 12px #bfe3ff;pointer-events:none;z-index:8;animation:shring .8s ease-out forwards}
+@keyframes shring{from{transform:scale(1.7);opacity:0}35%{opacity:1}to{transform:scale(.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){#board .sq .shield-ring{animation-duration:.01s}}
