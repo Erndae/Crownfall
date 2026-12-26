@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=456"></script>
-<script src="piece-designs.js?v=456"></script>
-<script src="character-style.js?v=456"></script>
-<script src="campaign-opponents.js?v=456"></script>
-<script src="campaign-dialogue.js?v=456"></script>
-<link rel="stylesheet" href="character-style.css?v=456">
+<script src="gameplay-polish.js?v=457"></script>
+<script src="piece-designs.js?v=457"></script>
+<script src="character-style.js?v=457"></script>
+<script src="campaign-opponents.js?v=457"></script>
+<script src="campaign-dialogue.js?v=457"></script>
+<link rel="stylesheet" href="character-style.css?v=457">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=456">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=456">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=456">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=457">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=457">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=457">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=456">
-<link rel="stylesheet" href="ruler-style.css?v=456">
-<link rel="stylesheet" href="gameplay-polish.css?v=456">
-<link rel="stylesheet" href="storybook.css?v=456">
-<link rel="stylesheet" href="outfitter.css?v=456">
+<link rel="stylesheet" href="city-board.css?v=457">
+<link rel="stylesheet" href="ruler-style.css?v=457">
+<link rel="stylesheet" href="gameplay-polish.css?v=457">
+<link rel="stylesheet" href="storybook.css?v=457">
+<link rel="stylesheet" href="outfitter.css?v=457">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5752,7 +5752,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 456;
+const GAME_VERSION = 457;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8425,7 +8425,7 @@ const OL_POW = {
   shield:{name:'Shield Call', icon:'⛨', first:3, every:4, uses:2, tip:'Every 4 of its moves (2 times): its most valuable unarmored piece under attack gains 1 Armor.'},
   blink: {name:'Blink',       icon:'⇄', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): its most valuable piece under attack trades places with a safe, cheaper piece of its own.'},
   rally: {name:'Rally',       icon:'⇡', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): its Pawns step forward one empty square together. Never onto the last row, never giving check.'},
-  call:  {name:'Backup',      icon:'⚑', first:6, every:0, uses:1, tip:'Once, after its 6th move: two Pawns join the army on its second row.'}};
+  call:  {name:'Backup',      icon:'⚑', first:6, every:0, uses:1, tip:'Once, from its 6th move: two Pawns join the army on its 2nd or 3rd row, only on safe squares that don’t box in its own pieces or King. If there’s no such square yet, it waits.'}};
 const OL_BOARDS = {
   plain:  {name:'Open Arena'},
   arrow:  {name:'Arrow slits', k:'arrow', pairs:2},
@@ -8486,6 +8486,28 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const h = e.target.closest && e.target.closest('.olhvs small[data-bd]'); if(h && olOn()){ e.stopPropagation(); const k = MATCH.online.bd; showTip(`<b>${(OL_BOARDS[k] || {}).name || 'Arena'}</b><br>${olBoardTip(k)}`); } }, true);
 function olPowShow(){ { const t = document.getElementById('olRxT'); if(t && !t.onclick) t.onclick = e => { e.stopPropagation(); olRxToggle(); }; }   // v451
   if(!olOn() || !B || !B.olPw) return; const a = document.getElementById('olPwMe'), b = document.getElementById('olPwEn'); if(a) a.innerHTML = olPowLine('me', B.olPw.me); if(b) b.innerHTML = olPowLine('en', B.olPw.en); }
+function olBackupSquare(b, side){   // v457: best empty square on the side's 2nd or 3rd row for a new Pawn, or -1
+  const opp = side === 'me' ? 'en' : 'me', rows = side === 'me' ? [48, 40] : [8, 16], fwd = side === 'me' ? -8 : 8;
+  const each = bb => { const o = {}; bb.forEach((q, j) => { if(q && q.side === side && q.t !== 'K' && q.id !== -1) o[j] = movesFor(bb, j, false).length; }); return o; };
+  const ks = b.findIndex(q => q && q.side === side && q.t === 'K'), kMoves = bb => ks >= 0 ? legalFor(bb, ks).length : 0;
+  const m0 = each(b), k0 = kMoves(b), foe0 = new Set(attacksOn(b, opp));
+  let best = -1, bestSc = -Infinity;
+  for(const row of rows) for(const f of [3, 4, 2, 5, 1, 6, 0, 7]){ const i = row + f; if(b[i]) continue;
+    const nb = b.slice(); nb[i] = {t:'P', side, id:-1, sh:0};
+    if(inCheck(nb, opp) || inCheck(nb, side)) continue;
+    const foe = new Set(attacksOn(nb, opp)), mine = new Set(attacksOn(nb, side));
+    if(foe.has(i) && !mine.has(i)) continue;                                  // never a free Pawn for them
+    const k1 = kMoves(nb); if(k1 < k0 && k1 <= 1) continue;                    // never box in the King
+    const m1 = each(nb); let loss = 0, trapped = false;
+    for(const j in m0){ const d = m0[j] - (m1[j] || 0); if(d > 0){ loss += d; if(m1[j] <= (b[j].t === 'P' ? 0 : 1)) trapped = true; } }
+    if(trapped) continue;                                                      // never wall in a piece of yours (or stop a Pawn of yours)
+    let sc = -loss - 2 * (k0 - k1);
+    if(!b.some((q, j) => q && q.side === side && q.t === 'P' && (j & 7) === f)) sc += 4; else sc -= 3;   // rebuild an empty file, not a doubled Pawn
+    for(const d of side === 'me' ? [-9, -7] : [7, 9]){ const t = i + d; if(t >= 0 && t < 64 && Math.abs((t & 7) - f) === 1 && b[t] && b[t].side === side && foe0.has(t)) sc += 3; }   // guards a piece under attack
+    if(row === rows[1]) sc -= 1;                                               // the back row first when it's just as good
+    if(sc > bestSc){ bestSc = sc; best = i; } }
+  return best;
+}
 async function olPowerTick(side){
   const P = B && B.olPw && B.olPw[side]; if(!P || B.done) return;
   P.n = (P.n || 0) + 1; const D = OL_POW[P.id];
@@ -8506,10 +8528,9 @@ async function olPowerTick(side){
     for(const i of pawns){ const to = i + dir; if(to < 8 || to >= 56 || b[to]) continue; const q = b[i]; b[to] = q; b[i] = null;
       if(inCheck(b, 'me') || inCheck(b, 'en')){ b[i] = q; b[to] = null; continue; } rally.push(to); }
     if(rally.length){ at = rally[0]; msg = `Rally: ${rally.length} of ${whose} Pawn${rally.length === 1 ? '' : 's'} step${rally.length === 1 ? 's' : ''} forward`; } }
-  else if(P.id === 'call'){ const row = side === 'me' ? 48 : 8; let n = 0;
-    for(const f of [3, 4, 2, 5, 1, 6, 0, 7]){ if(n >= 2) break; const i = row + f; if(b[i]) continue;
-      b[i] = side === 'me' ? {t:'P', side, id:uid++, e:null, sh:0} : {t:'P', side, id:uid++, sh:0};
-      if(inCheck(b, opp)){ b[i] = null; continue; } n++; if(at < 0) at = i; rally.push(i); }
+  else if(P.id === 'call'){ let n = 0;   // v457: the two Pawns go where they help, never where they wall in your own pieces
+    for(let k = 0; k < 2; k++){ const i = olBackupSquare(b, side); if(i < 0) break;
+      b[i] = side === 'me' ? {t:'P', side, id:uid++, e:null, sh:0} : {t:'P', side, id:uid++, sh:0}; n++; if(at < 0) at = i; rally.push(i); }
     if(n) msg = `Backup: ${n} Pawn${n === 1 ? '' : 's'} join ${whose} army`; }
   if(at < 0){ P.next = P.n + 1; olPowShow(); return; }   // nothing to do yet: it tries again on the next move
   P.uses++; P.next = D.every ? P.n + D.every : 999;
