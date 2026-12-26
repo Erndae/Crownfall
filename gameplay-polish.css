@@ -1425,3 +1425,19 @@ button.olpw{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:trans
 .olhvs small[data-bd]{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 /* v456 a crumbled square is a hole */
 #board .sq .hz-hole{position:absolute;inset:9%;border-radius:38% 46% 42% 50%;background:radial-gradient(circle at 50% 45%,#000 0,#0b0705 55%,#2a1b12 78%,rgba(60,40,25,.6) 100%);box-shadow:inset 0 4px 8px #000,0 0 0 2px rgba(40,25,15,.55);pointer-events:none}
+/* v459 what just happened */
+#olWhy{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);transform:translateX(-50%);z-index:45;width:min(372px,calc(100vw - 16px));box-sizing:border-box;display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(22,16,32,.97);border:2px solid #ffe14d;box-shadow:0 10px 26px #000b;color:#f4ead2;animation:olwin .25s ease-out;cursor:pointer}
+#olWhy.out{opacity:0;transform:translate(-50%,8px);transition:.2s}
+@keyframes olwin{from{opacity:0;transform:translate(-50%,10px)}}
+.olwb{flex:none;width:96px;height:96px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:2px solid #c8a45a;border-radius:4px;overflow:hidden}
+.olwb i{position:relative;background:#e9dfc6;display:flex;align-items:center;justify-content:center}
+.olwb i.dk{background:#6f7f99}
+.olwb i.hi{background:#ffd64a;box-shadow:inset 0 0 0 1px #b8860b}
+.olwb i.dk.hi{background:#e6b92e}
+.olwb svg{width:100%;height:100%}
+.olwb em{position:absolute;right:0;bottom:0;width:5px;height:5px;border-radius:50%;background:#ffe14d;font-size:0}
+.olwt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.olwt b{font-family:var(--display);font-weight:400;font-size:17px;color:#ffe14d}
+.olwt span{font-size:13.5px;line-height:1.25}
+.olwt small{font-size:12px;line-height:1.25;opacity:.75}
+@media (prefers-reduced-motion:reduce){#olWhy{animation:none}}

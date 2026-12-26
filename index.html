@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=458"></script>
-<script src="piece-designs.js?v=458"></script>
-<script src="character-style.js?v=458"></script>
-<script src="campaign-opponents.js?v=458"></script>
-<script src="campaign-dialogue.js?v=458"></script>
-<link rel="stylesheet" href="character-style.css?v=458">
+<script src="gameplay-polish.js?v=459"></script>
+<script src="piece-designs.js?v=459"></script>
+<script src="character-style.js?v=459"></script>
+<script src="campaign-opponents.js?v=459"></script>
+<script src="campaign-dialogue.js?v=459"></script>
+<link rel="stylesheet" href="character-style.css?v=459">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=458">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=458">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=458">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=459">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=459">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=459">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=458">
-<link rel="stylesheet" href="ruler-style.css?v=458">
-<link rel="stylesheet" href="gameplay-polish.css?v=458">
-<link rel="stylesheet" href="storybook.css?v=458">
-<link rel="stylesheet" href="outfitter.css?v=458">
+<link rel="stylesheet" href="city-board.css?v=459">
+<link rel="stylesheet" href="ruler-style.css?v=459">
+<link rel="stylesheet" href="gameplay-polish.css?v=459">
+<link rel="stylesheet" href="storybook.css?v=459">
+<link rel="stylesheet" href="outfitter.css?v=459">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5753,7 +5753,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 458;
+const GAME_VERSION = 459;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7030,6 +7030,7 @@ function logPos(note, f, t, kind, x){
   let ch = null; try{ const bl = bombList(); if(bl.length) ch = bl.map(bm => [bm.sq, bombLeft(bm)]); }catch(err){}
   B.log.push({s: posKey(B.board), e, sh, hz, ch, x: x || null, f: f ?? -1, t: t ?? -1, n: note, k: kind || ''});
   if(B.log.length > 400) B.log.shift();
+  try{ if(olOn()) olExplain(B.log[B.log.length - 1]); }catch(err){}   // v459: a small board card says what just happened
 }
 const kingIdx = (b, side) => b.findIndex(p => p && p.side === side && p.t === 'K');
 function inCheck(b, side){ const k = kingIdx(b, side); if(k < 0) return false; const opp = side === 'me' ? 'en' : 'me';
@@ -8049,7 +8050,7 @@ function oldGamePay(){
 // leave the match (title screen): its save stays (CONTINUE CROWN MATCH), the Campaign comes back from storage
 function matchLeave(){
   if(!MATCH) return;
-  MATCH.active = false; matchWrite(); document.querySelectorAll('.olrx').forEach(x => x.remove()); if(MATCH.online) olStop();   // v437
+  MATCH.active = false; matchWrite(); document.querySelectorAll('.olrx,#olWhy').forEach(x => x.remove()); OL.why = []; OL.whyOn = false; clearTimeout(OL.whyT); if(MATCH.online) olStop();   // v437
   const pp = MATCH.prevPack; MATCH = null; RUN = null; B = null; enSnap = null; enCommitted = false; busy = false; document.body.classList.remove('oldgame-on');   // (v339)
   if(pp && PACK !== pp && PACKS.some(x => x.id === pp)) setPack(pp);   // (a v127 match could switch it)
   arenaOff();
@@ -8495,6 +8496,40 @@ function olLastMove(){   // v458: step back to the opponent's last move on the b
   bar.querySelector('#rnext').onclick = () => { clearTimeout(timer); j = Math.min(L.length - 1, j + 1); show(); };
   bar.querySelector('#ragain').onclick = play; bar.querySelector('#unpeek').onclick = close;
   OL.peekClose = close; play();
+}
+/* v459 WHAT JUST HAPPENED: in friend matches and friend-rules practice, every special event (a power, a card, a board square,
+   Armor stopping a hit, a Final Stand) pops up a small card with a mini board of the moment, the squares marked, and the rule in one line. */
+const OL_WHY = [
+  [/^Shield Call/, '⛨', 'Shield Call', () => 'Iron Guard’s power: a piece under attack gains 1 Armor. Armor stops one hit.'],
+  [/^Blink/, '⇄', 'Blink', () => 'Cavalry’s power: a threatened piece trades places with a safe, cheaper piece of its own side.'],
+  [/^Rally/, '⇡', 'Rally', () => 'Pawn Storm’s power: Pawns step forward one empty square together.'],
+  [/^Backup/, '⚑', 'Backup', () => 'Twin Queens’ power: two Pawns join the army on safe squares.'],
+  [/^Arrows/, '➶', 'Arrow slit', () => (HAZARDS.medieval || {}).tip],
+  [/^Altar/, '✦', 'Temple altar', () => (HAZARDS.greek || {}).tip],
+  [/floor crumbles/i, '▦', 'Crumbling floor', () => (HAZARDS.throne || {}).tip],
+  [/Final Stand/, '⚔', 'Final Stand', () => 'Once per match: when a King is in check from an Armored piece and has no move, a nearby Pawn rushes in and knocks the checker back.'],
+  [/gives check: its Armor breaks/, '♚', 'Check breaks Armor', () => 'A piece that gives check loses its Armor, so the King can always fight back.'],
+  [/played (Iron Oath|Shield Wall|Recall|Rook’s Writ|Second Wind)|Card:/, '🂠', 'Crown card', n => { const c = Object.values(OL_CARDS).find(c => n.includes(c.name)); return c ? `${c.name}: ${c.tip}` : 'A Crown Meter card was played.'; }],
+  [/bounces off|one layer breaks|its Armor breaks|knocks .* back/, '⛨', 'Armor holds', () => 'Hitting an Armored piece doesn’t capture it: one layer of Armor breaks and the attacker stays where it was.']];
+function olExplain(en){
+  if(!en || !en.n || /^(Crown Match|Initiative|Practice)/.test(en.n) || document.body.classList.contains('peeking')) return;
+  const hit = OL_WHY.find(([re]) => re.test(en.n)); if(!hit) return;
+  const who = olSolo() ? 'The computer' : 'Your friend', txt = en.n.replace(/^Enemy:\s*/, who + ': ').replace(/\benemy\b/g, olSolo() ? 'the computer’s' : 'your friend’s').replace(/your friend’s Final Stand/i, who + '’s Final Stand').replace(/^Enemy /, olSolo() ? 'The computer’s ' : 'Your friend’s ');
+  const mark = [en.f, en.t].filter(i => i >= 0); if(en.x && en.x.rally) mark.push(...en.x.rally); if(en.x && en.x.mv) en.x.mv.forEach(m => mark.push(...m));
+  (OL.why = OL.why || []).push({icon:hit[1], title:hit[2], txt, why:hit[3](en.n) || '', s:en.s, sh:en.sh || {}, mark});
+  if(OL.why.length > 4) OL.why.splice(0, OL.why.length - 4);
+  if(!OL.whyOn) olWhyNext();
+}
+function olWhyNext(){
+  const e = OL.why && OL.why.shift(); const old = document.getElementById('olWhy'); if(old) old.remove();
+  if(!e || !olOn()){ OL.whyOn = false; return; } OL.whyOn = true;
+  let mini = ''; for(let i = 0; i < 64; i++){ const ch = e.s[i], dark = ((i >> 3) + (i & 7)) % 2 === 1, pc = ch && ch !== '.' ? pieceSVG(ch.toUpperCase(), ch === ch.toUpperCase() ? 'me' : 'en') : '';
+    mini += `<i class="${dark ? 'dk' : ''}${e.mark.includes(i) ? ' hi' : ''}">${pc}${e.sh[i] ? `<em>${e.sh[i]}</em>` : ''}</i>`; }
+  const el = document.createElement('div'); el.id = 'olWhy'; el.setAttribute('role', 'status');
+  el.innerHTML = `<div class="olwb">${mini}</div><div class="olwt"><b>${e.icon} ${olEsc(e.title)}</b><span>${olEsc(e.txt)}</span><small>${olEsc(e.why)}</small></div>`;
+  document.body.appendChild(el);
+  const next = () => { clearTimeout(OL.whyT); if(el.isConnected){ el.classList.add('out'); setTimeout(() => { el.remove(); olWhyNext(); }, 220); } };
+  el.onclick = next; OL.whyT = setTimeout(next, 5200);
 }
 function olPowInfo(side){   // v456: tap a power to see what it does and when it fires
   const P = B && B.olPw && B.olPw[side], D = P && OL_POW[P.id]; if(!D) return;
