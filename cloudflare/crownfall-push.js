@@ -4,7 +4,7 @@
 const VAPID_PUBLIC = 'BH0XdwqXgH7jd6SdCKXFtMyyMp4uu-NfIG7DBUJO8GrvjmIL9c7Gjw8Lihfqx1DHiguKUFErinM4FCepUseqGuM';
 // The private half of the key is a Worker secret named VAPID_PRIVATE (Settings > Variables and Secrets), never in this file.
 const SUBJECT = 'https://erndae.github.io/Crownfall/';
-const TEXT = {move:'Your friend moved. Your turn!', rematch:'Your friend wants a rematch.', join:'Your friend joined. The match is on!', end:'Your Crown Match is over. Open Crownfall to see the result.'};
+const TEXT = {move:'Your friend moved. Your turn!', rematch:'Your friend wants a rematch.', join:'Your friend joined. The match is on!', end:'Your Crown Match is over. Open Crownfall to see the result.', nudge:'Your friend is waiting on your move.'};
 const PUSH_HOSTS = /(^|\.)(fcm\.googleapis\.com|push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com|wns2-[a-z0-9-]+\.notify\.windows\.com)$/;
 const CORS = {'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Methods':'POST, OPTIONS', 'Access-Control-Allow-Headers':'Content-Type'};
 

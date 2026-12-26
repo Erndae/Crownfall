@@ -12,7 +12,7 @@ const m=E(`(()=>{ OL.m=null; olApply('put','/',{host:'a',moves:{m0:{by:'host',f:
 assert.deepEqual(JSON.parse(m),{host:'a',moves:{m0:{by:'host',f:52,t:36},m1:{by:'guest',f:12,t:28}},guest:'b'});
 // your move goes into the queue with the next index; your friend's comes back mirrored, in order
 const q=E(`(()=>{ MATCH={online:{id:'x',role:'host',n:0,out:[]}}; B={board:Array(64).fill(null),score:120,olOut:{f:52,t:36,pt:null}}; olCommitOut(); return JSON.stringify(MATCH.online); })()`);
-assert.deepEqual(JSON.parse(q),{id:'x',role:'host',n:1,out:[{k:'m0',v:{f:52,t:36,by:'host',sc:120}}]});
+assert.deepEqual(JSON.parse(q),{id:'x',role:'host',n:1,out:[{k:'m0',v:{f:52,t:36,by:'host',sc:120,at:{'.sv':'timestamp'}}}]});
 const p=E(`(async()=>{ OL.mid='x'; OL.m={moves:{m0:{by:'host',f:52,t:36},m1:{by:'guest',f:12,t:28,sc:40}}}; const r=await olPlan(); return JSON.stringify([r, MATCH.online.n, MATCH.online.oppSc]); })()`);
 Promise.resolve(p).then(v=>{ const [r,n,sc]=JSON.parse(v);
   assert.equal(r.from,12^56); assert.equal(r.to,28^56); assert.equal(r.ol,1); assert.equal(n,2); assert.equal(sc,40);

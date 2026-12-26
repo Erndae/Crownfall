@@ -1,0 +1,20 @@
+// v453: friend match history with replays, friend rankings (Crown Rating), nudges, how-it-works guide, move times.
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const c=require('./test-support/game-runtime.cjs'),E=c.testEval;
+const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8'),wk=fs.readFileSync(__dirname+'/cloudflare/crownfall-push.js','utf8');
+assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=453&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
+assert(wk.includes("nudge:'Your friend is waiting on your move.'"),'the alert sender knows nudges');
+assert(src.includes("olRecord(win, how); olHistAdd(win, how); olRate(win, how);"),'results feed history and rankings');
+assert(src.includes("b:olSnap(), at:{'.sv':'timestamp'}}}")&&src.includes("sc:Math.round(B.score || 0), at:{'.sv':'timestamp'}};"),'moves carry the time');
+const r=JSON.parse(E(`(()=>{ const o={};
+  const s='mR0'+'...'.repeat(62)+'eK1'; const a=olDecode(s,true), b=olDecode(s,false);
+  o.mine=[a[0].side,a[0].t,a[63].side,a[63].sh]; o.theirs=[b[56].side,b[56].t,b[7].side,b[7].sh]; o.bad=olDecode('x',true);
+  o.ago=[olAgo(30e3),olAgo(5*60e3),olAgo(3*3600e3),olAgo(3*86400e3)];
+  const e=Array(64).fill(null); o.html=olBoardHTML(e,[0]).split('olrq').length-1; o.hi=olBoardHTML(e,[0]).includes('olrq hi');
+  o.line=[olHistLine({win:true,how:'CHECKMATE'}),olHistLine({win:false,how:'MATED'}),olHistLine({how:'DRAW'})];
+  return JSON.stringify(o); })()`));
+assert.deepEqual(r.mine,['me','R','en',1]); assert.deepEqual(r.theirs,['en','R','me',1]); assert.equal(r.bad,null);
+assert.deepEqual(r.ago,['just now','5 min','3 h','3 days']); assert.equal(r.html,64); assert(r.hi);
+assert.deepEqual(r.line,['Won · Checkmate','Lost · Checkmate','Draw · Even armies at 100 moves']);
+assert(src.includes("OL_NUDGE_WAIT = 600e3")&&src.includes("O.nudged === O.n"),'one nudge per turn, after 10 minutes');
+console.log('PASS: v453 history + replay boards, rankings, nudges, move times, guide, version.');
