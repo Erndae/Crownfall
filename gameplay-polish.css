@@ -1458,3 +1458,7 @@ button.olpw{min-height:30px;display:inline-flex;align-items:center}
 .olhvs{cursor:pointer}
 #olname,#olpic2{min-height:32px;display:inline-flex;align-items:center}
 .play .pbar.goal-button{min-height:24px}
+.olpwc .olpw.tight .pwn{display:none!important}
+/* v467 friend options */
+.olfrbtn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;padding:4px 0;color:inherit;cursor:pointer;font:inherit}
+.olfmhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}.olfmhead .olcrest{width:44px;height:44px}.olfmhead h2{margin:0}
