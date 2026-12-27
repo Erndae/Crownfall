@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=467"></script>
-<script src="piece-designs.js?v=467"></script>
-<script src="character-style.js?v=467"></script>
-<script src="campaign-opponents.js?v=467"></script>
-<script src="campaign-dialogue.js?v=467"></script>
-<link rel="stylesheet" href="character-style.css?v=467">
+<script src="gameplay-polish.js?v=468"></script>
+<script src="piece-designs.js?v=468"></script>
+<script src="character-style.js?v=468"></script>
+<script src="campaign-opponents.js?v=468"></script>
+<script src="campaign-dialogue.js?v=468"></script>
+<link rel="stylesheet" href="character-style.css?v=468">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=467">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=467">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=467">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=468">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=468">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=468">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=467">
-<link rel="stylesheet" href="ruler-style.css?v=467">
-<link rel="stylesheet" href="gameplay-polish.css?v=467">
-<link rel="stylesheet" href="storybook.css?v=467">
-<link rel="stylesheet" href="outfitter.css?v=467">
+<link rel="stylesheet" href="city-board.css?v=468">
+<link rel="stylesheet" href="ruler-style.css?v=468">
+<link rel="stylesheet" href="gameplay-polish.css?v=468">
+<link rel="stylesheet" href="storybook.css?v=468">
+<link rel="stylesheet" href="outfitter.css?v=468">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5753,7 +5753,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 467;
+const GAME_VERSION = 468;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8379,6 +8379,10 @@ const isStandalone = () => { try{ return !!(navigator.standalone || (window.matc
 const isIOS = () => { try{ return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }catch(e){ return false; } };
 function installState(){ try{ return JSON.parse(localStorage.getItem(INSTALL_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function installSnooze(days){ const st = installState(); st.until = Date.now() + days * 864e5; st.n = (st.n || 0) + 1; try{ localStorage.setItem(INSTALL_KEY, JSON.stringify(st)); }catch(e){} }
+const installHasData = () => { try{ let op = null; try{ op = JSON.parse(localStorage.getItem(OL_PROFILE_KEY) || 'null'); }catch(e){} return hasCampaign() || !!(op && op.code) || olMatches().length > 0; }catch(e){ return false; } };
+// v468: a fresh Home Screen app offers to bring progress from Safari (paste the save code)
+const BRING_KEY = 'crownfall-bring';
+function bringOn(){ try{ if(!isStandalone() || localStorage.getItem(BRING_KEY)) return false; return !installHasData(); }catch(e){ return false; } }
 function installNudgeOn(){
   if(isStandalone() || !(isIOS() || installEvt)) return false;
   const st = installState(); if(!st.visits){ st.visits = 1; try{ localStorage.setItem(INSTALL_KEY, JSON.stringify(st)); }catch(e){} }
@@ -8390,12 +8394,15 @@ function installHelp(){
   if(installEvt){ const ev = installEvt; installEvt = null; try{ ev.prompt(); ev.userChoice.then(c => { if(c && c.outcome === 'accepted'){ installSnooze(3650); $('#tinst')?.remove(); } }).catch(() => {}); }catch(e){} return; }
   const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Add Crownfall to your Home Screen</h2>
     <p class="olmsg">It opens full screen like an app, keeps working offline, and it’s the only way an iPhone can give you “your move” alerts.</p>
-    <ol class="olsteps"><li>In Safari, tap the <b>Share</b> button <span class="inshare" aria-hidden="true">⬆</span> at the bottom of the screen.</li>
+    <ol class="olsteps">${installHasData() ? '<li><b>Copy your save code</b> with the button below. On iPhone the Home Screen app keeps its own copy of the game, so this is how your campaign, friends and matches come along.</li>' : ''}
+      <li>In Safari, tap the <b>Share</b> button <span class="inshare" aria-hidden="true">⬆</span> at the bottom of the screen.</li>
       <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-      <li>Open Crownfall from the new icon on your Home Screen. Your saves come with you.</li></ol>
+      <li>Open Crownfall from the new icon${installHasData() ? ', tap <b>Bring my progress</b> and paste the code' : ''}.</li></ol>
+    ${installHasData() ? '<button class="btn" id="olsccopy">Copy my save code</button><p class="olerr" id="olscmsg" role="status"></p>' : ''}
     <p class="muted oltip">Using Chrome or another app on iPhone? Open erndae.github.io/Crownfall in Safari first.</p>
-    <button class="btn" id="olgot">Got it</button><button class="btn ghost" id="olnever">Don’t ask again</button>`, null);
+    <button class="btn${installHasData() ? ' ghost' : ''}" id="olgot">Got it</button><button class="btn ghost" id="olnever">Don’t ask again</button>`, null);
   m.classList.add('olmodal', 'olhubmodal');
+  { const b = m.querySelector('#olsccopy'), msgEl = m.querySelector('#olscmsg'); if(b) b.onclick = async () => { try{ const code = await scEncode(scData()); await navigator.clipboard.writeText(code); backupMark(); msgEl.textContent = 'Copied. Now add Crownfall to your Home Screen and paste it there.'; b.textContent = 'Copied ✓'; }catch(e){ m.remove(); saveCodeScreen(); } }; }
   m.querySelector('#olno').onclick = m.querySelector('#olgot').onclick = () => { installSnooze(7); m.remove(); $('#tinst')?.remove(); };
   m.querySelector('#olnever').onclick = () => { installSnooze(3650); const st = installState(); st.n = 3; try{ localStorage.setItem(INSTALL_KEY, JSON.stringify(st)); }catch(e){} m.remove(); $('#tinst')?.remove(); };
 }
@@ -9696,6 +9703,7 @@ function title(){
       <button class="ttile character-menu" id="customCharacter"><span class="runner-portrait" aria-hidden="true">${runnerPortrait()}</span><b>${inC ? 'Character' : 'Customize'}</b><small>${inC && worldCrowns() ? runnerTitle() : 'Your runner'}</small></button>
     </div>
     ${inC && hardWon() ? `<p class="titlehard">${hardMarkHTML()}</p>` : ''}
+    ${bringOn() ? `<div class="tinstall" id="tbring"><button class="tinsgo" id="tbringgo"><span aria-hidden="true">⇩</span><span><b>Played in Safari before?</b><small>Bring my progress: paste your save code</small></span></button><button class="tinsx" id="tbringx" aria-label="No thanks">✕</button></div>` : ''}
     ${installNudgeOn() ? `<div class="tinstall" id="tinst"><button class="tinsgo" id="tinsgo"><span aria-hidden="true">⬇</span><span><b>Add Crownfall to your Home Screen</b><small>Full screen, works offline, and your-move alerts</small></span></button><button class="tinsx" id="tinsx" aria-label="Not now">✕</button></div>` : ''}
     <div class="tfoot"><button class="tlink" id="how">How to play</button><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button><button class="tlink" id="campaign-record">Records</button></div>${camp.cont ? '<button class="tlink tnew" id="new">Start a new campaign</button>' : ''}
     ${inC && hasCampaign() && backupStale() ? `<button class="tbacknudge" id="tback">Back up now<small>${saveBadgeText()} · ${backupAgo()}</small></button>` : `<p class="savebadge">${saveBadgeText()} · ${backupAgo()}</p>`}
@@ -9712,6 +9720,7 @@ function title(){
   setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
   $('#campaign-record').onclick = () => campaignRecord();
   { const tb = $('#tback'); if(tb) tb.onclick = () => saveCodeScreen(); }   // v440
+  { const g = $('#tbringgo'), x = $('#tbringx'); if(g) g.onclick = () => saveCodeScreen(); if(x) x.onclick = () => { try{ localStorage.setItem(BRING_KEY, '1'); }catch(e){} $('#tbring')?.remove(); }; }   // v468
   { const g = $('#tinsgo'), x = $('#tinsx'); if(g) g.onclick = () => installHelp(); if(x) x.onclick = () => { installSnooze(7); $('#tinst')?.remove(); }; }   // v460
   $('#how').onclick = () => howTo(false);
   $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
@@ -9759,6 +9768,7 @@ function scSummary(x){
   const at = +(d['cf151c-gambit-savedAt'] || 0) || x.at;
   const parts = [nm ? `<b>${nm.replace(/</g, '&lt;')}</b>` : '<b>Unnamed Crownrunner</b>', `${crowns} of ${BASE_LANDS.length} crowns`];
   if(ng) parts.push(ng === 1 ? 'New Game+' : `New Game${'+'.repeat(Math.min(ng, 3))}${ng > 3 ? ` (turning ${ng + 1})` : ''}`);
+  { const op = j('cf151c-' + OL_PROFILE_KEY); if(op && op.code) parts.push(`friend code ${olCodeFmt(op.code)}${op.friends && Object.keys(op.friends).length ? `, ${Object.keys(op.friends).length} friend${Object.keys(op.friends).length === 1 ? '' : 's'}` : ''}`); }   // v468
   return `${parts.join(' · ')}<br><small>Saved ${new Date(at).toLocaleString([], {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'})}</small>`;
 }
 function scApply(d, keepUndo){
@@ -9772,7 +9782,7 @@ function scApply(d, keepUndo){
 const scErr = e => ({cut:'That code is incomplete. Copy the whole code, from CROWNFALL1 to the end, and try again.', old:'This browser is too old to open save codes. Update it, or try another browser.'})[e && e.message] || 'That isn’t a Crownfall save code.';
 function scConfirm(x){
   const m = modal(`<h2>Load this save?</h2><p class="sc-sum">${scSummary(x)}</p>
-    <p class="muted">This replaces all Crownfall progress in this browser: Campaign, Daily Run, records, achievements and your Crownrunner. Your current progress is kept so you can undo this once.</p>
+    <p class="muted">This replaces all Crownfall progress in this browser: Campaign, records, achievements, your Crownrunner, and your friends, friend code and friend matches. Your current progress is kept so you can undo this once.</p>
     <div class="sc-row"><button class="btn ghost" id="scNo">Cancel</button><button class="btn" id="scYes">Load save</button></div>`, '#scNo');
   m.querySelector('#scYes').onclick = () => { m.querySelector('#scYes').disabled = true; scApply(x.d, true); };
 }
@@ -9934,7 +9944,7 @@ function titleSettings(){
 function saveCodeScreen(){
   let undo = null; try{ undo = JSON.parse(rawGet(SC_UNDO) || 'null'); }catch(e){}
   const m = modal(`<small class="wkick">Keep it safe</small><h2>Save code</h2>
-    <p class="muted">Your progress is stored only in this browser. Copy a save code (or save it as a file) to back it up or move it to another phone.</p>
+    <p class="muted">Your progress is stored only in this browser. Copy a save code (or save it as a file) to back it up or move it to another phone, or from Safari to the Home Screen app. It carries your campaign and your friends, friend code and matches.</p>
     <div class="sc-row"><button class="btn" id="scCopy">Copy save code</button><button class="btn ghost" id="scFile">Save as file</button></div>
     <p class="sc-msg" id="scOut" role="status"></p>
     <h3 class="sc-h">Load a save code</h3>
