@@ -1527,3 +1527,46 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 @media (prefers-reduced-motion:no-preference){
   #board .hz-fx-arrow::after {top:7%;left:22%;height:5%;background:linear-gradient(90deg,transparent,#f6e4bf,transparent);clip-path:none}
 }
+
+/* v475 · Inlaid terrain. The atlas supplies relief and painted detail; the
+   existing light/dark land tile supplies the material and color. No tile frames. */
+#board .sq .hz-fx,#board .sq .hz-hole {
+  inset:0;
+  border-radius:0;
+  box-shadow:none;
+  -webkit-mask-image:radial-gradient(ellipse 76% 76% at center,#000 48%,#000e 66%,transparent 98%);
+  mask-image:radial-gradient(ellipse 76% 76% at center,#000 48%,#000e 66%,transparent 98%);
+  mix-blend-mode:luminosity;
+  opacity:.84;
+  filter:grayscale(.4) brightness(1.16) contrast(1.05);
+}
+#board .sq.d .hz-fx {filter:grayscale(.4) brightness(.68) contrast(1.16);opacity:.88}
+#board .sq .hz-fx-crumble {
+  -webkit-mask-image:radial-gradient(ellipse 90% 90% at center,#000 56%,#000e 76%,transparent 100%);
+  mask-image:radial-gradient(ellipse 90% 90% at center,#000 56%,#000e 76%,transparent 100%);
+}
+#board .sq .hz-hole {
+  mix-blend-mode:multiply;
+  filter:grayscale(.72) contrast(1.12) brightness(1.15);
+  opacity:1;
+  -webkit-mask-image:radial-gradient(ellipse 74% 74% at center,#000 49%,#000e 67%,transparent 100%);
+  mask-image:radial-gradient(ellipse 74% 74% at center,#000 49%,#000e 67%,transparent 100%);
+}
+#board .sq.d .hz-hole {filter:grayscale(.75) contrast(1.12) brightness(1.24)}
+#board .sq .hz-fx-arrow {opacity:.9}
+#board .sq.d .hz-fx-arrow {opacity:.95}
+#board .sq .hz-fx-altar,#board .sq .hz-fx-toll {
+  mix-blend-mode:luminosity;
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at center,#000 51%,#000e 70%,transparent 98%);
+  mask-image:radial-gradient(ellipse 70% 70% at center,#000 51%,#000e 70%,transparent 98%);
+}
+#board .sq .hz-fx-fog,#board .sq.d .hz-fx-fog {
+  mix-blend-mode:screen;
+  opacity:.67;
+  filter:grayscale(.62) brightness(.9);
+  -webkit-mask-image:radial-gradient(ellipse 85% 85% at center,#000 40%,#000a 65%,transparent 100%);
+  mask-image:radial-gradient(ellipse 85% 85% at center,#000 40%,#000a 65%,transparent 100%);
+}
+#board .sq:has(>.pc) .hz-fx {opacity:.64}
+#board .sq:has(>.pc) .hz-hole {opacity:.85}
+#board .sq .hz-mark.toll {background:#2c2824d9;color:#f9e0ad;box-shadow:none;text-shadow:0 1px 1px #000}
