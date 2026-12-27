@@ -434,3 +434,84 @@ body[data-pack] #app :is(.runner-portrait,.dme-fig)>.outfit-figure{position:abso
 /* v429: the battle portrait box (#duelMe) places the figure without transform or filter. iPhone Safari could drop a
    filtered, transformed picture inside this small clipped box, leaving it empty; this matches how it was drawn up to v422. */
 body[data-pack] #app .dme-fig>.outfit-figure{left:-67.5%;transform:none;filter:none}
+
+/* Friend-rules practice uses the arena painting and the same heraldry as the board. */
+body .modal.practice-setup {
+  align-items:center; justify-content:center; padding:12px;
+  padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom));
+}
+body .modal.practice-setup .box {
+  display:flex; flex-direction:column; gap:0; width:min(100%,430px); max-width:430px;
+  max-height:100%; min-height:0; padding:0!important; overflow:hidden!important;
+  text-align:left; color:#f4ecdc; background:#181d26;
+  border:1px solid #97805a; border-radius:12px; box-shadow:0 12px 48px #090a10a6;
+}
+.practice-setup button,.practice-setup select {cursor:pointer}
+.practice-banner {
+  position:relative; flex:none; padding:26px 57px 20px 18px; border-bottom:1px solid #8b7554;
+  background:linear-gradient(90deg,#121822 3%,#151a24ed 27%,#151a245e 70%,#151a2430),url("assets/arenas/grand.webp") center 39%/cover;
+}
+body .practice-setup .practice-banner h2 {margin:0; color:#fff1d6; font:600 clamp(26px,7vw,34px)/1.1 Georgia,serif; letter-spacing:-.035em; text-transform:none}
+.practice-setup .practice-banner p {margin:5px 0 0; font:600 12px/1.35 system-ui,sans-serif; color:#e9ce99}
+.practice-close {position:absolute; right:7px; top:7px; width:44px; height:44px; border:0; border-radius:50%; background:radial-gradient(circle,#10151de6 0 49%,transparent 52%); color:#fff1d6; font:25px/1 Georgia,serif}
+.practice-options {display:grid; gap:14px; padding:16px 18px; min-height:0; overflow-y:auto; overscroll-behavior:contain}
+.practice-options fieldset {min-width:0; margin:0; padding:0; border:0}
+.practice-options legend,.practice-opponent>span {padding:0; color:#ead8b7; font:600 16px/1.25 Georgia,serif}
+.practice-options legend {margin-bottom:8px}
+.practice-builds {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.practice-build {
+  display:flex; align-items:center; gap:8px; min-height:51px; padding:5px 8px; text-align:left;
+  border:1px solid #48505b; border-radius:6px; background:#222a35; color:#f3eada;
+}
+.practice-emblem {display:grid; place-items:center; flex:0 0 31px; height:34px; border-radius:4px 4px 9px 9px; background:#363d48}
+.practice-emblem svg {display:block; width:25px; height:28px}
+.practice-build strong,.practice-build small {display:block}
+.practice-build strong {font:600 clamp(13px,3.7vw,16px)/1.2 Georgia,serif}
+.practice-build small {margin-top:2px; color:#c9c9ca; font:500 11px/1.22 system-ui,sans-serif}
+.practice-build[aria-pressed=true] {border-color:#e5bb73; box-shadow:inset 3px 0 #e5bb73; background:linear-gradient(112deg,#514233,#2e2d30)}
+.practice-build[aria-pressed=true] .practice-emblem {background:#655039}
+.practice-setup .practice-detail,.practice-footer p {color:#d2d0ca; font:400 13px/1.4 system-ui,sans-serif; text-align:left}
+.practice-setup .practice-detail {margin:8px 0 0; padding-left:9px; border-left:2px solid #8a744e}
+.practice-opponent {display:flex; gap:10px; align-items:center; justify-content:space-between; border-top:1px solid #424447; padding-top:12px}
+.practice-opponent select {min-height:44px; min-width:45%; max-width:53%; padding:0 8px; color-scheme:dark; color:#f1e8da; background:#262d36; border:1px solid #575c60; border-radius:5px; font:500 14px system-ui,sans-serif}
+.practice-strength {display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:2px; border:1px solid #484e56; border-radius:6px; background:#121820}
+.practice-strength button {min-height:44px; border:0; border-radius:4px; background:transparent; color:#c9cbd0; font:500 14px system-ui,sans-serif}
+.practice-strength button[aria-pressed=true] {background:#3e4550; color:#fff5df; box-shadow:inset 0 -2px #ccaa6f}
+.practice-footer {flex:none; padding:9px 18px 14px; border-top:1px solid #45454a; background:#1c2028}
+.practice-footer p {margin:0 0 8px; font-size:12px}
+.practice-footer #olgo {display:flex; align-items:center; justify-content:space-between; width:100%; min-height:45px; padding:6px 16px; color:#2c2017; background:linear-gradient(105deg,#f1d29a,#d7aa64); border:1px solid #f2d49c; border-radius:5px; font:600 19px Georgia,serif}
+.practice-setup :is(button,select):focus-visible,.olhud button:focus-visible {outline:2px solid #a3e4f3; outline-offset:-3px}
+@media(max-height:560px) {
+  .practice-banner {padding-block:12px}
+  .practice-footer {padding-block:6px}
+}
+
+/* Each contender has a full-width power control beneath the portrait and name. */
+body[data-pack] #app.play .pblind:has(.olhud) {
+  padding:4px; border:1px solid #7c6d59; border-radius:8px;
+  background:#181d25; box-shadow:0 2px 5px #0007!important;
+}
+#app .olhud {grid-template-columns:minmax(0,1fr) clamp(53px,16vw,74px) minmax(0,1fr); align-items:stretch; gap:4px}
+#app .olhud .olh {
+  display:grid; grid-template-rows:1fr auto; align-items:center; justify-content:stretch; gap:3px; padding:3px 4px;
+  background:linear-gradient(110deg,#37322e,#242730); border-radius:4px; border-top:2px solid #ba9a60;
+}
+#app .olhud .olh.en {background:linear-gradient(250deg,#392d3a,#252630); border-color:#ad7891; text-align:left}
+.duelist-identity {display:flex; gap:4px; align-items:center; min-width:0}
+#app .olhud .olcrest {width:24px; flex:0 0 24px; height:24px; border-radius:50%; overflow:hidden}
+.duelist-label {min-width:0; flex:1}
+body[data-pack] #app.play .olhud .duelist-label b,#app .olhud .duelist-label small {
+  display:block!important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap!important; text-transform:none; letter-spacing:0;
+}
+body[data-pack] #app.play .olhud .duelist-label b {font:600 clamp(12px,3.2vw,16px)/1.15 Georgia,serif; color:#fff2de}
+#app .olhud .duelist-label small {font:500 10.5px/1.25 system-ui,sans-serif; color:#d5cabe}
+#app .olhud .olsc {flex:none; max-width:45%; overflow:hidden; text-overflow:ellipsis; align-self:flex-start; margin:0; padding:1px 3px; font:650 11px/1.2 system-ui,sans-serif; font-variant-numeric:tabular-nums; color:#f2c7d6; background:#4b3240; border-radius:3px}
+#app .olhud .olpwc {min-width:0}
+#app .olhud .olpw {width:100%; min-height:30px; margin:0; padding:2px; white-space:nowrap; font:550 clamp(10px,2.9vw,13px)/1.2 system-ui,sans-serif; border-radius:4px; color:#eedab4; background:#302d29; border:1px solid #70604b}
+#app .olhud .olpw.en {color:#efcbd6; background:#322931; border-color:#725264}
+#app .olhud .olpw .pwn {font:inherit; color:inherit}
+#app .olhud .olhvs {display:flex; justify-content:center; gap:2px; max-width:none; min-width:0}
+.duel-arena {width:100%; min-height:38px; padding:0 1px; background:none; border:0; cursor:pointer; color:#efe0c6}
+#app .duel-arena i {font:600 14px/1 Georgia,serif; color:#dec7a0}
+#app .duel-arena small {margin:2px 0 0; color:#ded3c4; font:500 10px/1.1 system-ui,sans-serif; overflow-wrap:normal}
+#app .olhud .olrxt {display:grid; place-items:center; margin:0; width:100%; min-height:24px; height:24px; border:1px solid #695d4c; border-radius:5px; color:#e7d8ba; background:#282b31}
