@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=468"></script>
-<script src="piece-designs.js?v=468"></script>
-<script src="character-style.js?v=468"></script>
-<script src="campaign-opponents.js?v=468"></script>
-<script src="campaign-dialogue.js?v=468"></script>
-<link rel="stylesheet" href="character-style.css?v=468">
+<script src="gameplay-polish.js?v=469"></script>
+<script src="piece-designs.js?v=469"></script>
+<script src="character-style.js?v=469"></script>
+<script src="campaign-opponents.js?v=469"></script>
+<script src="campaign-dialogue.js?v=469"></script>
+<link rel="stylesheet" href="character-style.css?v=469">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=468">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=468">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=468">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=469">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=469">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=469">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=468">
-<link rel="stylesheet" href="ruler-style.css?v=468">
-<link rel="stylesheet" href="gameplay-polish.css?v=468">
-<link rel="stylesheet" href="storybook.css?v=468">
-<link rel="stylesheet" href="outfitter.css?v=468">
+<link rel="stylesheet" href="city-board.css?v=469">
+<link rel="stylesheet" href="ruler-style.css?v=469">
+<link rel="stylesheet" href="gameplay-polish.css?v=469">
+<link rel="stylesheet" href="storybook.css?v=469">
+<link rel="stylesheet" href="outfitter.css?v=469">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -3034,7 +3034,7 @@ function beep(f, d=0.08, type='square', v=0.045){
   if(!soundOn) return;
   try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended' || AC.state==='interrupted') AC.resume().catch(()=>{});
     const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime; o.type = type; o.frequency.value = f;
-    g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(0.0001, n+d); o.connect(g).connect(AC.destination); o.start(n); o.stop(n+d+0.02); }catch(e){}
+    g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(0.0001, n+d); o.connect(g).connect(fxBus(AC)); o.start(n); o.stop(n+d+0.02); }catch(e){}
 }
 function wood(freq, vol, len){
   if(!soundOn) return;
@@ -3045,12 +3045,19 @@ function wood(freq, vol, len){
     const src = AC.createBufferSource(); src.buffer = buf;
     const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 6;
     const g = AC.createGain(); g.gain.value = vol;
-    src.connect(bp).connect(g).connect(AC.destination); src.start(n);
+    src.connect(bp).connect(g).connect(fxBus(AC)); src.start(n);
     const o = AC.createOscillator(), og = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(freq*0.5, n); o.frequency.exponentialRampToValueAtTime(freq*0.25, n+dur);
-    og.gain.setValueAtTime(vol*0.35, n); og.gain.exponentialRampToValueAtTime(0.0001, n+dur); o.connect(og).connect(AC.destination); o.start(n); o.stop(n+dur+0.02);
+    og.gain.setValueAtTime(vol*0.35, n); og.gain.exponentialRampToValueAtTime(0.0001, n+dur); o.connect(og).connect(fxBus(AC)); o.start(n); o.stop(n+dur+0.02);
   }catch(e){}
 }
 /* ---------- street sound kit (synthesized) ---------- */
+/* v469 SOUND SETTINGS: one volume for all effects (music keeps its own), and an effects mode: all sounds, or key moments only
+   (check, wins and losses, powers, board events, traits), or none. Kept per device. */
+let fxVol = (() => { try{ const v = parseFloat(localStorage.getItem('crownfall-fx-vol')); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }catch(e){ return 1; } })();
+let fxMode = (() => { try{ return localStorage.getItem('crownfall-fx-mode') || 'all'; }catch(e){ return 'all'; } })();
+let FXBUS = null;
+function fxBus(a){ if(!FXBUS || FXBUS.context !== a){ FXBUS = a.createGain(); FXBUS.gain.value = fxMode === 'off' ? 0 : fxVol; FXBUS.connect(a.destination); } return FXBUS; }
+function setFxVolume(v){ fxVol = Math.max(0, Math.min(1, v)); try{ localStorage.setItem('crownfall-fx-vol', String(fxVol)); }catch(e){} if(FXBUS) FXBUS.gain.value = fxMode === 'off' ? 0 : fxVol; }
 function ac(){ if(!soundOn) return null; try{ if(navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; }catch(e){} try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended' || AC.state==='interrupted') AC.resume().catch(()=>{}); return AC; }catch(e){ return null; } }
 let NOISE = null;
 function noiseBuf(a){ if(NOISE) return NOISE; const len = a.sampleRate; NOISE = a.createBuffer(1, len, a.sampleRate); const d = NOISE.getChannelData(0); for(let i=0;i<len;i++) d[i] = Math.random()*2-1; return NOISE; }
@@ -3059,13 +3066,13 @@ function noise({type='highpass', f=3000, q=1, dur=0.1, vol=0.3, at=0, f2=null}={
   const src = a.createBufferSource(); src.buffer = noiseBuf(a);
   const fl = a.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, n); fl.Q.value = q; if(f2) fl.frequency.exponentialRampToValueAtTime(f2, n+dur);
   const g = a.createGain(); g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(vol, n+0.005); g.gain.exponentialRampToValueAtTime(0.0001, n+dur);
-  src.connect(fl).connect(g).connect(a.destination); src.start(n, Math.random()*0.5); src.stop(n+dur+0.02);
+  src.connect(fl).connect(g).connect(fxBus(a)); src.start(n, Math.random()*0.5); src.stop(n+dur+0.02);
 }
 function tone({f=440, f2=null, type='sine', dur=0.15, vol=0.2, at=0}={}){
   const a = ac(); if(!a) return; const n = a.currentTime + at;
   const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, n); if(f2) o.frequency.exponentialRampToValueAtTime(f2, n+dur);
   g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(vol, n+0.006); g.gain.exponentialRampToValueAtTime(0.0001, n+dur);
-  o.connect(g).connect(a.destination); o.start(n); o.stop(n+dur+0.02);
+  o.connect(g).connect(fxBus(a)); o.start(n); o.stop(n+dur+0.02);
 }
 /* v396 short sounds for the newer events (sound setting respected through ac(); music untouched) */
 const fxs = {
@@ -3134,6 +3141,8 @@ const sfx = {
   hunger:() => { tone({f:58, f2:41, type:'sawtooth', dur:1.7, vol:0.07}); tone({f:87, f2:62, type:'sine', dur:1.9, vol:0.12}); tone({f:174, f2:123, type:'triangle', dur:1.2, vol:0.025, at:0.15});
     kit.hiss(0, 1.1, 0.07); kit.kick(0.55, 0.5); kit.kick(0.8, 0.35); kit.kick(1.55, 0.45); kit.kick(1.8, 0.3); },
 };
+const FX_KEY = new Set(['check', 'win', 'win2', 'lose', 'ambush', 'record', 'legendary', 'hunger', 'call', 'shield', 'blink', 'rally', 'bomb', 'fuse', 'crumble', 'arrow', 'altar', 'trait', 'toll']);
+for(const obj of [sfx, fxs]) for(const k of Object.keys(obj)) if(typeof obj[k] === 'function'){ const f = obj[k]; obj[k] = function(...a){ if(fxMode === 'off' || (fxMode === 'key' && !FX_KEY.has(k))) return; return f.apply(this, a); }; }   // v469
 // v243: the screen darkens to red at the edges for a moment when the Hunger arrives (a gentle fade with reduced motion)
 function hungerFx(){ try{ document.body.classList.remove('hunger-fx'); void document.body.offsetWidth; document.body.classList.add('hunger-fx');
   setTimeout(() => document.body.classList.remove('hunger-fx'), 2200); }catch(e){} }
@@ -4309,6 +4318,7 @@ function cfPits(){   // v456: crumbled squares are holes (an empty one can't be 
   try{ const z = typeof B !== 'undefined' && B && B.hz; if(!z || z.k !== 'crumble' || !(z.gone || []).length) return null;
     if(!z._pit || z._pitN !== z.gone.length){ Object.defineProperty(z, '_pit', {value:new Set(z.gone), writable:true, configurable:true, enumerable:false}); Object.defineProperty(z, '_pitN', {value:z.gone.length, writable:true, configurable:true, enumerable:false}); }
     return z._pit; }catch(e){ return null; } }
+const HZ_NAME = {toll:'toll square', arrow:'arrow slit', altar:'temple altar', crumble:'crumbling square', fog:'fog'};   // v469 (for screen readers)
 function hzActive(i){ const z = hzOn(); return !!(z && !B.hzOff && z.sq.includes(i) && !z.gone.includes(i)); }
 function hzHidden(i, b){   // fog: is the enemy piece on i hidden from you?
   const z = hzOn(); if(!z || B.hzOff || z.k !== 'fog' || !z.sq.includes(i)) return false; const p = b[i]; if(!p || p.side !== 'en') return false;
@@ -5753,7 +5763,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 468;
+const GAME_VERSION = 469;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7030,7 +7040,8 @@ function logPos(note, f, t, kind, x){
   let ch = null; try{ const bl = bombList(); if(bl.length) ch = bl.map(bm => [bm.sq, bombLeft(bm)]); }catch(err){}
   B.log.push({s: posKey(B.board), e, sh, hz, ch, x: x || null, f: f ?? -1, t: t ?? -1, n: note, k: kind || ''});
   if(B.log.length > 400) B.log.shift();
-  try{ olExplain(B.log[B.log.length - 1]); }catch(err){}   // v459/v460: a small board card says what just happened (every mode)
+  try{ olExplain(B.log[B.log.length - 1]); }catch(err){}
+  try{ if(note && kind && !/^(Start of the round|Crown Match|Initiative)/.test(note)){ let sr = document.getElementById('srLive'); if(!sr){ sr = document.createElement('div'); sr.id = 'srLive'; sr.className = 'sr-only'; sr.setAttribute('aria-live', 'polite'); document.body.appendChild(sr); } sr.textContent = note; } }catch(err){}   // v469: read moves aloud   // v459/v460: a small board card says what just happened (every mode)
 }
 const kingIdx = (b, side) => b.findIndex(p => p && p.side === side && p.t === 'K');
 function inCheck(b, side){ const k = kingIdx(b, side); if(k < 0) return false; const opp = side === 'me' ? 'en' : 'me';
@@ -9929,6 +9940,9 @@ function titleSettings(){
   const m = modal(`<small class="wkick">Crownfall ${VERSION_LABEL()}</small><h2>Settings</h2>
     <div class="setg three"><button class="btn ghost" id="mus">Music: ${musicOn?'On':'Off'}</button><button class="btn ghost" id="snd">Sound: ${soundOn?'On':'Off'}</button><button class="btn ghost" id="spd">Speed: ${fast?'Fast':'Normal'}</button></div>
     ${musicControls('mvol')}
+    <label class="mvol"><span>Effects volume</span><input type="range" id="fxvol" min="0" max="100" step="5" value="${Math.round(fxVol * 100)}" aria-label="Effects volume"><b id="fxvolv">${Math.round(fxVol * 100)}%</b></label>
+    <div class="setg three fxmodes" role="group" aria-label="Which sound effects play">${[['all', 'All sounds'], ['key', 'Key moments'], ['off', 'No effects']].map(([k, t]) => `<button class="btn${fxMode === k ? '' : ' ghost'}" data-fxm="${k}" aria-pressed="${fxMode === k}">${t}</button>`).join('')}</div>
+    <p class="muted fxnote" id="fxnote">${fxMode === 'key' ? 'Key moments: check, wins and losses, powers and board events. Moves and taps stay quiet.' : fxMode === 'off' ? 'No sound effects. Music follows its own switch.' : 'Every move, capture and tap has a sound.'}</p>
     ${storyControls()}
     <button class="btn ghost savecodebtn" id="savecode">Save code<small>Back up or move to another phone · ${backupAgo()}</small></button>
     <button class="btn" id="tsdone">Done</button>`, '#tsdone', () => { const b = $('#tsettings small'); if(b) b.textContent = `Music, sound, speed · Save code · ${backupAgo()}`; });
@@ -9937,6 +9951,12 @@ function titleSettings(){
   const q = x => m.querySelector(x);
   q('#mus').onclick = e => { setMusic(!musicOn); e.target.textContent = 'Music: ' + (musicOn?'On':'Off'); };
   bindMusicControls(m, 'mvol');
+  { const r = q('#fxvol'), v = q('#fxvolv'); if(r) r.oninput = () => { setFxVolume(r.value / 100); v.textContent = r.value + '%'; }; if(r) r.onchange = () => { try{ sfx.check(); }catch(e){} }; }   // v469
+  m.querySelectorAll('[data-fxm]').forEach(b => b.onclick = () => { fxMode = b.dataset.fxm; try{ localStorage.setItem('crownfall-fx-mode', fxMode); }catch(e){}
+    if(FXBUS) FXBUS.gain.value = fxMode === 'off' ? 0 : fxVol;
+    m.querySelectorAll('[data-fxm]').forEach(x => { const on = x.dataset.fxm === fxMode; x.classList.toggle('ghost', !on); x.setAttribute('aria-pressed', on); });
+    q('#fxnote').textContent = fxMode === 'key' ? 'Key moments: check, wins and losses, powers and board events. Moves and taps stay quiet.' : fxMode === 'off' ? 'No sound effects. Music follows its own switch.' : 'Every move, capture and tap has a sound.';
+    if(fxMode !== 'off') try{ sfx.check(); }catch(e){} });
   q('#snd').onclick = e => { soundOn = !soundOn; if(soundOn) sfx.ui(); try{ localStorage.setItem('gambit-sound', soundOn?'on':'off'); }catch(_){} e.target.textContent = 'Sound: ' + (soundOn?'On':'Off'); };
   q('#spd').onclick = e => { fast = !fast; try{ localStorage.setItem('gambit-fast', fast?'on':'off'); }catch(_){} e.target.textContent = 'Speed: ' + (fast?'Fast':'Normal'); };
   q('#savecode').onclick = () => { m.remove(); saveCodeScreen(); };   // v262
@@ -11856,7 +11876,9 @@ function drawBoard(){
       if(risk)inner += '<span class="preview-warning" aria-label="Attacked destination">!</span>';
     }
     if(c === 0) inner += `<span class="coord">${8-r}</span>`;
-    h += `<div class="${cls.join(' ')}" data-i="${i}"${captureBonus ? ` data-capture-bonus="${CrownfallPolish.escape(captureBonus)}" title="${CrownfallPolish.escape(captureBonus)}"` : ''}${(B.crates || []).includes(i) ? ' aria-label="Supply crate on '+sqName(i)+': any piece except a pawn opens it for supplies; an enemy piece there first gains Armor"' : ''}${(B.lights || []).includes(i) ? ' aria-label="Green light on '+sqName(i)+': you gain 1 move; enemy entry costs you 1 move"' : ''}>${inner}</div>`;
+    const srOwn = p ? (p.side === 'me' ? 'your' : (olOn() && !olSolo()) ? 'friend’s' : 'enemy') : '', srHz = hzK ? (HZ_NAME[hzK] || '') : cls.includes('hz-pit') ? 'hole in the floor' : '';
+    const sr = `${sqName(i)}: ${p && !(REINF_HIDE && REINF_HIDE.has(i)) ? `${srOwn} ${TYPE[p.t].name}${p.sh ? `, ${p.sh} Armor` : ''}${cls.includes('chk') ? ', in check' : cls.includes('threat') ? ', under attack' : ''}` : 'empty'}${srHz ? ', ' + srHz : ''}${i === sel ? ', selected' : ''}${legal.includes(i) ? (p ? ', you can take it' : ', you can move here') : ''}`;   // v469
+    h += `<div class="${cls.join(' ')}" data-i="${i}"${(B.crates || []).includes(i) || (B.lights || []).includes(i) ? '' : ` role="button" aria-label="${CrownfallPolish.escape(sr)}"`}${captureBonus ? ` data-capture-bonus="${CrownfallPolish.escape(captureBonus)}" title="${CrownfallPolish.escape(captureBonus)}"` : ''}${(B.crates || []).includes(i) ? ' aria-label="Supply crate on '+sqName(i)+': any piece except a pawn opens it for supplies; an enemy piece there first gains Armor"' : ''}${(B.lights || []).includes(i) ? ' aria-label="Green light on '+sqName(i)+': you gain 1 move; enemy entry costs you 1 move"' : ''}>${inner}</div>`;
   }
   el.innerHTML = h;
   el.querySelectorAll('.sq').forEach(square => {
