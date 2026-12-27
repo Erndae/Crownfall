@@ -1467,3 +1467,31 @@ button.olpw{min-height:30px;display:inline-flex;align-items:center}
 .fxmodes .btn{font-size:14px;padding:0 6px}
 .fxnote{margin:2px 0 8px;font-size:12.5px}
 body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
+/* v472 rule of the week */
+.olweek{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,214,102,.45);background:rgba(255,214,102,.08);text-align:left;font-size:13px;line-height:1.35}
+.olweek b{color:#ffd666;font-size:13.5px}.olweek span{color:inherit;opacity:.9}
+.practice-setup .olweek{margin:10px 0 4px}
+/* v472 stats */
+.olstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.olst{display:flex;flex-direction:column;align-items:flex-start;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);min-width:0}
+.olst b{font-size:19px;line-height:1.15;color:#ffd666;overflow-wrap:anywhere}.olst small{font-size:12px;opacity:.85;line-height:1.3}
+.olvsrec{display:flex;flex-direction:column;gap:4px}.olvsrec div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.05)}
+.olfeed{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.olfeed div{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.05);font-size:13.5px}
+.olfeed small{opacity:.7;white-space:nowrap;font-size:12px}
+/* v472 match review */
+.olrvbtn{margin-top:8px;width:100%}.olrv{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.olrvc{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;background:rgba(255,255,255,.06);text-align:left}
+.olrvc p{margin:2px 0 4px;font-size:13.5px;line-height:1.35}.olrvb{flex:0 0 96px;width:96px}.olrvb .olrbd{width:96px}
+/* v472 daily puzzle */
+.tdaily{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:2px solid rgba(255,140,60,.7);background:linear-gradient(165deg,rgba(110,48,18,.9),rgba(30,18,14,.92) 75%);color:inherit;text-align:left;font:inherit;cursor:pointer}
+.tdaily span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.tdaily b{font-size:16px}.tdaily small{font-size:12.5px;opacity:.85}
+.tdaily .dpfl{font-size:22px}.tdaily .dpcount{font-family:var(--num,inherit);font-weight:800;font-size:22px;color:#ffb35c;min-width:28px;text-align:right}
+.tdaily.done{border-color:rgba(255,140,60,.35)}
+.dpmodal .dpsub{margin:-4px 0 4px}.dpflame{font-size:15px;margin-bottom:4px}.dpflame b{color:#ffb35c;font-size:18px}
+.dpgoal{min-height:2.7em;font-size:14.5px;line-height:1.35;margin:4px 0 6px}
+.dpbd{width:min(100%,340px);margin:0 auto}.dpgrid .olrq{border:0;padding:0;font:inherit;cursor:pointer;position:relative}
+.dpgrid .olrq.sel{box-shadow:inset 0 0 0 3px #ffd666}.dpgrid .olrq.can::after{content:'';position:absolute;inset:36%;border-radius:50%;background:rgba(255,214,102,.75)}
+.dpgrid .olrq.cap{box-shadow:inset 0 0 0 3px rgba(255,90,90,.85)}
+.dpbtns{display:flex;gap:8px;justify-content:center;margin-top:10px}.dpnote{margin-top:6px}
+.dpgrid .olrq svg{width:88%;height:88%}
+@media (max-width:360px){.oltabs .olsm{font-size:12.5px;padding-left:4px;padding-right:4px;letter-spacing:0}}

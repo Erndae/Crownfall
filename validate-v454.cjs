@@ -11,6 +11,6 @@ assert(src.includes("if(!olSolo()){ olRecord(win, how); olHistAdd(win, how); olR
 assert(src.includes('id="pracol"')&&src.includes('id="olsolo"'),'practice is in Practice and in Play a friend');
 assert(src.includes('id="olshw">Share your win')&&src.includes("'crownfall-win.png'"),'share a win');
 const r=JSON.parse(E(`(()=>{ return JSON.stringify({ids:FRIEND_ACHS.map(a=>a.id), inAll:FRIEND_ACHS.every(a=>ACHS.includes(a)), lv:Object.keys(OL_SOLO_LV), r:OL_SOLO_LV.hard.r}); })()`));
-assert.deepEqual(r.ids,['ol_first','ol_ten','ol_builds','ol_upset','ol_card']); assert(r.inAll); assert.deepEqual(r.lv,['easy','normal','hard']); assert.equal(r.r,1500);
+assert.deepEqual(r.ids,['ol_first','ol_ten','ol_builds','ol_upset','ol_card','ol_week']); assert(r.inAll); assert.deepEqual(r.lv,['easy','normal','hard']); assert.equal(r.r,1500);
 assert(src.includes("if(sc === 1 && theirs > mine) olAch('ol_upset');")&&src.includes("olFlush(); olAch('ol_card'); }"));
 console.log('PASS: v454 Final Stand lock, friend-rules practice, share a win, friend achievements, version.');

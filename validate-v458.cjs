@@ -6,7 +6,7 @@ const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__d
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=458&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 assert(src.includes("MM.want = quiet ? 'silence' : ctx || 'silence';"),'friend matches are silent');
 assert(src.includes('id="olLastBtn"')&&src.includes('function olLastMove()'),'last move button');
-assert(src.includes("${D.icon} ${P.uses >= D.uses ? 'Used up'"),'short used-up chip');
+assert(src.includes("${D.icon} ${P.uses >= olPMax(P, D) ? 'Used up'"),'short used-up chip');
 assert(src.includes("function olPingMove(O)")&&src.includes("Date.now() + (OL.skew || 0) - s < 40e3"),'no alert while your friend is watching');
 assert(sw.includes("const on = cs.find(c => c.visibilityState === 'visible');"),'an open game window gets no notification');
 console.log('PASS: v458 silent friend matches, last-move button, used-up chip, alerts only when away.');

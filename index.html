@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=471"></script>
-<script src="piece-designs.js?v=471"></script>
-<script src="character-style.js?v=471"></script>
-<script src="campaign-opponents.js?v=471"></script>
-<script src="campaign-dialogue.js?v=471"></script>
-<link rel="stylesheet" href="character-style.css?v=471">
+<script src="gameplay-polish.js?v=472"></script>
+<script src="piece-designs.js?v=472"></script>
+<script src="character-style.js?v=472"></script>
+<script src="campaign-opponents.js?v=472"></script>
+<script src="campaign-dialogue.js?v=472"></script>
+<link rel="stylesheet" href="character-style.css?v=472">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=471">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=471">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=471">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=472">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=472">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=472">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=471">
-<link rel="stylesheet" href="ruler-style.css?v=471">
-<link rel="stylesheet" href="gameplay-polish.css?v=471">
-<link rel="stylesheet" href="storybook.css?v=471">
-<link rel="stylesheet" href="outfitter.css?v=471">
+<link rel="stylesheet" href="city-board.css?v=472">
+<link rel="stylesheet" href="ruler-style.css?v=472">
+<link rel="stylesheet" href="gameplay-polish.css?v=472">
+<link rel="stylesheet" href="storybook.css?v=472">
+<link rel="stylesheet" href="outfitter.css?v=472">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -2481,6 +2481,7 @@ function unlockAch(id, needCircuit){
   if(a.pk && a.pk !== PACK) return;
   ACH[id] = Date.now(); saveAch();
   achShow.q.push(a); achShow();
+  if(!a.hidden) try{ olFeed(`unlocked ${a.name}`); }catch(e){}   // v472: friend news (never a hidden one)
 }
 /* v350: an achievement waits until the win banner and other big scenes have closed, and several come one at a time,
    so the banner never covers the banner or the top of the shop. */
@@ -5764,7 +5765,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 471;
+const GAME_VERSION = 472;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -6441,7 +6442,16 @@ const CFAI = (() => {
     const E = {...profile(1000), promoRow:0, ref:8000, passEn:1, passMe:1, ksEn:1, ksMe:1, ahead:1, behindPress:1};
     const before = s.join(','), S = searcher(ctx, E, s); S.mk(m, 0); const out = {}; for(let i = 0; i < 64; i++) if(s[i] & ME && (s[i] & 7) !== K) out[i] = (s[i] >> 5) & 3;
     S.um(m, 0); return {after:out, restored: s.join(',') === before}; }
-  return {choose, profile, evalGame, mateInOne, material, legalGame, checkGame, VAL, C2T, armorAfter, armorAfterSearch};
+  // v472 (daily puzzle, match review): play one move on a game board, and find every first move that forces mate in n
+  const toGame = s => Array.from(s, x => x ? {t:C2T[x & 7], side:(x & ME) ? 'me' : 'en', sh:(x >> 5) & 3} : null);
+  function makeGame(board, f, t){ const s = fromGame(board), me = board[f] && board[f].side === 'me', ctx = {promoRow:0};
+    const ms = legal(s, me, ctx, false).filter(m => (m & 63) === f && ((m >> 6) & 63) === t); if(!ms.length) return null;
+    const m = ms.find(m => m >> 13 & 1) ?? ms[0]; return {b:toGame(make(s, m)), bounce:!!(m >> 14 & 1)}; }
+  function mateMoves(board, side, n){ const me = side === 'me', ctx = {promoRow:0};
+    const wins = (s, k) => { const opp = legal(s, !me, ctx, false); if(!opp.length) return inCheck(s, !me);
+      if(k <= 1) return false; return opp.every(r => { const rs = make(s, r); return legal(rs, me, ctx, false).some(m => wins(make(rs, m), k - 1)); }); };
+    const s = fromGame(board); return legal(s, me, ctx, false).filter(m => wins(make(s, m), n)).map(m => [m & 63, (m >> 6) & 63]); }
+  return {choose, profile, evalGame, mateInOne, material, legalGame, checkGame, VAL, C2T, armorAfter, armorAfterSearch, makeGame, mateMoves};
 })();
 
 /* ---------- AI strength ladder ----------
@@ -8358,8 +8368,8 @@ async function olHost(lobby, rm, inv){
   m.querySelector('#olno').onclick = () => close(true);
   try{
     await olAuth();
-    if(!id){ id = olNewId(); roll = diceDraw(); { const ks = Object.keys(OL_BOARDS), a = new Uint32Array(1); crypto.getRandomValues(a); pick = {...pick, board:ks[a[0] % ks.length]}; } hz = olHzSquares(pick.board);   // v438: the board is random
-      await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION, hb:pick.build, bd:pick.board, hz, hl:olLook()});   // (v450: hl, your look)
+    if(!id){ id = olNewId(); roll = diceDraw(); { const ks = Object.keys(OL_BOARDS), a = new Uint32Array(1); crypto.getRandomValues(a); pick = {...pick, board:ks[a[0] % ks.length]}; } pick.wk = olWeekRule().id; if(pick.wk === 'shaky') pick.board = 'crumble'; hz = olHzSquares(pick.board, pick.wk === 'shaky' ? 1 : 0);   // v438: the board is random (v472: and this week's rule)
+      await olReq(id, 'PUT', {host:OL.uid, roll, at:{'.sv':'timestamp'}, v:GAME_VERSION, hb:pick.build, bd:pick.board, hz, hl:olLook(), wk:pick.wk});   // (v450: hl, your look)
       try{ localStorage.setItem(OL_LOBBY_KEY, JSON.stringify({id, roll, pick, hz, at:Date.now()})); }catch(e){} }
     olPushSub(id, 'host');   // v444: so 'your friend joined' can reach you
     if(done) return;
@@ -8379,14 +8389,14 @@ async function olHost(lobby, rm, inv){
     m.querySelector('.olmsg').textContent = inv ? `Challenge sent to ${inv.name}. It starts when they accept. If they turned on alerts, they got a notification too.` : rm ? 'Rematch sent. It starts when your friend accepts. If they closed the game, send them this link.' : 'Send your friend this link. They pick a build, and the match starts when they join.';
     m.querySelector('.ollink').hidden = false; m.querySelector('#olurl').value = url;
     if(inv){ m.querySelector('#olurl').hidden = true; m.querySelector('.olbtns').hidden = true; m.querySelector('.olwait').textContent = `Waiting for ${inv.name}…`; }
-    m.querySelector('.olsum').innerHTML = olVsCard(pick.build, null, inv && inv.name) + olBoardCard(pick.board, hz);
+    m.querySelector('.olsum').innerHTML = olVsCard(pick.build, null, inv && inv.name) + olBoardCard(pick.board, hz) + (pick.wk ? olWeekCard(pick.wk) : '');
     const sh = m.querySelector('#olshare');
     if(!navigator.share) sh.remove(); else sh.onclick = () => navigator.share({title:'Crownfall', text:'I challenge you to a Crown Match in Crownfall.', url}).catch(() => {});
     m.querySelector('#olcopy').onclick = async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(url); }catch(_){ const i = m.querySelector('#olurl'); i.select(); try{ document.execCommand('copy'); }catch(__){} } b.textContent = 'Copied'; setTimeout(() => { if(b.isConnected) b.textContent = 'Copy link'; }, 1600); };
     OL.onData = d => { if(done) return;
       if(d.end && d.end.how === 'CANCELLED'){ close(false); return; }
       const gb = d.moves && d.moves.gb;
-      if(d.guest && gb){ done = true; clearInterval(poll); if(inv) olReq(`/invites/${inv.uid}/${id}`, 'PUT', null).catch(() => {}); OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll, {mine:pick.build, theirs:gb.b, bd:pick.board, hz, look:gb.l, opp:d.guest}); } };
+      if(d.guest && gb){ done = true; clearInterval(poll); if(inv) olReq(`/invites/${inv.uid}/${id}`, 'PUT', null).catch(() => {}); OL.onData = null; m.remove(); try{ localStorage.removeItem(OL_LOBBY_KEY); }catch(e){} olBegin(id, 'host', roll, {mine:pick.build, theirs:gb.b, bd:pick.board, hz, look:gb.l, opp:d.guest, wk:pick.wk || d.wk}); } };
     olListen(id);
   }catch(e){ if(done) return; m.querySelector('.olmsg').textContent = olFail(e); m.querySelector('.ollink').hidden = true; (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
@@ -8471,7 +8481,7 @@ async function olJoin(id, rematch, here){
     const old = d.guest === OL.uid && d.moves && d.moves.gb && d.moves.gb.b;   // joined already (a refresh before the match was saved)
     gone = true; m.remove();
     const hn = ((olMe().friends || {})[d.host] || {}).name;   // v462: say who
-    const pick = old ? {build:old} : await olPicker(false, `<p class="olmsg">${rematch ? 'Rematch! Pick your build.' : `${hn ? olEsc(hn) : 'Your friend'} challenged you to a Crown Match. Checkmate wins; captures fill your Crown Meter for cards.`}</p><div class="olsum">${olVsCard(null, hb, hn || 'Your friend').replace('Picking a build…', 'Pick below')}${olBoardCard(bd, (d.hz || []).map(i => i ^ 56))}</div>`);
+    const pick = old ? {build:old} : await olPicker(false, `<p class="olmsg">${rematch ? 'Rematch! Pick your build.' : `${hn ? olEsc(hn) : 'Your friend'} challenged you to a Crown Match. Checkmate wins; captures fill your Crown Meter for cards.`}</p>${d.wk ? olWeekCard(d.wk) : ''}<div class="olsum">${olVsCard(null, hb, hn || 'Your friend').replace('Picking a build…', 'Pick below')}${olBoardCard(bd, (d.hz || []).map(i => i ^ 56))}</div>`);
     if(!pick) return;
     olAskNotify();   // v443
     const w = modal(`<h2>Crown Match</h2><p class="olmsg">Joining…</p>`, null); w.classList.add('olmodal');
@@ -8479,7 +8489,7 @@ async function olJoin(id, rematch, here){
       if(!old) await olReq(`${id}/moves/gb`, 'PUT', {by:'guest', b:pick.build, l:olLook()});
       olPing('join', d.push && d.push.host, id);
       const r = d.roll; w.remove();
-      olBegin(id, 'guest', {first:r.first === 'me' ? 'en' : 'me', me:r.en, en:r.me, rounds:Object.values(r.rounds || {}).map(x => ({me:x.en, en:x.me}))}, {mine:pick.build, theirs:hb, bd, hz:d.hz || [], look:d.hl, opp:d.host}); }
+      olBegin(id, 'guest', {first:r.first === 'me' ? 'en' : 'me', me:r.en, en:r.me, rounds:Object.values(r.rounds || {}).map(x => ({me:x.en, en:x.me}))}, {mine:pick.build, theirs:hb, bd, hz:d.hz || [], look:d.hl, opp:d.host, wk:d.wk}); }
     catch(err){ w.querySelector('.olmsg').textContent = olFail(err); w.insertAdjacentHTML('beforeend', '<button class="btn ghost" id="olx">Close</button>'); w.querySelector('#olx').onclick = () => w.remove(); }
   }catch(e){ msg(olFail(e)); (window.__olErr = window.__olErr || []).push(String(e && e.message)); }
 }
@@ -8490,19 +8500,36 @@ async function olJoin(id, rematch, here){
 const OL_BUILDS = {
   iron:   {name:'Iron Guard',  back:'RNBQKBNR', pawns:'11111111', armor:{Q:1}, lv:{}, pow:'shield', desc:'The standard army. Your Queen starts with 1 Armor.'},
   cavalry:{name:'Cavalry',     back:'NNBQKBNN', pawns:'11111111', armor:{N:1}, lv:{N:3}, pow:'blink', desc:'Four Knights and no Rooks. Your Knights start with 1 Armor and score at Lv.3.'},
-  storm:  {name:'Pawn Storm',  back:'RNBQKBNR', pawns:'11111111', armor:{}, pawnArmor:[3, 4], lv:{P:3}, pow:'charge', desc:'The standard army. Pawn captures score at Lv.3, and your d and e Pawns start with 1 Armor.'},
+  storm:  {name:'Pawn Storm',  back:'RNBQKBNR', pawns:'11111111', armor:{}, pawnArmor:[2, 3, 4, 5], lv:{P:3}, pow:'charge', desc:'The standard army. Pawn captures score at Lv.3, and your c, d, e and f Pawns start with 1 Armor.'},
   twin:   {name:'Twin Queens', back:'RNBQKQNR', pawns:'01111110', armor:{}, lv:{}, pow:'call', desc:'Two Queens, one Bishop and six Pawns.'}};
 const OL_POW = {
   shield:{name:'Shield Call', icon:'⛨', first:3, every:4, uses:2, tip:'Every 4 of its moves (2 times): its most valuable unarmored piece under attack gains 1 Armor.'},
   blink: {name:'Blink',       icon:'⇄', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): its most valuable piece under attack trades places with a safe, cheaper piece of its own.'},
   rally: {name:'Rally',       icon:'⇡', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): its Pawns step forward one empty square together. Never onto the last row, never giving check.'},
-  charge:{name:'Charge',      icon:'⇡', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): one of its Pawns rushes 2 squares straight ahead, taking an unarmored piece on the landing square if one is there. It picks the best Pawn: a capture first, never a free Pawn for the other side, never onto the last row, never giving check.'},
+  charge:{name:'Charge',      icon:'⇡', first:3, every:4, uses:3, tip:'Every 4 of its moves (3 times): one of its Pawns rushes 2 squares straight ahead, taking an unarmored piece on the landing square if one is there. It picks the best Pawn: a capture first, never a free Pawn for the other side, never onto the last row, never giving check.'},
   call:  {name:'Backup',      icon:'⚑', first:6, every:0, uses:1, tip:'Once, from its 6th move: two Pawns join the army on its 2nd or 3rd row, only on safe squares that don’t box in its own pieces or King. If there’s no such square yet, it waits.'}};
 const OL_BOARDS = {
   plain:  {name:'Open Arena'},
   arrow:  {name:'Arrow slits', k:'arrow', pairs:2},
   altar:  {name:'Temple altars', k:'altar', pairs:1},
   crumble:{name:'Crumbling floors', k:'crumble', pairs:2}};
+/* v472 RULE OF THE WEEK: friend matches made this week (Monday to Sunday) carry one extra rule. The host's phone writes it into the
+   match when it's made, so both phones play the same rule even across Sunday night. Winning one earns Rule Breaker. */
+const OL_WEEK = [
+  {id:'iron',  name:'Iron Week',     icon:'⛨', tip:'Every Knight and Bishop starts with 1 more Armor.'},
+  {id:'surge', name:'Power Surge',   icon:'⚡', tip:'Powers start twice as soon, come twice as often and get 1 extra use.'},
+  {id:'shaky', name:'Shaky Ground',  icon:'▦', tip:'Every board is Crumbling floors, with more squares that crumble.'},
+  {id:'march', name:'Forward March', icon:'⇡', tip:'Every Pawn starts one square further forward.'}];
+const olWeekNo = (t = Date.now()) => Math.floor((t - Date.UTC(1970, 0, 5)) / 6048e5);   // weeks start Monday
+const olWeekRule = t => OL_WEEK[((olWeekNo(t) % OL_WEEK.length) + OL_WEEK.length) % OL_WEEK.length];
+const olWk = () => (MATCH && MATCH.online && OL_WEEK.find(r => r.id === MATCH.online.wk)) || null;
+const olWeekCard = id => { const W = OL_WEEK.find(r => r.id === id) || olWeekRule(); return `<div class="olweek"><b><span aria-hidden="true">${W.icon}</span> Rule of the week: ${W.name}</b><span>${W.tip}</span></div>`; };
+function olWeekBoard(board, wk){   // the same on both phones: every change is mirror-symmetric
+  if(wk === 'iron') board.forEach(p => { if(p && (p.t === 'N' || p.t === 'B')) p.sh = Math.min(3, (p.sh || 0) + 1); });
+  if(wk === 'march') for(const [from, d] of [[48, -8], [8, 8]]) for(let i = from; i < from + 8; i++) if(board[i] && board[i].t === 'P' && !board[i + d]){ board[i + d] = board[i]; board[i] = null; }
+  return board; }
+function olWeekPowers(pw, wk){ if(wk === 'surge') for(const P of Object.values(pw)){ const D = OL_POW[P.id]; P.next = Math.ceil(D.first / 2); P.max = D.uses + 1; if(D.every) P.every = Math.ceil(D.every / 2); } return pw; }
+const olPMax = (P, D) => P.max || D.uses, olPEvery = (P, D) => P.every || D.every;
 const olBoardTip = k => { const B0 = OL_BOARDS[k]; if(!B0 || !B0.k) return 'No special squares. Just the two armies.'; const H = Object.values(HAZARDS).find(h => h.k === B0.k); return H ? H.tip : ''; };
 const olCi = i => MATCH && MATCH.online && MATCH.online.role === 'guest' ? i ^ 56 : i;   // the host's square number: the same square on both phones
 
@@ -8536,14 +8563,15 @@ function olArmyBoard(mine, theirs){
   return {b, roster};
 }
 // hazard squares: mirror pairs (a square on rows 6-5 from the host's side and its twin on rows 3-4), so both sides meet the same board
-function olHzSquares(k){
+function olHzSquares(k, extra){
   const B0 = OL_BOARDS[k]; if(!B0 || !B0.k) return [];
+  const pairs = B0.pairs + (extra || 0);
   const pool = []; for(let i = 16; i < 32; i++) pool.push(i); const out = [];
-  while(out.length < B0.pairs * 2 && pool.length){ const a = new Uint32Array(1); crypto.getRandomValues(a); const i = pool.splice(a[0] % pool.length, 1)[0]; out.push(i, i ^ 56); }
+  while(out.length < pairs * 2 && pool.length){ const a = new Uint32Array(1); crypto.getRandomValues(a); const i = pool.splice(a[0] % pool.length, 1)[0]; out.push(i, i ^ 56); }
   return out;
 }
 const olPowLine = (side, P) => { const D = P && OL_POW[P.id]; if(!D) return ''; const left = Math.max(1, (P.next || 0) - (P.n || 0));
-  return `<button type="button" class="olpw ${side}${P.uses >= D.uses ? ' done' : left <= 1 ? ' soon' : ''}" data-pw="${side}" aria-label="${D.name}: what it does">${D.icon} ${P.uses >= D.uses ? 'Used up' : `<span class="pwn">${D.name}</span> in ${left}`}</button>`; };
+  return `<button type="button" class="olpw ${side}${P.uses >= olPMax(P, D) ? ' done' : left <= 1 ? ' soon' : ''}" data-pw="${side}" aria-label="${D.name}: what it does">${D.icon} ${P.uses >= olPMax(P, D) ? 'Used up' : `<span class="pwn">${D.name}</span> in ${left}`}</button>`; };
 function olLastMove(){   // v458: step back to the opponent's last move on the board itself (read-only), then back to the match
   const L = (B && B.log) || []; let k = -1; for(let i = L.length - 1; i > 0; i--) if(L[i].k === 'en'){ k = i; break; }
   if(k < 0){ showTip(`${olSolo() ? 'The computer hasn’t' : 'Your friend hasn’t'} moved yet.`); return; }
@@ -8636,15 +8664,15 @@ function olWhyNext(){
 function olPowInfo(side){   // v456: tap a power to see what it does and when it fires
   const P = B && B.olPw && B.olPw[side], D = P && OL_POW[P.id]; if(!D) return;
   const mine = side === 'me', who = mine ? 'your' : olSolo() ? 'the computer’s' : 'your friend’s', bl = OL_BUILDS[((MATCH.online || {}).builds || {})[side]];
-  const left = Math.max(1, (P.next || 0) - (P.n || 0)), usesLeft = Math.max(0, D.uses - (P.uses || 0));
+  const left = Math.max(1, (P.next || 0) - (P.n || 0)), usesLeft = Math.max(0, olPMax(P, D) - (P.uses || 0));
   const what = D.tip.replace(/^[^:]*:\s*/, '').replace(/\bits\b/g, mine ? 'your' : 'their');
   const when = usesLeft <= 0 ? 'It has been used up for this match.'
-    : `It fires by itself after ${left === 1 ? `${who} next move` : `${left} more of ${who} moves`}${D.every ? `, then every ${D.every} moves after that` : ''}. ${usesLeft === 1 ? 'One use left' : usesLeft + ' uses left'}${mine ? '. You don’t need to tap anything.' : '.'}`;
+    : `It fires by itself after ${left === 1 ? `${who} next move` : `${left} more of ${who} moves`}${D.every ? `, then every ${olPEvery(P, D)} moves after that` : ''}. ${usesLeft === 1 ? 'One use left' : usesLeft + ' uses left'}${mine ? '. You don’t need to tap anything.' : '.'}`;
   const skip = P.id === 'shield' || P.id === 'blink' ? ' If nothing of ' + (mine ? 'yours' : 'theirs') + ' is under attack then, it waits and tries again after the next move.' : P.id === 'rally' || P.id === 'charge' ? ' If no Pawn can step, it waits and tries again after the next move.' : '';
   showTip(`<b>${D.icon} ${D.name}</b>${bl ? ` · ${olEsc(bl.name)}` : ''}<br>${what.charAt(0).toUpperCase() + what.slice(1)}<br><small>${when}${skip}</small>`);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.olpw[data-pw]'); if(b){ e.stopPropagation(); olPowInfo(b.dataset.pw); return; }
-  const h = e.target.closest && !e.target.closest('#olRxT') && e.target.closest('.olhvs'); if(h && olOn()){   /* v466: the whole VS block, a bigger target */ e.stopPropagation(); const k = MATCH.online.bd; showTip(`<b>${(OL_BOARDS[k] || {}).name || 'Arena'}</b><br>${olBoardTip(k)}`); } }, true);
+  const h = e.target.closest && !e.target.closest('#olRxT') && e.target.closest('.olhvs'); if(h && olOn()){   /* v466: the whole VS block, a bigger target */ e.stopPropagation(); const k = MATCH.online.bd; const W = olWk(); showTip(`<b>${(OL_BOARDS[k] || {}).name || 'Arena'}</b><br>${olBoardTip(k)}${W ? `<br><br><b>${W.icon} Rule of the week: ${W.name}</b><br>${W.tip}` : ''}`); } }, true);
 function olPowShow(){ { const t = document.getElementById('olRxT'); if(t && !t.onclick) t.onclick = e => { e.stopPropagation(); olRxToggle(); }; }   // v451
   if(!olOn() || !B || !B.olPw) return; const a = document.getElementById('olPwMe'), b = document.getElementById('olPwEn'); if(a) a.innerHTML = olPowLine('me', B.olPw.me); if(b) b.innerHTML = olPowLine('en', B.olPw.en);
   try{ for(const box of [a, b]){
@@ -8678,7 +8706,7 @@ function olBackupSquare(b, side){   // v457: best empty square on the side's 2nd
 async function olPowerTick(side){
   const P = B && B.olPw && B.olPw[side]; if(!P || B.done) return;
   P.n = (P.n || 0) + 1; const D = OL_POW[P.id];
-  if(!D || P.uses >= D.uses || P.n < P.next){ olPowShow(); return; }
+  if(!D || P.uses >= olPMax(P, D) || P.n < P.next){ olPowShow(); return; }
   const b = B.board, opp = side === 'me' ? 'en' : 'me', foe = new Set(attacksOn(b, opp)), val = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0);
   const own = b.map((q, i) => q && q.side === side && q.t !== 'K' ? i : -1).filter(i => i >= 0);
   const hit = own.filter(i => foe.has(i)).sort((x, y) => val(b[y].t) - val(b[x].t) || olCi(x) - olCi(y));
@@ -8710,7 +8738,7 @@ async function olPowerTick(side){
       b[i] = side === 'me' ? {t:'P', side, id:uid++, e:null, sh:0} : {t:'P', side, id:uid++, sh:0}; n++; if(at < 0) at = i; rally.push(i); }
     if(n) msg = `Backup: ${n} Pawn${n === 1 ? '' : 's'} join ${whose} army`; }
   if(at < 0){ P.next = P.n + 1; olPowShow(); return; }   // nothing to do yet: it tries again on the next move
-  P.uses++; P.next = D.every ? P.n + D.every : 999;
+  P.uses++; P.next = D.every ? P.n + olPEvery(P, D) : 999;
   if(chg){ try{ const h = $('#hand'); if(h) h.textContent = msg; drawBoard(); try{ fxs.charge(); }catch(e){} await animateMove(chg.f, chg.t, chg.v ? 'lunge' : 'normal');
       if(chg.v) shatter(chg.t, chg.v.t, chg.v.side, 0); }catch(e){}
     b[chg.t] = b[chg.f]; b[chg.f] = null; if(chg.v && chg.v.side === 'en') B.caps = (B.caps || 0) + 1; }
@@ -8874,17 +8902,21 @@ function olBegin(id, role, roll, cfg){
   MATCH.online.oppLookC = olLookColors(cfg.look); MATCH.online.oppUid = cfg.opp || null; MATCH.online.myPic = olMe().pic || null;   // v450
   if(cfg.opp) olReq(`/users/${cfg.opp}/pic`, 'GET').then(pic => { if(MATCH && MATCH.online && MATCH.online.id === id){ MATCH.online.oppPic = pic || null; olPicsShow(); save(); } }).catch(() => {});
   const army = olArmyBoard(mine, theirs), board = army.b;   // v438: each side's build
+  MATCH.online.wk = OL_WEEK.some(r => r.id === cfg.wk) ? cfg.wk : null;   // v472: the rule of the week this match was made in
+  olWeekBoard(board, MATCH.online.wk);
   RUN.roster = army.roster; RUN.lv = {P:1, N:1, B:1, R:1, Q:1, K:1, ...OL_BUILDS[mine].lv};
   B = {board, score:0, moves:999, movesStart:999, par:999, moveLimit:null, moveCount:0, swaps:0, caps:0, lost:0, streak:0, target:MATCH_TARGET, wave:REINF_MAX + 1, capBy:[]};
   { const k = OL_BOARDS[MATCH.online.bd].k, sq = (cfg.hz || []).map(i => (role === 'guest' ? i ^ 56 : i) & 63); B.hz = k && sq.length ? {k, sq, seen:{}, gone:[]} : null; }
   B.olM = {pts:0, cap:OL_METER0, used:0, last:0}; B.olEnMoves = 0;   // v441
   B.olPw = {me:{id:OL_BUILDS[mine].pow, n:0, next:OL_POW[OL_BUILDS[mine].pow].first, uses:0}, en:{id:OL_BUILDS[theirs].pow, n:0, next:OL_POW[OL_BUILDS[theirs].pow].first, uses:0}};
+  olWeekPowers(B.olPw, MATCH.online.wk);
   B.ai = {rating:1200, n:16, comp:'K1 Q1 R2 B2 N2 P8', style:null, prot:0, sig:null};
   B.aiRef = CFAI.material(B.board); B.startVal = enemyValue(B.board);
   B.seen = {}; B.seenEn = {}; B.checks = 0; B.log = []; B.tac = null; tacState(); B.shadow = null; crInit();
   B.roll = {state:'pending'};
   B.trapSq = []; B.trapsLeft = 0; B.openDone = true;
   logPos(`Crown Match · vs your friend · ${OL_BUILDS[mine].name} vs ${OL_BUILDS[theirs].name}`, -1, -1, 'fx');
+  { const W = olWk(); if(W) logPos(`Rule of the week: ${W.name}. ${W.tip}`, -1, -1, 'fx'); }
   if(/^solo/.test(id)) OL.wait = null;
   OL.rxSeen = {}; OL.rxPrimed = false; olListen(id); save(); playBlind(false); olPowShow(); OL.offerSeen = null; olBeat(); olPushSub();   // v443 (v444: push)
 }
@@ -9059,13 +9091,59 @@ function olHist(){ try{ const h = JSON.parse(localStorage.getItem(OL_HIST_KEY) |
 function olHistAdd(win, how){
   try{ if(!olOn() || ['DESYNC', 'CANCELLED'].includes(how)) return; const O = MATCH.online, u = O.oppUid || (OL.m && OL.m[olOpp()]) || '', f = (olMe().friends || {})[u];
     const h = olHist().filter(x => x.id !== O.id);
-    h.unshift({id:O.id, role:O.role, uid:u, name:(f && f.name) || 'Friend', pic:(f && f.pic) || O.oppPic || null, win:!!win, how, at:Date.now(), me:(O.builds || {}).me, en:(O.builds || {}).en, bd:O.bd});
-    localStorage.setItem(OL_HIST_KEY, JSON.stringify(h.slice(0, 30))); }catch(e){}
+    const mv = (B && B.olPw && B.olPw.me && B.olPw.me.n) || 0;
+    h.unshift({id:O.id, role:O.role, uid:u, name:(f && f.name) || 'Friend', pic:(f && f.pic) || O.oppPic || null, win:!!win, how, at:Date.now(), me:(O.builds || {}).me, en:(O.builds || {}).en, bd:O.bd, mv, wk:O.wk || null});
+    localStorage.setItem(OL_HIST_KEY, JSON.stringify(h.slice(0, 30)));
+    if(!olSolo()) olStatAdd(win, how, (O.builds || {}).me, mv, (f && f.name) || 'Friend'); }catch(e){}
+}
+/* v472 PROFILE STATS: kept in your friend profile (so they move with your save code), not only the last 30 matches */
+function olStatAdd(win, how, build, mv, name){
+  try{ const p = olMe(), S = p.st = p.st || {cur:0, best:0, fast:0, fastN:'', w:0, l:0, d:0, bp:{}}, draw = how === 'DRAW';
+    if(draw) S.d++; else if(win) S.w++; else S.l++;
+    S.cur = win && !draw ? S.cur + 1 : 0; S.best = Math.max(S.best, S.cur);
+    if(win && ['CHECKMATE', 'LONEKING'].includes(how) && mv > 0 && (!S.fast || mv < S.fast)){ S.fast = mv; S.fastN = name; }   // fastest win: on the board, not a concession
+    if([3, 5, 10, 20].includes(S.cur) && win && !draw) olFeed(`is on a ${S.cur}-win streak`);
+    if(build){ const x = S.bp[build] = S.bp[build] || {n:0, w:0}; x.n++; if(win && !draw) x.w++; }
+    olMeSave(p); }catch(e){}
+}
+/* v472 FRIEND FEED: a short list of your milestones at /users/{uid}/feed (unlocked achievements, win streaks, puzzle streaks),
+   shown to your friends on their Play a friend screen. Hidden achievements never go out. */
+async function olFeed(x){
+  try{ let op = null; try{ op = JSON.parse(localStorage.getItem(OL_PROFILE_KEY) || 'null'); }catch(e){}
+    if(!op || !op.code || !op.name) return;                                // only players with a friend profile
+    await olAuth(); const p = olMe(); if(!p.code) return;
+    const list = [{t:Date.now(), x:String(x).slice(0, 90)}, ...(p.feed || [])].slice(0, 10); p.feed = list; olMeSave(p);
+    await olReq(`/users/${OL.uid}/feed`, 'PUT', list); }catch(e){}
+}
+async function olFeedShow(box, friends){
+  try{ const all = []; await Promise.all(friends.map(async ([uid, f]) => { let l = null; try{ l = await olReq(`/users/${uid}/feed`, 'GET'); }catch(e){}
+      (Array.isArray(l) ? l : []).forEach(e => { if(e && typeof e.x === 'string' && +e.t) all.push({n:f.name, x:e.x, t:+e.t}); }); }));
+    if(!box.isConnected) return; all.sort((a, b) => b.t - a.t);
+    box.innerHTML = all.length ? `<h3 class="olgh">Friend news</h3><div class="olfeed">${all.slice(0, 8).map(e => `<div><span><b>${olEsc(e.n)}</b> ${olEsc(e.x)}</span><small>${olAgo(Date.now() - e.t)}</small></div>`).join('')}</div>` : ''; }catch(e){}
+}
+function olStats(back){
+  const p = olMe(), S = p.st || {cur:0, best:0, fast:0, w:0, l:0, d:0, bp:{}}, rec = p.rec || {}, D = dailyState();
+  const fav = Object.entries(S.bp || {}).sort((a, b) => b[1].n - a[1].n || b[1].w - a[1].w)[0];
+  const best = olHist().filter(e => e.win && e.oe && !/^solo/.test(e.id)).sort((a, b) => b.oe - a.oe)[0];
+  const tile = (big, label) => `<div class="olst"><b>${big}</b><small>${label}</small></div>`;
+  const vs = Object.entries(p.friends || {}).map(([uid, f]) => [f.name, rec[uid] || {w:0, l:0}]).filter(([, r]) => r.w || r.l).sort((a, b) => (b[1].w + b[1].l) - (a[1].w + a[1].l));
+  const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Your stats</h2>
+    <div class="olstats">${tile(`${S.w || 0}–${S.l || 0}${S.d ? '–' + S.d : ''}`, 'Friend record')}${tile(p.elo || 1000, 'Crown Rating')}
+      ${tile(S.cur || 0, 'Win streak now')}${tile(S.best || 0, 'Best win streak')}
+      ${tile(S.fast ? S.fast + ' moves' : '—', S.fast ? `Fastest win (vs ${olEsc(S.fastN || 'a friend')})` : 'Fastest win')}${tile(best ? olEsc(best.name) : '—', best ? `Best win (rated ${best.oe})` : 'Best win')}
+      ${tile(fav ? OL_BUILDS[fav[0]].name : '—', fav ? `Favorite build · won ${fav[1].w} of ${fav[1].n}` : 'Favorite build')}${tile(Object.keys(p.wkw || {}).length, 'Rule of the week wins')}
+      ${tile(D.streak || 0, 'Daily puzzle streak')}${tile(D.best || 0, 'Best puzzle streak')}</div>
+    <h3 class="olgh">Against each friend</h3>
+    ${vs.length ? `<div class="olvsrec">${vs.map(([n, r]) => `<div><span>${olEsc(n)}</span><b>${r.w} – ${r.l}</b></div>`).join('')}</div>` : '<p class="muted olnone">Play a friend to start a record.</p>'}
+    <p class="muted oltip">Practice matches don’t count.</p>`, null);
+  m.classList.add('olmodal', 'olhubmodal');
+  m.querySelector('#olno').onclick = () => { m.remove(); if(back) back(); };
 }
 async function olRate(win, how){   // your Crown Rating moves after each finished friend match
   try{ const O = olOn() && MATCH.online; if(!O || O.rated || !OL.m || ['DESYNC', 'CANCELLED'].includes(how)) return; const opp = OL.m[olOpp()]; if(!opp || opp === OL.uid) return;
     O.rated = 1; matchWrite();
     const mine = olMe().elo || 1000; let theirs = 1000; try{ const t = await olReq(`/users/${opp}/elo`, 'GET'); if(typeof t === 'number') theirs = t; }catch(e){}
+    try{ const h = olHist(), e = h.find(x => x.id === O.id); if(e){ e.oe = theirs; localStorage.setItem(OL_HIST_KEY, JSON.stringify(h)); } }catch(e){}   // v472: for Best win
     const sc = how === 'DRAW' ? .5 : win ? 1 : 0, ex = 1 / (1 + Math.pow(10, (theirs - mine) / 400)), n = Math.max(100, Math.round(mine + 32 * (sc - ex)));
     if(sc === 1 && theirs > mine) olAch('ol_upset');
     const q = olMe(); q.elo = n; q.eloGames = (q.eloGames || 0) + 1; olMeSave(q); O.eloD = n - mine; matchWrite();
@@ -9108,15 +9186,123 @@ async function olReplay(e, back){
   if(fr.length < 2){ w.innerHTML = '<p class="olmsg">This replay isn’t available. It may be from before replays were kept, or offline right now.</p>'; return; }
   w.innerHTML = `<div class="olrb"></div><p class="olrcap" role="status"></p>
     <div class="olrctl"><button class="btn ghost olsm" id="rpPrev" aria-label="Back one move">◀</button><button class="btn olsm" id="rpPlay">Play</button><button class="btn ghost olsm" id="rpNext" aria-label="Forward one move">▶</button></div>
-    <input type="range" id="rpS" min="0" max="${fr.length - 1}" value="0" aria-label="Move">`;
+    <input type="range" id="rpS" min="0" max="${fr.length - 1}" value="0" aria-label="Move">
+    <button class="btn olrvbtn" id="rpRev">Review this match</button><div class="olrv" aria-live="polite"></div>`;
   let k = 0; const S = w.querySelector('#rpS'), P = w.querySelector('#rpPlay');
   const show = () => { const f = fr[k]; w.querySelector('.olrb').innerHTML = olBoardHTML(f.b, f.hi); w.querySelector('.olrcap').innerHTML = `${k ? `Move ${k} of ${fr.length - 1} · ` : ''}${f.txt}`; S.value = k; };
   const stop = () => { clearInterval(timer); timer = null; P.textContent = 'Play'; };
   w.querySelector('#rpPrev').onclick = () => { stop(); k = Math.max(0, k - 1); show(); };
   w.querySelector('#rpNext').onclick = () => { stop(); k = Math.min(fr.length - 1, k + 1); show(); };
   S.oninput = () => { stop(); k = +S.value; show(); };
+  w.querySelector('#rpRev').onclick = e => { e.currentTarget.remove(); olReview(fr, w.querySelector('.olrv'), j => { stop(); k = j; show(); w.querySelector('.olrb').scrollIntoView({block:'nearest', behavior:'smooth'}); }, e0 => e0); };
   P.onclick = () => { if(timer) return stop(); if(k >= fr.length - 1) k = 0; P.textContent = 'Pause'; timer = setInterval(() => { if(!m.isConnected) return clearInterval(timer); k++; show(); if(k >= fr.length - 1) stop(); }, 800); };
   show();
+}
+/* v472 MATCH REVIEW: the engine looks at the position after every move (from your side: + is good for you) and finds
+   your best move (the biggest gain), the turning point (the biggest swing) and the chance you missed (the biggest drop, with the move it wanted). */
+async function olReview(fr, box, jump){
+  const sqN = i => 'abcdefgh'[i & 7] + (8 - (i >> 3)), pw = v => Math.abs(v) >= 5000 ? 'a forced mate' : (Math.abs(v) / 100).toFixed(1) + ' points';
+  const evalAt = (b, side) => { const keep = B; B = null; try{ return CFAI.choose(b, {side, rating:2000, budgetMs:140}); }catch(e){ return null; } finally{ B = keep; } };
+  const cl = v => Math.max(-6000, Math.min(6000, v));
+  box.innerHTML = '<p class="olmsg">Reviewing… <span class="olrvn">0</span>%</p>';
+  const V = [], bestAt = [];
+  for(let k = 0; k < fr.length; k++){
+    const nextMine = k + 1 < fr.length ? !!fr[k + 1].mine : !fr[k].mine;   // who moves after frame k
+    const r = evalAt(fr[k].b, nextMine ? 'me' : 'en');
+    V[k] = r ? cl(nextMine ? r.score : -r.score) : (V[k - 1] || 0); bestAt[k] = nextMine && r ? [r.from, r.to] : null;
+    const n = box.querySelector('.olrvn'); if(n) n.textContent = Math.round(100 * (k + 1) / fr.length); await sleep(10); if(!box.isConnected) return; }
+  let best = null, turn = null, miss = null, bestTurn = false;
+  for(let k = 1; k < fr.length; k++){ const d = V[k] - V[k - 1], f = fr[k];
+    if(f.mine && /moved$/.test(f.txt) && d >= 100 && (!best || d > best.d)) best = {k, d};
+    const flip = (V[k] > 50 && V[k - 1] < -50) || (V[k] < -50 && V[k - 1] > 50), sc = Math.abs(d) + (flip ? 10000 : 0);   // a swing that changes who's ahead counts first
+    if(Math.abs(d) >= 150 && (!turn || sc > turn.sc)) turn = {k, d, sc}; }
+  if(turn && best && turn.k === best.k){ turn = null; bestTurn = true;   // the best move was the turning point: find the next one
+    for(let k = 1; k < fr.length; k++){ const d = V[k] - V[k - 1]; if(k !== best.k && Math.abs(d) >= 150 && (!turn || Math.abs(d) > Math.abs(turn.d))) turn = {k, d}; } }
+  for(let k = 1; k < fr.length; k++){ const d = V[k] - V[k - 1], f = fr[k];
+    if(f.mine && /moved$/.test(f.txt) && -d >= 150 && bestAt[k - 1] && (!miss || -d > miss.d)) miss = {k, d:-d, mv:bestAt[k - 1]}; }
+  const card = (title, k, txt, hi, b) => `<div class="olrvc"><div class="olrvb">${olBoardHTML(b || fr[k].b, hi || fr[k].hi)}</div><div><b>${title}</b><p>${txt}</p><button class="ollink2" data-j="${k}">See move ${k}</button></div></div>`;
+  const out = [];
+  out.push(best ? card('Your best move', best.k, `Move ${best.k} gained you ${pw(best.d)}${bestTurn ? '. That was the turning point of the match' : ''}.`) : '<div class="olrvc"><div><b>Your best move</b><p>No single move swung it much. A steady game.</p></div></div>');
+  if(turn) out.push(card('The turning point', turn.k, `${fr[turn.k].mine ? 'Your' : 'Their'} move ${turn.k} swung the game ${pw(turn.d)} ${turn.d > 0 ? 'your way' : 'their way'}.`));
+  out.push(miss ? card('The chance you missed', miss.k, `On move ${miss.k}, ${sqN(miss.mv[0])} to ${sqN(miss.mv[1])} was stronger. Your move gave up ${pw(miss.d)}.`, miss.mv, fr[miss.k - 1].b) : '<div class="olrvc"><div><b>The chance you missed</b><p>None. You didn’t give anything big away.</p></div></div>');
+  const last = V[fr.length - 1]; out.push(`<p class="muted oltip">At the end the engine had ${Math.abs(last) < 60 ? 'it about even' : `${last > 0 ? 'you' : 'them'} ahead by ${pw(last)}`}. Powers and board squares can change things it can’t see.</p>`);
+  box.innerHTML = out.join(''); box.querySelectorAll('[data-j]').forEach(b => b.onclick = () => jump(+b.dataset.j));
+}
+/* v472 DAILY PUZZLE: one checkmate-in-2 a day, the same for everyone on that date, taken from real engine games with
+   Crownfall's rules (Armor bounces a hit). Any first move that still forces mate counts. Solving on back-to-back days builds a streak. */
+const DAILY_KEY = 'crownfall-daily';
+const DAILY_PUZ = ["8/4Q3/ppk5/8/1P3p2/P4P1P/1RpK2P1/2B1R3 49,50","8/8/pp3Q2/8/kP3p2/P4P1P/1RK3P1/2B1R3 21,17","6nr/p1Q1p^1p1/k4p1p/1pp2P2/8/P3P2P/1PP3P1/RNB1K1NR 49,33 A","6nr/p1Q1p^1p1/k4p1p/1p3P2/2p5/P3PN1P/1PP3P1/RNB1K2R 49,33 A","3k4/8/2Q5/pp5p/8/P1N1PN1P/1PP3P1/R1BK1R2 45,28","3b4/3r1R1R/3pkp2/p1n2p1Q/1pP2P2/1P6/1B2K3/1N6 13,11","3b4/5r1R/4kp2/p1np1p1Q/1pPB1P2/1P6/8/1N3K2 31,13","4k3/R4b2/5R2/P6P/5P2/4K3/2P5/8 21,13","4Qbk1/6p1/1p2p1pr/3pP3/3P4/4P3/1PPK1Q2/2B5 53,5","2r4r/ppp1Q2P/2k5/5pB1/1nP1b2K/1P1n4/8/8 12,20","1k6/4R3/1BR5/P5p1/4P3/2p2P2/q7/4K3 17,8","6k1/1Q6/3B4/2N5/3P1K2/2P2PP1/8/7N 26,20","1Q6/rb6/pkp5/1p5N/5BP1/1K3N1P/PPP2PB1/8 1,3","5Q1N/3kn2R/8/3p^4/1Pp1p^3/8/2K3P1/6r1 5,12 A","4k3/8/2P1P1q1/3PK3/R7/2r3n1/8/8 32,0","8/Q7/2k4p/6PR/3P1P2/8/P1PK4/R7 50,34","1k6/8/Q6p/6PR/3P1P2/8/P1PK4/4R3 60,12","2b3R1/1pBk4/r1n1p^3/pN6/1b3Q2/1P1p1P2/2P5/1R1Q1K2 37,13 A","7k/1p1n2pp/2p5/5N2/5N2/1QPPNN1P/1P1KP1P1/r1B2B2 41,13","2b4Q/1pR1nk2/2n1p3/3p4/3P3N/8/1PPK1PP1/1rB2Q2 61,43","8/1R4Q1/4p1N1/3p1nk1/8/8/1PPK1PP1/1rB2Q2 53,37","4Q3/p4p2/8/K1pk1N2/1n^5B/2n^5/PP2P1P1/3b1B2 29,44 A","8/p4Q2/K1n^5/2p2N2/4k3/2n^1P1B1/PPb3P1/5B2 29,19 A","8/p4Q2/K7/2p2N2/3n^k3/1Pn^1P1B1/P1b3P1/5B2 29,19 A","8/8/3k3p/3B1Q2/P2P1P1P/2N1P1P1/6K1/8 29,13","r1r5/5Qp1/p6p/6kN/8/8/PPPK1PPP/R4B1R 55,39","k7/2Q5/8/1P4pp/5P1P/4p3/4N3/3K4 25,17","8/8/8/1Np3R1/7k/1P3K2/8/8 30,26","r5k1/1pp1np2/p3Q1bQ/3p4/4p3/2PP1N2/PP2P1P1/RN3K2 20,21","2r3k1/1pp1np2/Q5bQ/3p4/4p3/2PP1N2/PP2P1P1/RN3K2 16,21","2r3k1/1pp1np2/Q5bQ/3p4/3Np3/2PP4/PP2P1P1/RN3K2 16,21","8/3Q3b/5k2/2K2p2/3Nr3/4n3/PP4PQ/RN6 55,23","8/3Q3b/3Q4/2K2p2/4r1k1/4nN2/PP4P1/RN6 11,14","8/3Q3b/3Q4/2K2p1k/4r3/4n3/PP4PN/RN6 11,15","8/3Q3b/3Q4/2K2p1k/6r1/4n3/PP5N/RN6 11,15","6N1/k2p3p/pn^1Q3P/2N5/8/8/n^PPKB2P/2B4N 19,10 A","5Q2/5p1k/p2Np3/2p5/P4P2/K6B/1P3P1P/8 19,29","8/5Q2/p6k/P3p3/2N2P2/K6B/1P3P1P/8 47,29","8/4Q3/8/4N1P1/3kP1b1/3P4/8/4K3 60,51","6Q1/8/8/4P3/2N5/3PK3/8/2k5 6,54","6k1/p1p1b3/4Np2/1P1n^3Q/n^2pP3/3N4/8/6K1 31,22 A","r7/8/8/3N3k/1PKN1B2/2P5/6R1/8 27,21","r7/1Q1p4/2p1q3/2k1P1N1/6P1/5P2/nBP1P2P/RN2KB1R 30,36","r7/8/2Q1p3/4P3/1k4P1/5P2/nBP1P2P/RN2KB1R 18,17","r1b3nr/5p1p/4p^3/pp2q3/PkNp^4/1N1P1PN1/1PP2KB1/3Q4 59,51 A","3rk1r1/2pn1pp1/2Q4p/2B1N3/4P1P1/1P1P4/4K1Q1/R7 56,0","3rk2r/2Qn1pp1/7p/2B1N3/4P1P1/1P1P4/4K1Q1/R7 56,0","Rn5N/1k6/7p/2B3p1/4P1P1/1P1P1K2/7Q/8 0,1","8/1k6/p2Q4/4p1P1/2P1P1PR/P2B4/4N3/4K3 39,15","2R5/4k3/2Q2b2/B3p2p/2P1p3/4P3/3r4/5K2 18,4","2k5/4Qp2/2N1p3/3P4/5P2/8/4K3/8 27,19","6Q1/2k5/p2p4/3P1p2/2N2BB1/2N3P1/2P1K3/8 37,19","r5n1/8/b1Q1pq2/3p2N1/pk3P2/2N4N/3P2PP/N1B1K3 56,50","1n^6/R2p4/bpk5/3N1Q2/1Pn^4P/8/1n4P1/2K2B2 27,12 A","4k1r1/1ppb1ppp/1rp1p3/2Q5/QPPP3R/8/3KPPP1/7R 32,0","2k5/8/3B4/1p2Pp2/1Q6/3P3P/1PP2q2/2K4Q 63,18","Q7/3k4/3B4/1p2Pp2/1Q6/3P3P/1PP2q2/2K5 33,25","8/7R/8/5QB1/R2P1P2/1k2PP2/1P6/6K1 15,9","3Q2n^1/6p1/1p2kp1p/p7/1nn^2pP1/8/1PP1N1PP/R1KR4 3,11 A","1k6/6p1/3N3p/1N4p1/P2N2P1/5P1P/5K2/1q1r4 35,18","8/6Q1/3kppp1/2pp4/q2NPP1P/P1P3P1/P5K1/R1B4B 36,28","2b1k3/2Q2p2/8/pNp1p1q1/8/1P1KP1p1/2P3P1/R1B5 25,19","5k2/3K1N2/8/2NNB1P1/1P6/8/2P3r1/8 13,23","1Qn3k1/6N1/2p1p3/1p2p1N1/6p1/P1P1P1P1/1P1P1P2/2B1KBN1 14,20","8/p4p1Q/n2p^4/1pp2ppp/kP3P2/P5P1/2PP2KP/R1B1N1R1 60,43 A","8/p1n2p2/3p^4/1p3QPp/kPp5/P5P1/2PP2KP/R1B1N1R1 50,42 A","4n3/p4p2/3p^4/1p3QPp/kPp5/P5P1/1BPP2KP/R3N1R1 50,42 A","4n3/5Q2/3p^4/pp4Pp/kPp5/P5P1/1BPP2KP/R3N1R1 13,8 A","r6r/p4Qpp/2pk4/4p1B1/8/P1PP1N2/P4P1P/R3K2R 13,12","4rk2/4np2/2QQ4/p2p1P2/7P/2Pq4/4NK1P/7R 19,23","3Q4/5k1b/p7/P1p3B1/1p2P1Bp/RP5P/8/3K4 3,21","8/5Bk1/p1Q5/P7/4P2B/1P5P/R1K5/8 18,22","6k1/8/p4Q2/P5B1/4P3/1P5P/R1K5/8 30,23","5k2/8/p5Q1/P5B1/4P3/1P5P/R1K5/8 22,15","3k4/1Q5p/p1p5/2P3p1/4p3/2N2N2/PPP2PPP/R1B1KR2 58,30","1k6/1b6/8/2Bp4/Q2P4/8/5P2/3K4 26,19","8/5R2/1k1p4/3np3/1pR3P1/1P6/5P2/Q5K1 13,8","6qr/k2n4/1pB4p/3NP3/1P1PNp2/3Q1P2/2P2K1P/8 43,40","3k1n2/5Q2/1p1N4/3BP2p/1P1P1P2/8/2P2K1P/8 13,4","8/8/3N4/1pQ5/k2P1P2/8/4P3/2K3Nr 58,49","8/8/Q2N4/8/3P1P2/1k6/4P3/2K3Nr 16,34","5N2/2Q5/8/8/3P1P2/8/4P3/k2K2N1 59,50","5N2/2Q5/8/5P2/3P4/8/k3P3/3K2N1 59,50","5N2/8/8/2Q2P2/3P4/8/4P3/k2K2N1 59,50","5N2/8/8/2QP1P2/8/8/k3P3/3K2N1 59,50","5R2/1Q3pp1/pn6/R3p3/1kPpPP2/8/1P6/3K4 9,16","8/2p2p2/Q3n1pp/4P1k1/3P2Pn/6K1/PPP2P2/1R1R4 53,37","8/2p2p2/5Qpk/2nPP2p/6Pn/P5K1/1PP2P2/1R1R4 21,7","2QR4/4p2r/1k2P1p1/5p2/R3n2p/7P/2P3K1/8 2,16","2QR4/4p3/1k2P1p1/5p1r/R3n2p/7P/2P5/5K2 2,16","2QR4/4p3/1k2P1p1/5pr1/4n2p/7P/2P5/R4K2 56,57","Q2R4/4p3/1k2P1p1/5pr1/4n2p/7P/2P5/R3K3 56,57","8/7k/5Rp1/3NP2p/1P5P/8/4K3/6R1 21,22","7Q/1p1bk3/4p3/4p3/1P2N3/4P3/P4PPP/R3K1R1 7,21","8/8/5B1p/1p1N1B1k/4r3/3P4/5PKP/8 43,36","1R6/7Q/b1p1pk2/p7/3P4/1P6/1BP1PPP1/2R1KQ2 61,63","2k5/1p6/p7/R3N3/1QP1n3/8/4P1P1/1K1R4 33,5","n^5Q1/2p5/1p6/p1n2kP1/2P2b2/P2P4/2P2K1P/3R1BNR 61,47 A","6k1/8/1p5Q/pn^6/2P5/P2P1N2/2P2K1P/R4B1R 45,28 A","8/5k2/1p1n3Q/p7/2P5/P2P1N2/2P2K1P/R4BR1 62,14","5Q2/8/1p1nk3/p7/2P5/P2P1N2/2P2K1P/R4BR1 61,47","5rk1/RQ3N1r/1p2p3/3p3p/3P2p1/2N3P1/1PPKR1P1/8 13,23","5rk1/RQ3N1r/4p3/1p1p3p/3P2p1/2N3P1/1PPK1RP1/8 13,23","4r1k1/RQ3N1r/4p3/1N1p3p/3P2p1/6P1/1PPK1RP1/8 13,23","4r1k1/R7/1Q6/1N1pNp1p/3P2p1/6P1/1PP3P1/3K4 17,22","8/6k1/2p1Q3/6pp/R2Pp3/5P2/1PN1N1P1/6K1 32,8","5b2/8/7k/rp1N1p2/3P3P/P3P3/1BNP1K2/6Q1 27,21","5b2/7k/8/rp1N1p2/1N1P3P/P3P3/1B1P1K2/6Q1 27,21","5b2/r6k/8/1p1N1pQ1/1N1P3P/P3P3/1B1P1K2/8 27,21","r4b2/7k/2N5/1p1N1pQ1/3P3P/P3P3/1B1P1K2/8 27,21","r7/7k/2Nb4/1p1N1pQ1/3P3P/P3P3/1B1P4/4K3 27,21","3r4/4N2k/8/8/2QP3P/P3P3/1B1P4/4K3 34,13","r7/7k/8/5N2/2QP3P/P3P3/1B1P4/4K3 34,13","2Qb1kr1/5p2/1p6/1Pp2Ppp/p7/3PR3/1P6/1RBK2N1 29,21","3k4/1p3prN/3p1N1p/p1nN4/4P3/P1Q5/1PP2P2/4KB2 42,24","2Qqk3/5n1R/1p1p1P2/2pPp3/P1P5/1P5P/K7/5R2 2,20","8/6Q1/4k2p/8/PKN1P3/5P2/8/8 45,37","8/7Q/4k3/8/PKN1PP1p/8/8/8 15,14","2Q5/r1p1k1pr/1p1p^3p/p1NPp3/8/2NP1P1P/PP2PBP1/3K1B2 2,20 A","7r/r1p1k1p1/1p1p^3p/p1NPpQ2/8/2NP1P1P/PP2PBP1/3K1B2 29,20 A","1Q6/8/k1p1P3/p4K1P/2pp4/5PB1/8/8 46,10","1Q6/4P3/k1p5/p4K1P/3p4/2p2PB1/8/8 46,10","2Rr1k2/p5p1/6r1/1p1nQ1B1/1P1P4/PP3P1P/6P1/5K1R 2,3","k7/1R4Q1/n7/4p^3/1p5B/1P5P/5P2/4K2R 9,8 A","n1b2B2/7k/1r6/4N1p1/1Q2p3/4p2P/4BnP1/2K3R1 33,12","n4B2/1b5k/1r6/2Q1N1p1/4p3/4p2P/4BnP1/2K3R1 26,12","8/1rp1Q3/3p1Bk1/pb6/1p2P3/8/2P2PPP/3R2KR 12,14","3k4/1Qp1N1p1/r3q3/p5Bp/3PN3/2P4P/PP3P2/4K3 9,1","8/5k2/R7/p7/3P2n^p/P2K1P1P/8/2R5 58,10 A","5B2/4p3/7p/1Q3p1k/3P4/N7/nPP1PPPP/4Kn2 25,29","2k5/8/1p1Q4/1P1P1P1P/4P3/3N4/1B1K4/8 49,28","8/1k6/1p1Q4/1P1P1P1P/4PN2/8/1B1K4/8 49,28","k7/8/1p1Q4/1P1P1P1P/3BPN2/8/3K4/8 35,28","8/k7/1p5Q/1P1P1P1P/3BPN2/8/3K4/8 23,17","7k/5Qn1/3N2n1/7p/1P1P4/2PB4/3K1P2/8 43,22","1k6/8/4Q3/3N4/2P3P1/3P4/4KP2/8 20,17","2n4r/p6p/7k/1N1p1Q2/3P4/6P1/1P2PPBP/4K3 29,21","1Q3b1r/p1pkpppp/4b3/3p4/P2Pn2P/1PR1PN2/3NKP2/7q 45,28","5k2/1b4p1/5p1p/8/p5P1/P3Q2K/1P3P2/3R4 59,3","8/8/2N5/3P3p/NQ4qk/2K3p1/2PR2P1/8 33,12","8/3P4/2N5/2N4k/8/2K3Qp/2P3P1/8 11,3","2Q5/B5p1/3k4/8/P3P3/8/PKP4P/R7 8,26","3k1rr1/7R/q2p^1p2/5Pp1/p2n4/4Q3/2p2PP1/2R1K3 44,12 A","8/1pR5/p2Q4/1q3p1k/1n3p^2/1PP1PP2/5KP1/8 10,15 A","8/1pR5/p1nQ4/1q3pk1/4Pp^P1/1PP2P2/5K2/8 10,14 A","8/1p6/1Q6/4B3/4P3/k4K2/8/8 28,42","6k1/4n3/4P3/7p/4Q3/4P3/PB3KPP/8 36,35","6k1/8/4P3/5n1p/5Q2/4P3/PB3KPP/8 37,29","8/7k/4P2n/7Q/8/4P3/PB3KPP/8 20,12","1Q6/8/3B3k/3P3N/7P/4P3/p1P3p^1/N5K1 1,6 A","3N1b2/6r1/B1p2kpp/1P1p^4/3P3P/Q1P5/2N1NPP1/4K3 40,5 A","4R3/8/5Q2/1k6/8/1p1P3q/1P6/K7 4,28","8/8/1k6/3Q2N1/1P4PP/2P2K2/7B/8 55,1","8/8/k7/3Q2N1/1PP3PP/4K3/7B/8 55,1","8/2Qqk1p1/2B5/4P3/2PP4/P5r1/5K2/8 10,11","8/1Q3p2/3k1P2/3P3p/1p2n3/P7/2P1N1PP/2B1K3 58,37","2Q1Nk2/5p2/1p1R2np/4p3/8/1P2P3/2P1KPR1/8 4,21","5R2/2pkP1pb/p1q5/3N3n/2P5/2K1P3/PP4rP/R1B5 12,4","8/7k/1n1R4/1P6/2PK1P2/2P5/8/6R1 19,17","6Q1/p1pqk1p1/4p3/p3P3/1b1p4/1P1P4/R1P1BPP1/3K3R 63,7","6Q1/p1p1k3/4p3/p3P3/1b1p2B1/1P1P4/R1P2PP1/3K4 38,31","3k4/6B1/2p5/2R1KN2/1P2P3/8/Q5P1/2R5 28,19","4Q1n1/5Q2/8/2q2pk1/1p1n2p1/5P1P/1B1N2KR/8 47,39","8/5Q2/2N5/8/1p6/5P1P/6KR/3k4 13,48","8/8/2N5/7P/8/k2K1P2/2R5/8 43,34","2N5/8/8/3R3P/k4P2/8/2K5/8 50,42","1Q6/r2p^4/pp6/2p2k2/2P4P/PP1Pp^P2/6P1/RN2K1NR 1,19 A","8/8/1Q6/2pp^1k2/2P4P/PPNP1P2/4p^1P1/R3K1NR 17,19 A","8/8/1Q6/2p2k2/2p^4P/PPNP1P2/4p1P1/R3K1NR 17,19 A","4Q3/7k/8/8/P4N1P/1P3PP1/3K4/RN5R 4,13","4Q3/8/5k2/8/PP3N1P/5PP1/8/RN2K2R 37,31","8/8/1Q6/5k2/PP5P/5PP1/4NK2/RN5R 63,58","k7/3P2pp/p2rp^3/2Np4/PN3P1q/1Q6/2K1P3/2B5 33,18 A","8/1k6/1P1BB3/3N4/2N2P2/3K3P/7P/8 27,33","8/1P6/3BB3/k2N4/5P2/3K3P/7P/8 9,1","8/1P6/k2BB3/3N4/2K2P2/7P/7P/8 9,1","1k6/8/Q7/5B2/5K2/1P5P/7r/8 16,17","1r3k2/4q1p1/5N2/1p1NpPP1/1B2P3/P2P4/1PP5/4K3 33,12","3k4/q3n3/4Q1p1/1B1P4/4NP2/2B2K2/1P4P1/8 42,24","2bk2nr/1ppppqp1/5p2/1B1N4/3nPQ2/3P3P/1PP2PP1/4K3 37,10","3r2k1/r7/1b1q1PpQ/p1p1Q3/2PpP3/1P1P1N2/2N3P1/3K2R1 21,13","2r5/k1p2p2/6p1/pQ2P3/1p5p/8/1PPP2PR/1RB2K2 57,56","3Q4/k2n4/rRbqp^3/6Q1/5p2/3P4/2P3P1/1R2K3 17,16 A","1r2R3/5P1k/6pB/7p/P6P/8/2P2NRK/8 13,5","1R6/5P1k/7B/6pp/P6P/8/2P2NRK/8 54,30","1R6/5P2/6k1/6Bp/P6P/8/2P2NRK/8 13,5","2Q5/7R/8/p3B2p/P7/2p4P/6P1/1k5K 2,42","3Q4/8/8/8/P3R3/2B4P/2k3P1/7K 3,51","8/5p1k/4pQ2/3P1b2/p4R2/P1K4P/8/8 37,39","8/5pk1/4p3/3P3Q/p4R2/P1K4P/8/8 37,13","7k/3pQ3/8/4N2p/p2P4/N1P1P1P1/PP1K1P1P/R1B4R 12,13","8/7k/5Q2/2N5/p2PPP1P/N1P5/PP1K3P/1RB4R 26,20","8/7k/5Q2/2N5/p2PPP1P/N1P5/PPK4P/1RB4R 26,20","6k1/8/5Q2/8/N2PPP1P/N1P5/PPK4P/1RB4R 63,62","8/7k/5Q2/7P/N2PPP2/N1P5/PPK4P/1RB4R 31,23","7R/P4p2/3P3p/5pk1/5N2/6P1/2P1R2P/6K1 7,6","8/rp6/1Q3R2/P6P/2k5/6P1/3B3K/1N6 21,19","8/Qp6/5R2/Pk5P/8/6P1/3B3K/1N6 8,35","8/k7/8/1Q4p1/3N4/1PN2P2/8/K7 35,18","8/1k6/4K3/8/3R4/8/7Q/8 35,33","8/4K3/2k5/4R2Q/8/8/8/8 28,25","8/2k1K3/8/R6Q/8/8/8/8 24,25","8/2k1K3/8/8/8/7Q/8/R7 47,41","8/1p3p2/4bn1R/1k1P3P/8/3P1p2/2P2Q2/2R4K 58,57","8/3k4/8/8/5Rp1/2Q3B1/4KP2/8 37,36","8/8/1k6/4Q3/3R2p1/6B1/4KP2/8 35,33","8/8/k7/4Q3/3R2p1/6B1/5P2/3K4 35,33","8/kp5R/2p5/p1Np1p2/8/1P2Q3/6P1/3K4 15,9","1rb5/pppp1N2/2n3k1/5NN1/4N3/8/PPPPP1PP/2BQKB2 54,38","q3k3/1pRN4/1P2p3/4N1p1/3P4/4K3/8/8 11,21","7R/6k1/2Q4p/6pK/3P4/4b2P/6P1/2n5 7,4","R3Q3/8/5k1p/6pK/3P4/4b2P/6P1/2n5 0,8","R7/8/5k1p/6pK/3P4/3nQ2P/6P1/8 0,5","2bk1b2/3n1Q2/3p3p/2pPp3/p3PPP1/2Q3N1/8/1N2K3 42,24","r4b2/1p2kppr/8/pBp1pQ1p/6n1/BP2P1K1/2P3PP/6q1 40,26","8/7n/2B5/2P1k3/3R2PP/1P2K3/R4P2/8 35,19","5n2/8/8/2PBk3/3R2PP/1P2K3/R4P2/8 48,16","4k3/6Q1/p7/1N1P2N1/1P2p^2q/2P1P2P/P2K1PP1/2B2B2 25,19 A","3k4/5Q2/p7/1N1P2N1/1P2p^2q/2P1P2P/P2K1PP1/2B2B2 30,20 A","3Q4/k1N5/8/p2P2N1/1PB1p^2q/2P1P2P/P2K1PP1/2B5 3,0 A","k7/5Q2/4N3/1B1P2N1/pP2p2q/2P1P2P/P2K1PP1/2B5 25,18","k7/3P1Q2/4N3/1B4q1/pP2p3/2P1P2P/P2K1PP1/2B5 20,30","1rk2B2/2p2Q2/8/2pR4/4P1n1/3P2P1/2P2P2/R2K4 13,20","7k/5Q2/1p4rp/2p5/p7/R3PR2/5PP1/5K2 13,22","5Q2/7k/1p4rp/2p5/p7/R3PR2/5PP1/5K2 45,13","1Q6/5p1r/2kBb2p/P5pQ/r3P1P1/3P4/2P2P2/3K4 1,10","1Q6/8/2pR4/1p2n1pp/1P3pnk/B3P3/P1P2PPP/4KB1R 54,46","3rr3/k2b3p/p3p3/1p1pQp2/1B6/R1P1PP2/3NQ3/3K4 28,10","8/2Q2R2/1p6/k2p2Pp/2p4P/2P5/1K6/5B1R 10,18","4k3/nrp2R2/1pNp2r1/1P2P2p/1R6/1Q6/1P3P2/7K 13,12","r1k2rN1/pp4n1/2p2N2/B7/8/1N6/PPP2PPP/4KB2 6,12","k1rr4/1bp4p/4Q3/1N1p4/1Q1P3N/4B3/1P2PP2/4K3 33,26","7k/1Q6/1p1Np^3/5p2/2P2P2/4K3/1P4P1/8 19,4 A","2b5/1pQn^3p/pn6/k2p4/3P1P2/4PN2/PPPn2PP/RN2KB1R 10,42 A","r7/1kp2R2/2p5/2Q5/1r1PP1p1/B2P4/1R2KPP1/8 26,33","5k2/6p1/3p2P1/1Q2pp2/8/1P1P1N1K/3PPP2/8 25,11","5k2/6p1/3p2P1/1Q2p3/3P1p2/1P3N1K/3PPP2/8 25,11","4k3/6p1/3Q2P1/4P3/5p2/1P3N1K/3PPP2/8 19,10","8/1p1k4/5Q1n/4R3/3P4/P3p3/5PP1/1rBK4 28,12","n^1k5/n^pp3p1/7p/3Q1N2/8/5N2/P1P1P1P1/2K2n2 27,6 A","3N2n^1/p1N3p1/4p3/k1P5/8/3n^2P1/KP6/2q5 3,18 A","2Q5/kn^6/1p1N2p1/8/1K4P1/4P3/P7/1n^4N1 19,25 A","1k6/3n4/2b5/1N2P3/1K3P2/8/Q1P5/8 48,8","1R6/2Q5/5pk1/4p2p/6p1/3PP1P1/2P2P2/5K2 1,6","1R6/4Q3/5p2/4pk1p/6p1/3PP1P1/2P2P2/5K2 1,6","r3r3/1p5k/5B2/3Q1p2/P5P1/3P3P/RPP1N3/4K1R1 27,13","2k2N2/6Q1/8/7p/2p4P/2K2N2/8/8 14,8","Q1bk4/8/1P3p2/8/1p2P1p1/3PN3/P2N1PPP/2R1KB1R 58,10","8/8/8/6R1/1P6/2K3Q1/2P1k3/8 30,28","8/8/3Q4/6R1/1P6/2K1k3/2P5/8 30,29","r1b1k3/1pppbN2/p3p1Q1/3q1p2/5P2/4P3/PPP1K1PP/R6R 13,19","2b1k3/rpppbN2/p3p1Q1/3q1p2/5P2/4P3/PPP3PP/R3K2R 13,19","2b1k3/r1ppbN2/pp2p1Q1/3q1p2/P4P2/4P3/1PP3PP/R3K2R 13,19","1k6/1npQ4/1p6/r3N3/p2PP3/3B4/PPP2PP1/R3K3 28,18","8/6k1/4Q2p/4P1pP/3P4/P1pB2P1/2K4R/8 43,34","8/8/4k3/4P1QP/3P2P1/P1pB4/2K4R/8 30,14","8/6k1/4P3/4R2P/3P4/PK1B4/8/2Q5 58,2","k2N4/2Q5/p3B2p/np4p1/2p3P1/P1P4P/1RPK1P2/8 20,27","1kb2Q2/1p6/1Q1p4/n3p3/8/8/1PPK4/2B5 5,19","8/6k1/3Q4/KN4P1/3p2P1/PP1P4/6B1/8 54,27","8/6Qp/kp2N3/p7/2pB4/PP2P3/3n2K1/8 14,10","n^1b1Qbk1/8/pp2N2p/6p1/8/4P2P/P1PK4/6qN 4,5 A","2b1kb2/2pNnpp1/r3p3/pQ1n2p1/3PP3/2P3Q1/3K1P2/RN5r 11,21","8/8/8/2N5/8/P2PK3/7k/5R2 44,45","5R2/3N4/8/8/8/P2PK3/8/7k 44,53","8/3N4/5R2/8/8/P2P1K2/8/7k 45,53","5R2/8/8/2N5/3P4/P4K2/8/7k 45,53","6kr/R1Qb2p1/5p1p/3N4/4P3/1P2P1P1/2P2P2/2B1K3 10,11","3Q3r/R2b2p1/5Nkp/8/4P3/1P2P1P1/2P2P2/2B1K3 3,11","7r/P2k4/5p1p/1PBPP2Q/3P1P2/2K3P1/2N3P1/8 31,13","1rb1k2r/RpQp1pp1/8/4n2p/4QN2/4P3/1P1B1P2/6KR 36,28","1r6/p1k5/7Q/3P3P/2p3B1/P4p2/8/6K1 23,18","6k1/4Q3/8/1pp5/4P2P/P1NP4/P3KPP1/1R3B1R 57,25","6k1/3Q3p/6p1/6P1/pp6/P2PP2B/3p1PKP/3q4 47,20","6k1/2Q4p/6p1/6P1/pp6/P2PP2B/3p1PKP/3q4 47,20","8/4B3/8/3Q4/1p1p1pP1/3P4/1PP2P1k/R2NK3 60,61","q1nQ4/1pP4k/8/4pPp1/8/P2PB2N/1P3PPP/R4K1R 3,5","q1n3k1/2P5/5Q2/4pP2/1p2N3/P2PB3/1P3PPP/R4K1R 44,23","2n4k/2P5/4Q3/5P2/qp2N3/P2PB3/1P3PPP/R4K1R 44,35","8/k1PP4/1N6/P6p/2K5/8/nb6/8 10,2","8/2pQ2p1/4p1k1/2p3P1/4P2p/4Q1b1/1PP1K1P1/8 11,4","7k/2P5/8/p1Q3P1/8/1P4K1/8/8 26,12","3k1br1/p1p2p2/2Q5/3p2pp/3N4/4BPq1/8/1R5K 57,1","8/7k/5Q2/3N4/NP1PR1P1/7P/2P3P1/6K1 36,12","5k2/2N5/8/7Q/1P1PR1PP/2N5/2P3P1/5K2 31,30","8/8/NQ6/3N4/1P1P2Pk/8/2P1R3/6K1 52,54","8/8/N5k1/2QN4/1PPP2P1/8/4R3/6K1 26,12","7k/1p3p2/2n2Np1/4P3/1PqpQ1P1/P7/4P3/2BK1B2 36,63","8/B2P4/3k4/1PN2P2/8/4N3/3K4/8 11,3","3kb2R/1p2p3/4n1p1/1p2Qp2/4P1P1/6Q1/2P1PP2/4K2R 28,1","7R/1p3k2/2qn2p1/4Q1pp/8/3b4/1P1P1P1K/2B5 7,15","8/5k2/8/6Q1/1B3P1p/8/1P5K/8 37,29","4Nk2/3B4/3P2P1/7P/5P2/P1B5/8/1K6 42,14","4Q3/1R6/8/8/1bKP2P1/5P2/k7/8 9,33","8/5R2/8/8/QK1P2P1/5P2/8/1k6 33,42","5k2/5P1p/1P2K2P/8/8/p7/2P5/8 17,9","5b2/1R6/3k2p1/1P2p^1P1/1pQn4/3P4/1P3PP1/2BK3R 58,51 A","5b2/1R6/3k2p1/1P2p^1P1/2Qn4/3P4/1P3PP1/2BK3R 58,51 A","2Q5/8/1P5k/4P3/1PP2Pp1/1K4P1/8/8 2,6","8/8/1P5k/4P3/1PP2PQ1/6P1/K7/8 38,6","4R3/2k2N2/1p2p1p1/nQ6/3PP3/8/1P4P1/5K2 4,12","5Q2/8/6k1/2P5/2NB1P2/2K1P3/1P6/8 5,21","8/8/8/6P1/2N2KP1/2Q5/8/7k 37,46","7Q/8/8/6P1/2N2KP1/8/8/6k1 37,45","4k3/4P1p1/8/3N1K2/4B1P1/8/8/3r4 29,20","3Qnk2/Rp1p1ppp/n7/8/1p2P3/1P1Q4/3NKPq1/8 43,19","1kb5/5R2/5p1p/6p1/2PNp^3/6K1/3r2P1/1r6 35,18 A","6R1/1k6/5R2/8/4p3/7n/2PK1P2/8 6,14","1r6/3k4/6Q1/pppNp^1N1/6P1/8/PP3P2/n1K3R1 22,20 A","1r6/3k4/6Q1/pppNp^1N1/6P1/1n6/PP3P2/1K4R1 22,20 A","r7/5Q2/2k5/pppNp^1N1/6P1/1P6/1P3P2/1K4R1 13,10 A","8/5Q2/r1k5/pppNp^1N1/6P1/1P6/KP3P2/6R1 13,10 A","8/3Q4/8/2p1k1N1/1p4P1/1P2p3/1P3P2/1K2R3 11,20","4r3/4P3/r5pk/2R3Rp/4QP1P/PPB1P3/5P2/4K3 36,22","3Q4/k1p4r/1pP5/p4P2/P4P2/6N1/1K1B4/8 3,2","3Q4/k1p4r/2P5/pp3P2/P4P2/8/1K1BN3/8 51,44","k7/2p4r/2P5/pp3P2/P2Q1P2/8/1K1BN3/8 51,44","6Q1/P3k3/8/1n1B4/1P3K2/8/8/8 8,0","Q7/8/7k/8/1P3K2/8/4B3/8 0,7","Q7/7Q/4p3/4kp1P/4p3/1K4PR/5P2/8 15,10","4Q3/8/8/1N3P2/5p1k/7P/PPPP1KP1/1RB4R 4,22","2b5/5k1p/3R4/4QP2/p2p4/P2N4/2P3PP/4K3 28,21","k7/2Q1ppbr/4bnp1/7p/PP2P3/3P1P1P/2P1KNP1/2B2B2 58,44","1kr3Q1/1p2Qp2/r1p5/p2p4/3P2P1/2N2P2/2P1N2R/R3K3 6,2","3Q4/n1p1p3/1p4B1/p1k5/5P2/1K4P1/P1P4P/2R1R3 60,28","8/2Q1p3/1pn3B1/p1k5/5P2/1K4P1/P1P4P/2R1R3 60,28","2k1bQ1B/1p6/6R1/8/1p2P3/4P3/3K4/6N1 5,4","n^1b3nQ/1pp1k3/p3p1p1/1B1pP3/4p3/2P5/P4PPP/3RK1R1 7,14 A","6Q1/8/2kN4/5N2/1P6/8/3K4/8 6,13","8/2P1NkB1/8/5Nn1/3P4/P3P3/8/3K4 10,2","3r4/1p1k1pQQ/2qp4/2p1p3/4P3/3P4/RPP2PP1/4K3 14,13","3B3Q/8/8/1B6/2P1K1k1/8/6n1/8 7,55","k5r1/2p5/5Q2/8/3N4/4NP2/1q1PNKP1/8 21,16","r3k3/pppb3R/n3p1pQ/3p4/5P2/2N5/1PP1PK2/R7 23,14","r2kb2r/1p4Qp/p4q2/n2P2B1/P1p1P1B1/bP1P1N1R/4K3/6N1 30,21","7k/8/6R1/2P5/P2P2p1/1PB2P2/6PP/1B4K1 22,30","r4k1r/1p3P1p/8/p2BQ1p1/PRp5/4P1P1/2P4P/4K2R 33,9","Qn3k2/5pb1/3qp3/B2N2pr/P6p/3NP3/5PP1/2R3K1 58,2","8/1kpB2p1/p1N1p3/4P1br/6R1/8/PP4K1/8 38,33","1Q6/1b5R/8/kp4P1/3Pp3/1B1nP3/N2K2P1/8 1,8","8/1bQ4R/k7/1p4P1/3Pp3/1B1nP3/N2K2P1/8 10,9","5R2/1k6/1P6/1NK5/P7/5pr1/8/8 25,19","r1b4r/1p1pk1p1/3N4/2pPPQ2/4N3/7P/PP1K1PP1/n4B1R 29,30","5k2/3Q2p1/4p3/2N5/2P5/5PN1/KP3r2/8 26,20","3k4/p1N3Q1/1p6/4n^N2/2n^P4/5N1P/3P2B1/6K1 10,20 A","Q1n4R/2k1qpp1/4pn2/1p6/3p1P2/8/2P2P2/2B2K2 7,2"];
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dayNum = k => Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 864e5);
+function dailyState(){ let s = null; try{ s = JSON.parse(localStorage.getItem(DAILY_KEY) || 'null'); }catch(e){}
+  s = s && typeof s === 'object' ? s : {}; s.days = s.days || {}; s.best = s.best || 0;
+  s.streak = s.last && dayNum(dayKey()) - dayNum(s.last) <= 1 ? (s.streak || 0) : 0; return s; }
+function dailyPuzzle(k = dayKey()){
+  const L = DAILY_PUZ.length, i = ((dayNum(k) * 37) % L + L) % L, [fen, sol, ar] = DAILY_PUZ[i].split(' '), b = [];
+  for(const ch of fen.replace(/\//g, '')){ if(/\d/.test(ch)) for(let n = 0; n < +ch; n++) b.push(null); else if(ch === '^') b[b.length - 1].sh++; else b.push({t:ch.toUpperCase(), side:ch === ch.toUpperCase() ? 'me' : 'en', sh:0}); }
+  return {b, sol:sol.split(',').map(Number), armor:ar === 'A', n:i + 1};
+}
+function dailySolved(k, tries){
+  const s = dailyState(); if(s.days[k]) return s;
+  let prev = 0; try{ prev = (JSON.parse(localStorage.getItem(DAILY_KEY) || 'null') || {}).streak || 0; }catch(e){}
+  s.streak = s.last && dayNum(k) - dayNum(s.last) === 1 ? prev + 1 : 1; s.last = k; s.best = Math.max(s.best, s.streak); s.days[k] = tries;
+  const keep = Object.keys(s.days).sort().slice(-60), d = {}; keep.forEach(x => d[x] = s.days[x]); s.days = d;
+  try{ localStorage.setItem(DAILY_KEY, JSON.stringify(s)); }catch(e){}
+  if([3, 7, 14, 30, 50, 100, 365].includes(s.streak)) olFeed(`hit a ${s.streak}-day puzzle streak`);
+  if(s.streak >= 7) try{ unlockAch('dp_week', false); }catch(e){}
+  return s;
+}
+ACHS.push({id:'dp_week', name:'Daily Devotion', desc:'Solve the daily puzzle 7 days in a row.'});
+function dailyOpen(){
+  const k = dayKey(), P = dailyPuzzle(k), date = (() => { try{ return new Date().toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}); }catch(e){ return k; } })();
+  const start = () => P.b.map(p => p && {...p}), firsts = new Set(CFAI.mateMoves(P.b, 'me', 2).map(([f, t]) => f * 64 + t));
+  let b = start(), stage = 0, sel = -1, tries = 1, hi = [], busy = false, solved = false, hint = false;
+  const st0 = dailyState(), again = !!st0.days[k];
+  const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Daily puzzle</h2>
+    <p class="muted dpsub">${date} · Puzzle ${P.n}</p>
+    <div class="dpflame"><span aria-hidden="true">🔥</span> <b class="dpst">${st0.streak}</b> day streak <small>· best <span class="dpbest">${st0.best}</span></small></div>
+    <p class="dpgoal" role="status">${again ? 'You solved today’s puzzle. Play it again, or come back tomorrow for a new one.' : 'Checkmate in 2. You move first.'}</p>
+    <div class="dpbd"></div>
+    ${P.armor ? '<p class="muted oltip dpnote">A number on a piece is its Armor: a hit knocks one layer off instead of taking it.</p>' : ''}
+    <div class="dpbtns"><button class="btn ghost olsm" id="dpreset">Start over</button><button class="btn ghost olsm" id="dphint">Hint</button></div>`, null);
+  m.classList.add('olmodal', 'dpmodal');
+  const goal = m.querySelector('.dpgoal'), say = t => { goal.textContent = t; };
+  m.querySelector('#olno').onclick = () => { m.remove(); try{ if(onTitle) title(); }catch(e){} };
+  const legalNow = () => sel >= 0 ? CFAI.legalGame(b, 'me').filter(x => x[0] === sel).map(x => x[1]) : [];
+  const draw = () => { const leg = legalNow(), box = m.querySelector('.dpbd'); if(!box) return;
+    box.innerHTML = `<div class="olrbd dpgrid">${b.map((p, i) => { const dark = ((i >> 3) + (i & 7)) % 2 === 1;
+      const lab = `${sqName(i)}: ${p ? `${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name}${p.sh ? `, ${p.sh} Armor` : ''}` : 'empty'}${i === sel ? ', selected' : ''}${leg.includes(i) ? ', you can move here' : ''}`;
+      return `<button type="button" class="olrq${dark ? ' dk' : ''}${hi.includes(i) ? ' hi' : ''}${i === sel ? ' sel' : ''}${leg.includes(i) ? (p ? ' cap' : ' can') : ''}" data-i="${i}" aria-label="${lab}">${p ? pieceSVG(p.t, p.side) + (p.sh ? `<i class="olrsh">${p.sh}</i>` : '') : ''}</button>`; }).join('')}</div>`;
+    box.querySelectorAll('[data-i]').forEach(q => q.onclick = () => tap(+q.dataset.i)); };
+  const reset = msg => { b = start(); stage = 0; sel = -1; hi = []; busy = false; say(msg || 'Checkmate in 2. You move first.'); draw(); };
+  const tap = i => { if(busy || solved) return; const leg = legalNow();
+    if(sel >= 0 && leg.includes(i)) return play(sel, i);
+    sel = b[i] && b[i].side === 'me' && sel !== i ? i : -1; try{ if(sel >= 0) sfx.pick(); }catch(e){} draw(); };
+  const play = (f, t) => {
+    const r = CFAI.makeGame(b, f, t); if(!r) return; sel = -1;
+    const ok = stage === 0 ? firsts.has(f * 64 + t) : !CFAI.legalGame(r.b, 'en').length && CFAI.checkGame(r.b, 'en');
+    b = r.b; hi = [f, t]; draw(); try{ sfx.move(); }catch(e){}
+    if(!ok){ busy = true; tries++; try{ sfx.bad(); }catch(e){}
+      say(stage === 0 ? `${sqName(f)} to ${sqName(t)} lets them escape. Try again.` : 'That isn’t checkmate: they can still get out. Try again.');
+      setTimeout(() => { if(m.isConnected) reset(goal.textContent); }, 1500); return; }
+    if(stage === 0){ stage = 1; busy = true; say('Good move. They answer…');
+      setTimeout(() => { if(!m.isConnected) return; const keep = B; B = null; let rp = null; try{ rp = CFAI.choose(b, {side:'en', rating:2200, budgetMs:250}); }catch(e){} finally{ B = keep; }
+        const r2 = rp && CFAI.makeGame(b, rp.from, rp.to); if(r2){ b = r2.b; hi = [rp.from, rp.to]; try{ sfx.enemyTap(); }catch(e){} }
+        busy = false; say(rp ? `They played ${sqName(rp.from)} to ${sqName(rp.to)}${r2 && r2.bounce ? ' (Armor took the hit)' : ''}. Now checkmate.` : 'Now checkmate.'); draw(); }, 800); return; }
+    solved = true; try{ sfx.check(); setTimeout(() => sfx.win(), 350); }catch(e){}
+    const st = again ? dailyState() : dailySolved(k, tries + (hint ? 1 : 0));
+    m.querySelector('.dpst').textContent = st.streak; m.querySelector('.dpbest').textContent = st.best;
+    say(`Checkmate! ${again ? 'Solved again.' : `Solved ${tries === 1 && !hint ? 'on the first try' : `in ${tries} tries`}.`} A new puzzle comes at midnight.`);
+    const bt = m.querySelector('.dpbtns'); bt.innerHTML = `<button class="btn olsm" id="dpshare">${navigator.share ? 'Share' : 'Copy result'}</button><button class="btn ghost olsm" id="dpdone">Done</button>`;
+    const text = `Crownfall daily puzzle ${P.n}: checkmate in 2, solved ${tries === 1 ? 'on the first try' : `in ${tries} tries`}. 🔥 ${st.streak}-day streak`;
+    bt.querySelector('#dpshare').onclick = async e => { const x = e.currentTarget; if(navigator.share) navigator.share({title:'Crownfall', text}).catch(() => {}); else { try{ await navigator.clipboard.writeText(text); x.textContent = 'Copied'; }catch(_){} } };
+    bt.querySelector('#dpdone').onclick = () => m.querySelector('#olno').click(); };
+  m._b = () => b;   // (for tests)
+  m.querySelector('#dpreset').onclick = () => { if(!solved) reset(); };
+  m.querySelector('#dphint').onclick = () => { if(busy || solved) return; hint = true;
+    const want = stage === 0 ? P.sol : (CFAI.mateMoves(b, 'me', 1)[0] || []);
+    if(want.length){ sel = want[0]; draw(); say(`Hint: move the ${TYPE[b[want[0]].t].name} on ${sqName(want[0])}.`); } };
+  draw();
 }
 async function olRanks(back){
   const p = olMe(), m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Friend rankings</h2><div class="olrank"><p class="olmsg">Loading…</p></div>
@@ -9169,7 +9355,7 @@ function olSoloStart(){
     }).join('')}</div><p class="practice-detail" aria-live="polite">${OL_BUILDS[mine].desc}</p></fieldset>
     <label class="practice-opponent"><span>Computer’s build</span><select id="practice-opponent"><option value="random">Random</option>${keys.map(k => `<option value="${k}">${OL_BUILDS[k].name}</option>`).join('')}</select></label>
     <fieldset><legend>Computer strength</legend><div class="practice-strength">${Object.entries(OL_SOLO_LV).map(([k,v]) => `<button type="button" data-lv="${k}" aria-pressed="${k === lv}">${v.name}</button>`).join('')}</div></fieldset>
-    </div><footer class="practice-footer"><p>Play on a random board with powers and the Crown Meter. Win by checkmate.</p><button type="button" id="olgo">Start practice <span aria-hidden="true">→</span></button></footer>`, '#olno');
+    ${olWeekCard()}</div><footer class="practice-footer"><p>Play on a random board with powers and the Crown Meter. Win by checkmate.</p><button type="button" id="olgo">Start practice <span aria-hidden="true">→</span></button></footer>`, '#olno');
   m.classList.add('olmodal', 'practice-setup');
   const box = m.querySelector('.box');
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'practice-title');
@@ -9187,9 +9373,9 @@ function olSoloStart(){
   };
 }
 function olSoloBegin(mine, theirs, lv){
-  const bds = Object.keys(OL_BOARDS), bd = bds[Math.floor(Math.random() * bds.length)], first = Math.random() < .5 ? 'me' : 'en';
+  const wk = olWeekRule().id, bds = Object.keys(OL_BOARDS), bd = wk === 'shaky' ? 'crumble' : bds[Math.floor(Math.random() * bds.length)], first = Math.random() < .5 ? 'me' : 'en';
   const a = 1 + Math.floor(Math.random() * 5), hi = a + 1 + Math.floor(Math.random() * (6 - a)), roll = {first, me:first === 'me' ? hi : a, en:first === 'me' ? a : hi, rounds:[{me:first === 'me' ? hi : a, en:first === 'me' ? a : hi}]};
-  olBegin('solo' + olNewId(), 'host', roll, {mine, theirs, bd, hz:olHzSquares(bd), solo:1});
+  olBegin('solo' + olNewId(), 'host', roll, {mine, theirs, bd, hz:olHzSquares(bd, wk === 'shaky' ? 1 : 0), solo:1, wk});
   MATCH.online.soloLv = lv; B.ai.rating = (OL_SOLO_LV[lv] || OL_SOLO_LV.normal).r;
 }
 async function olSoloPlan(){
@@ -9204,12 +9390,14 @@ const FRIEND_ACHS = [
   {id:'ol_ten', ol:true, name:'Court Regular', desc:'Win 10 friend matches.'},
   {id:'ol_builds', ol:true, name:'Master of Arms', desc:'Win a friend match with every build.'},
   {id:'ol_upset', ol:true, name:'Giant Killer', desc:'Beat a friend ranked above you.'},
-  {id:'ol_card', ol:true, name:'Royal Decree', desc:'Play a card in a friend match.'}];
+  {id:'ol_card', ol:true, name:'Royal Decree', desc:'Play a card in a friend match.'},
+  {id:'ol_week', ol:true, name:'Rule Breaker', desc:'Win a friend match under the rule of the week.'}];
 ACHS.push(...FRIEND_ACHS);
-function olAch(id){ try{ if(!olOn() || olSolo()) return; const a = FRIEND_ACHS.find(x => x.id === id); if(!a || ACH[id]) return; ACH[id] = Date.now(); saveAch(); achShow.q.push(a); achShow(); }catch(e){} }
+function olAch(id){ try{ if(!olOn() || olSolo()) return; const a = FRIEND_ACHS.find(x => x.id === id); if(!a || ACH[id]) return; ACH[id] = Date.now(); saveAch(); achShow.q.push(a); achShow(); olFeed(`unlocked ${a.name}`); }catch(e){} }
 function olAchWin(win, how){
   try{ if(!win || olSolo() || ['DESYNC', 'CANCELLED', 'DRAW'].includes(how)) return; const p = olMe(), b = (MATCH.online.builds || {}).me;
     p.olw = (p.olw || 0) + 1; p.bw = p.bw || {}; if(b) p.bw[b] = 1; olMeSave(p);
+    if(MATCH.online.wk){ p.wkw = p.wkw || {}; p.wkw[olWeekNo()] = MATCH.online.wk; olMeSave(p); olAch('ol_week'); }   // v472
     olAch('ol_first'); if(p.olw >= 10) olAch('ol_ten'); if(Object.keys(OL_BUILDS).every(k => p.bw[k])) olAch('ol_builds'); }catch(e){}
 }
 // share a win
@@ -9291,11 +9479,13 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   const games = olMatches(), full = games.length >= OL_MAX, gName = g => { const u = g.s.M.online.oppUid; return (u && p.friends[u] && p.friends[u].name) || 'Friend'; };
   m.querySelector('.olhub').innerHTML = `
     <div class="olwho"><button class="olmepic" id="olpic" aria-label="Change your picture">${olPicHTML(p.pic, 'me')}<i aria-hidden="true">✎</i></button><span>Playing as <b>${olEsc(p.name)}</b><br><button class="ollink2" id="olname">Change name</button> · <button class="ollink2" id="olpic2">Change picture</button></span></div>
+    ${olWeekCard()}
     <div class="olinv"></div>
     ${games.length ? `<h3 class="olgh">Your matches</h3><div class="olgames">${games.map(g => `<button class="olgame" data-g="${olEsc(g.id)}"><span class="olcrest">${olPicHTML(g.s.M.online.oppPic, 'en')}</span><span class="olfrn"><b>${olEsc(gName(g))}</b><small class="olturn">Checking…</small></span><span class="olgo" aria-hidden="true">›</span></button>`).join('')}</div>` : ''}
     ${fr.length ? `<div class="olfriends">${fr.map(([uid, f]) => `<div class="olfr"><span class="olcrest" data-pic="${olEsc(uid)}">${olPicHTML(f.pic, 'en')}</span><button class="olfrn olfrbtn" data-fm="${olEsc(uid)}" aria-label="${olEsc(f.name)}: options"><b>${olEsc(f.name)}</b><small>${recLine(uid)}</small></button>${olMatchFor(uid) ? `<button class="btn ghost olch olon" data-g="${olEsc(olMatchFor(uid).id)}" aria-label="Open your match with ${olEsc(f.name)}">Playing</button>` : `<button class="btn olch" data-u="${olEsc(uid)}" aria-label="Challenge ${olEsc(f.name)}"${full ? ' disabled' : ''}>Challenge</button>`}</div>`).join('')}</div>${full ? `<p class="muted oltip">You have ${OL_MAX} matches going. Finish one to start another.</p>` : ''}`
       : '<p class="muted olnone">No friends yet. Text your code to a friend, or add theirs below.</p>'}
-    <div class="oltabs"><button class="btn ghost olsm" id="olranks">Rankings</button><button class="btn ghost olsm" id="olhist">History</button><button class="btn ghost olsm" id="olhow">Guide</button></div>
+    <div class="olfeedbox"></div>
+    <div class="oltabs"><button class="btn ghost olsm" id="olranks">Rankings</button><button class="btn ghost olsm" id="olhist">History</button><button class="btn ghost olsm" id="olstats">Stats</button><button class="btn ghost olsm" id="olhow">Guide</button></div>
     <button class="oladdrow" id="oladd"><span aria-hidden="true">+</span> Add a friend</button>
     <button class="oladdrow olsolo" id="olsolo">Practice a build vs the computer</button>
     <div class="olcodeline"><span>Your code <b class="olfc">${olCodeFmt(p.code)}</b></span><span class="olcb"><button class="btn ghost olsm" id="olsharefc">${navigator.share ? 'Share' : 'Copy invite'}</button><button class="btn ghost olsm" id="olcopyfc">Copy code</button></span></div>
@@ -9307,6 +9497,8 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   q('#olranks').onclick = () => { m.remove(); olRanks(() => olHub()); };
   q('#olsolo').onclick = () => { m.remove(); olSoloStart(); };
   q('#olhist').onclick = () => { m.remove(); olHistory(() => olHub()); };
+  if(fr.length) olFeedShow(q('.olfeedbox'), fr);
+  q('#olstats').onclick = () => { m.remove(); olStats(() => olHub()); };
   q('#olhow').onclick = () => { m.remove(); olHowTo(() => olHub()); };
   { let seen = '1'; try{ seen = localStorage.getItem(OL_HOWTO_KEY); }catch(e){} if(!seen){ m.remove(); return olHowTo(() => olHub()); } }   // first visit: how it works
   q('#olname').onclick = () => { m.remove(); olNameAsk(() => olHub()); };
@@ -9747,6 +9939,7 @@ function title(){
     <div class="tplay">   <!-- v440: the ways to play, then your collection -->
       <button class="tplaybtn${olOpen() ? ' live' : ''}" id="olb"><span class="tic">${TICON.duel}</span><b>Play a friend</b><small>${(() => { const n = olMatches().length; return n > 1 ? n + ' matches going' : n ? '1 match going' : 'Challenge a friend'; })()}</small></button>
       <button class="tplaybtn" id="pracb"><span class="tic">${TICON.prac}</span><b>Practice</b><small>Try the rules</small></button>
+      ${(() => { const d = dailyState(), done = !!d.days[dayKey()]; return `<button class="tdaily${done ? ' done' : ''}" id="dailyb"><span class="dpfl" aria-hidden="true">🔥</span><span><b>Daily puzzle</b><small>${done ? 'Solved today · new one at midnight' : 'Checkmate in 2'}</small></span><span class="dpcount" aria-label="${d.streak} day streak">${d.streak}</span></button>`; })()}
     </div>
     <div class="tgrid">
       <button class="ttile" id="lands"><span class="tic">${TICON.crown}</span><b>Journey</b><small>${inC ? `${worldCrowns()} of ${WORLD_TOTAL} crowns` : 'Campaign'}</small></button>
@@ -9767,7 +9960,8 @@ function title(){
   $('#new').onclick = () => inC ? (hasCampaign() ? newGameAsk() : startNewGame()) : goMode('campaign', 'new');   // NEW CAMPAIGN always replaces the whole campaign
   // v405: no Daily Run buttons any more
   { const pb = $('#pracb'); if(pb) pb.onclick = () => practiceMenu(); }   // v406
-  { const ob = $('#olb'); if(ob) ob.onclick = () => olHub(); }   // v464: always the friends screen; your matches are listed at the top   // v437 (v447: the friends hub)
+  { const ob = $('#olb'); if(ob) ob.onclick = () => olHub(); }
+  { const db = $('#dailyb'); if(db) db.onclick = () => dailyOpen(); }   // v472   // v464: always the friends screen; your matches are listed at the top   // v437 (v447: the friends hub)
   { const fb = $('#fgb'); if(fb) fb.onclick = () => fgGuide(); }   // v407
   setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
   $('#campaign-record').onclick = () => campaignRecord();
