@@ -3082,6 +3082,7 @@ const fxs = {
   trait:   () => { tone({f:440, f2:330, type:'square', dur:.18, vol:.03}); tone({f:330, f2:220, type:'square', dur:.22, vol:.03, at:.12}); },                         // Elite trait fires
   toll:    () => { tone({f:1568, type:'triangle', dur:.07, vol:.05}); tone({f:1175, type:'triangle', dur:.07, vol:.05, at:.08}); tone({f:880, f2:440, type:'triangle', dur:.22, vol:.05, at:.16}); },   // coins going out
   crumble: () => { noise({type:'lowpass', f:420, dur:.55, vol:.32}); tone({f:70, f2:38, type:'sine', dur:.5, vol:.12}); },                                             // stone giving way
+  charge:  () => { kit.kick(0, .35); noise({type:'bandpass', f:600, f2:2400, dur:.2, vol:.1, at:.04}); tone({f:220, f2:440, type:'square', dur:.16, vol:.035, at:.06}); },   // v470 a Pawn charges
   rally:   () => { kit.kick(0, .3); kit.kick(.14, .3); kit.kick(.28, .35); tone({f:196, f2:247, type:'square', dur:.2, vol:.03, at:.3}); },   // v404 marching drums
   arrow:   () => { noise({type:'highpass', f:1800, f2:900, dur:.18, vol:.12}); tone({f:520, f2:180, type:'sawtooth', dur:.12, vol:.03}); },   // v410 a volley
   altar:   () => { tone({f:784, type:'sine', dur:.5, vol:.05}); tone({f:1175, type:'sine', dur:.6, vol:.04, at:.08}); tone({f:1568, type:'sine', dur:.7, vol:.03, at:.16}); },   // v410 a blessing
@@ -3141,7 +3142,7 @@ const sfx = {
   hunger:() => { tone({f:58, f2:41, type:'sawtooth', dur:1.7, vol:0.07}); tone({f:87, f2:62, type:'sine', dur:1.9, vol:0.12}); tone({f:174, f2:123, type:'triangle', dur:1.2, vol:0.025, at:0.15});
     kit.hiss(0, 1.1, 0.07); kit.kick(0.55, 0.5); kit.kick(0.8, 0.35); kit.kick(1.55, 0.45); kit.kick(1.8, 0.3); },
 };
-const FX_KEY = new Set(['check', 'win', 'win2', 'lose', 'ambush', 'record', 'legendary', 'hunger', 'call', 'shield', 'blink', 'rally', 'bomb', 'fuse', 'crumble', 'arrow', 'altar', 'trait', 'toll']);
+const FX_KEY = new Set(['check', 'win', 'win2', 'lose', 'ambush', 'record', 'legendary', 'hunger', 'call', 'shield', 'blink', 'rally', 'charge', 'bomb', 'fuse', 'crumble', 'arrow', 'altar', 'trait', 'toll']);
 for(const obj of [sfx, fxs]) for(const k of Object.keys(obj)) if(typeof obj[k] === 'function'){ const f = obj[k]; obj[k] = function(...a){ if(fxMode === 'off' || (fxMode === 'key' && !FX_KEY.has(k))) return; return f.apply(this, a); }; }   // v469
 // v243: the screen darkens to red at the edges for a moment when the Hunger arrives (a gentle fade with reduced motion)
 function hungerFx(){ try{ document.body.classList.remove('hunger-fx'); void document.body.offsetWidth; document.body.classList.add('hunger-fx');
@@ -3776,7 +3777,7 @@ function landWalk(l, then, story){
 const LAND_THREAT = {
   street:  'Mind the red squares in this city: every crew charges a toll. And the bosses keep powder kegs for anyone who gets too close.',
   medieval:'The Iron Kingdom fights behind shields. Their walls have arrow slits: never stand under one alone. And their sappers carry siege powder now, so count the fuse.',
-  greek:   'The gods favor these champions. Some trade places in a blink, some march their whole phalanx at once. The altars bless whoever reaches them first, so be first.',
+  greek:   'The gods favor these champions. Some trade places in a blink, some raise a shield the moment you strike. The altars bless whoever reaches them first, so be first.',
   fantasy: 'The Road is thick with fog, and what hides in it bites. Out here, some things do not stay dead. Their Queens and Rooks ride in armor.',
   throne:  'The floor up there crumbles under armor, and the dead still keep their posts. Whatever you broke on the way, the throne builds back. Every officer up there wears armor.'};   // (v430: late armor)
 function landChapter(l, lines, after){   // v323: after = what happens once the Land card is tapped away (the very first game)
@@ -4116,7 +4117,7 @@ const FOE_POWERS = {
   blink: {name:'Blink',       icon:'⇄', first:3, every:4, uses:3, tip:'One of its threatened pieces trades places with a safe one of its own.'},
   rally: {name:'Rally',       icon:'⇡', first:3, every:4, uses:3, tip:'After its regular move, the enemy advances eligible Pawns one empty square together. Thralls stay put. No Pawn promotes or puts either King in check.'},   // v404
   bomb:  {name:'Powder Charge', icon:'✹', first:3, every:5, uses:2, tip:'Plants a charge on a square. It blows up 3 enemy moves later: the piece on it is destroyed and the pieces around it are thrown aside, yours and theirs.'}};
-const LAND_POWERS = {street:['call','bomb','shield','rally'], medieval:['shield','bomb','call','rally'], greek:['blink','call','shield','rally'], fantasy:['blink','bomb','call'], throne:['call','bomb','blink']};   // v404: + Rally   // v401: + Powder Charge
+const LAND_POWERS = {street:['call','bomb','shield'], medieval:['shield','bomb','call'], greek:['blink','call','shield'], fantasy:['blink','bomb','call'], throne:['call','bomb','blink']};   // v404: + Rally   // v401: + Powder Charge
 /* v398 OLD SAVES: a fight saved before v398 has no B.rv. Resuming it must not bolt the newer rules onto a fight
    already under way (powers firing at once, Ironclad armoring mid-fight, hazards and goals appearing). */
 const newRules = () => !!(B && B.rv);
@@ -7775,7 +7776,7 @@ const PRACTICE = [
   {id:'altar',   land:'greek',    name:'Temple altars',      desc:'The first piece to reach an altar gains 1 Armor. Race the enemy to them.'},
   {id:'toll',    land:'street',   name:'Toll squares',       desc:'Stopping on a red toll square costs $1 (only practice money here).'},
   {id:'traits',  land:'greek',    name:'Elite traits',       desc:'The enemy brings two random Elite traits.'},
-  {id:'powers',  land:'greek',    name:'Enemy powers',       desc:'The enemy brings a random power with its countdown: Backup, Shield Call, Blink or Rally.'},
+  {id:'powers',  land:'greek',    name:'Enemy powers',       desc:'The enemy brings a random power with its countdown: Backup, Shield Call or Blink.'},
   {id:'dead',    land:'throne',   name:'The dead rise',      desc:'Your first two captures rise again for the enemy. Watch the graves count down.'},
   {id:'goal',    land:'greek',    name:'Other ways to win',  desc:'Win by taking the marked piece or holding the ringed square, as well as by checkmate or score.'},
   {id:'free',    land:'arena',    name:'Free play',          desc:'Plain Crownfall: no extra rules, just you against the enemy.'}];
@@ -7820,7 +7821,7 @@ function practiceStart(id){
   if(L.id === 'altar') B.hz = {k:'altar', sq:free().filter(i => i >= 24 && i < 40).slice(0, 3), seen:{}, gone:[]};
   if(L.id === 'traits'){ const ks = Object.keys(ELITE_TRAITS).sort(() => Math.random() - .5); B.et = {id:ks[0], id2:ks[1], n:0, q:[]};
     if(ks[0] === 'ironclad' || ks[1] === 'ironclad') board.forEach(q => { if(q && q.side === 'en' && (q.t === 'Q' || q.t === 'R')) q.sh = Math.max(q.sh || 0, 1); }); }
-  if(L.id === 'powers') B.fp = {id:keys(['call', 'shield', 'blink', 'rally']), next:2, uses:0};
+  if(L.id === 'powers') B.fp = {id:keys(['call', 'shield', 'blink']), next:2, uses:0};   // v470: Rally retired
   if(L.id === 'dead') B.prac.undead = 2;
   if(L.id === 'goal') B.obj = Math.random() < .5 ? {k:'mark', id:board[0].id, t:'R'} : {k:'hold', sq:keys([27, 28, 35, 36]), n:0};
   B.aiRef = CFAI.material(B.board); B.startVal = enemyValue(B.board);
@@ -8489,12 +8490,13 @@ async function olJoin(id, rematch, here){
 const OL_BUILDS = {
   iron:   {name:'Iron Guard',  back:'RNBQKBNR', pawns:'11111111', armor:{Q:1}, lv:{}, pow:'shield', desc:'The standard army. Your Queen starts with 1 Armor.'},
   cavalry:{name:'Cavalry',     back:'NNBQKBNN', pawns:'11111111', armor:{N:1}, lv:{N:3}, pow:'blink', desc:'Four Knights and no Rooks. Your Knights start with 1 Armor and score at Lv.3.'},
-  storm:  {name:'Pawn Storm',  back:'RNBQKBNR', pawns:'11111111', armor:{}, pawnArmor:[3, 4], lv:{P:3}, pow:'rally', desc:'The standard army. Pawn captures score at Lv.3, and your d and e Pawns start with 1 Armor.'},
+  storm:  {name:'Pawn Storm',  back:'RNBQKBNR', pawns:'11111111', armor:{}, pawnArmor:[3, 4], lv:{P:3}, pow:'charge', desc:'The standard army. Pawn captures score at Lv.3, and your d and e Pawns start with 1 Armor.'},
   twin:   {name:'Twin Queens', back:'RNBQKQNR', pawns:'01111110', armor:{}, lv:{}, pow:'call', desc:'Two Queens, one Bishop and six Pawns.'}};
 const OL_POW = {
   shield:{name:'Shield Call', icon:'⛨', first:3, every:4, uses:2, tip:'Every 4 of its moves (2 times): its most valuable unarmored piece under attack gains 1 Armor.'},
   blink: {name:'Blink',       icon:'⇄', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): its most valuable piece under attack trades places with a safe, cheaper piece of its own.'},
   rally: {name:'Rally',       icon:'⇡', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): its Pawns step forward one empty square together. Never onto the last row, never giving check.'},
+  charge:{name:'Charge',      icon:'⇡', first:3, every:3, uses:4, tip:'Every 3 of its moves (4 times): one of its Pawns rushes 2 squares straight ahead, taking an unarmored piece on the landing square if one is there. It picks the best Pawn: a capture first, never a free Pawn for the other side, never onto the last row, never giving check.'},
   call:  {name:'Backup',      icon:'⚑', first:6, every:0, uses:1, tip:'Once, from its 6th move: two Pawns join the army on its 2nd or 3rd row, only on safe squares that don’t box in its own pieces or King. If there’s no such square yet, it waits.'}};
 const OL_BOARDS = {
   plain:  {name:'Open Arena'},
@@ -8564,6 +8566,7 @@ function olLastMove(){   // v458: step back to the opponent's last move on the b
 const OL_WHY = [
   [/^Shield Call/, '⛨', 'Shield Call', () => 'Iron Guard’s power: a piece under attack gains 1 Armor. Armor stops one hit.'],
   [/^Blink/, '⇄', 'Blink', () => 'Cavalry’s power: a threatened piece trades places with a safe, cheaper piece of its own side.'],
+  [/^Charge/, '⇡', 'Charge', () => 'Pawn Storm’s power: one Pawn rushes 2 squares straight ahead and takes an unarmored piece if one is on the landing square.'],
   [/^Rally/, '⇡', 'Rally', () => 'Pawn Storm’s power: Pawns step forward one empty square together.'],
   [/^Backup/, '⚑', 'Backup', () => 'Twin Queens’ power: two Pawns join the army on safe squares.'],
   [/^Arrows/, '➶', 'Arrow slit', () => (HAZARDS.medieval || {}).tip],
@@ -8637,7 +8640,7 @@ function olPowInfo(side){   // v456: tap a power to see what it does and when it
   const what = D.tip.replace(/^[^:]*:\s*/, '').replace(/\bits\b/g, mine ? 'your' : 'their');
   const when = usesLeft <= 0 ? 'It has been used up for this match.'
     : `It fires by itself after ${left === 1 ? `${who} next move` : `${left} more of ${who} moves`}${D.every ? `, then every ${D.every} moves after that` : ''}. ${usesLeft === 1 ? 'One use left' : usesLeft + ' uses left'}${mine ? '. You don’t need to tap anything.' : '.'}`;
-  const skip = P.id === 'shield' || P.id === 'blink' ? ' If nothing of ' + (mine ? 'yours' : 'theirs') + ' is under attack then, it waits and tries again after the next move.' : P.id === 'rally' ? ' If no Pawn can step, it waits and tries again after the next move.' : '';
+  const skip = P.id === 'shield' || P.id === 'blink' ? ' If nothing of ' + (mine ? 'yours' : 'theirs') + ' is under attack then, it waits and tries again after the next move.' : P.id === 'rally' || P.id === 'charge' ? ' If no Pawn can step, it waits and tries again after the next move.' : '';
   showTip(`<b>${D.icon} ${D.name}</b>${bl ? ` · ${olEsc(bl.name)}` : ''}<br>${what.charAt(0).toUpperCase() + what.slice(1)}<br><small>${when}${skip}</small>`);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.olpw[data-pw]'); if(b){ e.stopPropagation(); olPowInfo(b.dataset.pw); return; }
@@ -8680,7 +8683,7 @@ async function olPowerTick(side){
   const own = b.map((q, i) => q && q.side === side && q.t !== 'K' ? i : -1).filter(i => i >= 0);
   const hit = own.filter(i => foe.has(i)).sort((x, y) => val(b[y].t) - val(b[x].t) || olCi(x) - olCi(y));
   const whose = side === 'me' ? 'your' : olSolo() ? 'the computer’s' : 'your friend’s';
-  let at = -1, msg = '', swap = null; const rally = [];
+  let at = -1, msg = '', swap = null, chg = null; const rally = [];
   if(P.id === 'shield'){ const i = hit.find(i => !(b[i].sh > 0)); if(i != null){ b[i].sh = 1; at = i; msg = `Shield Call: ${whose} ${TYPE[b[i].t].name} gains Armor`; } }
   else if(P.id === 'blink'){
     for(const i of hit){ const safe = own.filter(j => j !== i && !foe.has(j) && val(b[j].t) < val(b[i].t)).sort((x, y) => olCi(x) - olCi(y));
@@ -8692,15 +8695,29 @@ async function olPowerTick(side){
     for(const i of pawns){ const to = i + dir; if(to < 8 || to >= 56 || b[to]) continue; const q = b[i]; b[to] = q; b[i] = null;
       if(inCheck(b, 'me') || inCheck(b, 'en')){ b[i] = q; b[to] = null; continue; } rally.push(to); }
     if(rally.length){ at = rally[0]; msg = `Rally: ${rally.length} of ${whose} Pawn${rally.length === 1 ? '' : 's'} step${rally.length === 1 ? 's' : ''} forward`; } }
+  else if(P.id === 'charge'){   // v470: one Pawn rushes 2 squares straight ahead and may take what's there
+    const dir = side === 'me' ? -8 : 8, adv = i => side === 'me' ? 7 - (i >> 3) : (i >> 3), pit = cfPits(); let best = -Infinity;
+    for(const i of own.filter(i => b[i].t === 'P')){ const to = i + 2 * dir; if(to < 8 || to >= 56 || b[i + dir]) continue;
+      const v = b[to]; if(v && (v.side === side || v.t === 'K' || v.sh > 0)) continue; if(!v && pit && pit.has(to)) continue;   // never into a hole
+      const nb = b.slice(); nb[to] = nb[i]; nb[i] = null; if(inCheck(nb, 'me') || inCheck(nb, 'en')) continue;
+      const hang = attacksOn(nb, opp).includes(to) && !attacksOn(nb, side).includes(to), gain = v ? val(v.t) : 0;
+      if(hang && gain < 1) continue;                                           // never a free Pawn for them
+      const sc = gain * 20 - (hang ? 5 : 0) + adv(to) * 2 - (olCi(i) & 7) * .01;
+      if(sc > best){ best = sc; chg = {f:i, t:to, v}; } }
+    if(chg){ at = chg.t; msg = `Charge: ${whose} Pawn ${chg.v ? `takes the ${TYPE[chg.v.t].name} on ${sqName(chg.t)}` : `rushes to ${sqName(chg.t)}`}`; } }
   else if(P.id === 'call'){ let n = 0;   // v457: the two Pawns go where they help, never where they wall in your own pieces
     for(let k = 0; k < 2; k++){ const i = olBackupSquare(b, side); if(i < 0) break;
       b[i] = side === 'me' ? {t:'P', side, id:uid++, e:null, sh:0} : {t:'P', side, id:uid++, sh:0}; n++; if(at < 0) at = i; rally.push(i); }
     if(n) msg = `Backup: ${n} Pawn${n === 1 ? '' : 's'} join ${whose} army`; }
   if(at < 0){ P.next = P.n + 1; olPowShow(); return; }   // nothing to do yet: it tries again on the next move
   P.uses++; P.next = D.every ? P.n + D.every : 999;
-  crSync(); logPos(msg, swap ? swap[0] : -1, at, 'fx', swap ? {mv:[[swap[0], swap[1]], [swap[1], swap[0]]]} : rally.length ? {rally} : null);
+  if(chg){ try{ const h = $('#hand'); if(h) h.textContent = msg; drawBoard(); try{ fxs.charge(); }catch(e){} await animateMove(chg.f, chg.t, chg.v ? 'lunge' : 'normal');
+      if(chg.v) shatter(chg.t, chg.v.t, chg.v.side, 0); }catch(e){}
+    b[chg.t] = b[chg.f]; b[chg.f] = null; if(chg.v && chg.v.side === 'en') B.caps = (B.caps || 0) + 1; }
+  crSync(); logPos(msg, swap ? swap[0] : chg ? chg.f : -1, at, 'fx', swap ? {mv:[[swap[0], swap[1]], [swap[1], swap[0]]]} : chg ? {mv:[[chg.f, chg.t]]} : rally.length ? {rally} : null);
   try{ const h = $('#hand'); if(h) h.textContent = msg;
     if(P.id === 'rally'){ await showRally(rally, msg, side === 'me' ? -8 : 8); }   // v455: march with drums
+    else if(chg){ drawBoard(); pop(at, D.name, side === 'me' ? 'fxg' : 'fxm'); }
     else { drawBoard(); pop(at, D.name, side === 'me' ? 'fxg' : 'fxm');
       if(P.id === 'blink' && swap) await swapFx(swap[0], swap[1]);
       else if(P.id === 'call'){ try{ fxs.call(); }catch(e){} await arriveFx(rally); }
@@ -10193,7 +10210,7 @@ function fullGuide(){
       <p>When an enemy <b>captures</b> one of your pieces, your score for the stage goes down by a share of the stage target: ${dmgRow} (never less than 10 / 20 / 20 / 30 / 50).</p>
       <p>Threats and checks don’t cost points, and your score can never fall below 0. Once a stage is won, it stays won.</p>`)}
     ${sec('Enemy powers, traits & hazards', `
-      <p><b>Powers:</b> from the Rival on, a named enemy has one power with a countdown in its tags. <b>Backup</b> calls in more pieces once (their squares are marked 3 moves early), <b>Shield Call</b> gives a threatened piece 1 Armor, and <b>Blink</b> trades a threatened piece with a safe one of its own, and <b>Rally</b> steps all its Pawns forward together. In Crown City only Circuit Bosses have one.</p>
+      <p><b>Powers:</b> from the Rival on, a named enemy has one power with a countdown in its tags. <b>Backup</b> calls in more pieces once (their squares are marked 3 moves early), <b>Shield Call</b> gives a threatened piece 1 Armor, and <b>Blink</b> trades a threatened piece with a safe one of its own. In Crown City only Circuit Bosses have one.</p>
       <p><b>Elite traits</b> (★): <b>Splitting</b> turns the first Queen or Rook you take into two lesser pieces, <b>Vengeful</b> armors a piece next to each capture you make, and <b>Ironclad</b> starts the Queen and Rooks with 1 Armor, <b>Hasty</b> lets its Pawns step two from any row, and <b>Vampiric</b> armors a piece of its each time it takes one of yours.</p>
       <p><b>Another way to win:</b> some fights add a goal on the bar. <b>Take ⌖</b> the marked piece, or <b>Hold</b> the ringed square at the end of 3 of your turns in a row. Checkmate and the score target still win too.</p>
       <p><b>New Game+</b> sharpens all of this: powers come sooner, Powder Charges burn faster, the dead rise sooner, boards get more hazard squares, and from New Game+ 3 an Elite has two traits.</p>

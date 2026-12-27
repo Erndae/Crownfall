@@ -22,5 +22,5 @@ E('foePowerTick()');
 assert.equal(E('B.log.length'),0);assert.equal(E('B.fp.uses'),0);
 // Vampiric: the capturing piece gains Armor, 4 times, up to 2 layers
 assert(src.includes("if(lost && nw && nw.side === 'en' && nw.t !== 'K' && etHas('vampiric') && (et.vn || 0) < 4 && (nw.sh || 0) < 2){ nw.sh = (nw.sh || 0) + 1;"));
-for(const k of ["hasty:   {name:'Hasty'","vampiric:{name:'Vampiric'","rally: {name:'Rally'","<b>Rally</b> steps all its Pawns","<b>Hasty</b> lets its Pawns","  rally:   () =>"]) assert(src.includes(k),k);
+for(const k of ["hasty:   {name:'Hasty'","vampiric:{name:'Vampiric'","rally: {name:'Rally'","<b>Hasty</b> lets its Pawns","  rally:   () =>"]) assert(src.includes(k),k);
 console.log('PASS: v404 Hasty (Pawns step two), Vampiric (capturer gains Armor), Rally (Pawns advance together, safely), rules text, version.');
