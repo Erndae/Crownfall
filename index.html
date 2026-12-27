@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=465"></script>
-<script src="piece-designs.js?v=465"></script>
-<script src="character-style.js?v=465"></script>
-<script src="campaign-opponents.js?v=465"></script>
-<script src="campaign-dialogue.js?v=465"></script>
-<link rel="stylesheet" href="character-style.css?v=465">
+<script src="gameplay-polish.js?v=466"></script>
+<script src="piece-designs.js?v=466"></script>
+<script src="character-style.js?v=466"></script>
+<script src="campaign-opponents.js?v=466"></script>
+<script src="campaign-dialogue.js?v=466"></script>
+<link rel="stylesheet" href="character-style.css?v=466">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=465">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=465">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=465">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=466">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=466">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=466">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=465">
-<link rel="stylesheet" href="ruler-style.css?v=465">
-<link rel="stylesheet" href="gameplay-polish.css?v=465">
-<link rel="stylesheet" href="storybook.css?v=465">
-<link rel="stylesheet" href="outfitter.css?v=465">
+<link rel="stylesheet" href="city-board.css?v=466">
+<link rel="stylesheet" href="ruler-style.css?v=466">
+<link rel="stylesheet" href="gameplay-polish.css?v=466">
+<link rel="stylesheet" href="storybook.css?v=466">
+<link rel="stylesheet" href="outfitter.css?v=466">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5753,7 +5753,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 465;
+const GAME_VERSION = 466;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8314,7 +8314,7 @@ function olSoloResult(){
 const OL_ABC = 'abcdefghjkmnpqrstuvwxyz23456789';
 function olNewId(){ const a = new Uint32Array(10); crypto.getRandomValues(a); return [...a].map(x => OL_ABC[x % OL_ABC.length]).join(''); }
 const olLink = id => location.origin + location.pathname + '?join=' + id;
-const olFail = e => /sign-in|ADMIN_ONLY|OPERATION_NOT_ALLOWED|CONFIGURATION/i.test(String(e && e.message)) ? 'Online play isn’t switched on yet. Try again later.' : /denied/i.test(String(e && e.message)) ? 'The match server said no. Try a new link.' : 'Couldn’t reach the match server. Check your connection and try again.';
+const olFail = e => (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'You’re offline. Friend matches need the internet; the campaign and Practice work without it.' : /sign-in|ADMIN_ONLY|OPERATION_NOT_ALLOWED|CONFIGURATION/i.test(String(e && e.message)) ? 'Online play isn’t switched on yet. Try again later.' : /denied/i.test(String(e && e.message)) ? 'The match server said no. Try a new link.' : 'Couldn’t reach the match server. Check your connection and try again.';
 function olStored(){ try{ const x = JSON.parse(localStorage.getItem(OL_KEY) || 'null'); return x && x.RUN && x.B && x.M && x.M.online ? x : null; }catch(e){ return null; } }
 const olOpen = () => { const x = olStored(); return x && !x.B.done && !x.M.result ? x : null; };
 function olLobby(){ try{ const x = JSON.parse(localStorage.getItem(OL_LOBBY_KEY) || 'null'); return x && x.id && Date.now() - x.at < 6 * 3600e3 ? x : null; }catch(e){ return null; } }
@@ -8612,7 +8612,7 @@ function olPowInfo(side){   // v456: tap a power to see what it does and when it
   showTip(`<b>${D.icon} ${D.name}</b>${bl ? ` · ${olEsc(bl.name)}` : ''}<br>${what.charAt(0).toUpperCase() + what.slice(1)}<br><small>${when}${skip}</small>`);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.olpw[data-pw]'); if(b){ e.stopPropagation(); olPowInfo(b.dataset.pw); return; }
-  const h = e.target.closest && e.target.closest('.olhvs small[data-bd]'); if(h && olOn()){ e.stopPropagation(); const k = MATCH.online.bd; showTip(`<b>${(OL_BOARDS[k] || {}).name || 'Arena'}</b><br>${olBoardTip(k)}`); } }, true);
+  const h = e.target.closest && !e.target.closest('#olRxT') && e.target.closest('.olhvs'); if(h && olOn()){   /* v466: the whole VS block, a bigger target */ e.stopPropagation(); const k = MATCH.online.bd; showTip(`<b>${(OL_BOARDS[k] || {}).name || 'Arena'}</b><br>${olBoardTip(k)}`); } }, true);
 function olPowShow(){ { const t = document.getElementById('olRxT'); if(t && !t.onclick) t.onclick = e => { e.stopPropagation(); olRxToggle(); }; }   // v451
   if(!olOn() || !B || !B.olPw) return; const a = document.getElementById('olPwMe'), b = document.getElementById('olPwEn'); if(a) a.innerHTML = olPowLine('me', B.olPw.me); if(b) b.innerHTML = olPowLine('en', B.olPw.en); }
 function olBackupSquare(b, side){   // v457: best empty square on the side's 2nd or 3rd row for a new Pawn, or -1
@@ -9209,7 +9209,8 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Play a friend</h2><div class="olhub"><p class="olmsg">Loading your friends…</p></div>`, null);
   m.classList.add('olmodal', 'olhubmodal');
   m.querySelector('#olno').onclick = () => m.remove();
-  let p; try{ p = await olProfile(); }catch(e){ m.querySelector('.olhub').innerHTML = `<p class="olmsg">${olEsc(olFail(e))}</p>`; return; }
+  let p; try{ p = await olProfile(); }catch(e){ const h = m.querySelector('.olhub'); if(!h) return; h.innerHTML = `<p class="olmsg">${olEsc(olFail(e))}</p><button class="btn" id="olretry">Try again</button><button class="btn ghost" id="olsolo2">Practice friend rules offline</button>`;
+    h.querySelector('#olretry').onclick = () => { m.remove(); olHub(); }; h.querySelector('#olsolo2').onclick = () => { m.remove(); olSoloStart(); }; return; }   // v466
   if(!p.name && olMatches().length){   // v464: played by link without a name yet: your matches first, the name only for adding friends
     const games = olMatches(), el = m.querySelector('.olhub'); if(!el) return;
     el.innerHTML = `<h3 class="olgh">Your matches</h3><div class="olgames">${games.map(g => `<button class="olgame" data-g="${olEsc(g.id)}"><span class="olcrest">${olPicHTML(g.s.M.online.oppPic, 'en')}</span><span class="olfrn"><b>Match vs your friend</b><small class="olturn">Checking…</small></span><span class="olgo" aria-hidden="true">›</span></button>`).join('')}</div>

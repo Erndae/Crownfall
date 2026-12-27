@@ -1453,3 +1453,8 @@ button.olpw{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:trans
 /* v462 small phones: power chips keep the countdown, code buttons stay on one line */
 @media (max-width:360px){.olpwc .olpw .pwn{display:none!important}.olpw{padding-left:6px;padding-right:6px}}
 .olcb .btn.olsm{white-space:nowrap;font-size:14px;padding:0 10px}
+/* v466 bigger tap areas (the visible size stays the same) */
+button.olpw{min-height:30px;display:inline-flex;align-items:center}
+.olhvs{cursor:pointer}
+#olname,#olpic2{min-height:32px;display:inline-flex;align-items:center}
+.play .pbar.goal-button{min-height:24px}
