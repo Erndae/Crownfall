@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=475"></script>
-<script src="piece-designs.js?v=475"></script>
-<script src="character-style.js?v=475"></script>
-<script src="campaign-opponents.js?v=475"></script>
-<script src="campaign-dialogue.js?v=475"></script>
-<link rel="stylesheet" href="character-style.css?v=475">
+<script src="gameplay-polish.js?v=476"></script>
+<script src="piece-designs.js?v=476"></script>
+<script src="character-style.js?v=476"></script>
+<script src="campaign-opponents.js?v=476"></script>
+<script src="campaign-dialogue.js?v=476"></script>
+<link rel="stylesheet" href="character-style.css?v=476">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=475">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=475">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=475">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=476">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=476">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=476">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=475">
-<link rel="stylesheet" href="ruler-style.css?v=475">
-<link rel="stylesheet" href="gameplay-polish.css?v=475">
-<link rel="stylesheet" href="storybook.css?v=475">
-<link rel="stylesheet" href="outfitter.css?v=475">
+<link rel="stylesheet" href="city-board.css?v=476">
+<link rel="stylesheet" href="ruler-style.css?v=476">
+<link rel="stylesheet" href="gameplay-polish.css?v=476">
+<link rel="stylesheet" href="storybook.css?v=476">
+<link rel="stylesheet" href="outfitter.css?v=476">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5765,7 +5765,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 475;
+const GAME_VERSION = 476;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8208,16 +8208,21 @@ function olPingMove(O){   // v458: no alert while your friend has this match ope
   const n = O.n; setTimeout(() => { try{ if(olOn() && MATCH.online === O && O.n === n && !MATCH.result && !olFriendHere()) olPing('move', olFriendSub(), O.id); }catch(e){} }, 45e3);
 }
 const olFriendHere = () => { try{ const s = OL.m && OL.m.seen && OL.m.seen[olOpp()]; return typeof s === 'number' && Date.now() + (OL.skew || 0) - s < 40e3; }catch(e){ return false; } };   // v458: they have this match open
+async function olGetSub(){   // v474: this phone's push address (needs alerts allowed), shared by match alerts and puzzle reminders
+  if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window) || Notification.permission !== 'granted') return null;
+  OL.vapid = OL_CFG.vapid;
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if(sub && sub.options && sub.options.applicationServerKey){ const a = new Uint8Array(sub.options.applicationServerKey), b = olB64(OL.vapid); if(a.length !== b.length || a.some((x, i) => x !== b[i])){ await sub.unsubscribe(); sub = null; } }
+  if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:olB64(OL.vapid)});
+  return sub.toJSON();
+}
 async function olPushSub(id, role){
   try{
     id = id || (olOn() && MATCH.online.id); role = role || (olOn() && MATCH.online.role);
-    if(!id || !role || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window) || Notification.permission !== 'granted') return false;
-    OL.vapid = OL_CFG.vapid;
-    const reg = await navigator.serviceWorker.ready;
-    let sub = await reg.pushManager.getSubscription();
-    if(sub && sub.options && sub.options.applicationServerKey){ const a = new Uint8Array(sub.options.applicationServerKey), b = olB64(OL.vapid); if(a.length !== b.length || a.some((x, i) => x !== b[i])){ await sub.unsubscribe(); sub = null; } }
-    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:olB64(OL.vapid)});
-    await olReq(`${id}/push/${role}`, 'PUT', sub.toJSON()); return true;
+    if(!id || !role) return false;
+    const sub = await olGetSub(); if(!sub) return false;
+    await olReq(`${id}/push/${role}`, 'PUT', sub); return true;
   }catch(e){ (window.__olErr = window.__olErr || []).push('push: ' + (e && e.message)); return false; }
 }
 function olNotifyTurn(text){
@@ -9075,7 +9080,7 @@ function olOpenFromAlert(id){
     if(olOn() && !MATCH.result){ showTip('<b>Your move in another match</b><br>Open Play a friend to switch.'); return; }
     if(olMatches().some(x => x.id === id)) olSwitch(id); }catch(e){}
 }
-try{ navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { const d = e.data || {}; if(d.olMatch) olOpenFromAlert(String(d.olMatch));
+try{ navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { const d = e.data || {}; if(d.olMatch === 'daily'){ if(!document.querySelector('.dpmodal')) dailyOpen(); return; } if(d.olMatch) olOpenFromAlert(String(d.olMatch));
   if(d.olPush && /waiting/.test(d.body || '')){ const id = String(d.olPush).replace(/^crownfall-/, ''), g = olMatches().find(x => x.id === id), f = g && (olMe().friends || {})[g.s.M.online.oppUid];
     if(g) showTip(`<b>${olEsc(f && f.name || 'Your friend')} is waiting on your move</b>${olOn() && MATCH.online.id === id ? '' : '<br>Open Play a friend to switch matches.'}`); return; }
   if(d.olPush){ const id = String(d.olPush).replace(/^crownfall-/, ''); if(!(olOn() && MATCH.online.id === id) && olMatches().some(g => g.id === id)){ const g = olMatches().find(x => x.id === id), u = g.s.M.online.oppUid, f = (olMe().friends || {})[u];
@@ -9250,9 +9255,49 @@ function dailySolved(k, tries){
   try{ localStorage.setItem(DAILY_KEY, JSON.stringify(s)); }catch(e){}
   if([3, 7, 14, 30, 50, 100, 365].includes(s.streak)) olFeed(`hit a ${s.streak}-day puzzle streak`);
   if(s.streak >= 7) try{ unlockAch('dp_week', false); }catch(e){}
+  if(dailyAlert().on) dailyAlertPost('daily-solved', {date:k}).catch(() => {});   // v474: no reminder today
   return s;
 }
 ACHS.push({id:'dp_week', name:'Daily Devotion', desc:'Solve the daily puzzle 7 days in a row.'});
+/* v474 DAILY REMINDER: optional. The phone tells the alert sender (Cloudflare) its push address, the hour and its time zone;
+   the sender reminds it once a day at that hour unless today's puzzle is already solved. */
+const DAILY_ALERT_KEY = 'crownfall-daily-alert';
+function dailyAlert(){ try{ const a = JSON.parse(localStorage.getItem(DAILY_ALERT_KEY) || 'null'); if(a && typeof a === 'object') return {on:!!a.on, hour:+a.hour >= 0 ? +a.hour : 9, sync:a.sync || ''}; }catch(e){} return {on:false, hour:9, sync:''}; }
+const dailyHourName = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+async function dailyAlertPost(kind, extra){
+  const url = olBase('push'), sub = await olGetSub(); if(!url || !sub) throw new Error('no push');
+  const st = dailyState(), r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({kind, sub, streak:st.streak, solved:st.last || '', ...(extra || {})}), keepalive:true});
+  if(!r.ok) throw new Error('sender ' + r.status);
+}
+async function dailyAlertSave(on, hour){   // returns '' when it worked, else what to tell the player
+  if(on){
+    if(olIOSBrowser()) return 'On iPhone, reminders only reach Crownfall opened from your Home Screen. Add it there first (Share, then Add to Home Screen).';
+    if(!('Notification' in window) || !('PushManager' in window)) return 'This browser can’t show reminders.';
+    if(Notification.permission === 'default'){ try{ await Notification.requestPermission(); }catch(e){} }
+    if(Notification.permission !== 'granted') return 'Alerts are off for Crownfall. Turn them on in your phone’s settings, then try again.';
+    try{ await dailyAlertPost('daily-set', {hour, tz:Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'}); }catch(e){ return 'Couldn’t reach the reminder service. Check your connection and try again.'; }
+  } else { try{ await dailyAlertPost('daily-off'); }catch(e){} }
+  try{ localStorage.setItem(DAILY_ALERT_KEY, JSON.stringify({on, hour, sync:dayKey()})); }catch(e){}
+  return '';
+}
+function dailyAlertSync(){   // once a day on opening: keeps the sender's copy of your streak and push address fresh
+  const a = dailyAlert(); if(!a.on || a.sync === dayKey()) return;
+  dailyAlertPost('daily-set', {hour:a.hour, tz:Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'}).then(() => { try{ localStorage.setItem(DAILY_ALERT_KEY, JSON.stringify({...a, sync:dayKey()})); }catch(e){} }).catch(() => {});
+}
+function dailyAlertPick(back){
+  const a = dailyAlert(); let hour = a.hour;
+  const m = modal(`<h2>Daily reminder</h2><p class="olmsg">Get a nudge each day when the new puzzle is waiting. It skips days you’ve already solved.</p>
+    <label class="dptime"><span>Remind me at</span><select id="dphour">${Array.from({length:17}, (_, i) => i + 6).map(h => `<option value="${h}"${h === hour ? ' selected' : ''}>${dailyHourName(h)}</option>`).join('')}</select></label>
+    <p class="olmsg dpamsg" role="status"></p>
+    <button class="btn" id="dpaon">${a.on ? 'Save' : 'Turn on reminders'}</button>${a.on ? '<button class="btn ghost" id="dpaoff">Turn off</button>' : ''}<button class="btn ghost" id="dpaback">Back</button>`, '#dpaback');
+  m.classList.add('olmodal');
+  const msg = m.querySelector('.dpamsg'), done = () => { m.remove(); if(back) back(); };
+  m.querySelector('#dphour').onchange = e => { hour = +e.target.value; };
+  m.querySelector('#dpaback').onclick = done;
+  m.querySelector('#dpaon').onclick = async e => { const b = e.currentTarget; b.disabled = true; msg.textContent = 'Setting it up…';
+    const err = await dailyAlertSave(true, hour); b.disabled = false; if(err){ msg.textContent = err; return; } msg.textContent = `On. See you at ${dailyHourName(hour)}.`; setTimeout(done, 900); };
+  const off = m.querySelector('#dpaoff'); if(off) off.onclick = async () => { await dailyAlertSave(false, hour); done(); };
+}
 function dailyOpen(){
   const k = dayKey(), P = dailyPuzzle(k), date = (() => { try{ return new Date().toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}); }catch(e){ return k; } })();
   const start = () => P.b.map(p => p && {...p}), firsts = new Set(CFAI.mateMoves(P.b, 'me', 2).map(([f, t]) => f * 64 + t));
@@ -9264,7 +9309,8 @@ function dailyOpen(){
     <p class="dpgoal" role="status">${again ? 'You solved today’s puzzle. Play it again, or come back tomorrow for a new one.' : 'Checkmate in 2. You move first.'}</p>
     <div class="dpbd"></div>
     ${P.armor ? '<p class="muted oltip dpnote">A number on a piece is its Armor: a hit knocks one layer off instead of taking it.</p>' : ''}
-    <div class="dpbtns"><button class="btn ghost olsm" id="dpreset">Start over</button><button class="btn ghost olsm" id="dphint">Hint</button></div>`, null);
+    <div class="dpbtns"><button class="btn ghost olsm" id="dpreset">Start over</button><button class="btn ghost olsm" id="dphint">Hint</button></div>
+    <button class="ollink2 dpalertbtn" id="dpalert">⏰ Daily reminder: ${dailyAlert().on ? dailyHourName(dailyAlert().hour) : 'off'}</button>`, null);
   m.classList.add('olmodal', 'dpmodal');
   const goal = m.querySelector('.dpgoal'), say = t => { goal.textContent = t; };
   m.querySelector('#olno').onclick = () => { m.remove(); try{ if(onTitle) title(); }catch(e){} };
@@ -9299,6 +9345,7 @@ function dailyOpen(){
     bt.querySelector('#dpdone').onclick = () => m.querySelector('#olno').click(); };
   m._b = () => b;   // (for tests)
   m.querySelector('#dpreset').onclick = () => { if(!solved) reset(); };
+  m.querySelector('#dpalert').onclick = () => { m.remove(); dailyAlertPick(dailyOpen); };
   m.querySelector('#dphint').onclick = () => { if(busy || solved) return; hint = true;
     const want = stage === 0 ? P.sol : (CFAI.mateMoves(b, 'me', 1)[0] || []);
     if(want.length){ sel = want[0]; draw(); say(`Hint: move the ${TYPE[b[want[0]].t].name} on ${sqName(want[0])}.`); } };
@@ -9611,6 +9658,7 @@ function olBoot(){
       if(olIOSBrowser()){ const m = modal(`<h2>Add a friend</h2><p class="olmsg">Your friend wants to play Crownfall with you! On iPhone, add them in the Crownfall app on your Home Screen so you get their challenges.</p><div class="olcode">${olCodeFmt(fc)}</div><ol class="olsteps"><li>Tap <b>Copy code</b>.</li><li>No Crownfall icon on your Home Screen yet? In Safari tap <b>Share → Add to Home Screen</b>.</li><li>Open Crownfall from your Home Screen, tap <b>Play a friend → Add a friend → Paste</b>.</li></ol><button class="btn" id="olcp">Copy code</button><button class="btn ghost" id="olno">Close</button>`, '#olno');
         m.classList.add('olmodal'); m.querySelector('#olcp').onclick = async e => { try{ await navigator.clipboard.writeText(olCodeFmt(fc)); e.currentTarget.textContent = 'Copied'; }catch(_){} }; return; }
       return olAddFriend(fc); }
+    if((q.get('match') || '') === 'daily'){ q.delete('match'); try{ history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }catch(e){} setTimeout(() => { try{ dailyOpen(); }catch(e){} }, 300); }   // v474: a puzzle reminder was tapped
     const mid = (q.get('match') || '').trim(); if(mid){ q.delete('match'); try{ history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }catch(e){} if(olMatches().some(g => g.id === mid)) return olSwitch(mid); }   // v451
     const x = olOpen(); if(x && x.M.active) return olResume();
     const l = olLobby(); if(l) return olHost(l);
@@ -9961,7 +10009,8 @@ function title(){
   // v405: no Daily Run buttons any more
   { const pb = $('#pracb'); if(pb) pb.onclick = () => practiceMenu(); }   // v406
   { const ob = $('#olb'); if(ob) ob.onclick = () => olHub(); }
-  { const db = $('#dailyb'); if(db) db.onclick = () => dailyOpen(); }   // v472   // v464: always the friends screen; your matches are listed at the top   // v437 (v447: the friends hub)
+  { const db = $('#dailyb'); if(db) db.onclick = () => dailyOpen(); }   // v472
+  try{ dailyAlertSync(); }catch(e){}   // v474   // v464: always the friends screen; your matches are listed at the top   // v437 (v447: the friends hub)
   { const fb = $('#fgb'); if(fb) fb.onclick = () => fgGuide(); }   // v407
   setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
   $('#campaign-record').onclick = () => campaignRecord();

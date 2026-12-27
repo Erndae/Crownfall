@@ -1570,3 +1570,5 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 #board .sq:has(>.pc) .hz-fx {opacity:.64}
 #board .sq:has(>.pc) .hz-hole {opacity:.85}
 #board .sq .hz-mark.toll {background:#2c2824d9;color:#f9e0ad;box-shadow:none;text-shadow:0 1px 1px #000}
+.dpalertbtn{display:block;margin:10px auto 0;font-size:14px}
+.dptime{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:15px}.dptime select{font:inherit;padding:6px 10px;border-radius:8px}

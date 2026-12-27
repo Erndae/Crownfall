@@ -2,3 +2,15 @@
 name = "crownfall-push"
 main = "crownfall-push.js"
 compatibility_date = "2024-12-01"
+
+# v474: daily puzzle reminders. One Durable Object keeps who wants a reminder and when; the cron checks every hour.
+[[durable_objects.bindings]]
+name = "DAILY"
+class_name = "DailyAlerts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DailyAlerts"]
+
+[triggers]
+crons = ["0 * * * *"]
