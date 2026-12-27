@@ -1495,3 +1495,35 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 .dpbtns{display:flex;gap:8px;justify-content:center;margin-top:10px}.dpnote{margin-top:6px}
 .dpgrid .olrq svg{width:88%;height:88%}
 @media (max-width:360px){.oltabs .olsm{font-size:12.5px;padding-left:4px;padding-right:4px;letter-spacing:0}}
+
+/* Painted terrain. One atlas supplies the playfield, fight review, board key and arena preview. */
+.hz-fx-crumble,.olbmini .hz.crumble {--terrain-position:0% 0%}
+.hz-hole,.hz-fx-pit {--terrain-position:50% 0%}
+.hz-fx-arrow,.olbmini .hz.arrow {--terrain-position:100% 0%}
+.hz-fx-altar,.olbmini .hz.altar {--terrain-position:0% 100%}
+.hz-fx-toll {--terrain-position:50% 100%}
+.hz-fx-fog {--terrain-position:100% 100%}
+
+#board .sq .hz-fx,#board .sq .hz-hole,.terrain-swatch,.olbmini i.hz:is(.arrow,.altar,.crumble) {
+  background-image:url("assets/arenas/terrain.webp");
+  background-position:var(--terrain-position);
+  background-size:300% 200%;
+  background-repeat:no-repeat;
+  background-color:transparent;
+  box-shadow:none;
+}
+#board .sq .hz-fx,#board .sq .hz-hole {
+  inset:2%; border-radius:2px; overflow:hidden; filter:none; pointer-events:none;
+  opacity:.91; box-shadow:inset 0 0 0 1px #2f271f7a;
+}
+#board .sq.d .hz-fx {filter:brightness(.8)}
+#board .sq:has(>.pc) .hz-fx,#board .sq:has(>.pc) .hz-hole {opacity:.67}
+#board .sq:nth-child(3n) .hz-fx-crumble,#board .sq:nth-child(3n) .hz-hole {transform:scaleX(-1)}
+#board .sq:nth-child(4n) .hz-fx-crumble {transform:rotate(180deg)}
+#board .sq .hz-mark.arrow,#board .sq .hz-mark.altar {opacity:0}
+#board .sq .hz-mark.toll {background:#412819;color:#fff1ce;box-shadow:0 0 0 1px #a78b61;line-height:1.08}
+#board .sq .fog-hid {color:#fff3d9;text-shadow:0 1px 3px #101622,0 0 3px #101622}
+.terrain-swatch {display:inline-block;width:26px;height:26px;border:1px solid #89785f;border-radius:3px}
+@media (prefers-reduced-motion:no-preference){
+  #board .hz-fx-arrow::after {top:7%;left:22%;height:5%;background:linear-gradient(90deg,transparent,#f6e4bf,transparent);clip-path:none}
+}
