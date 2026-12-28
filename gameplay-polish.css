@@ -1496,79 +1496,75 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 .dpgrid .olrq svg{width:88%;height:88%}
 @media (max-width:360px){.oltabs .olsm{font-size:12.5px;padding-left:4px;padding-right:4px;letter-spacing:0}}
 
-/* Painted terrain. One atlas supplies the playfield, fight review, board key and arena preview. */
-.hz-fx-crumble,.olbmini .hz.crumble {--terrain-position:0% 0%}
-.hz-hole,.hz-fx-pit {--terrain-position:50% 0%}
-.hz-fx-arrow,.olbmini .hz.arrow {--terrain-position:100% 0%}
-.hz-fx-altar,.olbmini .hz.altar {--terrain-position:0% 100%}
-.hz-fx-toll {--terrain-position:50% 100%}
-.hz-fx-fog {--terrain-position:100% 100%}
+/* Transparent inlays leave the grain and checker parity of every realm visible. */
+.hz-fx-crumble,.olbmini .hz.crumble {--engraving:0% 0%}
+.hz-hole,.hz-fx-pit {--engraving:33.3333% 0%}
+.hz-fx-arrow,.olbmini .hz.arrow {--engraving:66.6667% 0%}
+.hz-fx-altar,.olbmini .hz.altar {--engraving:100% 0%}
+.hz-fx-toll {--engraving:0% 50%}
+.hz-fx-fog {--engraving:33.3333% 50%}
+.green-light,.hz-fx-light {--engraving:66.6667% 50%}
+.vantage-mark,.hz-fx-vantage {--engraving:100% 50%}
+.banner-mark,.hz-fx-banner {--engraving:0% 100%}
+.dock-crate,.hz-fx-crate {--engraving:33.3333% 100%}
+.trapmk,.hz-fx-trap {--engraving:66.6667% 100%}
+.charge-mark,.hz-fx-charge {--engraving:100% 100%}
 
-#board .sq .hz-fx,#board .sq .hz-hole,.terrain-swatch,.olbmini i.hz:is(.arrow,.altar,.crumble) {
-  background-image:url("assets/arenas/terrain.webp");
-  background-position:var(--terrain-position);
-  background-size:300% 200%;
-  background-repeat:no-repeat;
-  background-color:transparent;
-  box-shadow:none;
+:is(#board,.loss-final) .sq :is(.hz-fx,.hz-hole,.banner-mark,.vantage-mark,.green-light,.dock-crate,.trapmk),
+:is(#board,.loss-final) .sq .charge-mark::before,.terrain-swatch,.olbmini i.hz:is(.arrow,.altar,.crumble)::before {
+  background:transparent url("assets/arenas/board-inlays.webp") var(--engraving) / 400% 300% no-repeat;
+  box-shadow:none; border:0; border-radius:0;
 }
-#board .sq .hz-fx,#board .sq .hz-hole {
-  inset:2%; border-radius:2px; overflow:hidden; filter:none; pointer-events:none;
-  opacity:.91; box-shadow:inset 0 0 0 1px #2f271f7a;
+:is(#board,.loss-final) .sq :is(.hz-fx,.hz-hole,.banner-mark,.vantage-mark,.green-light,.dock-crate,.trapmk) {
+  position:absolute; inset:0; width:auto; height:auto; pointer-events:none; clip-path:none;
+  filter:drop-shadow(0 .6px .3px #fff0cb88); opacity:1;
 }
-#board .sq.d .hz-fx {filter:brightness(.8)}
-#board .sq:has(>.pc) .hz-fx,#board .sq:has(>.pc) .hz-hole {opacity:.67}
-#board .sq:nth-child(3n) .hz-fx-crumble,#board .sq:nth-child(3n) .hz-hole {transform:scaleX(-1)}
-#board .sq:nth-child(4n) .hz-fx-crumble {transform:rotate(180deg)}
-#board .sq .hz-mark.arrow,#board .sq .hz-mark.altar {opacity:0}
-#board .sq .hz-mark.toll {background:#412819;color:#fff1ce;box-shadow:0 0 0 1px #a78b61;line-height:1.08}
-#board .sq .fog-hid {color:#fff3d9;text-shadow:0 1px 3px #101622,0 0 3px #101622}
-.terrain-swatch {display:inline-block;width:26px;height:26px;border:1px solid #89785f;border-radius:3px}
+:is(#board,.loss-final) .sq .hz-fx-fog {opacity:.82;filter:drop-shadow(0 1px 1px #34465a77)}
+:is(#board,.loss-final) .sq .hz-fx-crumble {inset:-7%; clip-path:inset(6%)}
+:is(#board,.loss-final) .sq:nth-child(3n) .hz-fx-crumble,:is(#board,.loss-final) .sq:nth-child(3n) .hz-hole {transform:scaleX(-1)}
+:is(#board,.loss-final) .sq:nth-child(4n + 1) .hz-fx-crumble {transform:rotate(90deg)}
+:is(#board,.loss-final) .sq .hz-hole {inset:-4%;filter:drop-shadow(0 1px .6px #f1d5ac)}
+:is(#board,.loss-final) .sq:has(>.pc) :is(.hz-fx-altar,.hz-fx-arrow,.green-light,.banner-mark,.vantage-mark,.dock-crate,.trapmk) {
+  inset:42% -2% -2% 42%; z-index:3;
+}
+:is(#board,.loss-final) .sq:has(>.pc) :is(.hz-fx-crumble,.hz-hole,.hz-fx-fog,.hz-fx-toll) {opacity:.74}
+:is(#board,.loss-final) .sq .hz-mark.arrow,:is(#board,.loss-final) .sq .hz-mark.altar {opacity:0}
+:is(#board,.loss-final) .sq .hz-mark.toll {color:#fff1cf;background:#39291ee6;box-shadow:none}
+:is(#board,.loss-final) .sq .fog-hid {color:#fff3d9;text-shadow:0 1px 3px #101622,0 0 3px #101622}
+:is(#board,.loss-final) .sq:has(.green-light,.vantage-mark,.dock-crate,.banner-mark):not(.sel,.threat,.chk,.chariot-lane,.preview-target) {outline:none}
+:is(#board,.loss-final) .sq .trapmk::after {content:none}
+:is(#board,.loss-final) .sq .charge-mark {font-size:0;animation:none; text-shadow:none}
+:is(#board,.loss-final) .sq .charge-mark::before {content:""; position:absolute; inset:0; pointer-events:none}
+:is(#board,.loss-final) .sq:has(>.pc) .charge-mark::before {inset:38% 42% 0 0}
+:is(#board,.loss-final) .sq .charge-mark b {color:#ffe3c4;background:#542c23;box-shadow:0 0 0 1px #dfa477}
+:is(#board,.loss-final) .sq.blastzone {box-shadow:inset 0 0 0 2px #ad5539,inset 0 0 0 3px #f1d49b88}
+:is(#board,.loss-final) .sq.objsq,.bridge-dialog .bridge-board .bridge-cell.sq.goal:not(.sel) {
+  box-shadow:inset 0 0 0 1px #4e3b26,inset 0 0 0 3px #c6a063,inset 0 0 0 4px #534837;
+}
+:is(#board,.loss-final) .sq.chariot-lane {outline:2px dashed #a46b2f;outline-offset:-3px}
+:is(#board,.loss-final) .sq.grave .grave-mark svg {filter:grayscale(.8) drop-shadow(0 1px 1px #3e342e);opacity:.46}
+:is(#board,.loss-final) .sq.grave .grave-mark b {animation:none;box-shadow:0 0 0 1px currentColor}
+.terrain-swatch {display:inline-block;width:28px;height:28px}
+.olbmini i.lt,.olbmini i.hz:is(.arrow,.altar,.crumble) {background:var(--board-pale,#d9cfb3);box-shadow:none}
+.olbmini i.dk,.olbmini i.dk.hz:is(.arrow,.altar,.crumble) {background:var(--board-deep,#6f86a3)}
+.olbmini i.hz::before {content:"";position:absolute;inset:0}
 @media (prefers-reduced-motion:no-preference){
-  #board .hz-fx-arrow::after {top:7%;left:22%;height:5%;background:linear-gradient(90deg,transparent,#f6e4bf,transparent);clip-path:none}
+  :is(#board,.loss-final) .sq .banner-mark {animation:pennant-wave 3s ease-in-out infinite}
+  :is(#board,.loss-final) .sq :is(.green-light,.vantage-mark) {animation:beacon-lift 3.4s ease-in-out infinite}
+  :is(#board,.loss-final) .sq .dock-crate {animation:crate-settle 4.5s ease-in-out infinite}
+  #board .hz-fx-arrow::after {top:45%;left:38%;width:24%;height:4%;background:linear-gradient(90deg,transparent,#f6e4bf,transparent);clip-path:none}
 }
 
-/* v475 · Inlaid terrain. The atlas supplies relief and painted detail; the
-   existing light/dark land tile supplies the material and color. No tile frames. */
-#board .sq .hz-fx,#board .sq .hz-hole {
-  inset:0;
-  border-radius:0;
-  box-shadow:none;
-  -webkit-mask-image:radial-gradient(ellipse 76% 76% at center,#000 48%,#000e 66%,transparent 98%);
-  mask-image:radial-gradient(ellipse 76% 76% at center,#000 48%,#000e 66%,transparent 98%);
-  mix-blend-mode:luminosity;
-  opacity:.84;
-  filter:grayscale(.4) brightness(1.16) contrast(1.05);
+.loss-final .sq {position:relative;isolation:isolate}
+.loss-final .sq.l {background-color:var(--board-pale);background-image:var(--realm-grain)}
+.loss-final .sq.d {background-color:var(--board-deep);background-image:var(--realm-grain)}
+.loss-final .hz-mark,.loss-final .charge-mark {position:absolute;right:0;bottom:0}
+.loss-final .hz-mark.toll {font:600 9px system-ui}
+.loss-final .charge-mark {inset:0}
+.loss-final .charge-mark b {position:absolute;top:1px;right:1px;font:700 9px system-ui}
+:is(#board,.loss-final) .sq:has(>.pc) .hz-fx-crumble {inset:24% -8% -7% 28%;opacity:.95}
+@media (prefers-reduced-motion:no-preference){
+  #board .sq .hz-fx-crumble::after {width:3%;height:4%;border-radius:60% 20% 60% 35%;box-shadow:3px 2px #76664f}
 }
-#board .sq.d .hz-fx {filter:grayscale(.4) brightness(.68) contrast(1.16);opacity:.88}
-#board .sq .hz-fx-crumble {
-  -webkit-mask-image:radial-gradient(ellipse 90% 90% at center,#000 56%,#000e 76%,transparent 100%);
-  mask-image:radial-gradient(ellipse 90% 90% at center,#000 56%,#000e 76%,transparent 100%);
-}
-#board .sq .hz-hole {
-  mix-blend-mode:multiply;
-  filter:grayscale(.72) contrast(1.12) brightness(1.15);
-  opacity:1;
-  -webkit-mask-image:radial-gradient(ellipse 74% 74% at center,#000 49%,#000e 67%,transparent 100%);
-  mask-image:radial-gradient(ellipse 74% 74% at center,#000 49%,#000e 67%,transparent 100%);
-}
-#board .sq.d .hz-hole {filter:grayscale(.75) contrast(1.12) brightness(1.24)}
-#board .sq .hz-fx-arrow {opacity:.9}
-#board .sq.d .hz-fx-arrow {opacity:.95}
-#board .sq .hz-fx-altar,#board .sq .hz-fx-toll {
-  mix-blend-mode:luminosity;
-  -webkit-mask-image:radial-gradient(ellipse 70% 70% at center,#000 51%,#000e 70%,transparent 98%);
-  mask-image:radial-gradient(ellipse 70% 70% at center,#000 51%,#000e 70%,transparent 98%);
-}
-#board .sq .hz-fx-fog,#board .sq.d .hz-fx-fog {
-  mix-blend-mode:screen;
-  opacity:.67;
-  filter:grayscale(.62) brightness(.9);
-  -webkit-mask-image:radial-gradient(ellipse 85% 85% at center,#000 40%,#000a 65%,transparent 100%);
-  mask-image:radial-gradient(ellipse 85% 85% at center,#000 40%,#000a 65%,transparent 100%);
-}
-#board .sq:has(>.pc) .hz-fx {opacity:.64}
-#board .sq:has(>.pc) .hz-hole {opacity:.85}
-#board .sq .hz-mark.toll {background:#2c2824d9;color:#f9e0ad;box-shadow:none;text-shadow:0 1px 1px #000}
 .dpalertbtn{display:block;margin:10px auto 0;font-size:14px}
 .dptime{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:15px}.dptime select{font:inherit;padding:6px 10px;border-radius:8px}

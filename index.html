@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=476"></script>
-<script src="piece-designs.js?v=476"></script>
-<script src="character-style.js?v=476"></script>
-<script src="campaign-opponents.js?v=476"></script>
-<script src="campaign-dialogue.js?v=476"></script>
-<link rel="stylesheet" href="character-style.css?v=476">
+<script src="gameplay-polish.js?v=477"></script>
+<script src="piece-designs.js?v=477"></script>
+<script src="character-style.js?v=477"></script>
+<script src="campaign-opponents.js?v=477"></script>
+<script src="campaign-dialogue.js?v=477"></script>
+<link rel="stylesheet" href="character-style.css?v=477">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=476">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=476">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=476">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=477">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=477">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=477">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=476">
-<link rel="stylesheet" href="ruler-style.css?v=476">
-<link rel="stylesheet" href="gameplay-polish.css?v=476">
-<link rel="stylesheet" href="storybook.css?v=476">
-<link rel="stylesheet" href="outfitter.css?v=476">
+<link rel="stylesheet" href="city-board.css?v=477">
+<link rel="stylesheet" href="ruler-style.css?v=477">
+<link rel="stylesheet" href="gameplay-polish.css?v=477">
+<link rel="stylesheet" href="storybook.css?v=477">
+<link rel="stylesheet" href="outfitter.css?v=477">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5765,7 +5765,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 476;
+const GAME_VERSION = 477;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7043,6 +7043,7 @@ function attackSquares(b, i){
 function attacksOn(b, side){ const s = new Set(); b.forEach((p,i) => { if(p && p.side === side) attackSquares(b, i).forEach(x => s.add(x)); }); return [...s]; }
 const posKey = b => b.map(p => p ? (p.side === 'me' ? p.t : p.t.toLowerCase()) : '.').join('');
 const sqName = i => 'abcdefgh'[i%8] + (8 - Math.floor(i/8));
+const FLOOR_ITEMS = {lights:'green-light', vantage:'vantage-mark', banner:'banner-mark', crates:'dock-crate', trapSq:'trapmk'};
 function logPos(note, f, t, kind, x){
   if(!B) return; B.log = B.log || [];
   const e = {}, sh = {}; B.board.forEach((p,i) => { if(p && p.e) e[i] = p.e; if(p && p.sh > 0) sh[i] = p.sh; });
@@ -7050,6 +7051,9 @@ function logPos(note, f, t, kind, x){
   let hz = null; try{ if(hzOn()){ const q = []; for(let i = 0; i < 64; i++) if(hzActive(i)) q.push(i); const pits = cfPits(); if(q.length || pits?.size) hz = {k:B.hz.k, q}; if(pits?.size) hz.pits = [...pits]; } }catch(err){}
   let ch = null; try{ const bl = bombList(); if(bl.length) ch = bl.map(bm => [bm.sq, bombLeft(bm)]); }catch(err){}
   B.log.push({s: posKey(B.board), e, sh, hz, ch, x: x || null, f: f ?? -1, t: t ?? -1, n: note, k: kind || ''});
+  const items = {};
+  for(const key of Object.keys(FLOOR_ITEMS)) if(B[key]?.length) items[key] = [...B[key]];
+  if(Object.keys(items).length) B.log[B.log.length - 1].items = items;
   if(B.log.length > 400) B.log.shift();
   try{ olExplain(B.log[B.log.length - 1]); }catch(err){}
   try{ if(note && kind && !/^(Start of the round|Crown Match|Initiative)/.test(note)){ let sr = document.getElementById('srLive'); if(!sr){ sr = document.createElement('div'); sr.id = 'srLive'; sr.className = 'sr-only'; sr.setAttribute('aria-live', 'polite'); document.body.appendChild(sr); } sr.textContent = note; } }catch(err){}   // v469: read moves aloud   // v459/v460: a small board card says what just happened (every mode)
@@ -7784,7 +7788,7 @@ const PRACTICE = [
   {id:'fog',     land:'fantasy',  name:'Fog',                desc:'Enemy pieces in the fog stay hidden until one of your pieces is next to them.'},
   {id:'arrow',   land:'medieval', name:'Arrow slits',        desc:'A piece that stops on an arrow slit with no friend next to it is shot. Keep your pieces together.'},
   {id:'altar',   land:'greek',    name:'Temple altars',      desc:'The first piece to reach an altar gains 1 Armor. Race the enemy to them.'},
-  {id:'toll',    land:'street',   name:'Toll squares',       desc:'Stopping on a coin plate costs $1 (only practice money here).'},
+  {id:'toll',    land:'street',   name:'Toll squares',       desc:'Stopping on a stamped coin costs $1 (only practice money here).'},
   {id:'traits',  land:'greek',    name:'Elite traits',       desc:'The enemy brings two random Elite traits.'},
   {id:'powers',  land:'greek',    name:'Enemy powers',       desc:'The enemy brings a random power with its countdown: Backup, Shield Call or Blink.'},
   {id:'dead',    land:'throne',   name:'The dead rise',      desc:'Your first two captures rise again for the enemy. Watch the graves count down.'},
@@ -12037,7 +12041,11 @@ async function commitMovePreview(){
   movePreview=null;pieceInfo(null);await doMove(preview.from,preview.to);
 }
 function lossHTML(review){const esc=CrownfallPolish.escape;return `<div class="loss-review"><b>${esc(review.title)}</b><p>${esc(review.tip)}</p>${review.note?`<p class="last-turn">Last exchange: ${esc(review.note)}</p>`:''}</div>`;}
-function lossBoardHTML(log){const sn=log?.at(-1);if(!sn?.s)return '';let html='';for(let i=0;i<64;i++){const ch=sn.s[i],me=ch&&ch===ch.toUpperCase();html+=`<div class="sq ${(Math.floor(i/8)+i%8)%2?'d':'l'}${i===sn.t?' lastte':''}">${ch&&ch!=='.'?pieceSVG(ch.toUpperCase(),me?'me':'en'):''}</div>`;}return `<details><summary>Review final position</summary><div class="board loss-final">${html}</div></details>`;}
+function lossBoardHTML(log){
+  const snap = log?.at(-1);
+  if(!snap?.s) return '';
+  return `<details><summary>Review final position</summary><div class="board loss-final">${snapshotBoardHTML(snap, false)}</div></details>`;
+}
 function captureBonusText(score){
   const sources = new Set(['ench','gear','circuit','card','relic','combo','charge','counter','army','synergy','mythic','mutation','legend']);
   const names = {circuit:'Rooftop bonus', combo:'Capture streak', charge:'Charge'};
@@ -12131,12 +12139,12 @@ function drawBoard(){
     if(p?.thrall && p.side === 'en'){ cls.push('thrall'); inner += '<span class="thrall-mark" role="img" aria-label="Thrall: risen from the dead. Worth no points. Take it again and it stays down" title="Thrall"></span>'; }   // v282
     if(p?.side === 'en' && B.guardIds?.includes(p.id)) inner += '<span class="guard-mark" role="img" aria-label="Marked defender: remove to unlock score victory" title="Marked defender">⛨</span>';
     if(p && p.sh > 0){ const off = p.t !== 'K' && checksKing(displayBoard, i) && !armorHolds(displayBoard, i); inner += `<span class="shd${off ? ' off' : ''}"${off ? ' title="Capturing this piece is the only way out of check, so its Armor can’t hold"' : ''}>${p.sh}</span>`; }   // beta 4
-    if((B.banner || []).includes(i)) inner += bonusWords('<span class="banner-mark" role="img" aria-label="Royal banner: your piece gains 1 Tactic and 1 Armor; enemy entry costs you 1 Tactic. Pawns cannot raise it"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#2a2208" stroke="#0d0d0d" stroke-width="2"/><path d="M14 30V10" stroke="#f3e6c0" stroke-width="2.4" stroke-linecap="round"/><path d="M15 11H28L24.5 15.5L28 20H15Z" fill="#ffd23d" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/></svg></span>');
-    if((B.vantage || []).includes(i)) inner += bonusWords('<span class="vantage-mark" role="img" aria-label="Vantage point: any of your pieces except a pawn gains 1 Tactic; an enemy piece there first costs you 1 swap"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#0c2a2a" stroke="#0d0d0d" stroke-width="2"/><path d="M12 26L11 15L16 19L20 12L24 19L29 15L28 26Z" fill="#19e3c9" stroke="#06201d" stroke-width="1.6" stroke-linejoin="round"/></svg></span>');
+    if((B.banner || []).includes(i)) inner += bonusWords('<span class="banner-mark" role="img" aria-label="Royal banner: your piece gains 1 Tactic and 1 Armor; enemy entry costs you 1 Tactic. Pawns cannot raise it"></span>');
+    if((B.vantage || []).includes(i)) inner += bonusWords('<span class="vantage-mark" role="img" aria-label="Vantage point: any of your pieces except a pawn gains 1 Tactic; an enemy piece there first costs you 1 swap"></span>');
     if(bountyOn(p)) inner += '<span class="bounty-mark" role="img" aria-label="Bounty: capture it for double score and cash; its captures cost you 1 swap">$</span>';
-    if((B.lights || []).includes(i)) inner += '<span class="green-light" role="img" aria-label="Green light: you gain 1 move; enemy entry costs you 1 move" title="Green light · you +1 move / enemy −1 move to you"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#0f2a1c" stroke="#0d0d0d" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="#3ddc84"/><path d="M15 21L20 14L25 21M20 14.500V27" fill="none" stroke="#0d2a1a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-    if((B.crates || []).includes(i)) inner += '<span class="dock-crate" role="img" aria-label="Supply crate: any piece except a pawn opens it for supplies; an enemy piece there first gains Armor" title="Supply crate"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10L28 7L35 12V32L12 35L6 29Z" fill="#9e713e" stroke="#30271e" stroke-width="2"/><path d="M6 10L12 15L35 12M12 15V35M15 18L31 30M31 16L15 31" fill="none" stroke="#dfb777" stroke-width="2"/><path d="M24 17L30 28H18Z" fill="#221d1b"/><path d="M24 21V24M24 25V26" stroke="#f4c361" stroke-width="1.5"/></svg></span>';
-    if(B.trapSq && B.trapSq.includes(i)) inner += '<span class="trapmk"></span>';
+    if((B.lights || []).includes(i)) inner += '<span class="green-light" role="img" aria-label="Green light: you gain 1 move; enemy entry costs you 1 move" title="Green light · you +1 move / enemy −1 move to you"></span>';
+    if((B.crates || []).includes(i)) inner += '<span class="dock-crate" role="img" aria-label="Supply crate: any piece except a pawn opens it for supplies; an enemy piece there first gains Armor" title="Supply crate"></span>';
+    if(B.trapSq && B.trapSq.includes(i)) inner += '<span class="trapmk" role="img" aria-label="Trap"></span>';
     if(trapMode && (!p || p.side === 'me') && !(B.trapSq || []).includes(i)) inner += '<span class="ring trapring"></span>';
     if(p && (eList(p.e).length > 1 || eList(p.e).some(x => !MAT[x]))) inner += `<span class="edots">${eList(p.e).map(x => `<i style="background:${ENCH[x].col}"></i>`).join('')}</span>`;
     if(swapMode && swapA !== null && p && p.side === 'me' && i !== swapA){ const [r1,c1] = rc(swapA); if(Math.max(Math.abs(r1-r),Math.abs(c1-c)) === 1) inner += '<span class="ring"></span>'; }
@@ -12252,16 +12260,11 @@ function toggleSwap(){
    Tap an empty marked square for its reminder, tap a marked or Armored enemy to read it in the info bar, or open the
    Board key button in the idle info bar for the whole list. Nothing here changes the rules. */
 const BK_ICON = {thrall:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="#7dffa0"/><circle cx="10" cy="10" r="8.5" fill="none" stroke="#7dffa0" stroke-opacity=".45" stroke-width="2"/></svg>', 
-  light:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#0f2a1c" stroke="#0d0d0d" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="#3ddc84"/><path d="M15 21L20 14L25 21M20 14.5V27" fill="none" stroke="#0d2a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  crate:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 11H33V31H7Z" fill="#ffb347" stroke="#0d0d0d" stroke-width="2.5"/><path d="M9 13L31 29M31 13L9 29M7 21H33" stroke="#0d0d0d" stroke-width="2.5"/></svg>',
-  vantage:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#0c2a2a" stroke="#0d0d0d" stroke-width="2"/><path d="M12 26L11 15L16 19L20 12L24 19L29 15L28 26Z" fill="#19e3c9" stroke="#06201d" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   bounty:'<span class="bk-glyph" style="color:#ffe14d;font-weight:800">$</span>',
-  banner:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#2a2208" stroke="#0d0d0d" stroke-width="2"/><path d="M14 30V10" stroke="#f3e6c0" stroke-width="2.4" stroke-linecap="round"/><path d="M15 11H28L24.5 15.5L28 20H15Z" fill="#ffd23d" stroke="#3a2a00" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   guard:'<span class="bk-glyph" style="color:#ff5a72">⛨</span>',
   armor:'<span class="bk-glyph" style="color:#6fb7ff">⛊</span>',
-  trap:'<span class="bk-glyph" style="color:#ffd23d">✸</span>',
   grave:'<span class="bk-glyph" style="color:#7dffa0">✝</span>', backup:'<span class="bk-glyph" style="color:#ff9a4a">⚑</span>',
-  power:'<span class="bk-glyph" style="color:#ffd9a0">⚡</span>', charge:'<span class="bk-glyph" style="color:#ff6a2a">✹</span>', trait:'<span class="bk-glyph" style="color:#c9a2ff">★</span>',
+  power:'<span class="bk-glyph" style="color:#ffd9a0">⚡</span>', trait:'<span class="bk-glyph" style="color:#c9a2ff">★</span>',
   mark:'<span class="bk-glyph" style="color:#ffd34a">⌖</span>', hold:'<span class="bk-glyph" style="color:#ffd34a">◎</span>',
 
 };
@@ -12288,7 +12291,7 @@ function boardMarks(){
   if(B.board.some(p => p && p.sh > 0)) out.push({k:'armor', name:'Armor', text:'A shield with a number on a piece. It <b>blocks that many captures</b> against the piece. A piece giving check keeps its Armor: hitting it breaks one layer and <b>knocks it back</b> out of check, to the nearest open square.'});
   return out;
 }
-for(const kind of [...Object.keys(HZ_NAME), 'pit']){
+for(const kind of [...Object.keys(HZ_NAME), 'pit', 'light', 'vantage', 'banner', 'crate', 'trap', 'charge']){
   BK_ICON[kind] = `<span class="terrain-swatch hz-fx-${kind}" aria-hidden="true"></span>`;
 }
 function markRow(mark, title=mark.name){
@@ -16238,7 +16241,9 @@ function addPeek(m, log){
   };
 }
 function drawSnap(sn){
-  const el = $('#board'); if(!el || !sn) return;
+  const el = $('#board'); if(el && sn) el.innerHTML = snapshotBoardHTML(sn, true);
+}
+function snapshotBoardHTML(sn, showEffects){
   let h = '';
   for(let i=0;i<64;i++){ const [r,c] = rc(i), ch = sn.s[i];
     const cls = ['sq', (r+c)%2 ? 'd' : 'l'];
@@ -16250,6 +16255,9 @@ function drawSnap(sn){
     if(sn.hz && sn.hz.q.includes(i)){ const k = sn.hz.k; cls.push('hz-' + k); inner = `<span class="hz-fx hz-fx-${k}" aria-hidden="true"></span>` + inner;
       const mk = {toll:'<span class="hz-mark toll">−$1</span>', arrow:'<span class="hz-mark arrow">➶</span>', altar:'<span class="hz-mark altar">✦</span>', crumble:'<span class="hz-mark crack"></span>'}[k]; if(mk) inner += mk; }
     if(sn.hz?.pits?.includes(i)){ cls.push('hz-pit'); inner = '<span class="hz-hole" aria-hidden="true"></span>' + inner; }
+    for(const [key, clsName] of Object.entries(FLOOR_ITEMS)){
+      if(sn.items?.[key]?.includes(i)) inner += `<span class="${clsName}" aria-hidden="true"></span>`;
+    }
     if(sn.ch){ for(const [q, left] of sn.ch) if(q === i){ cls.push('charge'); inner += `<span class="charge-mark" role="img" aria-label="Powder Charge: blows up in ${left}">✹<b>${left}</b></span>`; } }
     if(sn.sh && sn.sh[i] > 0) inner += `<span class="shd">${sn.sh[i]}</span>`;
     if(sn.x?.rally){
@@ -16261,10 +16269,10 @@ function drawSnap(sn){
     if(c === 0) inner += `<span class="coord">${8-r}</span>`;
     h += `<div class="${cls.join(' ')}">${inner}</div>`; }
   const snapMv = (sn.x && (sn.x.mv || (sn.x.bl && sn.x.bl.mv))) || [];   // v433: blast throws and Blink swaps
-  if(snapMv.length){ const ctr = i => { const [r, c] = rc(i); return [c + .5, r + .5]; };   // arrows from where each thrown piece stood to where it landed
+  if(showEffects && snapMv.length){ const ctr = i => { const [r, c] = rc(i); return [c + .5, r + .5]; };   // arrows from where each thrown piece stood to where it landed
     h += `<svg class="snap-arrows" viewBox="0 0 8 8" aria-hidden="true">${snapMv.map(([a, b]) => { const [x1, y1] = ctr(a), [x2, y2] = ctr(b), d = Math.hypot(x2 - x1, y2 - y1) || 1, k = .34 / d;
       return `<line x1="${x1}" y1="${y1}" x2="${x2 - (x2 - x1) * k}" y2="${y2 - (y2 - y1) * k}" marker-end="url(#snapHead)"/>`; }).join('')}<defs><marker id="snapHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a3c"/></marker></defs></svg>`; }
-  el.innerHTML = h;
+  return h;
 }
 const MAX_LIVES_C = 5, maxLives = () => RUN && RUN.gauntlet ? 3 : MAX_LIVES_C;   // v151: the Gauntlet allows at most 3
 const lives = () => (RUN && RUN.lives !== undefined) ? RUN.lives : 3;

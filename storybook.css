@@ -308,7 +308,7 @@ body[data-pack] .bridge-dialog .bridge-board {border-color:var(--book-rule);box-
 body[data-pack] .bridge-board .bridge-cell.sq:not(.sel,.chk) {background-image:none!important}
 body[data-pack] .bridge-board .bridge-cell.sq.l:not(.sel,.chk) {background-color:var(--board-pale)!important}
 body[data-pack] .bridge-board .bridge-cell.sq.d:not(.sel,.chk) {background-color:var(--board-deep)!important}
-body[data-pack] .bridge-board .bridge-cell.goal:not(.sel) {box-shadow:inset 0 0 0 2px #4f3219,inset 0 0 0 4px #ffe39a}
+body[data-pack] .bridge-board .bridge-cell.goal:not(.sel) {box-shadow:inset 0 0 0 1px #4e3b26,inset 0 0 0 3px #c6a063,inset 0 0 0 4px #534837}
 body[data-pack] #app .tsheet-screen .tmaincta {
   background:var(--gilt)!important;color:#291a10!important;border-color:#ffdc97!important;
   box-shadow:var(--edge),0 3px #6b4824!important;text-shadow:none;
