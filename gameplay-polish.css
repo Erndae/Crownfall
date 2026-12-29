@@ -1493,6 +1493,8 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 .dpgrid .olrq.sel{box-shadow:inset 0 0 0 3px #ffd666}.dpgrid .olrq.can::after{content:'';position:absolute;inset:36%;border-radius:50%;background:rgba(255,214,102,.75)}
 .dpgrid .olrq.cap{box-shadow:inset 0 0 0 3px rgba(255,90,90,.85)}
 .dpbtns{display:flex;gap:8px;justify-content:center;margin-top:10px}.dpnote{margin-top:6px}
+.dpgrid .dp-piece{position:relative;display:grid;place-items:center;width:100%;height:100%;pointer-events:none}
+.dpgrid .olrq.dp-moving{z-index:4;overflow:visible}
 .dpgrid .olrq svg{width:88%;height:88%}
 @media (max-width:360px){.oltabs .olsm{font-size:12.5px;padding-left:4px;padding-right:4px;letter-spacing:0}}
 
