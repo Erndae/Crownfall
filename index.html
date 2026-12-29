@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=477"></script>
-<script src="piece-designs.js?v=477"></script>
-<script src="character-style.js?v=477"></script>
-<script src="campaign-opponents.js?v=477"></script>
-<script src="campaign-dialogue.js?v=477"></script>
-<link rel="stylesheet" href="character-style.css?v=477">
+<script src="gameplay-polish.js?v=478"></script>
+<script src="piece-designs.js?v=478"></script>
+<script src="character-style.js?v=478"></script>
+<script src="campaign-opponents.js?v=478"></script>
+<script src="campaign-dialogue.js?v=478"></script>
+<link rel="stylesheet" href="character-style.css?v=478">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=477">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=477">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=477">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=478">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=478">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=478">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=477">
-<link rel="stylesheet" href="ruler-style.css?v=477">
-<link rel="stylesheet" href="gameplay-polish.css?v=477">
-<link rel="stylesheet" href="storybook.css?v=477">
-<link rel="stylesheet" href="outfitter.css?v=477">
+<link rel="stylesheet" href="city-board.css?v=478">
+<link rel="stylesheet" href="ruler-style.css?v=478">
+<link rel="stylesheet" href="gameplay-polish.css?v=478">
+<link rel="stylesheet" href="storybook.css?v=478">
+<link rel="stylesheet" href="outfitter.css?v=478">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5765,7 +5765,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 477;
+const GAME_VERSION = 478;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9313,7 +9313,7 @@ function dailyOpen(){
     <p class="dpgoal" role="status">${again ? 'You solved today’s puzzle. Play it again, or come back tomorrow for a new one.' : 'Checkmate in 2. You move first.'}</p>
     <div class="dpbd"></div>
     ${P.armor ? '<p class="muted oltip dpnote">A number on a piece is its Armor: a hit knocks one layer off instead of taking it.</p>' : ''}
-    <div class="dpbtns"><button class="btn ghost olsm" id="dpreset">Start over</button><button class="btn ghost olsm" id="dphint">Hint</button></div>
+    <div class="dpbtns"><button class="btn ghost olsm" id="dpreset">Start over</button><button class="btn ghost olsm" id="dphint">Hint</button><button class="btn ghost olsm" id="dpclose">Close</button></div>
     <button class="ollink2 dpalertbtn" id="dpalert">⏰ Daily reminder: ${dailyAlert().on ? dailyHourName(dailyAlert().hour) : 'off'}</button>`, null);
   m.classList.add('olmodal', 'dpmodal');
   const goal = m.querySelector('.dpgoal'), say = t => { goal.textContent = t; };
@@ -9349,6 +9349,7 @@ function dailyOpen(){
     bt.querySelector('#dpdone').onclick = () => m.querySelector('#olno').click(); };
   m._b = () => b;   // (for tests)
   m.querySelector('#dpreset').onclick = () => { if(!solved) reset(); };
+  m.querySelector('#dpclose').onclick = () => m.querySelector('#olno').click();   // v478: always a way back to the menu
   m.querySelector('#dpalert').onclick = () => { m.remove(); dailyAlertPick(dailyOpen); };
   m.querySelector('#dphint').onclick = () => { if(busy || solved) return; hint = true;
     const want = stage === 0 ? P.sol : (CFAI.mateMoves(b, 'me', 1)[0] || []);
