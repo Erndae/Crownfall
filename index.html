@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=484"></script>
-<script src="piece-designs.js?v=484"></script>
-<script src="character-style.js?v=484"></script>
-<script src="campaign-opponents.js?v=484"></script>
-<script src="campaign-dialogue.js?v=484"></script>
-<link rel="stylesheet" href="character-style.css?v=484">
+<script src="gameplay-polish.js?v=485"></script>
+<script src="piece-designs.js?v=485"></script>
+<script src="character-style.js?v=485"></script>
+<script src="campaign-opponents.js?v=485"></script>
+<script src="campaign-dialogue.js?v=485"></script>
+<link rel="stylesheet" href="character-style.css?v=485">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=484">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=484">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=484">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=485">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=485">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=485">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=484">
-<link rel="stylesheet" href="ruler-style.css?v=484">
-<link rel="stylesheet" href="gameplay-polish.css?v=484">
-<link rel="stylesheet" href="storybook.css?v=484">
-<link rel="stylesheet" href="outfitter.css?v=484">
+<link rel="stylesheet" href="city-board.css?v=485">
+<link rel="stylesheet" href="ruler-style.css?v=485">
+<link rel="stylesheet" href="gameplay-polish.css?v=485">
+<link rel="stylesheet" href="storybook.css?v=485">
+<link rel="stylesheet" href="outfitter.css?v=485">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4319,6 +4319,7 @@ function hzOn(){
     if(sq.length && !coachSeen()['hz_' + H.k]){ coachMark('hz_' + H.k); setTimeout(() => { try{ if(B && !B.done) showTip(`<b>${H.name}${H.n > 1 ? 's' : ''} on this board</b><br>${H.tip}`); }catch(e){} }, 2600); }
     if(B.hz && B.hz.sq.length) fgSeen('hz_' + B.hz.k); return B.hz; }catch(e){ return null; } }
 function cfPits(){   // v456: crumbled squares are holes (an empty one can't be stopped on)
+  if(cfPits.puz) return cfPits.puz;   // v485: while the daily puzzle is open, only its own holes count (never a fight's)
   try{ const z = typeof B !== 'undefined' && B && B.hz; if(!z || z.k !== 'crumble' || !(z.gone || []).length) return null;
     if(!z._pit || z._pitN !== z.gone.length){ Object.defineProperty(z, '_pit', {value:new Set(z.gone), writable:true, configurable:true, enumerable:false}); Object.defineProperty(z, '_pitN', {value:z.gone.length, writable:true, configurable:true, enumerable:false}); }
     return z._pit; }catch(e){ return null; } }
@@ -5791,7 +5792,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 484;
+const GAME_VERSION = 485;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9356,10 +9357,27 @@ const dayNum = k => Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.s
 function dailyState(){ let s = null; try{ s = JSON.parse(localStorage.getItem(DAILY_KEY) || 'null'); }catch(e){}
   s = s && typeof s === 'object' ? s : {}; s.days = s.days || {}; s.best = s.best || 0;
   s.streak = s.last && dayNum(dayKey()) - dayNum(s.last) <= 1 ? (s.streak || 0) : 0; return s; }
-function dailyPuzzle(k = dayKey()){
-  const L = DAILY_PUZ.length, i = ((dayNum(k) * 37) % L + L) % L, [fen, sol, ar] = DAILY_PUZ[i].split(' '), b = [];
+/* v485: Saturdays and Sundays are checkmate in 3; Wednesdays and Fridays have collapsed holes (no piece can stop on an
+   empty hole), and every hole puzzle only works because of its holes. Other days are the usual checkmate in 2. */
+const DAILY_HOLES = ["4kbr1/R1p2p1p/2p1p2n/2n1N1p1/6b1/2N3B1/1rP1PPP1/3K1QR1 8,0 H12","R7/7k/7r/4r2P/6K1/5P2/8/8 0,8 H6.7","4R3/2k5/1r3R2/8/7p/8/8/3K4 4,12 H3","8/k7/3R4/1P1p1r2/2pP1B2/2N1P3/4K3/8 25,17 H16.9","3N4/k7/2p3p1/2Rp2N1/4p3/1P5P/3K1P1P/8 3,18 H9.17","1k6/8/4N1p1/3R2N1/4KP2/1P5P/7P/8 27,11 H0.9","2k2N2/5N2/6p1/3R4/4KP2/1P5P/7P/8 27,11 H1","2k5/5N2/6N1/1R6/4KP2/1P5P/7P/8 13,28 H10","8/k4N2/6N1/2R2P2/1P2K3/7P/7P/8 26,18 H1.9","8/k3NN2/8/5P2/1P2K3/2R4P/7P/8 42,18 H1.9","8/2k5/2NN1P2/8/1P2K3/2R4P/7P/8 18,28 H1.17","3N2k1/1nr2p2/1p5p/4pPB1/2P5/PP1P1P1P/7n/2R1K1R1 30,21 H5.15","8/8/8/2P4p/3p3k/P2P4/1R3K2/8 49,57 H30.38","1rb1k2r/2p^1b1p1/2n5/3p^N2p/Qp1Pq3/4P3/1R2BP1P/3K3R 32,18 H5","6r1/1r1k1p^1p/1P2p^Q2/3p^4/1b1P3P/8/2PqB1P1/1R3K1R 52,25 H12.2","r1k5/5Q1p/1r2p3/2bp^4/3P3P/8/3qB1PR/1R3K2 13,4 H10.1","r1k5/5Q1p/1r2p3/2bp^4/3P3P/2q5/4B1PR/3R1K2 13,4 H10.1","rk6/1r3Q1p/4p3/2Pp^4/7P/7R/1q2B1P1/3R1K2 13,5 H8.2","8/kr5p/4Q3/2Pp^4/7P/1q3P2/4B3/3R1K2 59,56 H16.1","8/k5rp/8/2Pp^3Q/7P/1q3P2/4B3/3R1K2 59,56 H9.1","8/k2r3p/8/2Pp3Q/7P/4qP2/4B3/2R2K2 58,56 H9.1","8/k2r3p/8/2Pp3Q/7P/4qP2/4B3/1R3K2 57,56 H9.1","1k6/1r5p/8/2Pp4/6QP/4qP2/4B3/R4K2 38,6 H10","1k6/2r4p/8/2qp3P/8/5PQ1/4B3/R4K2 46,6 H9.2","8/kr5p/2Q5/7P/3R1P2/6q1/4B3/5K2 18,26 H17.0","4k3/4b2Q/8/r1q2p2/7p/8/1R5P/1K6 49,1 H3.11","3r4/1pp2Q2/p1k1p3/q2p4/3P2P1/B1NbP2P/3P1P2/1N2K3 13,20 H11.17","8/1p6/p1kpQ3/q2p4/3P2P1/2NbP2P/3P1P2/1N2K3 20,2 H11.17","3Q4/1k6/pp1p4/q2p4/3P2P1/2NbP2P/3P1P2/1N2K3 3,11 H1.8","3Q4/1k6/pp6/q2p4/3Pb1P1/N1N1P2P/3P1P2/4K3 3,11 H1.8","1k6/3Q4/pp6/q7/3Pp1P1/N3P2P/3P1P2/4K3 11,3 H0.9","1k6/3Q4/pp6/8/2NPp1P1/4P2P/3PKP2/1q6 11,3 H0.9","3Q4/1k6/p7/1p6/2NPp1P1/4P2P/3PKP2/1q6 34,24 H0","1k6/8/Q7/1p6/2NPp1P1/4P2P/3PKP2/1q6 16,19 H0.9","r1k4r/3p^2p1/bB1P4/p2P1nP1/P3N2p/3R4/RP2B3/3K2N1 43,42 H9.1","rk5r/3p^2p1/bB1P4/p2P1nP1/P3N3/7p/RPR1B3/3K2N1 17,10 H8.2","6Q1/rp1kb3/8/4n3/Pp1p1Np1/1K1p4/3P2P1/R6R 6,20 H3.10","Nn1k3r/bp1b1Qpp/5n2/8/4PN2/2PP4/PP3PPP/4KB1N 37,20 H2.4","N1k3r1/bp1b3p/2n2Q2/8/3PPN2/2P5/PP3PPP/4KB1N 21,19 H3","r7/1kp^5/6Q1/3p^2np/1b6/5P2/2P3P1/1Q3K2 57,33 H8","r3k3/p1pnq3/1p2Np1p/8/2Q5/2PP4/PP2PPPb/N1B1KB1N 20,10 H3.5","r3k3/p1pn4/3qNp1B/1p6/2Q5/P1PP4/1P2PPPb/N3KB1N 20,10 H3.12","4k3/8/1K1P3b/5N2/1P1NP3/PP3P2/5P2/8 17,10 H5.13","4k3/8/2KP3N/8/1P1NP3/PP3P2/5P2/8 19,11 H12","3Q4/5k2/2K5/5N2/1P1NP3/PP3P2/5P2/8 3,30 H4","5br1/pqp^2p^2/3kp2p/3r2p1/Q7/4PN2/6PR/2B1KQ2 58,40 H26","5br1/p2k1p^2/Q2rp2p/2p^3p1/4P3/B4N2/6PR/4K3 16,9 H3.12","6r1/5p^b1/3k3p/4p1p1/Q3P3/5N2/6PR/4K3 32,25 H10.12","6r1/5p^b1/4k2p/2Q1p1p1/4P3/5NP1/7R/4K3 55,23 H11","5r2/4kp^b1/2Q4p/4p1p1/4P3/6P1/7R/4K1N1 55,51 H3.4","8/4krb1/2Q4p/4ppp1/4P3/6P1/4N2R/4K3 18,10 H4.20","2Q5/4krb1/7p/4ppp1/4P3/6P1/4N2R/4K3 2,10 H4.20","2Q5/4krb1/7p/4pPp1/8/6P1/4N2R/4K3 2,10 H4.21","8/8/3r3b/4p1kp/6p1/6P1/2K1NR2/1Q6 57,58 H22","4Q3/8/3r1k2/6bR/4p1p1/6P1/4N3/1K6 4,5 H20.22","2b5/1pp5/8/1k2p3/3P2p1/1PB1P3/8/3Q2K1 59,56 H18","2b5/1pp5/1k6/8/3P2p1/1PB5/8/4Q1K1 60,56 H18","8/k2b4/1p6/8/1K1p4/8/1B6/5Q2 61,56 H9.1","8/3N2p1/2k3Bp/p1N5/1bb2B2/8/P4KPP/8 22,36 H27","8/4b3/7p/p2k2p1/P3N3/4KNB1/6PP/8 45,35 H34.26","8/2B5/7p/p2k4/Pb1NN1p1/4K3/6PP/8 36,21 H34.18","8/Q3b3/2N1k3/4N3/1B6/6P1/8/5K2 8,11 H29","8/3Q4/8/2k5/1N1N4/6P1/8/5K2 33,18 H34","8/1Q6/8/2k5/1N1N4/6P1/8/5K2 35,18 H34","Q7/3k4/8/N7/8/1N4P1/8/5K2 0,18 H12","2qq4/1p1n4/2pkb3/R7/NP1pPppr/Q4P2/4N1P1/2B1KQ2 33,25 H26.28","8/1p3q1k/2p5/RP3P2/3p1P2/1b4N1/1N4P1/4KQ2 61,63 H6.14","8/1p6/5P1k/RPpq4/3p1P2/1b1Q4/1N2N1P1/4K3 24,0 H15.22","5k2/pN4p1/6B1/3p4/3n^4/7P/1P1P1P1P/1Nn^2K2 9,26 H12.6","5k2/p5p1/6B1/2Np4/3n^4/2N4P/1n3P1P/5K2 42,27 H6","2q1k1n1/1ppp4/5p2/8/1q3B2/4K1N1/1p2PPP1/1Q4Q1 57,22 H5.12","2q1k1n1/1p1p4/5p2/8/2p2B2/2K3N1/1p2PPP1/1Q6 57,22 H12","2q2k2/1p1pn3/3B1pQ1/8/2p5/2K3N1/1p2PPP1/8 22,21 H6","6b1/2N5/5kp1/6N1/p2PP3/P1P4P/1K4P1/B4B2 47,39 H12.14","8/8/6p1/3N4/p2PP1kP/P1P2N2/bBK3P1/5B2 27,21 H46","8/8/6p1/2PPPb2/pK2N2k/P1N5/6P1/2B2B2 54,46 H47","4k1q1/2p5/1p1pp1p1/5pQ1/2bP4/2P1PN1Q/5P1K/3qB3 47,39 H11.13","3Q4/2p2k1q/1p1pp1p1/5p2/2bP4/1qP1PNQ1/5P2/4B1K1 3,11 H5.6","5k2/2Q4q/1p1pp1p1/5pN1/2bP4/1qP1P1Q1/5P2/4B1K1 46,19 H12","8/1k4p1/4n3/8/1N2N3/1P1pB2P/5K2/8 36,19 H10.0","4N3/1P6/8/8/7P/4N3/5K2/1k6 9,1 H58.48","5R2/5p2/3k1P2/5Q2/3Pp2r/8/1P1PP1P1/2B2KN1 29,26 H11","5R2/5p2/1k3P2/5Q2/1P1Pp2r/3P4/4P1P1/2B2KN1 29,26 H9","8/5R2/2k2P2/8/1P1P3r/3Q4/4P1P1/2B2KN1 43,34 H19.25","8/5R2/5P2/1PQ3Br/k2P4/8/4PKP1/6N1 26,34 H24","5Q2/R7/8/1P4B1/3P4/1k6/4P1P1/4K1N1 60,51 H34","4Q3/2pp2pp/8/5k2/1b2N3/2N5/2P1P1PP/2n1Kn^2 4,31 H20","4kq2/3b2pR/1p2p1q1/2pp4/Q2n1p2/8/1PP2PP1/1rBQK3 32,0 H12.13","1Rb3k1/1pN2pp1/2pQ4/5Pq1/1BPP4/1P2P3/4K1P1/7r 1,2 H5.15","7R/6Q1/1p1kp3/1bpp4/5p2/2Pq4/1Pn2PPK/4r3 7,3 H28","3R4/3Q4/1p2p3/2ppk3/5p2/2Pq4/1Pn2PPK/4r3 11,14 H36","3R4/7Q/1p2p3/2ppk3/5p2/2Pq4/1Pn2PPK/4r3 15,14 H36","3R4/8/1Q2p3/3p1k2/2p5/2P2P2/1P3P1K/n3r3 3,5 H30.22","1Q3R2/7k/4p3/3p4/2p5/2P2P2/1P3P1K/n3r3 5,7 H22","5R2/7k/4p3/3p4/2p5/2P2PQ1/1P3P1K/n3r3 46,39 H14","8/5N2/8/p7/k3N3/4N1K1/P4P1p/7N 36,42 H33","8/5N2/k7/8/p1N1N3/6K1/P4P1p/7N 13,19 H8","8/8/8/1k2N3/1N2N3/p5K1/P4P1p/7N 33,18 H16.17","1rb2bnr/p3n2p/3pk3/1N1p1p2/1P5Q/3P4/R1P1PPP1/3K1Q1R 25,10 H11.13","R7/3n2br/2npk3/1r1p1p1p/1P1P4/4P1Q1/2P1RPP1/1Q2K3 46,22 H21","R7/4n1br/3pknQ1/1r1p1p1p/1P1P4/2P1P3/4RPP1/1Q2K3 0,4 H11","1r1k4/4nQn1/3p1b2/3p3Q/1P1P4/2P1P3/1R3PP1/4K3 13,5 H10.11","8/6b1/1k1pQnn1/1P1p4/3P4/4PP2/3Q1KP1/8 20,19 H9","7b/8/3p1nQ1/1k1p4/3P4/4PP2/3Q1KP1/8 22,57 H18","5r2/3nk3/8/1P1Q3p/4P2P/2p2P1K/8/3R4 27,19 H13","5r2/4Q3/3R4/1P5p/4Pk1P/2p2P1K/8/8 19,43 H28","8/k4ppr/p4b1p/7P/1B6/1b2PPP1/1P1K4/R7 33,26 H1.9","8/4rbB1/2K2p2/5kp1/4p2p/P2B3P/5PP1/4R3 54,38 H37.22","7B/5b2/5pk1/P1K3p1/6Pp/4p1rP/8/5B2 61,43 H23"];
+const DAILY_M3 = ["7k/8/3P4/N4K2/1p6/2P5/1P1N2P1/8 29,22 M3","8/7k/4Q3/2q1B1p1/2P1P3/1P3P2/3NK3/8 20,13 M3","8/kP6/4P3/2N2P2/2P5/8/3K4/6B1 20,12 M3","4QNkN/p5p1/7p/2p^5/8/P5P1/1PP1PPPn/N1B1KB2 5,20;7,22 M3","5r2/4R3/7k/3N4/P2KP3/6R1/1P4P1/3B4 12,28 M3","8/1p3k2/1R4R1/1b1P4/4P3/B3P2p/P2N3P/4K3 17,21 M3","1nbr4/pp2kppp/8/3Qp2N/6P1/1NPP4/P1P2P1q/2B1KB1N 58,40 M3","2bQ4/2PP4/4k3/1PP1p3/5p2/5P2/1K6/8 3,6;11,2 M3","5k2/8/2Q5/3p4/3P4/5P1N/2P1P1P1/4K3 18,10;18,11 M3","5Q2/2p4k/1p2B3/6q1/1N3p2/PP1P4/7P/2R4K 58,10 M3","1Q6/8/1p6/5k2/1N6/PP1P1p2/7P/6RK 33,18 M3","8/8/1Q6/5k2/1N6/PP1P3P/8/5qRK 62,61 M3","8/3k4/8/8/1N6/PP1P3P/6Q1/2R4K 54,14;54,36 M3","1n^6/1Q2pb1p/p6n/2k1p3/2P5/5N1P/1P1K2P1/1RB2BR1 9,10 M3","Q7/p2b4/k3p3/2Pp2P1/6R1/bP1PQ3/8/5K2 44,20 M3","2Q5/2p5/2r1p2k/P7/3PB3/2P1N3/1p1KPP2/6q1 2,7 M3","2k5/1p4p1/5rn1/1NP1p3/1P6/4P3/PK2B3/3R4 52,38 M3","6R1/p7/1k6/1p2P3/rP6/3N4/3Q4/3K4 51,23 M3","8/8/pk6/1p2P3/1P4R1/2QN4/r7/3K4 42,26 M3","8/8/pk6/1p2P3/rP6/2QN4/8/3K2R1 42,26 M3","1k6/8/p7/1p2P3/rP6/2QN4/4K3/2R5 42,2 M3","Q4r2/4p^p^1p/pk3n2/3P2b1/1p^4q1/1P2p^3/R3N1PP/2B1KBR1 0,18 M3","3k4/1p3pp1/1n6/Q1p1Pp2/6p1/b2p4/N5P1/B5KR 24,17 M3","8/8/7N/k3P3/5Q2/N4N2/2K3P1/2N5 37,21 M3","6Q1/8/7N/4k3/7N/8/N1K3P1/1N6 39,29 M3","k7/8/1B3N2/N2NP3/2P2PB1/1P1K4/8/2q5 27,10 M3","8/4K3/5B2/2P1P1Pk/2Q5/8/8/8 12,5 M3","8/8/7k/8/2p3Q1/2P1PP2/8/5K2 38,6 M3","2Q5/8/7k/8/2p5/2P1PP2/8/5K2 2,6 M3","8/8/5Q2/5N2/3P1k2/bP6/2P3K1/8 29,46;29,19 M3","7k/4N3/8/5Q2/3P4/bP3K2/2P5/8 29,21;29,5 M3","2k5/1R6/6P1/1P6/4P1P1/P3Kp2/5P2/8 9,13 M3","1b1Q4/6k1/bn3pPp/1pp1p3/4P1P1/p6R/P4K2/8 3,4 M3","1Q6/6k1/b4pPp/1pp1p3/4P1P1/p6R/P4K2/8 1,4 M3","4Q3/p5k1/8/2p^3K1/4NPN1/8/1PP5/3q4 4,12 M3","8/3k4/8/1PQ5/2p1P3/2B5/3K1P2/8 42,21 M3","8/2k5/8/1P1Q4/4P3/2B5/3K1P2/8 27,20;27,18 M3","8/2k5/8/1P1Q4/4P3/3K4/5P2/B7 27,18 M3","7B/2k5/8/1P6/3QP3/3K4/5P2/8 7,28 M3","7B/2k5/8/1P1Q4/4P3/2K5/5P2/8 27,18;7,28 M3","7B/8/8/8/k2KP3/2Q5/5P2/8 42,49 M3","5kN1/2p2P2/8/2NB2p1/3P4/8/1PP3K1/2B5 26,11 M3","6n1/6p1/1k4Np/8/2QPPNN1/7P/2P1P1B1/q1B2K2 37,27 M3","r1q3N1/pp1p2pp/2k1N3/n7/4P3/3Q4/1PP2PP1/2B1K3 6,12 M3","8/4kN2/1R6/1p6/1P6/4p^1r1/1KP1P3/R7 56,8 M3","5R2/2p3pk/1r4qp/5Q2/1PB5/6PK/P6P/8 5,7 M3","5R2/2p2Bpk/1r4qp/5Q2/1P6/6PK/P6P/8 5,7 M3","1k6/8/Qb6/1R6/1P3p2/2P5/2PK1PP1/8 16,17;25,17 M3","8/1RR5/3k4/3p4/1p1p1p2/1P3P2/2K1N1P1/1NB5 58,37 M3","2n^R4/2p2p1k/5p2/8/2n5/N7/1p4R1/7K 3,35 M3","2R5/kn2Q3/1q5p/3P4/4P3/4B2P/5P1P/4K2R 12,40 M3","8/Q7/6P1/1kNp4/3P4/8/6n1/1K6 57,49;8,16 M3","6Q1/Q7/8/2Np4/2kP4/4n3/8/1K6 6,46;6,1 M3","6Q1/8/8/2kp4/8/3Qn3/8/1K6 6,5;6,2 M3","2k5/2N5/4N3/pQP5/p1P4P/4p3/1P1r4/4K3 25,4 M3"];
+function dailyKind(k){ const wd = new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10))).getUTCDay();
+  return (wd === 0 || wd === 6) && DAILY_M3.length ? 'm3' : (wd === 3 || wd === 5) && DAILY_HOLES.length ? 'holes' : 'm2'; }
+function dailyParse(str){
+  const [fen, sol, fl = ''] = str.split(' '), b = [];
   for(const ch of fen.replace(/\//g, '')){ if(/\d/.test(ch)) for(let n = 0; n < +ch; n++) b.push(null); else if(ch === '^') b[b.length - 1].sh++; else b.push({t:ch.toUpperCase(), side:ch === ch.toUpperCase() ? 'me' : 'en', sh:0}); }
-  return {b, sol:sol.split(',').map(Number), armor:ar === 'A', n:i + 1};
+  const sols = sol.split(';').map(x => x.split(',').map(Number)), pits = /H([\d.]+)/.test(fl) ? RegExp.$1.split('.').map(Number) : [];
+  return {b, sol:sols[0], sols, pits, mate:/M3/.test(fl) ? 3 : 2, armor:/A/.test(fl) || b.some(p => p && p.side === 'en' && p.sh)};
+}
+function dailyPuzzle(k = dayKey()){
+  const kind = dailyKind(k), bank = kind === 'm3' ? DAILY_M3 : kind === 'holes' ? DAILY_HOLES : DAILY_PUZ;
+  const L = bank.length, i = ((dayNum(k) * 37) % L + L) % L;
+  return {...dailyParse(bank[i]), kind, n:i + 1};
+}
+const dailyPits = P => new Set(P.pits || []);
+function dailyAI(pits){   // the engine with this puzzle's holes (and never a fight's)
+  const W = f => (...a) => { const keep = cfPits.puz; cfPits.puz = pits; try{ return f(...a); }finally{ cfPits.puz = keep; } };
+  return {legalGame:W(CFAI.legalGame), makeGame:W(CFAI.makeGame), mateMoves:W(CFAI.mateMoves), checkGame:CFAI.checkGame, choose:W((b, o) => { const keep = B; B = null; try{ return CFAI.choose(b, o); }finally{ B = keep; } })};
 }
 function dailySolved(k, tries){
   const s = dailyState(); if(s.days[k]) return s;
@@ -9414,9 +9432,9 @@ function dailyAlertPick(back){
 }
 /* v481: after a missed move, pick one reply that gets them out (after it you have no mate in time) and say why in one sentence.
    before = the position before your move, after = after it, mv = your move, stage 0 = first move (mate in 2), 1 = the mating move. */
-function dailyEscape(before, after, mv, stage){
-  const opp = CFAI.legalGame(after, 'en'); if(!opp.length) return null;
-  const outs = opp.filter(([f, t]) => { const r = CFAI.makeGame(after, f, t); return r && (stage === 1 || !CFAI.mateMoves(r.b, 'me', 1).length); });
+function dailyEscape(before, after, mv, stage, left = stage === 0 ? 1 : 0, AI = CFAI){   // left: your moves still to come after this one
+  const opp = AI.legalGame(after, 'en'); if(!opp.length) return null; const fin = left === 0;
+  const outs = opp.filter(([f, t]) => { const r = AI.makeGame(after, f, t); return r && (fin || !AI.mateMoves(r.b, 'me', left).length); });
   const pool = outs.length ? outs : opp, K = pool.filter(([f]) => after[f].t === 'K');
   const pick = K.find(([, t]) => !after[t]) || pool.find(([, t]) => after[t] && after[t].side === 'me') || K[0] || pool[0];
   const [f, t] = pick, mover = after[f], hit = after[t], nm = x => TYPE[x.t].name.toLowerCase();
@@ -9425,36 +9443,39 @@ function dailyEscape(before, after, mv, stage){
   if(hit && hit.side === 'me' && hit.sh) why = `Their ${nm(mover)} hits your ${nm(hit)} on ${sqName(t)}, and with nothing ready behind it the mate falls apart.`;
   else if(hit && hit.side === 'me') why = mover.t === 'K' ? `The king takes your ${nm(hit)} on ${sqName(t)}. Nothing was guarding it.` : `Their ${nm(mover)} takes your ${nm(hit)} on ${sqName(t)}, and without it there’s no mate.`;
   else if(mover.t === 'K' && wasCover && !isCover && moved) why = `Your ${nm(moved)} left ${sqName(t)} unguarded, so the king can escape there.`;
-  else if(mover.t === 'K') why = `The king slips out to ${sqName(t)}${stage === 0 ? ', and you can’t cover that square in time' : ''}.`;
-  else if(stage === 1 && CFAI.checkGame(after, 'en')) why = `Their ${nm(mover)} steps to ${sqName(t)} and blocks the check.`;
-  else if(stage === 1) why = `Your move didn’t give check, so they’re free to play ${sqName(f)} to ${sqName(t)}.`;
-  else why = `Their ${nm(mover)} goes to ${sqName(t)}, and now you have no mate next move.`;
+  else if(mover.t === 'K') why = `The king slips out to ${sqName(t)}${!fin ? ', and you can’t cover that square in time' : ''}.`;
+  else if(fin && AI.checkGame(after, 'en')) why = `Their ${nm(mover)} steps to ${sqName(t)} and blocks the check.`;
+  else if(fin) why = `Your move didn’t give check, so they’re free to play ${sqName(f)} to ${sqName(t)}.`;
+  else why = `Their ${nm(mover)} goes to ${sqName(t)}, and now you have no mate ${left === 1 ? 'next move' : `in ${left} moves`}.`;
   return {from:f, to:t, why: why + ' Tap Try again.'};
 }
 function dailyOpen(){
   const k = dayKey(), P = dailyPuzzle(k), date = (() => { try{ return new Date().toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}); }catch(e){ return k; } })();
-  const start = () => P.b.map(p => p && {...p}), firsts = new Set(CFAI.mateMoves(P.b, 'me', 2).map(([f, t]) => f * 64 + t));
+  const AI = dailyAI(dailyPits(P)), N = P.mate, start = () => P.b.map(p => p && {...p});
+  const firsts = new Set((N === 2 ? AI.mateMoves(P.b, 'me', 2) : P.sols).map(([f, t]) => f * 64 + t));   // mate in 3: the winning first moves come with the puzzle
+  const goalTxt = `Checkmate in ${N}. You move first.`;
   let b = start(), stage = 0, sel = -1, tries = 1, hi = [], busy = false, solved = false, hint = false;
   let attempt = 0, reply = null;
   const st0 = dailyState(), again = !!st0.days[k];
   const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Daily puzzle</h2>
-    <p class="muted dpsub">${date} · Puzzle ${P.n}</p>
+    <p class="muted dpsub">${date} · ${P.kind === 'm3' ? 'Weekend puzzle' : P.kind === 'holes' ? 'Hole puzzle' : 'Puzzle'} ${P.n}</p>
     <div class="dpflame"><span aria-hidden="true">🔥</span> <b class="dpst">${st0.streak}</b> day streak <small>· best <span class="dpbest">${st0.best}</span></small></div>
-    <p class="dpgoal" role="status">${again ? 'You solved today’s puzzle. Play it again, or come back tomorrow for a new one.' : 'Checkmate in 2. You move first.'}</p>
+    <p class="dpgoal" role="status">${again ? 'You solved today’s puzzle. Play it again, or come back tomorrow for a new one.' : goalTxt}</p>
     <div class="dpbd"></div>
+    ${P.pits.length ? '<p class="muted oltip dpnote">The dark squares are collapsed holes: no piece can stop on an empty hole, but pieces can still attack across them.</p>' : ''}
     ${P.armor ? '<p class="muted oltip dpnote">A number on a piece is its Armor: a hit knocks one layer off instead of taking it.</p>' : ''}
     <div class="dpbtns"><button class="btn ghost olsm" id="dpreset">Start over</button><button class="btn ghost olsm" id="dphint">Hint</button><button class="btn ghost olsm" id="dpclose">Close</button></div>
     <button class="ollink2 dpalertbtn" id="dpalert">⏰ Daily reminder: ${dailyAlert().on ? dailyHourName(dailyAlert().hour) : 'off'}</button>`, null);
   m.classList.add('olmodal', 'dpmodal');
   const goal = m.querySelector('.dpgoal'), say = t => { goal.textContent = t; };
   m.querySelector('#olno').onclick = () => { m.remove(); try{ if(onTitle) title(); }catch(e){} };
-  const legalNow = () => sel >= 0 ? CFAI.legalGame(b, 'me').filter(x => x[0] === sel).map(x => x[1]) : [];
+  const legalNow = () => sel >= 0 ? AI.legalGame(b, 'me').filter(x => x[0] === sel).map(x => x[1]) : [];
   const draw = () => { const leg = legalNow(), box = m.querySelector('.dpbd'); if(!box) return;
-    box.innerHTML = `<div class="olrbd dpgrid">${b.map((p, i) => { const dark = ((i >> 3) + (i & 7)) % 2 === 1;
-      const lab = `${sqName(i)}: ${p ? `${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name}${p.sh ? `, ${p.sh} Armor` : ''}` : 'empty'}${i === sel ? ', selected' : ''}${leg.includes(i) ? ', you can move here' : ''}`;
-      return `<button type="button" class="olrq${dark ? ' dk' : ''}${!reply && hi.includes(i) ? ' hi' : ''}${i === sel ? ' sel' : ''}${leg.includes(i) ? (p ? ' cap' : ' can') : ''}" data-i="${i}" aria-label="${lab}">${replyCorner(reply,i)}${p ? `<span class="dp-piece">${pieceSVG(p.t, p.side)}${p.sh ? `<i class="olrsh">${p.sh}</i>` : ''}</span>` : ''}</button>`; }).join('')}</div>`;
+    box.innerHTML = `<div class="olrbd dpgrid">${b.map((p, i) => { const dark = ((i >> 3) + (i & 7)) % 2 === 1, hole = P.pits.includes(i);
+      const lab = `${sqName(i)}: ${p ? `${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name}${p.sh ? `, ${p.sh} Armor` : ''}${hole ? ', standing on a hole' : ''}` : hole ? 'hole, nothing can stop here' : 'empty'}${i === sel ? ', selected' : ''}${leg.includes(i) ? ', you can move here' : ''}`;
+      return `<button type="button" class="olrq${dark ? ' dk' : ''}${!reply && hi.includes(i) ? ' hi' : ''}${i === sel ? ' sel' : ''}${leg.includes(i) ? (p ? ' cap' : ' can') : ''}" data-i="${i}" aria-label="${lab}">${hole ? '<span class="dphole" aria-hidden="true"></span>' : ''}${replyCorner(reply,i)}${p ? `<span class="dp-piece">${pieceSVG(p.t, p.side)}${p.sh ? `<i class="olrsh">${p.sh}</i>` : ''}</span>` : ''}</button>`; }).join('')}</div>`;
     box.querySelectorAll('[data-i]').forEach(q => q.onclick = () => tap(+q.dataset.i)); };
-  const reset = msg => { attempt++; reply = null; b = start(); stage = 0; sel = -1; hi = []; busy = false; line = []; say(msg || 'Checkmate in 2. You move first.'); draw(); };
+  const reset = msg => { attempt++; reply = null; b = start(); stage = 0; sel = -1; hi = []; busy = false; line = []; say(msg || goalTxt); draw(); };
   const tap = i => { if(busy || solved) return; const leg = legalNow();
     if(sel >= 0 && leg.includes(i)) return play(sel, i);
     sel = b[i] && b[i].side === 'me' && sel !== i ? i : -1; try{ if(sel >= 0) sfx.pick(); }catch(e){} draw(); };
@@ -9481,40 +9502,41 @@ function dailyOpen(){
   /* v481 SHOW THEIR ESCAPE: after a miss the position stays. "Show their escape" plays one reply that gets them out of the
      mate and says why in a sentence; "Try again" goes back to the start. */
   const missed = async (before, mv, active) => {
-    busy = true; const opp = CFAI.legalGame(b, 'en');
+    busy = true; const opp = AI.legalGame(b, 'en');
     const bt = btns(`<button class="btn olsm" id="dpagain">Try again</button>${opp.length ? '<button class="btn ghost olsm" id="dpesc">Show their escape</button>' : ''}<button class="btn ghost olsm" id="dpclose">Close</button>`);
     bt.querySelector('#dpagain').onclick = () => { reset(); normalBtns(); };
     bt.querySelector('#dpclose').onclick = () => m.querySelector('#olno').click();
     const esc = bt.querySelector('#dpesc'); if(!esc) return;
-    esc.onclick = async () => { esc.remove(); const e = dailyEscape(before, b, mv, stage); if(!e) return;
-      const r = CFAI.makeGame(b, e.from, e.to); if(!r) return; say('Watch their escape…');
+    esc.onclick = async () => { esc.remove(); const e = dailyEscape(before, b, mv, stage, N - 1 - stage, AI); if(!e) return;
+      const r = AI.makeGame(b, e.from, e.to); if(!r) return; say('Watch their escape…');
       const turn = attempt; if(!await showMove(e.from, e.to, r, () => turn === attempt && m.isConnected)) return;
       say(e.why); };
   };
   const play = async (f, t) => {
-    const r = CFAI.makeGame(b, f, t); if(!r) return;
+    const r = AI.makeGame(b, f, t); if(!r) return;
     const turn = attempt, active = () => turn === attempt && m.isConnected;
     busy = true; sel = -1; hi = []; draw();
     const before = b;
-    const ok = stage === 0 ? firsts.has(f * 64 + t) : !CFAI.legalGame(r.b, 'en').length && CFAI.checkGame(r.b, 'en');
+    const left = N - 1 - stage;   // your moves still to come after this one
+    const ok = left === 0 ? !AI.legalGame(r.b, 'en').length && AI.checkGame(r.b, 'en') : stage === 0 ? firsts.has(f * 64 + t) : AI.mateMoves(b, 'me', left + 1).some(([x, y]) => x === f && y === t);
     if(!await showMove(f, t, r, active)) return;
     if(!ok){ tries++; try{ sfx.bad(); }catch(e){}
-      const none = !CFAI.legalGame(b, 'en').length;
-      say(none ? `${sqName(f)} to ${sqName(t)} leaves them with no moves but not in check. That’s stalemate, a draw.` : stage === 0 ? `${sqName(f)} to ${sqName(t)} doesn’t force mate. They have a way out.` : 'That isn’t checkmate: they can still get out.');
+      const none = !AI.legalGame(b, 'en').length;
+      say(none ? `${sqName(f)} to ${sqName(t)} leaves them with no moves but not in check. That’s stalemate, a draw.` : left > 0 ? `${sqName(f)} to ${sqName(t)} doesn’t force mate. They have a way out.` : 'That isn’t checkmate: they can still get out.');
       missed(before, [f, t], active);
       return;
     }
     line.push([f, t]);
-    if(stage === 0){
-      stage = 1; say('Good move. They answer…');
+    if(left > 0){
+      stage++; say('Good move. They answer…');
       await sleep(800); if(!active()) return;
       const keep = B; B = null; let rp = null;
-      try{ rp = CFAI.choose(b, {side:'en', rating:2200, budgetMs:250}); }catch(e){} finally{ B = keep; }
-      const r2 = rp && CFAI.makeGame(b, rp.from, rp.to);
+      try{ rp = AI.choose(b, {side:'en', rating:2200, budgetMs:250}); }catch(e){}
+      const r2 = rp && AI.makeGame(b, rp.from, rp.to);
       if(r2 && !await showMove(rp.from, rp.to, r2, active)) return;
       if(r2) line.push([rp.from, rp.to]);
       busy = false;
-      say(r2 ? `They played ${sqName(rp.from)} to ${sqName(rp.to)}${r2.bounce ? ' (Armor took the hit)' : ''}. Now checkmate.` : 'Now checkmate.');
+      const nx = N - 1 - stage === 0 ? 'Now checkmate.' : `Now force mate in ${N - stage}.`; say(r2 ? `They played ${sqName(rp.from)} to ${sqName(rp.to)}${r2.bounce ? ' (Armor took the hit)' : ''}. ${nx}` : nx);
       return;
     }
     solved = true; try{ sfx.check(); setTimeout(() => sfx.win(), 350); }catch(e){}
@@ -9526,12 +9548,12 @@ function dailyOpen(){
     bt.querySelector('#dpreplay').onclick = async e => {   // v481: all three moves again, with the same movement
       const x = e.currentTarget; x.disabled = true; attempt++; const turn = attempt, act = () => turn === attempt && m.isConnected;
       b = start(); hi = []; reply = null; draw(); say('The solution…'); await sleep(600);
-      const who = ['You', 'They', 'You'];
-      for(let j = 0; j < sol.length; j++){ if(!act()) return; const [ff, tt] = sol[j], r3 = CFAI.makeGame(b, ff, tt); if(!r3) break;
+      const who = sol.map((_, j) => j % 2 ? 'They' : 'You');
+      for(let j = 0; j < sol.length; j++){ if(!act()) return; const [ff, tt] = sol[j], r3 = AI.makeGame(b, ff, tt); if(!r3) break;
         say(`${j + 1}. ${who[j]}: ${TYPE[b[ff].t].name} ${sqName(ff)} to ${sqName(tt)}${j === sol.length - 1 ? '. Checkmate!' : ''}`);
         if(!await showMove(ff, tt, r3, act)) return; await sleep(j === sol.length - 1 ? 0 : 750); }
       if(act()){ if(posKey(b) !== posKey(endB)){ b = endB; hi = endHi; reply = null; draw(); } x.disabled = false; } };
-    const text = `Crownfall daily puzzle ${P.n}: checkmate in 2, solved ${tries === 1 ? 'on the first try' : `in ${tries} tries`}. 🔥 ${st.streak}-day streak`;
+    const text = `Crownfall daily puzzle ${P.n}: checkmate in ${N}, solved ${tries === 1 ? 'on the first try' : `in ${tries} tries`}. 🔥 ${st.streak}-day streak`;
     bt.querySelector('#dpshare').onclick = async e => { const x = e.currentTarget; if(navigator.share) navigator.share({title:'Crownfall', text}).catch(() => {}); else { try{ await navigator.clipboard.writeText(text); x.textContent = 'Copied'; }catch(_){} } };
     bt.querySelector('#dpdone').onclick = () => m.querySelector('#olno').click(); };
   m._b = () => b;   // (for tests)
@@ -9539,7 +9561,7 @@ function dailyOpen(){
     m.querySelector('#dpreset').onclick = () => { if(!solved) reset(); };
     m.querySelector('#dpclose').onclick = () => m.querySelector('#olno').click();   // v478: always a way back to the menu
     m.querySelector('#dphint').onclick = () => { if(busy || solved) return; hint = true;
-      const want = stage === 0 ? P.sol : (CFAI.mateMoves(b, 'me', 1)[0] || []);
+      const want = stage === 0 ? P.sol : (AI.mateMoves(b, 'me', N - stage)[0] || []);
       if(want.length){ sel = want[0]; draw(); say(`Hint: move the ${TYPE[b[want[0]].t].name} on ${sqName(want[0])}.`); } }; }
   wireBtns();
   m.querySelector('#dpalert').onclick = () => { m.remove(); dailyAlertPick(dailyOpen); };

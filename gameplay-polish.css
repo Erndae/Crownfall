@@ -1621,3 +1621,6 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
   #app.play .pscore .sc b{font-size:21px}#app.play .pscore .cbox{font-size:18px}
 }
 #app.play{padding-left:8px;padding-right:8px}
+/* v485 daily puzzle holes */
+.dpgrid .olrq .dphole{position:absolute;inset:7%;clip-path:polygon(18% 8%,42% 2%,63% 10%,88% 6%,96% 34%,90% 58%,98% 82%,72% 96%,48% 90%,22% 98%,4% 76%,10% 50%,2% 26%);background:radial-gradient(ellipse at 50% 55%,#050302 0 45%,#2a1c12 70%,#6b5440 100%);box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.18);pointer-events:none}
+.dpgrid .olrq .dp-piece{position:relative;z-index:1}

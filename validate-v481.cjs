@@ -7,7 +7,7 @@ assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=481&&sw.includes("'c
 assert(src.includes('id="dpesc">Show their escape</button>')&&src.includes('id="dpagain">Try again</button>')&&src.includes('id="dpreplay">Replay solution</button>'));
 // over many puzzles and misses: the escape is legal, really escapes, and every "left X unguarded" claim is true
 const r=JSON.parse(E(`(()=>{ const out={n:0, real:0, claims:0, bad:[], kinds:{}};
-  for(let d=0; d<120; d++){ const P=dailyPuzzle(dayKey(new Date(2027,0,1+d))), w=new Set(CFAI.mateMoves(P.b,'me',2).map(x=>x[0]*64+x[1]));
+  for(let d=0; d<170; d++){ const P=dailyPuzzle(dayKey(new Date(2027,0,1+d))); if(P.kind!=='m2') continue; const w=new Set(CFAI.mateMoves(P.b,'me',2).map(x=>x[0]*64+x[1]));
     const misses=CFAI.legalGame(P.b,'me').filter(x=>!w.has(x[0]*64+x[1])).slice(0,3);
     for(const mv of misses){ const a=CFAI.makeGame(P.b,mv[0],mv[1]).b; const e=dailyEscape(P.b,a,mv,0); if(!e) continue; out.n++;
       const leg=CFAI.legalGame(a,'en').some(x=>x[0]===e.from&&x[1]===e.to); if(!leg) out.bad.push('illegal '+d);
