@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=481"></script>
-<script src="piece-designs.js?v=481"></script>
-<script src="character-style.js?v=481"></script>
-<script src="campaign-opponents.js?v=481"></script>
-<script src="campaign-dialogue.js?v=481"></script>
-<link rel="stylesheet" href="character-style.css?v=481">
+<script src="gameplay-polish.js?v=482"></script>
+<script src="piece-designs.js?v=482"></script>
+<script src="character-style.js?v=482"></script>
+<script src="campaign-opponents.js?v=482"></script>
+<script src="campaign-dialogue.js?v=482"></script>
+<link rel="stylesheet" href="character-style.css?v=482">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=481">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=481">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=481">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=482">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=482">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=482">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=481">
-<link rel="stylesheet" href="ruler-style.css?v=481">
-<link rel="stylesheet" href="gameplay-polish.css?v=481">
-<link rel="stylesheet" href="storybook.css?v=481">
-<link rel="stylesheet" href="outfitter.css?v=481">
+<link rel="stylesheet" href="city-board.css?v=482">
+<link rel="stylesheet" href="ruler-style.css?v=482">
+<link rel="stylesheet" href="gameplay-polish.css?v=482">
+<link rel="stylesheet" href="storybook.css?v=482">
+<link rel="stylesheet" href="outfitter.css?v=482">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5765,7 +5765,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 481;
+const GAME_VERSION = 482;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8750,7 +8750,9 @@ async function olPowerTick(side){
   P.uses++; P.next = D.every ? P.n + olPEvery(P, D) : 999;
   if(chg){ try{ const h = $('#hand'); if(h) h.textContent = msg; drawBoard(); try{ fxs.charge(); }catch(e){} await animateMove(chg.f, chg.t, chg.v ? 'lunge' : 'normal');
       if(chg.v) shatter(chg.t, chg.v.t, chg.v.side, 0); }catch(e){}
-    b[chg.t] = b[chg.f]; b[chg.f] = null; if(chg.v && chg.v.side === 'en') B.caps = (B.caps || 0) + 1; }
+    const beforeCharge = b.slice(); b[chg.t] = b[chg.f]; b[chg.f] = null;
+    if(side === 'en') battleReply(chg.f, chg.t, beforeCharge); else B.replyPath = null;
+    if(chg.v && chg.v.side === 'en') B.caps = (B.caps || 0) + 1; }
   crSync(); logPos(msg, swap ? swap[0] : chg ? chg.f : -1, at, 'fx', swap ? {mv:[[swap[0], swap[1]], [swap[1], swap[0]]]} : chg ? {mv:[[chg.f, chg.t]]} : rally.length ? {rally} : null);
   try{ const h = $('#hand'); if(h) h.textContent = msg;
     if(P.id === 'rally'){ await showRally(rally, msg, side === 'me' ? -8 : 8); }   // v455: march with drums
@@ -9403,7 +9405,7 @@ function dailyOpen(){
   const k = dayKey(), P = dailyPuzzle(k), date = (() => { try{ return new Date().toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}); }catch(e){ return k; } })();
   const start = () => P.b.map(p => p && {...p}), firsts = new Set(CFAI.mateMoves(P.b, 'me', 2).map(([f, t]) => f * 64 + t));
   let b = start(), stage = 0, sel = -1, tries = 1, hi = [], busy = false, solved = false, hint = false;
-  let attempt = 0;
+  let attempt = 0, reply = null;
   const st0 = dailyState(), again = !!st0.days[k];
   const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Daily puzzle</h2>
     <p class="muted dpsub">${date} · Puzzle ${P.n}</p>
@@ -9420,20 +9422,26 @@ function dailyOpen(){
   const draw = () => { const leg = legalNow(), box = m.querySelector('.dpbd'); if(!box) return;
     box.innerHTML = `<div class="olrbd dpgrid">${b.map((p, i) => { const dark = ((i >> 3) + (i & 7)) % 2 === 1;
       const lab = `${sqName(i)}: ${p ? `${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name}${p.sh ? `, ${p.sh} Armor` : ''}` : 'empty'}${i === sel ? ', selected' : ''}${leg.includes(i) ? ', you can move here' : ''}`;
-      return `<button type="button" class="olrq${dark ? ' dk' : ''}${hi.includes(i) ? ' hi' : ''}${i === sel ? ' sel' : ''}${leg.includes(i) ? (p ? ' cap' : ' can') : ''}" data-i="${i}" aria-label="${lab}">${p ? `<span class="dp-piece">${pieceSVG(p.t, p.side)}${p.sh ? `<i class="olrsh">${p.sh}</i>` : ''}</span>` : ''}</button>`; }).join('')}</div>`;
+      return `<button type="button" class="olrq${dark ? ' dk' : ''}${!reply && hi.includes(i) ? ' hi' : ''}${i === sel ? ' sel' : ''}${leg.includes(i) ? (p ? ' cap' : ' can') : ''}" data-i="${i}" aria-label="${lab}">${replyCorner(reply,i)}${p ? `<span class="dp-piece">${pieceSVG(p.t, p.side)}${p.sh ? `<i class="olrsh">${p.sh}</i>` : ''}</span>` : ''}</button>`; }).join('')}</div>`;
     box.querySelectorAll('[data-i]').forEach(q => q.onclick = () => tap(+q.dataset.i)); };
-  const reset = msg => { attempt++; b = start(); stage = 0; sel = -1; hi = []; busy = false; line = []; say(msg || 'Checkmate in 2. You move first.'); draw(); };
+  const reset = msg => { attempt++; reply = null; b = start(); stage = 0; sel = -1; hi = []; busy = false; line = []; say(msg || 'Checkmate in 2. You move first.'); draw(); };
   const tap = i => { if(busy || solved) return; const leg = legalNow();
     if(sel >= 0 && leg.includes(i)) return play(sel, i);
     sel = b[i] && b[i].side === 'me' && sel !== i ? i : -1; try{ if(sel >= 0) sfx.pick(); }catch(e){} draw(); };
   async function showMove(from, to, result, active){   // v479 battle movement, shared by play, escapes and replays
-    const grid = m.querySelector('.dpgrid'), mover = b[from], capture = !!b[to];
+    const grid = m.querySelector('.dpgrid'), mover = b[from], victim = b[to], capture = !!victim;
     const style = result.bounce ? 'bounce' : capture ? 'lunge' : mover.side === 'me' ? 'normal'
       : (to >> 3) < (from >> 3) ? 'retreat' : mover.t === 'P' ? 'stomp' : 'normal';
     grid.querySelector(`[data-i="${from}"]`).classList.add('dp-moving');
     await animateMove(from, to, style, grid);
     if(!active()) return false;
-    b = result.b; hi = [from, to]; draw();
+    b = result.b; hi = result.bounce ? [] : [from, to];
+    reply = mover.side === 'en' && !result.bounce ? hi : null;
+    draw();
+    const landed = m.querySelector('.dpgrid');
+    if(reply) replyTrace(landed, from, to);
+    if(result.bounce) armorChip(landed, to, b[to]?.sh || 0);
+    else if(victim) captureStamp(landed, to, victim.t, victim.side);
     try{ if(capture) sfx.cap(); else if(mover.side === 'en') sfx.enemyTap(); else sfx.move(); }catch(e){}
     return true;
   }
@@ -9487,12 +9495,12 @@ function dailyOpen(){
     const sol = line.slice(), endB = b, endHi = hi.slice();
     bt.querySelector('#dpreplay').onclick = async e => {   // v481: all three moves again, with the same movement
       const x = e.currentTarget; x.disabled = true; attempt++; const turn = attempt, act = () => turn === attempt && m.isConnected;
-      b = start(); hi = []; draw(); say('The solution…'); await sleep(600);
+      b = start(); hi = []; reply = null; draw(); say('The solution…'); await sleep(600);
       const who = ['You', 'They', 'You'];
       for(let j = 0; j < sol.length; j++){ if(!act()) return; const [ff, tt] = sol[j], r3 = CFAI.makeGame(b, ff, tt); if(!r3) break;
         say(`${j + 1}. ${who[j]}: ${TYPE[b[ff].t].name} ${sqName(ff)} to ${sqName(tt)}${j === sol.length - 1 ? '. Checkmate!' : ''}`);
         if(!await showMove(ff, tt, r3, act)) return; await sleep(j === sol.length - 1 ? 0 : 750); }
-      if(act()){ b = endB; hi = endHi; draw(); x.disabled = false; } };
+      if(act()){ if(posKey(b) !== posKey(endB)){ b = endB; hi = endHi; reply = null; draw(); } x.disabled = false; } };
     const text = `Crownfall daily puzzle ${P.n}: checkmate in 2, solved ${tries === 1 ? 'on the first try' : `in ${tries} tries`}. 🔥 ${st.streak}-day streak`;
     bt.querySelector('#dpshare').onclick = async e => { const x = e.currentTarget; if(navigator.share) navigator.share({title:'Crownfall', text}).catch(() => {}); else { try{ await navigator.clipboard.writeText(text); x.textContent = 'Copied'; }catch(_){} } };
     bt.querySelector('#dpdone').onclick = () => m.querySelector('#olno').click(); };
@@ -12325,6 +12333,7 @@ function drawBoard(){
       }
       if(risk)inner += '<span class="preview-warning" aria-label="Attacked destination">!</span>';
     }
+    inner += replyCorner(B.replyPath, i);
     if(c === 0) inner += `<span class="coord">${8-r}</span>`;
     const srOwn = p ? (p.side === 'me' ? 'your' : (olOn() && !olSolo()) ? 'friend’s' : 'enemy') : '', srHz = hzK ? (HZ_NAME[hzK] || '') : cls.includes('hz-pit') ? 'hole in the floor' : '';
     const sr = `${sqName(i)}: ${p && !(REINF_HIDE && REINF_HIDE.has(i)) ? `${srOwn} ${TYPE[p.t].name}${p.sh ? `, ${p.sh} Armor` : ''}${cls.includes('chk') ? ', in check' : cls.includes('threat') ? ', under attack' : ''}` : 'empty'}${srHz ? ', ' + srHz : ''}${i === sel ? ', selected' : ''}${legal.includes(i) ? (p ? ', you can take it' : ', you can move here') : ''}`;   // v469
@@ -12616,6 +12625,42 @@ async function knockFx(from, to){
   pc.style.zIndex = ''; pc.style.animation = '';
   ring(sb, 'kb-dust', 600);
 }
+function replyCorner(path, i){
+  if(!path || path[0] === path[1] || (i !== path[0] && i !== path[1])) return '';
+  return `<i class="reply-corner ${i === path[0] ? 'departed' : 'arrived'}" aria-hidden="true"></i>`;
+}
+// Mount feedback on the battle FX layer so a board redraw cannot restart it.
+function moveCue(board, index, kind, markup){
+  const cell = board?.querySelector(`[data-i="${index}"]`);
+  const layer = board?.id === 'board' ? document.getElementById('fxl') : board;
+  if(!cell || !layer) return;
+  const r = cell.getBoundingClientRect(), base = layer.getBoundingClientRect();
+  const el = document.createElement('span');
+  el.className = 'move-cue ' + kind;
+  el.setAttribute('aria-hidden','true');
+  el.style.cssText = `left:${r.left-base.left-layer.clientLeft}px;top:${r.top-base.top-layer.clientTop}px;width:${r.width}px;height:${r.height}px`;
+  el.innerHTML = markup;
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 840);
+}
+function replyTrace(board, from, to){
+  if(calm || from === to) return;
+  const dx = (to & 7) - (from & 7), dy = (to >> 3) - (from >> 3);
+  // Start and finish just outside the piece silhouettes.
+  const trim = .25 / Math.hypot(dx,dy);
+  moveCue(board, from, 'reply-trace', `<svg viewBox="0 0 1 1"><path d="M${.5+dx*trim} ${.5+dy*trim} L${.5+dx*(1-trim)} ${.5+dy*(1-trim)}" pathLength="1"/></svg>`);
+}
+function battleReply(from, to, before){
+  const hidden = B.hz?.k === 'fog' && (hzHidden(from, before) || hzHidden(to, B.board));
+  B.replyPath = hidden || from === to ? null : [from,to];
+  if(B.replyPath) replyTrace(document.getElementById('board'), from, to);
+}
+function captureStamp(board, at, type, side){
+  moveCue(board, at, 'capture-stamp', pieceSVG(type,side));
+}
+function armorChip(board, at, left){
+  moveCue(board, at, 'armor-chip', `<b>${left}</b><i></i>`);
+}
 function animateMove(from, to, style, board = document.getElementById('board')){
   const a = board?.querySelector(`[data-i="${from}"]`), b = board?.querySelector(`[data-i="${to}"]`);
   if(!a || !b || calm) return Promise.resolve();
@@ -12818,14 +12863,12 @@ function shatter(i, t, side, power){
   const x = fxBox(), sq = document.querySelector(`.sq[data-i="${i}"]`); if(!x || !sq) return;
   const r = sq.getBoundingClientRect(), cx = r.left - x.base.left + r.width/2, cy = r.top - x.base.top + r.height/2, w = r.width;
   const cols = side === 'en' ? ['#161616','#ff3d9a','#fff','#19e3c9'] : ['#ffe14d','#111','#fff','#ff7b1c'];
+  captureStamp(document.getElementById('board'), i, t, side);
   // flash
   const fl = document.createElement('div'); fl.className = 'flash'; fl.style.cssText = `left:${cx-w/2}px;top:${cy-w/2}px;width:${w}px;height:${w}px;border-radius:6px`;
   x.f.appendChild(fl); fl.animate([{opacity:.95},{opacity:0}], {duration:T(260), fill:'forwards'}).finished.then(() => fl.remove());
   if(calm) return;
   { const lt = landTheme(); if(lt && CAPTURE_FX[lt.capture]) CAPTURE_FX[lt.capture](x.f, cx, cy, w); }
-  // ghost of the captured piece rising
-  const g = document.createElement('div'); g.className = 'soul'; g.innerHTML = pieceSVG(t, side); g.style.cssText = `left:${cx-w/2}px;top:${cy-w/2}px;width:${w}px;height:${w}px`;
-  x.f.appendChild(g); g.animate([{transform:'scale(1) rotate(0)', opacity:.9, filter:'brightness(3)'},{transform:`translateY(${-w*0.9}px) scale(1.6) rotate(${Math.random()<.5?-25:25}deg)`, opacity:0, filter:'brightness(1)'}], {duration:T(650), easing:'ease-out', fill:'forwards'}).finished.then(() => g.remove());
   // shockwave rings
   for(let k=0;k<(power > 1 ? 2 : 1);k++){ const ring = document.createElement('div'); ring.className = 'ring'; ring.style.cssText = `left:${cx-w/2}px;top:${cy-w/2}px;width:${w}px;height:${w}px;border-color:${side==='en'?'#f0b64a':'#ff2d55'}`;
     x.f.appendChild(ring); ring.animate([{transform:'scale(.3)', opacity:1},{transform:`scale(${1.8 + power*0.9})`, opacity:0}], {duration:T(520 + power*120), delay:T(k*110), easing:'ease-out', fill:'forwards'}).finished.then(() => ring.remove()); }
@@ -13034,6 +13077,7 @@ async function doMove(from, to, pt){
   if(!pt && isPromo(B.board, from, to)){ busy = true; pt = await askPromo(from, to, B.cmdMove === 'strike' ? 'strike' : 'move'); }
   busy = true; sel = null;
   if(olOn()) B.olOut = {f:from, t:to, pt:pt || null, pre:olSnap()};   // v437: sent to your friend when your turn ends
+  B.replyPath = null;
   const guardBefore = guardsLeft();
   const mover = B.board[from], victim = B.board[to] || epVictim(B.board, from, to), score0 = B.score, castle = isCastle(B.board, from, to);
   const laCk = !MATCH && inCheck(B.board, 'me'), laThr = MATCH ? null : new Set(attacksOn(B.board, 'en'));   // v147 (chatter only)
@@ -13150,6 +13194,7 @@ async function armorBounce(from, to, asq, mover, victim, bonusMove, strike){
   const nb = B.board.slice(); nb[asq] = {...victim, sh:victim.sh - 1}; if(kb != null){ nb[kb] = nb[from]; nb[from] = null; }
   const ckb = kb == null && inCheck(nb, 'me') ? ckbSquare(B.board, from, asq) : null;   // v269: an Armored checker is knocked back
   B.board = nb; const left = B.board[asq].sh;
+  armorChip(document.getElementById('board'), asq, left);
   kit.clap(0, 0.4); tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
   pop(asq, left ? `Armor holds! ${left} left` : 'Armor broken!', 'fxg');
   if(plain){ drawBoard(); try{ await knockFx(asq, from); }catch(e){} }   // v396: the attacker is flung back off the Armor
@@ -13868,7 +13913,7 @@ function enemyFallback(sub, bad){
 // play the planned move. Order: validate → move (+capture) → Thorns → Trap → promotion (only if the same Pawn is still
 // there, still enemy, still a Pawn) → log / check → Score Damage and messages. The caller saves and hands the turn over.
 async function enemyExec(plan, sub){
-  const from = plan.from, to = plan.to, mover = B.board[from];
+  const from = plan.from, to = plan.to, mover = B.board[from], beforeMove = B.board;
   if(!mover || mover.side !== 'en') throw new Error('stale plan: no enemy piece on ' + from);                 // validate (a refreshed plan must still fit the board)
   const lost = B.board[to] || epVictim(B.board, from, to), ecastle = isCastle(B.board, from, to);
   if(lost && lost.side !== 'me') throw new Error('stale plan: target is not yours');
@@ -13885,6 +13930,7 @@ async function enemyExec(plan, sub){
         if(a && sa && sb && !calm){ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
           a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`, offset:.5},{transform:'translate(0,0)'}], {duration:T(420)}).finished.catch(() => {}); } });
       const nb = B.board.slice(); nb[kb] = nb[k]; nb[k] = null; lost.sh--; B.board = nb; enCommitted = true; try{ laArmor(lost); }catch(e){}   // one write: no duplicated Armor loss or King move
+      battleReply(k, kb, beforeMove); armorChip(document.getElementById('board'), to, lost.sh);
       await enSafe('kb fx', async () => { kit.clap(0, 0.4); tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
         pop(to, 'Armor blocked the King', 'fxg');
         $('#hand').textContent = `Armor blocked the King: your ${TYPE[lost.t].name} holds${lost.sh ? ` (${lost.sh} left)` : ', Armor broken'}`;
@@ -13900,6 +13946,7 @@ async function enemyExec(plan, sub){
       if(a && sa && sb && !calm){ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
         a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`, offset:.45},{transform:'translate(0,0)'}], {duration:T(420), easing:'ease-out'}).finished.catch(()=>{}); } });
     const nb = B.board.slice(); nb[eckb] = {...lost, sh:lost.sh - 1}; nb[to] = null; B.board = nb; enCommitted = true; try{ laArmor(nb[eckb]); }catch(e){}
+    B.replyPath = null; armorChip(document.getElementById('board'), eckb, nb[eckb].sh);
     await enSafe('ckb fx', async () => { drawBoard(); try{ await knockFx(to, eckb); }catch(e){} kit.clap(0, 0.4); kit.kick(0, 0.3);   // v390
       pop(eckb, nb[eckb].sh ? 'Knocked back!' : 'Knocked back! Armor broken', 'fxg');
       $('#hand').textContent = `Knocked back! Your ${TYPE[lost.t].name} loses a layer and stops checking the enemy King`;
@@ -13913,6 +13960,7 @@ async function enemyExec(plan, sub){
       if(a && sa && sb && !calm){ const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), dx = (rb.left-ra.left)*0.7, dy = (rb.top-ra.top)*0.7;
         a.style.zIndex = 6; await a.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px) scale(1.2)`}], {duration:T(230), easing:'ease-in'}).finished.catch(()=>{}); } });   // v396: lunge in…
     lost.sh--; enCommitted = true; try{ laArmor(lost); }catch(e){}
+    B.replyPath = null; armorChip(document.getElementById('board'), B.board[to] ? to : (from & ~7) | (to & 7), lost.sh);
     await enSafe('bounce fx', async () => { drawBoard(); try{ await knockFx(to, from); }catch(e){} kit.clap(0, 0.4);   // …and get flung back off your Armor tone({f:880, f2:1320, type:'triangle', dur:0.18, vol:0.1});
       pop(to, lost.sh ? `Blocked! ${lost.sh} left` : 'Blocked! Armor broken', 'fxg');
       $('#hand').textContent = `Your Armored ${TYPE[lost.t].name} blocked the ${TYPE[mover.t].name}`;
@@ -13927,8 +13975,9 @@ async function enemyExec(plan, sub){
   // 1. the move and its capture: a promoting Pawn lands as a Pawn; promotion waits until the tiles have resolved
   const nb = applyMove(pre, from, to, promo ? 'P' : undefined);
   B.board = nb; enCommitted = true; armorBreakOnCheck('en');   // v154 (an armored enemy that gives check)
+  battleReply(from, to, pre);
   enTest('commit');
-  await enSafe('capture fx', () => { if(lost){ shatter(B.board[to] ? to : (from & ~7) | (to & 7), lost.t, 'me', TYPE[lost.t].val >= 50 ? 2 : 1); const bd = $('#board'); if(bd){ bd.classList.remove('rageflash'); void bd.offsetWidth; bd.classList.add('rageflash'); } } });
+  await enSafe('capture fx', () => { if(lost){ shatter(pre[to] ? to : (from & ~7) | (to & 7), lost.t, 'me', TYPE[lost.t].val >= 50 ? 2 : 1); const bd = $('#board'); if(bd){ bd.classList.remove('rageflash'); void bd.offsetWidth; bd.classList.add('rageflash'); } } });
   await enSafe('ep', () => epAfter('en', from, to, wasPawn));
   if(wasPawn && Math.abs(to - from) === 16 && (from >> 3) !== 1){ (window.__dm = window.__dm || []).push([from, to]); setTimeout(() => pop(to, 'Double March', 'fxx'), 300); }
   if(ecastle) await enSafe('castle fx', () => { logPos('Enemy castles', from, to, 'en'); pop(to, 'Castles', 'fxx'); });
