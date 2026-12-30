@@ -1636,3 +1636,6 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 .shopscr .stall .mycard .playbook-art,.shopscr .stall .mycard .story-card-art{position:relative!important;inset:auto!important;width:42%!important;align-self:flex-end;margin:0 0 4px;order:-1;z-index:0}
 .shopscr .stall .mycard b{max-width:100%!important;overflow-wrap:normal!important;word-break:normal;hyphens:auto;-webkit-hyphens:auto;font-size:15px!important;line-height:1.1}
 .shopscr .stall .mycard > span{line-height:1.25}
+/* v488 SMOOTHER PIECES: each board piece is its own ready-drawn layer, so moving, capturing, knockbacks and marches slide a
+   picture instead of redrawing the piece's stacked outline shadows on every frame (iPhones felt that as sluggish movement). */
+#board .sq > .pc{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
