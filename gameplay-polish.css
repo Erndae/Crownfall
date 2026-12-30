@@ -1606,3 +1606,18 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
   .capture-stamp,.armor-chip,.armor-chip i {animation:none}
   .capture-stamp {opacity:.47}
 }
+/* v484 BIGGER BOARD: the rows around the board give back their spare space (smaller gaps, a thinner frame around the board,
+   a slimmer win bar and piece box) so the board can grow, mostly on shorter phones. Nothing is removed. */
+#app.play{row-gap:2px;padding-top:4px;padding-bottom:6px}
+#app.play .boardWrap{width:calc(min(100cqw,100cqh) - 4px);height:calc(min(100cqw,100cqh) - 4px)}
+#app.play .boardArea::after{width:calc(min(100cqw,100cqh) + 2px);height:calc(min(100cqw,100cqh) + 2px)}
+#app.play #goalInfo{min-height:20px;height:20px}
+#app.play .pinfo{min-height:52px!important}
+#app.play .pinfo .pi,#app.play .pinfo .pi svg{width:38px;height:38px}
+@media (max-height:760px){   /* shorter phones: label and number side by side in the score row */
+  #app.play .pscore .sc{flex-direction:row;align-items:baseline;gap:6px}
+  #app.play .pscore .cbox{flex-direction:row;align-items:baseline;justify-content:center;gap:6px;padding:1px 4px}
+  #app.play .pscore .cbox small,#app.play .pscore .sc small{font-size:9px}
+  #app.play .pscore .sc b{font-size:21px}#app.play .pscore .cbox{font-size:18px}
+}
+#app.play{padding-left:8px;padding-right:8px}
