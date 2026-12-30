@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=480"></script>
-<script src="piece-designs.js?v=480"></script>
-<script src="character-style.js?v=480"></script>
-<script src="campaign-opponents.js?v=480"></script>
-<script src="campaign-dialogue.js?v=480"></script>
-<link rel="stylesheet" href="character-style.css?v=480">
+<script src="gameplay-polish.js?v=481"></script>
+<script src="piece-designs.js?v=481"></script>
+<script src="character-style.js?v=481"></script>
+<script src="campaign-opponents.js?v=481"></script>
+<script src="campaign-dialogue.js?v=481"></script>
+<link rel="stylesheet" href="character-style.css?v=481">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=480">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=480">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=480">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=481">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=481">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=481">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=480">
-<link rel="stylesheet" href="ruler-style.css?v=480">
-<link rel="stylesheet" href="gameplay-polish.css?v=480">
-<link rel="stylesheet" href="storybook.css?v=480">
-<link rel="stylesheet" href="outfitter.css?v=480">
+<link rel="stylesheet" href="city-board.css?v=481">
+<link rel="stylesheet" href="ruler-style.css?v=481">
+<link rel="stylesheet" href="gameplay-polish.css?v=481">
+<link rel="stylesheet" href="storybook.css?v=481">
+<link rel="stylesheet" href="outfitter.css?v=481">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5765,7 +5765,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 480;
+const GAME_VERSION = 481;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -9380,6 +9380,25 @@ function dailyAlertPick(back){
     const err = await dailyAlertSave(true, hour); b.disabled = false; if(err){ msg.textContent = err; return; } msg.textContent = `On. See you at ${dailyHourName(hour)}.`; setTimeout(done, 900); };
   const off = m.querySelector('#dpaoff'); if(off) off.onclick = async () => { await dailyAlertSave(false, hour); done(); };
 }
+/* v481: after a missed move, pick one reply that gets them out (after it you have no mate in time) and say why in one sentence.
+   before = the position before your move, after = after it, mv = your move, stage 0 = first move (mate in 2), 1 = the mating move. */
+function dailyEscape(before, after, mv, stage){
+  const opp = CFAI.legalGame(after, 'en'); if(!opp.length) return null;
+  const outs = opp.filter(([f, t]) => { const r = CFAI.makeGame(after, f, t); return r && (stage === 1 || !CFAI.mateMoves(r.b, 'me', 1).length); });
+  const pool = outs.length ? outs : opp, K = pool.filter(([f]) => after[f].t === 'K');
+  const pick = K.find(([, t]) => !after[t]) || pool.find(([, t]) => after[t] && after[t].side === 'me') || K[0] || pool[0];
+  const [f, t] = pick, mover = after[f], hit = after[t], nm = x => TYPE[x.t].name.toLowerCase();
+  const moved = before[mv[0]], wasCover = attacksOn(before, 'me').includes(t), isCover = attacksOn(after, 'me').includes(t);
+  let why;
+  if(hit && hit.side === 'me' && hit.sh) why = `Their ${nm(mover)} hits your ${nm(hit)} on ${sqName(t)}, and with nothing ready behind it the mate falls apart.`;
+  else if(hit && hit.side === 'me') why = mover.t === 'K' ? `The king takes your ${nm(hit)} on ${sqName(t)}. Nothing was guarding it.` : `Their ${nm(mover)} takes your ${nm(hit)} on ${sqName(t)}, and without it there’s no mate.`;
+  else if(mover.t === 'K' && wasCover && !isCover && moved) why = `Your ${nm(moved)} left ${sqName(t)} unguarded, so the king can escape there.`;
+  else if(mover.t === 'K') why = `The king slips out to ${sqName(t)}${stage === 0 ? ', and you can’t cover that square in time' : ''}.`;
+  else if(stage === 1 && CFAI.checkGame(after, 'en')) why = `Their ${nm(mover)} steps to ${sqName(t)} and blocks the check.`;
+  else if(stage === 1) why = `Your move didn’t give check, so they’re free to play ${sqName(f)} to ${sqName(t)}.`;
+  else why = `Their ${nm(mover)} goes to ${sqName(t)}, and now you have no mate next move.`;
+  return {from:f, to:t, why: why + ' Tap Try again.'};
+}
 function dailyOpen(){
   const k = dayKey(), P = dailyPuzzle(k), date = (() => { try{ return new Date().toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}); }catch(e){ return k; } })();
   const start = () => P.b.map(p => p && {...p}), firsts = new Set(CFAI.mateMoves(P.b, 'me', 2).map(([f, t]) => f * 64 + t));
@@ -9403,40 +9422,59 @@ function dailyOpen(){
       const lab = `${sqName(i)}: ${p ? `${p.side === 'me' ? 'your' : 'enemy'} ${TYPE[p.t].name}${p.sh ? `, ${p.sh} Armor` : ''}` : 'empty'}${i === sel ? ', selected' : ''}${leg.includes(i) ? ', you can move here' : ''}`;
       return `<button type="button" class="olrq${dark ? ' dk' : ''}${hi.includes(i) ? ' hi' : ''}${i === sel ? ' sel' : ''}${leg.includes(i) ? (p ? ' cap' : ' can') : ''}" data-i="${i}" aria-label="${lab}">${p ? `<span class="dp-piece">${pieceSVG(p.t, p.side)}${p.sh ? `<i class="olrsh">${p.sh}</i>` : ''}</span>` : ''}</button>`; }).join('')}</div>`;
     box.querySelectorAll('[data-i]').forEach(q => q.onclick = () => tap(+q.dataset.i)); };
-  const reset = msg => { attempt++; b = start(); stage = 0; sel = -1; hi = []; busy = false; say(msg || 'Checkmate in 2. You move first.'); draw(); };
+  const reset = msg => { attempt++; b = start(); stage = 0; sel = -1; hi = []; busy = false; line = []; say(msg || 'Checkmate in 2. You move first.'); draw(); };
   const tap = i => { if(busy || solved) return; const leg = legalNow();
     if(sel >= 0 && leg.includes(i)) return play(sel, i);
     sel = b[i] && b[i].side === 'me' && sel !== i ? i : -1; try{ if(sel >= 0) sfx.pick(); }catch(e){} draw(); };
+  async function showMove(from, to, result, active){   // v479 battle movement, shared by play, escapes and replays
+    const grid = m.querySelector('.dpgrid'), mover = b[from], capture = !!b[to];
+    const style = result.bounce ? 'bounce' : capture ? 'lunge' : mover.side === 'me' ? 'normal'
+      : (to >> 3) < (from >> 3) ? 'retreat' : mover.t === 'P' ? 'stomp' : 'normal';
+    grid.querySelector(`[data-i="${from}"]`).classList.add('dp-moving');
+    await animateMove(from, to, style, grid);
+    if(!active()) return false;
+    b = result.b; hi = [from, to]; draw();
+    try{ if(capture) sfx.cap(); else if(mover.side === 'en') sfx.enemyTap(); else sfx.move(); }catch(e){}
+    return true;
+  }
+  let line = [];   // v481: this attempt's moves, for Replay solution
+  const btns = html => { const bt = m.querySelector('.dpbtns'); bt.innerHTML = html; return bt; };
+  const normalBtns = () => { const bt = btns('<button class="btn ghost olsm" id="dpreset">Start over</button><button class="btn ghost olsm" id="dphint">Hint</button><button class="btn ghost olsm" id="dpclose">Close</button>'); wireBtns(); return bt; };
+  /* v481 SHOW THEIR ESCAPE: after a miss the position stays. "Show their escape" plays one reply that gets them out of the
+     mate and says why in a sentence; "Try again" goes back to the start. */
+  const missed = async (before, mv, active) => {
+    busy = true; const opp = CFAI.legalGame(b, 'en');
+    const bt = btns(`<button class="btn olsm" id="dpagain">Try again</button>${opp.length ? '<button class="btn ghost olsm" id="dpesc">Show their escape</button>' : ''}<button class="btn ghost olsm" id="dpclose">Close</button>`);
+    bt.querySelector('#dpagain').onclick = () => { reset(); normalBtns(); };
+    bt.querySelector('#dpclose').onclick = () => m.querySelector('#olno').click();
+    const esc = bt.querySelector('#dpesc'); if(!esc) return;
+    esc.onclick = async () => { esc.remove(); const e = dailyEscape(before, b, mv, stage); if(!e) return;
+      const r = CFAI.makeGame(b, e.from, e.to); if(!r) return; say('Watch their escape…');
+      const turn = attempt; if(!await showMove(e.from, e.to, r, () => turn === attempt && m.isConnected)) return;
+      say(e.why); };
+  };
   const play = async (f, t) => {
     const r = CFAI.makeGame(b, f, t); if(!r) return;
     const turn = attempt, active = () => turn === attempt && m.isConnected;
     busy = true; sel = -1; hi = []; draw();
-    async function showMove(from, to, result){
-      const grid = m.querySelector('.dpgrid'), mover = b[from], capture = !!b[to];
-      const style = result.bounce ? 'bounce' : capture ? 'lunge' : mover.side === 'me' ? 'normal'
-        : (to >> 3) < (from >> 3) ? 'retreat' : mover.t === 'P' ? 'stomp' : 'normal';
-      grid.querySelector(`[data-i="${from}"]`).classList.add('dp-moving');
-      await animateMove(from, to, style, grid);
-      if(!active()) return false;
-      b = result.b; hi = [from, to]; draw();
-      try{ if(capture) sfx.cap(); else if(mover.side === 'en') sfx.enemyTap(); else sfx.move(); }catch(e){}
-      return true;
-    }
+    const before = b;
     const ok = stage === 0 ? firsts.has(f * 64 + t) : !CFAI.legalGame(r.b, 'en').length && CFAI.checkGame(r.b, 'en');
-    if(!await showMove(f, t, r)) return;
+    if(!await showMove(f, t, r, active)) return;
     if(!ok){ tries++; try{ sfx.bad(); }catch(e){}
-      say(stage === 0 ? `${sqName(f)} to ${sqName(t)} lets them escape. Try again.` : 'That isn’t checkmate: they can still get out. Try again.');
-      await sleep(1500);
-      if(active()) reset(goal.textContent);
+      const none = !CFAI.legalGame(b, 'en').length;
+      say(none ? `${sqName(f)} to ${sqName(t)} leaves them with no moves but not in check. That’s stalemate, a draw.` : stage === 0 ? `${sqName(f)} to ${sqName(t)} doesn’t force mate. They have a way out.` : 'That isn’t checkmate: they can still get out.');
+      missed(before, [f, t], active);
       return;
     }
+    line.push([f, t]);
     if(stage === 0){
       stage = 1; say('Good move. They answer…');
       await sleep(800); if(!active()) return;
       const keep = B; B = null; let rp = null;
       try{ rp = CFAI.choose(b, {side:'en', rating:2200, budgetMs:250}); }catch(e){} finally{ B = keep; }
       const r2 = rp && CFAI.makeGame(b, rp.from, rp.to);
-      if(r2 && !await showMove(rp.from, rp.to, r2)) return;
+      if(r2 && !await showMove(rp.from, rp.to, r2, active)) return;
+      if(r2) line.push([rp.from, rp.to]);
       busy = false;
       say(r2 ? `They played ${sqName(rp.from)} to ${sqName(rp.to)}${r2.bounce ? ' (Armor took the hit)' : ''}. Now checkmate.` : 'Now checkmate.');
       return;
@@ -9445,17 +9483,28 @@ function dailyOpen(){
     const st = again ? dailyState() : dailySolved(k, tries + (hint ? 1 : 0));
     m.querySelector('.dpst').textContent = st.streak; m.querySelector('.dpbest').textContent = st.best;
     say(`Checkmate! ${again ? 'Solved again.' : `Solved ${tries === 1 && !hint ? 'on the first try' : `in ${tries} tries`}.`} A new puzzle comes at midnight.`);
-    const bt = m.querySelector('.dpbtns'); bt.innerHTML = `<button class="btn olsm" id="dpshare">${navigator.share ? 'Share' : 'Copy result'}</button><button class="btn ghost olsm" id="dpdone">Done</button>`;
+    const bt = btns(`<button class="btn olsm" id="dpshare">${navigator.share ? 'Share' : 'Copy result'}</button><button class="btn ghost olsm" id="dpreplay">Replay solution</button><button class="btn ghost olsm" id="dpdone">Done</button>`);
+    const sol = line.slice(), endB = b, endHi = hi.slice();
+    bt.querySelector('#dpreplay').onclick = async e => {   // v481: all three moves again, with the same movement
+      const x = e.currentTarget; x.disabled = true; attempt++; const turn = attempt, act = () => turn === attempt && m.isConnected;
+      b = start(); hi = []; draw(); say('The solution…'); await sleep(600);
+      const who = ['You', 'They', 'You'];
+      for(let j = 0; j < sol.length; j++){ if(!act()) return; const [ff, tt] = sol[j], r3 = CFAI.makeGame(b, ff, tt); if(!r3) break;
+        say(`${j + 1}. ${who[j]}: ${TYPE[b[ff].t].name} ${sqName(ff)} to ${sqName(tt)}${j === sol.length - 1 ? '. Checkmate!' : ''}`);
+        if(!await showMove(ff, tt, r3, act)) return; await sleep(j === sol.length - 1 ? 0 : 750); }
+      if(act()){ b = endB; hi = endHi; draw(); x.disabled = false; } };
     const text = `Crownfall daily puzzle ${P.n}: checkmate in 2, solved ${tries === 1 ? 'on the first try' : `in ${tries} tries`}. 🔥 ${st.streak}-day streak`;
     bt.querySelector('#dpshare').onclick = async e => { const x = e.currentTarget; if(navigator.share) navigator.share({title:'Crownfall', text}).catch(() => {}); else { try{ await navigator.clipboard.writeText(text); x.textContent = 'Copied'; }catch(_){} } };
     bt.querySelector('#dpdone').onclick = () => m.querySelector('#olno').click(); };
   m._b = () => b;   // (for tests)
-  m.querySelector('#dpreset').onclick = () => { if(!solved) reset(); };
-  m.querySelector('#dpclose').onclick = () => m.querySelector('#olno').click();   // v478: always a way back to the menu
+  function wireBtns(){
+    m.querySelector('#dpreset').onclick = () => { if(!solved) reset(); };
+    m.querySelector('#dpclose').onclick = () => m.querySelector('#olno').click();   // v478: always a way back to the menu
+    m.querySelector('#dphint').onclick = () => { if(busy || solved) return; hint = true;
+      const want = stage === 0 ? P.sol : (CFAI.mateMoves(b, 'me', 1)[0] || []);
+      if(want.length){ sel = want[0]; draw(); say(`Hint: move the ${TYPE[b[want[0]].t].name} on ${sqName(want[0])}.`); } }; }
+  wireBtns();
   m.querySelector('#dpalert').onclick = () => { m.remove(); dailyAlertPick(dailyOpen); };
-  m.querySelector('#dphint').onclick = () => { if(busy || solved) return; hint = true;
-    const want = stage === 0 ? P.sol : (CFAI.mateMoves(b, 'me', 1)[0] || []);
-    if(want.length){ sel = want[0]; draw(); say(`Hint: move the ${TYPE[b[want[0]].t].name} on ${sqName(want[0])}.`); } };
   draw();
 }
 async function olRanks(back){
