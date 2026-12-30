@@ -1638,4 +1638,5 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 .shopscr .stall .mycard > span{line-height:1.25}
 /* v488 SMOOTHER PIECES: each board piece is its own ready-drawn layer, so moving, capturing, knockbacks and marches slide a
    picture instead of redrawing the piece's stacked outline shadows on every frame (iPhones felt that as sluggish movement). */
-#board .sq > .pc{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* v489: taken back. Keeping all 32 pieces as separate layers all the time cost iPhones too much on busy boards (glowing
+   pieces, fog, charges); only the piece that's moving gets its own layer now (see animateMove). */
