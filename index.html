@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=482"></script>
-<script src="piece-designs.js?v=482"></script>
-<script src="character-style.js?v=482"></script>
-<script src="campaign-opponents.js?v=482"></script>
-<script src="campaign-dialogue.js?v=482"></script>
-<link rel="stylesheet" href="character-style.css?v=482">
+<script src="gameplay-polish.js?v=483"></script>
+<script src="piece-designs.js?v=483"></script>
+<script src="character-style.js?v=483"></script>
+<script src="campaign-opponents.js?v=483"></script>
+<script src="campaign-dialogue.js?v=483"></script>
+<link rel="stylesheet" href="character-style.css?v=483">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=482">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=482">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=482">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=483">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=483">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=483">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=482">
-<link rel="stylesheet" href="ruler-style.css?v=482">
-<link rel="stylesheet" href="gameplay-polish.css?v=482">
-<link rel="stylesheet" href="storybook.css?v=482">
-<link rel="stylesheet" href="outfitter.css?v=482">
+<link rel="stylesheet" href="city-board.css?v=483">
+<link rel="stylesheet" href="ruler-style.css?v=483">
+<link rel="stylesheet" href="gameplay-polish.css?v=483">
+<link rel="stylesheet" href="storybook.css?v=483">
+<link rel="stylesheet" href="outfitter.css?v=483">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -4181,6 +4181,8 @@ async function foePowerTick(){
     if(B?.board !== b) return;
     speak();
   } else {
+    await previewPower('en', P, fp.landed || swap || [at], msg);
+    if(B?.board !== b) return;
     drawBoard();
     if(fp.landed){ const L = fp.landed; delete fp.landed; try{ fxs.call(); }catch(e2){} try{ await arriveFx(L); }catch(e2){} }   // v400: they drop in
     else if(swap){ pop(at, P.name, 'fxm'); await swapFx(swap[0], swap[1]); }   // v455: the two pieces trade places in a flash
@@ -4483,11 +4485,34 @@ const TRAIT_LINES = {split:'You think one blow ends me?', vengeful:'You will pay
 function foeSays(key, line){ try{ if(!B || B.done || !line) return; B.said = B.said || {}; if(B.said[key]) return; B.said[key] = 1; setTimeout(() => { try{ if(B && !B.done) say('pow', true, line); }catch(e){} }, 450); }catch(e){} }
 const CHARGE_LINES = {street:'A little present from the docks. Count to three.', medieval:'Siege powder. Mind your walls.', greek:'Hephaestus lent me his fire.', fantasy:'The rune is lit. Run, if you like.', throne:'Everything here breaks. Let me help.'};
 // Rally has already been saved. Show the order over the old position before revealing the new one.
+// Show the power and its actual targets on the still-visible board before its effect plays.
+function lightPowerCrest(side){
+  const crest = document.querySelector(side === 'me' ? '#olPwMe .olpw' : '#olPwEn .olpw, #foePow');
+  crest?.classList.add('power-lit');
+  return crest;
+}
+async function previewPower(side, power, squares, message){
+  const board = document.getElementById('board');
+  if(!board?.isConnected) return;
+  const crest = lightPowerCrest(side), hand = document.getElementById('hand');
+  if(hand){ hand.textContent = message; hand.dataset.powerCrest = power.icon; }
+  const cells = squares.map(i => board.querySelector(`.sq[data-i="${i}"]`))
+    .filter(cell => cell && !cell.querySelector('.fog-hid'));
+  cells.forEach(cell => cell.classList.add('power-target'));
+  try{ await sleep(fast ? 230 : 430); }
+  finally{
+    cells.forEach(cell => cell.classList.remove('power-target'));
+    crest?.classList.remove('power-lit');
+    if(hand) delete hand.dataset.powerCrest;
+  }
+}
 async function showRally(destinations, message, dir = 8){   // v455: dir = how far each Pawn came (8: down the screen, -8: up)
   const fight = B, board = document.getElementById('board');
   if(!board?.isConnected){ drawBoard(); return; }
   const row = document.getElementById('duelFoe') || document.querySelector('#app .handrow');
   const notice = document.createElement('span');
+  const crest = lightPowerCrest(dir < 0 ? 'me' : 'en');
+  notice.dataset.crest = FOE_POWERS.rally.icon;
   notice.className = 'rally-notice';
   notice.setAttribute('role','status');
   row?.appendChild(notice);
@@ -4521,6 +4546,7 @@ async function showRally(destinations, message, dir = 8){   // v455: dir = how f
     try{ tone({f:196, f2:262, type:'square', dur:.22, vol:.035, at:(end + 60) / 1000}); tone({f:262, f2:330, type:'square', dur:.3, vol:.035, at:(end + 200) / 1000}); }catch(e){}   // a short horn when the line is set
     await sleep(end + (fast ? 450 : 650));
   }finally{
+    crest?.classList.remove('power-lit');
     notice.remove();
     board.querySelectorAll('.rally-from,.rally-to').forEach(el => el.classList.remove('rally-from','rally-to'));
   }
@@ -5765,7 +5791,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 482;
+const GAME_VERSION = 483;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7602,9 +7628,9 @@ function scoreCapture(from, to, pt){
   let chips, mult, vv = 0;
   if(victim){
     chips = T0.chips + T0.lc*(lv-1); mult = T0.mult + T0.lm*(lv-1);
-    steps.push({src:'base', name:T0.name + ' base', c:chips, m:mult});
+    steps.push({src:'base', piece:a, name:T0.name + ' base', c:chips, m:mult});
     vv = TYPE[v].val; if(v === 'P' && RULE('wall')) vv = 0;
-    if(vv){ steps.push({src:'victim', name:TYPE[v].name + ' captured', c:vv}); chips += vv; }
+    if(vv){ steps.push({src:'victim', piece:v, name:TYPE[v].name + ' captured', c:vv}); chips += vv; }
     if(check){ steps.push({src:'check', c:25, m:2}); chips += 25; mult += 2; }
   } else { chips = 25; mult = 2; steps.push({src:'base', name:'Check', c:25, m:2}); }
   const promo = a === 'P' && nb[to].t !== 'P';
@@ -7635,10 +7661,10 @@ function scoreCapture(from, to, pt){
   if(check && isC('rooftop')){ mult *= 2; steps.push({src:'circuit', x:2}); }   // v338: checks, not King captures
   if(victim && B.bounty && victim.id === B.bounty.id){ mult *= 2; steps.push({src:'ench', name:'Bounty', x:2}); }   // v225: the bounty capture scores double
   if(victim && B.pact && B.pact.k === 'fury'){ mult += (B.pact.fury || B.pact.n); steps.push({src:'ench', name:'The Hunger', m:(B.pact.fury || B.pact.n)}); }   // v223
-  if(victim && chalBonusNow()){ chips += CHALLENGES.blitzer.material; steps.push({src:'card', name:CHALLENGES.blitzer.name || 'Blitzer', c:CHALLENGES.blitzer.material}); }   // the capture that completes the challenge
-  if(victim && a === 'N' && B.knightBuff){ mult += B.knightBuff; steps.push({src:'card', name:C('stampede').name, m:B.knightBuff}); }
-  if(check && B.kingX){ mult *= B.kingX; steps.push({src:'card', name:C('decree').name, x:B.kingX}); }   // v338: the next check
-  if(victim && B.forkX && fork){ mult += B.forkX*fork; steps.push({src:'card', name:C('forkcard').name, m:B.forkX*fork}); }
+  if(victim && chalBonusNow()){ chips += CHALLENGES.blitzer.material; steps.push({src:'card', card:'blitzer', name:CHALLENGES.blitzer.name || 'Blitzer', c:CHALLENGES.blitzer.material}); }   // the capture that completes the challenge
+  if(victim && a === 'N' && B.knightBuff){ mult += B.knightBuff; steps.push({src:'card', card:'stampede', name:C('stampede').name, m:B.knightBuff}); }
+  if(check && B.kingX){ mult *= B.kingX; steps.push({src:'card', card:'decree', name:C('decree').name, x:B.kingX}); }   // v338: the next check
+  if(victim && B.forkX && fork){ mult += B.forkX*fork; steps.push({src:'card', card:'forkcard', name:C('forkcard').name, m:B.forkX*fork}); }
   RUN.relics.forEach((id, k) => { const rel = R(id); if(!rel.on) return; if(!ctx.capture && !rel.check) return; const e = rel.on(ctx); if(!e) return;
     if(e.c){ chips += e.c; steps.push({src:'relic', name:rel.name, k, c:e.c}); }
     if(e.m){ mult += e.m; steps.push({src:'relic', name:rel.name, k, m:e.m}); }
@@ -7663,7 +7689,7 @@ function scoreCapture(from, to, pt){
   if(mythic && mythic.triggers(ctx)){
     mult*=3;steps.push({src:'mythic',name:mythic.name,x:3});
   }
-  if(victim && B.nextX){ mult *= B.nextX; steps.push({src:'card', name:C('attacker').name, x:B.nextX}); }
+  if(victim && B.nextX){ mult *= B.nextX; steps.push({src:'card', card:'attacker', name:C('attacker').name, x:B.nextX}); }
   if(victim && B.streak > 0){ const cx = comboX(B.streak); mult *= cx; steps.push({src:'combo', x:cx}); }
   if(!victim && B.checks > 0){ const f = Math.pow(0.5, Math.min(B.checks, 4)); mult *= f; steps.push({src:'fatigue', x:f}); }
   mult = Math.round(mult*10)/10;
@@ -8748,6 +8774,10 @@ async function olPowerTick(side){
     if(n) msg = `Backup: ${n} Pawn${n === 1 ? '' : 's'} join ${whose} army`; }
   if(at < 0){ P.next = P.n + 1; olPowShow(); return; }   // nothing to do yet: it tries again on the next move
   P.uses++; P.next = D.every ? P.n + olPEvery(P, D) : 999;
+  if(P.id !== 'rally'){
+    await previewPower(side, D, chg ? [chg.f, chg.t] : swap || (rally.length ? rally : [at]), msg);
+    if(B?.board !== b) return;
+  }
   if(chg){ try{ const h = $('#hand'); if(h) h.textContent = msg; drawBoard(); try{ fxs.charge(); }catch(e){} await animateMove(chg.f, chg.t, chg.v ? 'lunge' : 'normal');
       if(chg.v) shatter(chg.t, chg.v.t, chg.v.side, 0); }catch(e){}
     const beforeCharge = b.slice(); b[chg.t] = b[chg.f]; b[chg.f] = null;
@@ -14091,6 +14121,15 @@ async function playScore(res, at, capture = false){
   sequence.className = 'scoring-sequence';
   sequence.setAttribute('aria-hidden', 'true');
   sequence.innerHTML = '<small></small><b></b>';
+  const emblem = document.createElement('span');
+  emblem.className = 'score-emblem';
+  sequence.prepend(emblem);
+  let lit = null;
+  function clearSource(){
+    lit?.classList.remove('score-lit','fire');
+    lit = null;
+    emblem.replaceChildren();
+  }
   const source = sequence.querySelector('small'), amount = sequence.querySelector('b');
   const number = n => n.toLocaleString(undefined, {maximumFractionDigits:3});
   const names = {check:'Check', promo:'Promotion', circuit:'Rooftop bonus', combo:'Capture streak', fatigue:'Repeat check', charge:'Charge'};
@@ -14117,6 +14156,22 @@ async function playScore(res, at, capture = false){
     const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
     for(const s of res.steps){
       if(rushed) break;
+      clearSource();
+      if(capture){
+        const square = document.querySelector(`#board .sq[data-i="${at}"]`);
+        const piece = B.board[at];
+        if(s.card){
+          emblem.innerHTML = cardIllustration(s.card);
+        } else if(s.src === 'outfit'){
+          lit = document.querySelector('#duelMe .dme-fig');
+        } else if(s.src === 'victim' && s.piece){
+          emblem.innerHTML = pieceSVG(s.piece, 'en');
+        } else if(['base','promo','ench','mutation','legend','synergy'].includes(s.src) && piece){
+          lit = square;
+          emblem.innerHTML = pieceSVG(s.piece || piece.t, piece.side, piece.e);
+        }
+        lit?.classList.add('score-lit');
+      }
       if(s.power === 'edge' && !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
         document.querySelector(`#board .sq[data-i="${at}"] .edge-inlay`)?.animate?.(
           [{opacity:.5},{opacity:1,filter:'drop-shadow(0 0 2px #fff3ce)'},{opacity:1}],
@@ -14124,10 +14179,17 @@ async function playScore(res, at, capture = false){
       }
       sequence.classList.toggle('army-step',['army','mutation','legend','synergy'].includes(s.src));
       if(s.src === 'relic' || s.src === 'mythic'){
-        const relic = document.querySelector(s.src === 'mythic' ? '[data-mythic]' : `[data-rk="${s.k}"]`);
+        const mythic = s.src === 'mythic';
+        const relic = document.querySelector(mythic ? '#relics [data-mythic]' : `#relics [data-rk="${s.k}"]`);
         if(relic){
+          lit = relic;
           relic.dataset.bonus = s.x ? 'multiply' : s.m ? 'brilliance' : 'material';
           relic.classList.remove('fire'); void relic.offsetWidth; relic.classList.add('fire');
+          if(capture){
+            relic.classList.add('score-lit');
+            const gear = mythic ? mythicTile() : R(RUN.relics[s.k]);
+            if(gear) emblem.innerHTML = relicIcon(gear);
+          }
         }
       }
       const tile = s.src === 'relic' || s.src === 'mythic' || s.src === 'card';
@@ -14155,6 +14217,7 @@ async function playScore(res, at, capture = false){
       bump(sequence);
       i++; await beat(stepMs);
     }
+    clearSource();
     sequence.classList.remove('army-step');
     if(rushed){
       const perk=res.steps.find(s=>s.src==='army');
@@ -14221,7 +14284,7 @@ async function playScore(res, at, capture = false){
     bump(sc); updateHud();
     await beat(record ? 480 : 260);
     cc.textContent = '0'; cm.textContent = '×0';
-  } finally { skip.remove(); pulse?.remove(); sequence.remove(); }
+  } finally { clearSource(); skip.remove(); pulse?.remove(); sequence.remove(); }
 }
 const MOVES_TXT = {P:'Moves forward, captures diagonally', N:'Jumps in an L shape', B:'Slides diagonally', R:'Slides straight', Q:'Slides any direction', K:'One square any direction'};
 function pieceInfo(p){
@@ -16794,13 +16857,14 @@ const CARD_ART_ORDER = [
   'blunder','strategist','sacrificer','attacker','fortress','shuffler',
   'wizard','alchemist','mentor','banker','sprinter','hustler',
   'blitzer','bodyguard','defector','decree','stampede','forkcard',
-  'recruiter','pawnbroker','loanshark','appraiser','streak','kingcap','pawncap'
+  'recruiter','pawnbroker','loanshark','appraiser','streak','kingcap',
+  'pawncap','gravesalt','stall','lantern','stablehand','longdiag',
+  'towertoll','queenerrand','pressure','threepeat','footsoldier'
 ];
-const CARD_ART_ALIAS = {gravesalt:'sacrificer', stall:'fortress', lantern:'shuffler', stablehand:'recruiter', longdiag:'wizard', towertoll:'fortress', queenerrand:'decree', pressure:'kingcap', threepeat:'streak', footsoldier:'pawncap'};   // v352: dare-only Challenges borrow the closest existing picture
 function cardIllustration(id){
-  const slot = CARD_ART_ORDER.indexOf(CARD_ART_ALIAS[id] || id);
+  const slot = CARD_ART_ORDER.indexOf(id);
   if(slot < 0) return '';
-  return `<i class="story-card-art" aria-hidden="true" style="background-image:url('assets/cards/commonwealth.webp');background-position:${slot % 5 * 25}% ${Math.floor(slot / 5) * 25}%"></i>`;
+  return `<i class="story-card-art playbook-art" aria-hidden="true" style="background-position:${slot % 6 * 20}% ${Math.floor(slot / 6) * 20}%"></i>`;
 }
 function cardRow(){
   RUN.cards = RUN.cards || [];

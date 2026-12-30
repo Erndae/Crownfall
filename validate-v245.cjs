@@ -11,13 +11,13 @@ assert(worker.includes('./storybook.css?v=' + version));
 
 const cardMarks = run('CARDS.map(c => cardIllustration(c.id))');
 assert(cardMarks.every(mark => mark.includes('aria-hidden="true"')));
-{ const own = run("CARDS.filter(c => c.circuit !== 'dare' && !c.lands).map(c => cardIllustration(c.id))"); assert.equal(new Set(own).size, own.length); }   // v352: dare-only Challenges borrow art · v394: so do the Land-only answer cards
+assert.equal(new Set(cardMarks).size,cardMarks.length, 'each playbook has its own artwork');
 for (const land of ['street', 'medieval', 'greek', 'fantasy', 'throne']) {
   run(`setPack('${land}')`);
   const cards = run('CARD_ART_ORDER.map(id=>cardIllustration(id))');
-  assert.equal(new Set(cards).size,25);
-  const cardAsset = 'assets/cards/commonwealth.webp';
-  assert(cards.every(mark=>mark.includes(cardAsset)));
+  assert.equal(new Set(cards).size,cardMarks.length);
+  const cardAsset = 'assets/cards/playbooks.webp';
+  assert(cards.every(mark=>mark.includes('playbook-art')) && fs.readFileSync(path.join(__dirname,'storybook.css'),'utf8').includes(cardAsset));
   assert(worker.includes(cardAsset) && fs.existsSync(path.join(__dirname,cardAsset)));
   const marks = run('RELICS.map(r => relicIcon(r))');
   assert.equal(new Set(marks).size, 26, land);

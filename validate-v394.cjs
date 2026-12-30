@@ -4,7 +4,9 @@ const c=require('./test-support/game-runtime.cjs'),E=c.testEval;c.CrownfallChara
 const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=394&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 for(const id of ['gravesalt','stall','lantern']){ assert(E(`!!C('${id}')`),id); assert(src.includes(`if(c.id === '${id}')`),id+' played'); }
-assert(src.includes("gravesalt:'sacrificer', stall:'fortress', lantern:'shuffler'"),'borrow existing card art');
+for(const [id, old] of [['gravesalt','sacrificer'], ['stall','fortress'], ['lantern','shuffler']]){
+  assert(E(`cardIllustration('${id}').includes('playbook-art') && cardIllustration('${id}') !== cardIllustration('${old}')`), id+' has its own art');
+}
 // only offered where they can matter
 E("setPack('street');RUN={land:'street',circuit:'downtown',ante:2,blind:2,money:5,relics:[],roster:['K']}");
 assert.equal(E("cardHere(C('lantern'))"),true);assert.equal(E("cardHere(C('gravesalt'))"),false);assert.equal(E("cardHere(C('stall'))"),false);
