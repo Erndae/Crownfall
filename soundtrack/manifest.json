@@ -133,6 +133,13 @@
       "source": "Original instrumental composition",
       "seconds": 45.71,
       "bytes": 732307
+    },
+    {
+      "key": "elite-standard",
+      "title": "The Third Standard",
+      "file": "soundtrack/elite-standard.mp3",
+      "seconds": 57.05,
+      "bytes": 913334
     }
   ]
 }
