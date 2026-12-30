@@ -1624,3 +1624,15 @@ body[data-pack] #fxvolv{font-family:var(--num)!important;font-weight:700}
 /* v485 daily puzzle holes */
 .dpgrid .olrq .dphole{position:absolute;inset:7%;clip-path:polygon(18% 8%,42% 2%,63% 10%,88% 6%,96% 34%,90% 58%,98% 82%,72% 96%,48% 90%,22% 98%,4% 76%,10% 50%,2% 26%);background:radial-gradient(ellipse at 50% 55%,#050302 0 45%,#2a1c12 70%,#6b5440 100%);box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.18);pointer-events:none}
 .dpgrid .olrq .dp-piece{position:relative;z-index:1}
+/* v487 STORE: (1) in the installed iPhone app the store's top bar now sticks to the very top of the screen and fills the
+   status-bar band with its own art, so nothing scrolls by above it; its Back, title and cash stay below the band.
+   (2) Playbook cards: the picture sits at the top and the name gets the card's full width, so it wraps by word, not by letter. */
+@media (display-mode:standalone){
+@supports (-webkit-touch-callout:none){
+  .shophead{top:0!important;margin-top:calc(-8px - env(safe-area-inset-top,0px) - var(--topfade))!important;padding-top:calc(env(safe-area-inset-top,0px) + var(--topfade) + 8px)!important}
+  .shopscr .shophead::before{margin-top:calc(-8px - env(safe-area-inset-top,0px) - var(--topfade))!important;height:calc(clamp(25px,5.7svh,58px) + env(safe-area-inset-top,0px) + var(--topfade))!important}
+}}
+.shopscr .stall .mycard:has(.playbook-art),.shopscr .stall .mycard:has(.story-card-art){padding-right:10px!important;justify-content:flex-start}
+.shopscr .stall .mycard .playbook-art,.shopscr .stall .mycard .story-card-art{position:relative!important;inset:auto!important;width:42%!important;align-self:flex-end;margin:0 0 4px;order:-1;z-index:0}
+.shopscr .stall .mycard b{max-width:100%!important;overflow-wrap:normal!important;word-break:normal;hyphens:auto;-webkit-hyphens:auto;font-size:15px!important;line-height:1.1}
+.shopscr .stall .mycard > span{line-height:1.25}
