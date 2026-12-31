@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=494"></script>
-<script src="piece-designs.js?v=494"></script>
-<script src="character-style.js?v=494"></script>
-<script src="campaign-opponents.js?v=494"></script>
-<script src="campaign-dialogue.js?v=494"></script>
-<link rel="stylesheet" href="character-style.css?v=494">
+<script src="gameplay-polish.js?v=495"></script>
+<script src="piece-designs.js?v=495"></script>
+<script src="character-style.js?v=495"></script>
+<script src="campaign-opponents.js?v=495"></script>
+<script src="campaign-dialogue.js?v=495"></script>
+<link rel="stylesheet" href="character-style.css?v=495">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=494">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=494">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=494">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=495">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=495">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=495">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=494">
-<link rel="stylesheet" href="ruler-style.css?v=494">
-<link rel="stylesheet" href="gameplay-polish.css?v=494">
-<link rel="stylesheet" href="storybook.css?v=494">
-<link rel="stylesheet" href="outfitter.css?v=494">
+<link rel="stylesheet" href="city-board.css?v=495">
+<link rel="stylesheet" href="ruler-style.css?v=495">
+<link rel="stylesheet" href="gameplay-polish.css?v=495">
+<link rel="stylesheet" href="storybook.css?v=495">
+<link rel="stylesheet" href="outfitter.css?v=495">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5824,7 +5824,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 494;
+const GAME_VERSION = 495;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8408,36 +8408,68 @@ function olResult(){
 const RIVAL_KEY = 'crownfall-rivals';
 const RIVAL_ART = ['penny', 'reginald', 'tilly', 'grub', 'dj', 'grandma', 'snackula', 'kevin'];
 const RIVALS = [
-  {id:'penny', name:'Penny Pebble', r:600, build:'storm', col:'#f2a93b', tag:'Thinks Pawns are tiny Queens waiting for their big day.',
+  {id:'penny', how:'Shoves every Pawn forward', style:'aggressive', plays:'pawns', name:'Penny Pebble', r:600, build:'storm', col:'#f2a93b', tag:'Thinks Pawns are tiny Queens waiting for their big day.',
     hi:['Hi! I brought ALL my Pawns. Every single one!', 'Pawns are just Queens who haven’t had their big day yet!'],
     hit:['Hey! That was Gerald! He had a family!', '@P Rude. Pebble Pawn Rule #1: no taking Pawns.', 'Hey! I was using that!'], cap:['@P GOT ONE! Pawn power!', 'Did you see that? Did you SEE that?', 'GOT ONE! I got one!'],
     chk:['Check! Is that what it’s called? I think it’s check!'], win:['I WON?! Mom! MOM!', 'Pawns forever! Pawns forever!'], lose:['Good game! My Pawns want a rematch. They’re very brave.']},
-  {id:'reginald', name:'Sir Reginald Fumbleton', r:800, build:'cavalry', col:'#7fa7d9', tag:'A noble knight whose helmet keeps falling off.',
+  {id:'reginald', how:'Knights everywhere', style:'tricky', plays:'knights', name:'Sir Reginald Fumbleton', r:800, build:'cavalry', col:'#7fa7d9', tag:'A noble knight whose helmet keeps falling off.',
     hi:['Have at thee! …One moment. Helmet’s fallen off again.', 'Sir Reginald Fumbleton, at your service! Mostly.'],
     hit:['@N Oh dear. Oh dear oh dear. Terribly sorry, old horse.', 'I meant to do that. Strategically. Probably.', 'Oh dear. Oh dear oh dear.'], cap:['Huzzah! A capture most gallant!', 'Did everyone see that? Somebody write that down.'],
     chk:['Check! Ha! Er, is your King all right? Lovely.'], win:['Victory! Someone fetch my helmet, it rolled under the table.'], lose:['A fine duel! I shall polish my armor and my excuses.']},
-  {id:'tilly', name:'Madame Tilly Teacup', r:1000, build:'iron', col:'#d98fb8', tag:'Painfully polite. Trades everything because it’s only proper.',
+  {id:'tilly', how:'Trades whenever she can', style:'defensive', plays:'trades', name:'Madame Tilly Teacup', r:1000, build:'iron', col:'#d98fb8', tag:'Painfully polite. Trades everything because it’s only proper.',
     hi:['Do sit. Sugar? No? Very well, let us exchange pieces like civilized people.'], hit:['How very forward of you.', 'Oh! One simply doesn’t. And yet you did.'],
     cap:['One for me, darling. It’s only proper.', 'Pardon me. I’ll be taking that, thank you ever so much.'], chk:['Your King appears to be in a spot of bother, dear.'],
     win:['Lovely game. Do leave your teacup in the sink.'], lose:['Well played! I shall need a fresh pot to recover.']},
-  {id:'grub', name:'Grub the Goblin Accountant', r:1150, build:'iron', col:'#8bc36a', tag:'Counts every coin and every piece. Defends like his budget depends on it.',
+  {id:'grub', how:'Guards every piece', style:'defensive', plays:'guard', name:'Grub the Goblin Accountant', r:1150, build:'iron', col:'#8bc36a', tag:'Counts every coin and every piece. Defends like his budget depends on it.',
     hi:['Grub has prepared a spreadsheet. You are in column B. Column B loses.'], hit:['@P That Pawn was worth 1 whole coin! Grub is writing this down!', '@NB That piece was worth 3 coins! Grub is writing this down!', 'Unacceptable loss. Grub will file a complaint.'],
     cap:['Ka-ching! Asset acquired.', 'Into the ledger you go.'], chk:['Grub audits your King. Your King has… problems.'],
     win:['The numbers never lie! Grub balanced the books!'], lose:['Grub’s numbers… they lied. They LIED to Grub.']},
-  {id:'dj', name:'DJ Bass Drop', r:1300, build:'twin', col:'#a77bff', tag:'Narrates his own moves like a hype man. Attacks nonstop.',
+  {id:'dj', how:'Attacks nonstop', style:'aggressive', plays:'attack', name:'DJ Bass Drop', r:1300, build:'twin', col:'#a77bff', tag:'Narrates his own moves like a hype man. Attacks nonstop.',
     hi:['Ladies and gentlemen, put your hands UP for DJ BASS DROP!', 'This next move is dedicated to all my Queens out there!'], hit:['Record scratch! Who did that?!', 'Yo, that was my opener. Rude.'],
     cap:['BOOM! Did you feel that bass?!', 'And the crowd goes WILD!', '@Q My Queen just DROPPED the BASS on you!'], chk:['CHECK IT! CHECK IT OUT!'], win:['DROP THE BASS! And the mic! I’m out!'], lose:['Yo… respect. You’re the headliner tonight.']},
-  {id:'grandma', name:'Grandma Rook', r:1500, build:'iron', col:'#e07a5f', tag:'Knits, calls you sweetie, grinds you down in the endgame.',
+  {id:'grandma', how:'Trades down, then grinds', style:'strategist', plays:'grind', name:'Grandma Rook', r:1500, build:'iron', col:'#e07a5f', tag:'Knits, calls you sweetie, grinds you down in the endgame.',
     hi:['Oh, a visitor! Sit down, sweetie. I’ve been playing since before your parents met.'], hit:['Oh, sweetie. That’s a bit mean, isn’t it?', 'Hmph. I knitted that piece a little scarf.'],
     cap:['There we go, sweetie. Don’t cry.', 'Grandma’s just tidying up a bit.'], chk:['Check, sweetie. Want a cookie while you think?'],
     win:['That’s alright, sweetie. Here’s a cookie for trying.'], lose:['Well! Somebody’s been practicing. I’m proud of you, sweetie.']},
-  {id:'snackula', name:'Count Snackula', r:1700, build:'cavalry', col:'#c0303f', tag:'A vampire who only wants snacks. Every capture is a little nibble.',
+  {id:'snackula', how:'Grabs anything he can', style:'greedy', plays:'nibble', name:'Count Snackula', r:1700, build:'cavalry', col:'#c0303f', tag:'A vampire who only wants snacks. Every capture is a little nibble.',
     hi:['Good evening. I vant to… nibble your pieces. Just a little.'], hit:['My snack! You took my SNACK!', 'Bleh! That is not how we treat a Count.'],
     cap:['Ah… a little nibble.', 'Crunchy. Delicious. More.', '@N My bat-horse was hungry too.'], chk:['Your King looks… tasty.'], win:['A feast! I shall sleep until next Tuesday.'], lose:['Bah! I am going back to my coffin. With snacks.']},
-  {id:'kevin', name:'Kevin, Self-Proclaimed Grandmaster', r:2000, build:'twin', col:'#ffd23d', tag:'Wears a bedsheet cape and is insufferably smug. The final boss.',
+  {id:'kevin', how:'Hunts your King', style:'hunter', plays:'show', name:'Kevin, Self-Proclaimed Grandmaster', r:2000, build:'twin', col:'#ffd23d', tag:'Wears a bedsheet cape and is insufferably smug. The final boss.',
     hi:['Oh. You made it to Kevin. Most people don’t. Most people cry.', 'I’ve calculated every possible game. You lose in all of them.'],
     hit:['That was a test. You passed. Barely. Don’t get used to it.', 'Kevin… allowed that.'], cap:['Predictable.', 'Kevin saw that coming four years ago.'],
     chk:['Check. Obviously.'], win:['As Kevin foretold. Please clap.'], lose:['Kevin… lost? Kevin needs to lie down. In his cape.']}];
+/* v495 how each rival plays: an engine style plus a small nudge on its own move choices (centipawns, root moves only).
+   Penny pushes Pawns, Reginald loves his Knights, Tilly trades evenly, Grub covers loose pieces, DJ attacks and checks,
+   Grandma trades down when ahead and walks her King up in the endgame, Snackula grabs anything, Kevin goes for the King. */
+const RIVAL_PLAY_W = {pawns:{P:22, pcap:35, adv:8}, knights:{N:24, ncap:20}, trades:{even:150}, guard:{loose:55}, attack:{fwd:6, chk:55, hit:14},
+  grind:{down:60, king:14}, nibble:{cap:50, pawncap:20}, show:{chk:45, near:5}};
+function rivalBias(R){
+  const W = RIVAL_PLAY_W[R && R.plays]; if(!W || !B || !B.board) return null;
+  const b0 = B.board, V = t => ({Q:9, R:5, B:3, N:3, P:1}[t] || 0), memo = new Map();
+  const mat = (bd, sd) => bd.reduce((a, q) => a + (q && q.side === sd && q.t !== 'K' ? V(q.t) : 0), 0);
+  const ahead = mat(b0, 'en') - mat(b0, 'me'), left = b0.filter(q => q && q.t !== 'K' && q.t !== 'P').length;
+  const loose = bd => { const mine = new Set(attacksOn(bd, 'me')), ours = new Set(attacksOn(bd, 'en')); let n = 0;
+    bd.forEach((q, i) => { if(q && q.side === 'en' && q.t !== 'K' && q.t !== 'P' && mine.has(i) && !ours.has(i)) n += V(q.t); }); return n; };
+  const loose0 = W.loose ? loose(b0) : 0, mk = b0.findIndex(q => q && q.side === 'me' && q.t === 'K');
+  return (from, to) => { const key = from * 64 + to; if(memo.has(key)) return memo.get(key);
+    const p = b0[from], v = b0[to]; let x = 0; if(!p || (v && v.side === 'en')){ memo.set(key, 0); return 0; }
+    const nb = b0.slice(); nb[to] = p; nb[from] = null; const dr = rc(to)[0] - rc(from)[0];
+    if(W.P && p.t === 'P') x += W.P + W.adv * Math.max(0, dr);
+    if(W.pcap && v && p.t === 'P') x += W.pcap;
+    if(W.N && p.t === 'N') x += W.N; if(W.ncap && v && p.t === 'N') x += W.ncap;
+    if(W.even && v && v.t !== 'K' && Math.abs(V(v.t) - V(p.t)) <= 1) x += W.even;
+    if(W.loose){ const l1 = loose(nb); x += (loose0 - l1) * W.loose / 3; }
+    if(W.fwd && p.t !== 'K') x += W.fwd * dr;
+    if((W.chk) && inCheck(nb, 'me')) x += W.chk;
+    if(W.hit) x += W.hit * attackSquares(nb, to).filter(i => nb[i] && nb[i].side === 'me' && nb[i].t !== 'P').length;
+    if(W.down && v && ahead >= 2 && v.t !== 'K' && V(p.t) - V(v.t) <= 1) x += W.down;
+    if(W.king && p.t === 'K' && left <= 4){ const cd = i => { const [r, c] = rc(i); return Math.max(Math.abs(r - 3.5), Math.abs(c - 3.5)); }; x += W.king * (cd(from) - cd(to)); }
+    if(W.cap && v) x += W.cap + (v.t === 'P' ? W.pawncap : 0);
+    if(W.near && mk >= 0 && p.t !== 'K'){ const d = i => { const [r, c] = rc(i), [kr, kc] = rc(mk); return Math.max(Math.abs(r - kr), Math.abs(c - kc)); }; x += W.near * (d(from) - d(to)); }
+    memo.set(key, x); return x; };
+}
+function rivalRootBias(rb){ const R = rivalOf(), rv = R ? rivalBias(R) : null;   // v495
+  return rv && rb ? (f, t) => (rb(f, t) || 0) + rv(f, t) : rv || rb; }
 function rivalsState(){ try{ const x = JSON.parse(localStorage.getItem(RIVAL_KEY) || 'null'); if(x && typeof x === 'object') return {beat:x.beat || {}, tries:x.tries || {}}; }catch(e){} return {beat:{}, tries:{}}; }
 function rivalsSave(st){ try{ localStorage.setItem(RIVAL_KEY, JSON.stringify(st)); }catch(e){} }
 const rivalOpen = (st, i) => i === 0 || !!st.beat[RIVALS[i - 1].id];
@@ -8489,7 +8521,7 @@ function rivalsOpen(){
 function rivalPick(id){
   const R = RIVALS.find(x => x.id === id); if(!R) return;
   const m = modal(`${rivalFace(R, true)}<h2 class="rvname">${R.name}</h2><p class="rvquote">“${R.hi[Math.floor(Math.random() * R.hi.length)]}”</p>
-    <p class="muted" style="text-align:center">Rated ${R.r} · plays ${OL_BUILDS[R.build].name}</p><p class="olmsg">Pick your build:</p>
+    <p class="muted" style="text-align:center">Rated ${R.r} · plays ${OL_BUILDS[R.build].name}<br><b class="rvhow">${R.how}</b></p><p class="olmsg">Pick your build:</p>
     <div class="rvbuilds">${Object.entries(OL_BUILDS).map(([k, b]) => `<button class="btn ghost olsm" data-b="${k}">${b.name}</button>`).join('')}</div>
     <button class="btn ghost" id="rvback">Back</button>`, '#rvback');
   m.classList.add('olmodal', 'rvmodal');
@@ -8500,7 +8532,7 @@ function rivalBegin(id, mine){
   const R = RIVALS.find(x => x.id === id); if(!R) return;
   const st = rivalsState(); st.tries[id] = (st.tries[id] || 0) + 1; rivalsSave(st);
   olSoloBegin(mine, R.build, 'normal');
-  MATCH.online.rival = id; MATCH.online.soloLv = 'rival'; B.ai.rating = R.r;
+  MATCH.online.rival = id; MATCH.online.soloLv = 'rival'; B.ai.rating = R.r; B.ai.style = R.style;
   { const nm = document.querySelector('.olh.en .duelist-label b'); if(nm){ nm.textContent = R.name.split(',')[0]; nm.title = R.name; }
     const pic = document.getElementById('olPicEn'); if(pic) pic.innerHTML = rivalFace(R); }
   rivalSay('hi', true);
@@ -14104,7 +14136,7 @@ function enemyPlan(sub){
   } else if(cands.length){
     const rating = (B.ai && B.ai.rating) || aiRating();
     const o = {side:'en', rating, veteran:veteranOpposition()?cdiff():null, budgetMs:defenseActive ? Math.max(20, CFAI.profile(rating).ms * 0.60) : undefined, march:false, sub, promoRow:has('promo') ? 2 : 0, extra:specialMoves('en'),
-      noCap:B.noCap > 0, ref:B.aiRef || CFAI.material(B.board), seen:k => !!(B.seenEn && B.seenEn[k]), style:aiStyle(), sig:B.ai && B.ai.sig, dm:doubleMarch(), rootBias:enemyRootBias()};
+      noCap:B.noCap > 0, ref:B.aiRef || CFAI.material(B.board), seen:k => !!(B.seenEn && B.seenEn[k]), style:aiStyle(), sig:B.ai && B.ai.sig, dm:doubleMarch(), rootBias:rivalRootBias(enemyRootBias())};
     let r;
     if(dblRule() && sub === 1) r = CFAI.choose(B.board, {...o, exclude:B.shadowFirst});        // Shadow Step: a different piece
     else if(dblRule() && sub === 0 && shadowReady()){ const d = shadowDecide(o); r = d.r;

@@ -1690,3 +1690,4 @@ body[data-pack] #app .trivals b{font-family:var(--display)!important;font-varian
 /* v494 rivals talk in the same speech bubble as campaign opponents */
 .spk-face.rvspk{background:none;padding:0;border:0}
 .spk-face.rvspk .rvface{width:100%;height:100%;font-size:15px;border-width:2px;box-shadow:none;display:grid;place-items:center}
+.rvhow{color:#ffe48a;font-weight:700}
