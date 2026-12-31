@@ -1686,3 +1686,7 @@ body[data-pack] #app .trivals b{font-family:var(--display)!important;font-varian
 .olrivals{flex-direction:row;align-items:center;gap:10px}
 .olrivals .rvface{width:40px;height:40px;font-size:14px}
 .olrivals>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+
+/* v494 rivals talk in the same speech bubble as campaign opponents */
+.spk-face.rvspk{background:none;padding:0;border:0}
+.spk-face.rvspk .rvface{width:100%;height:100%;font-size:15px;border-width:2px;box-shadow:none;display:grid;place-items:center}

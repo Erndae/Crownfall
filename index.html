@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=493"></script>
-<script src="piece-designs.js?v=493"></script>
-<script src="character-style.js?v=493"></script>
-<script src="campaign-opponents.js?v=493"></script>
-<script src="campaign-dialogue.js?v=493"></script>
-<link rel="stylesheet" href="character-style.css?v=493">
+<script src="gameplay-polish.js?v=494"></script>
+<script src="piece-designs.js?v=494"></script>
+<script src="character-style.js?v=494"></script>
+<script src="campaign-opponents.js?v=494"></script>
+<script src="campaign-dialogue.js?v=494"></script>
+<link rel="stylesheet" href="character-style.css?v=494">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=493">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=493">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=493">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=494">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=494">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=494">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=493">
-<link rel="stylesheet" href="ruler-style.css?v=493">
-<link rel="stylesheet" href="gameplay-polish.css?v=493">
-<link rel="stylesheet" href="storybook.css?v=493">
-<link rel="stylesheet" href="outfitter.css?v=493">
+<link rel="stylesheet" href="city-board.css?v=494">
+<link rel="stylesheet" href="ruler-style.css?v=494">
+<link rel="stylesheet" href="gameplay-polish.css?v=494">
+<link rel="stylesheet" href="storybook.css?v=494">
+<link rel="stylesheet" href="outfitter.css?v=494">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5824,7 +5824,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 493;
+const GAME_VERSION = 494;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7106,7 +7106,8 @@ const FLOOR_ITEMS = {lights:'green-light', vantage:'vantage-mark', banner:'banne
 function logPos(note, f, t, kind, x){
   if(!B) return; B.log = B.log || [];
   try{ if(typeof note === 'string' && MATCH && MATCH.online && MATCH.online.rival && !MATCH.result){   // v491: rivals talk
-    if(/^Enemy: .*takes your/.test(note)) rivalSay('cap'); else if(/^You: .*\btakes\b/.test(note)) rivalSay('hit'); else if(/^Enemy: .*check/i.test(note)) rivalSay('chk'); } }catch(e){}
+    const ty = n => Object.keys(TYPE).find(k => TYPE[k].name === n);
+    let x; if((x = /^Enemy: (\w+) takes your/.exec(note))) rivalSay('cap', 0, ty(x[1])); else if((x = /^You: \w+ takes (\w+)/.exec(note))) rivalSay('hit', 0, ty(x[1])); else if(/^Enemy: .*check/i.test(note)) rivalSay('chk'); } }catch(e){}
   const e = {}, sh = {}; B.board.forEach((p,i) => { if(p && p.e) e[i] = p.e; if(p && p.sh > 0) sh[i] = p.sh; });
   // v422: the review also remembers Armor, the Land's board hazards, Powder Charges and any blast, so it looks like the live board
   let hz = null; try{ if(hzOn()){ const q = []; for(let i = 0; i < 64; i++) if(hzActive(i)) q.push(i); const pits = cfPits(); if(q.length || pits?.size) hz = {k:B.hz.k, q}; if(pits?.size) hz.pits = [...pits]; } }catch(err){}
@@ -8409,30 +8410,30 @@ const RIVAL_ART = ['penny', 'reginald', 'tilly', 'grub', 'dj', 'grandma', 'snack
 const RIVALS = [
   {id:'penny', name:'Penny Pebble', r:600, build:'storm', col:'#f2a93b', tag:'Thinks Pawns are tiny Queens waiting for their big day.',
     hi:['Hi! I brought ALL my Pawns. Every single one!', 'Pawns are just Queens who haven’t had their big day yet!'],
-    hit:['Hey! That was Gerald! He had a family!', 'Rude. Pebble Pawn Rule #1: no taking Pawns.'], cap:['GOT ONE! Pawn power!', 'Did you see that? Did you SEE that?'],
+    hit:['Hey! That was Gerald! He had a family!', '@P Rude. Pebble Pawn Rule #1: no taking Pawns.', 'Hey! I was using that!'], cap:['@P GOT ONE! Pawn power!', 'Did you see that? Did you SEE that?', 'GOT ONE! I got one!'],
     chk:['Check! Is that what it’s called? I think it’s check!'], win:['I WON?! Mom! MOM!', 'Pawns forever! Pawns forever!'], lose:['Good game! My Pawns want a rematch. They’re very brave.']},
   {id:'reginald', name:'Sir Reginald Fumbleton', r:800, build:'cavalry', col:'#7fa7d9', tag:'A noble knight whose helmet keeps falling off.',
     hi:['Have at thee! …One moment. Helmet’s fallen off again.', 'Sir Reginald Fumbleton, at your service! Mostly.'],
-    hit:['Oh dear. Oh dear oh dear. Terribly sorry, old horse.', 'I meant to do that. Strategically. Probably.'], cap:['Huzzah! A capture most gallant!', 'Did everyone see that? Somebody write that down.'],
+    hit:['@N Oh dear. Oh dear oh dear. Terribly sorry, old horse.', 'I meant to do that. Strategically. Probably.', 'Oh dear. Oh dear oh dear.'], cap:['Huzzah! A capture most gallant!', 'Did everyone see that? Somebody write that down.'],
     chk:['Check! Ha! Er, is your King all right? Lovely.'], win:['Victory! Someone fetch my helmet, it rolled under the table.'], lose:['A fine duel! I shall polish my armor and my excuses.']},
   {id:'tilly', name:'Madame Tilly Teacup', r:1000, build:'iron', col:'#d98fb8', tag:'Painfully polite. Trades everything because it’s only proper.',
     hi:['Do sit. Sugar? No? Very well, let us exchange pieces like civilized people.'], hit:['How very forward of you.', 'Oh! One simply doesn’t. And yet you did.'],
-    cap:['A fair trade, darling. It’s only proper.', 'Pardon me. I’ll be taking that, thank you ever so much.'], chk:['Your King appears to be in a spot of bother, dear.'],
+    cap:['One for me, darling. It’s only proper.', 'Pardon me. I’ll be taking that, thank you ever so much.'], chk:['Your King appears to be in a spot of bother, dear.'],
     win:['Lovely game. Do leave your teacup in the sink.'], lose:['Well played! I shall need a fresh pot to recover.']},
   {id:'grub', name:'Grub the Goblin Accountant', r:1150, build:'iron', col:'#8bc36a', tag:'Counts every coin and every piece. Defends like his budget depends on it.',
-    hi:['Grub has prepared a spreadsheet. You are in column B. Column B loses.'], hit:['That piece was worth 3 coins! Grub is writing this down!', 'Unacceptable loss. Grub will file a complaint.'],
+    hi:['Grub has prepared a spreadsheet. You are in column B. Column B loses.'], hit:['@P That Pawn was worth 1 whole coin! Grub is writing this down!', '@NB That piece was worth 3 coins! Grub is writing this down!', 'Unacceptable loss. Grub will file a complaint.'],
     cap:['Ka-ching! Asset acquired.', 'Into the ledger you go.'], chk:['Grub audits your King. Your King has… problems.'],
     win:['The numbers never lie! Grub balanced the books!'], lose:['Grub’s numbers… they lied. They LIED to Grub.']},
   {id:'dj', name:'DJ Bass Drop', r:1300, build:'twin', col:'#a77bff', tag:'Narrates his own moves like a hype man. Attacks nonstop.',
     hi:['Ladies and gentlemen, put your hands UP for DJ BASS DROP!', 'This next move is dedicated to all my Queens out there!'], hit:['Record scratch! Who did that?!', 'Yo, that was my opener. Rude.'],
-    cap:['BOOM! Did you feel that bass?!', 'And the crowd goes WILD!'], chk:['CHECK IT! CHECK IT OUT!'], win:['DROP THE BASS! And the mic! I’m out!'], lose:['Yo… respect. You’re the headliner tonight.']},
+    cap:['BOOM! Did you feel that bass?!', 'And the crowd goes WILD!', '@Q My Queen just DROPPED the BASS on you!'], chk:['CHECK IT! CHECK IT OUT!'], win:['DROP THE BASS! And the mic! I’m out!'], lose:['Yo… respect. You’re the headliner tonight.']},
   {id:'grandma', name:'Grandma Rook', r:1500, build:'iron', col:'#e07a5f', tag:'Knits, calls you sweetie, grinds you down in the endgame.',
     hi:['Oh, a visitor! Sit down, sweetie. I’ve been playing since before your parents met.'], hit:['Oh, sweetie. That’s a bit mean, isn’t it?', 'Hmph. I knitted that piece a little scarf.'],
     cap:['There we go, sweetie. Don’t cry.', 'Grandma’s just tidying up a bit.'], chk:['Check, sweetie. Want a cookie while you think?'],
     win:['That’s alright, sweetie. Here’s a cookie for trying.'], lose:['Well! Somebody’s been practicing. I’m proud of you, sweetie.']},
   {id:'snackula', name:'Count Snackula', r:1700, build:'cavalry', col:'#c0303f', tag:'A vampire who only wants snacks. Every capture is a little nibble.',
     hi:['Good evening. I vant to… nibble your pieces. Just a little.'], hit:['My snack! You took my SNACK!', 'Bleh! That is not how we treat a Count.'],
-    cap:['Ah… a little nibble.', 'Crunchy. Delicious. More.'], chk:['Your King looks… tasty.'], win:['A feast! I shall sleep until next Tuesday.'], lose:['Bah! I am going back to my coffin. With snacks.']},
+    cap:['Ah… a little nibble.', 'Crunchy. Delicious. More.', '@N My bat-horse was hungry too.'], chk:['Your King looks… tasty.'], win:['A feast! I shall sleep until next Tuesday.'], lose:['Bah! I am going back to my coffin. With snacks.']},
   {id:'kevin', name:'Kevin, Self-Proclaimed Grandmaster', r:2000, build:'twin', col:'#ffd23d', tag:'Wears a bedsheet cape and is insufferably smug. The final boss.',
     hi:['Oh. You made it to Kevin. Most people don’t. Most people cry.', 'I’ve calculated every possible game. You lose in all of them.'],
     hit:['That was a test. You passed. Barely. Don’t get used to it.', 'Kevin… allowed that.'], cap:['Predictable.', 'Kevin saw that coming four years ago.'],
@@ -8453,10 +8454,24 @@ const RIVAL_ACHS = [
 ACHS.push(...RIVAL_ACHS);
 function rivalAch(id){ try{ const a = RIVAL_ACHS.find(x => x.id === id); if(!a || ACH[id]) return; ACH[id] = Date.now(); saveAch(); achShow.q.push(a); achShow(); olFeed(`unlocked ${a.name}`); }catch(e){} }
 const rivalOf = () => { try{ return olOn() && olSolo() && RIVALS.find(R => R.id === MATCH.online.rival) || null; }catch(e){ return null; } };
-function rivalSay(kind, force){
+function rivalSay(kind, force, piece){   // v494: the campaign's speech bubble; "@PN line" only fits those pieces (theirs)
   const R = rivalOf(); if(!R || !R[kind]) return;
   const now = Date.now(); if(!force && (now - (rivalSay.at || 0) < 7000 || Math.random() > .6)) return; rivalSay.at = now;
-  const ls = R[kind]; const t = ls[Math.floor(Math.random() * ls.length)]; setTimeout(() => olRxBubble('en', t, Math.min(6000, 2400 + t.length * 40), 'rv'), force ? 3200 : 250);
+  const fits = R[kind].map(l => /^@(\w+) /.exec(l) ? {need:RegExp.$1, t:l.replace(/^@\w+ /, '')} : {t:l}).filter(l => !l.need || (piece && l.need.includes(piece)));
+  const pool = fits.filter(l => l.need).length && Math.random() < .6 ? fits.filter(l => l.need) : fits;
+  const t = pool[Math.floor(Math.random() * pool.length)].t;
+  setTimeout(() => rivalBubble(R, t), force ? 3200 : 250);
+}
+function rivalBubble(R, line){
+  try{ if(!B || B.done || (MATCH && MATCH.result)) return;
+    const old = document.getElementById('speech'); if(old) old.remove();
+    const el = document.createElement('div'); el.id = 'speech'; el.className = 'speech rvspeech'; el.style.setProperty('--enemy', R.col);
+    el.innerHTML = `<span class="spk-face rvspk">${rivalFace(R)}</span><span class="spk-body"><b>${R.name.split(',')[0]}</b><span>“${line}”</span></span>`;
+    const bw = $('#bw'); (bw || document.body).appendChild(el);
+    try{ tone({f:220, f2:180, type:'sawtooth', dur:0.18, vol:0.05}); tone({f:330, f2:260, type:'triangle', dur:0.22, vol:0.04, at:0.08}); }catch(e){}
+    el.onclick = () => el.remove();
+    const fade = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); };
+    clearTimeout(say.t); say.t = setTimeout(fade, Math.min(5200, 2400 + line.length * 35)); }catch(e){}
 }
 function rivalsOpen(){
   const st = rivalsState(), n = RIVALS.filter(R => st.beat[R.id]).length;
