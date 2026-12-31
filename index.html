@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=496"></script>
-<script src="piece-designs.js?v=496"></script>
-<script src="character-style.js?v=496"></script>
-<script src="campaign-opponents.js?v=496"></script>
-<script src="campaign-dialogue.js?v=496"></script>
-<link rel="stylesheet" href="character-style.css?v=496">
+<script src="gameplay-polish.js?v=497"></script>
+<script src="piece-designs.js?v=497"></script>
+<script src="character-style.js?v=497"></script>
+<script src="campaign-opponents.js?v=497"></script>
+<script src="campaign-dialogue.js?v=497"></script>
+<link rel="stylesheet" href="character-style.css?v=497">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=496">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=496">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=496">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=497">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=497">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=497">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=496">
-<link rel="stylesheet" href="ruler-style.css?v=496">
-<link rel="stylesheet" href="gameplay-polish.css?v=496">
-<link rel="stylesheet" href="storybook.css?v=496">
-<link rel="stylesheet" href="outfitter.css?v=496">
+<link rel="stylesheet" href="city-board.css?v=497">
+<link rel="stylesheet" href="ruler-style.css?v=497">
+<link rel="stylesheet" href="gameplay-polish.css?v=497">
+<link rel="stylesheet" href="storybook.css?v=497">
+<link rel="stylesheet" href="outfitter.css?v=497">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5824,7 +5824,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 496;
+const GAME_VERSION = 497;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -8406,7 +8406,7 @@ function olResult(){
    rules (builds, powers, random arenas) with its own build and strength, and talks during the match. Their lines are jokes,
    never tips. Portraits: add assets/rivals/<id>.webp and list the id in RIVAL_ART; until then a lettered badge stands in. */
 const RIVAL_KEY = 'crownfall-rivals';
-const RIVAL_ART = ['penny', 'reginald', 'tilly', 'grub', 'dj', 'grandma', 'snackula', 'kevin'];
+const RIVAL_ART = ['penny', 'reginald', 'tilly', 'grub', 'dj', 'grandma', 'snackula', 'kevin', 'coach', 'shellby', 'barnacle', 'gazpacho', 'snoozle', 'souffle', 'sprinkles', 'tusk'];
 const RIVALS = [
   {id:'penny', L:1, rehi:['I’ve been practicing! My Pawns did push-ups!'], relose:['Okay, okay. My Pawns need a nap.'], how:'Shoves every Pawn forward', style:'aggressive', plays:'pawns', name:'Penny Pebble', r:600, build:'storm', col:'#f2a93b', tag:'Thinks Pawns are tiny Queens waiting for their big day.',
     hi:['Hi! I brought ALL my Pawns. Every single one!', 'Pawns are just Queens who haven’t had their big day yet!'],
