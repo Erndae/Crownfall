@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=497"></script>
-<script src="piece-designs.js?v=497"></script>
-<script src="character-style.js?v=497"></script>
-<script src="campaign-opponents.js?v=497"></script>
-<script src="campaign-dialogue.js?v=497"></script>
-<link rel="stylesheet" href="character-style.css?v=497">
+<script src="gameplay-polish.js?v=498"></script>
+<script src="piece-designs.js?v=498"></script>
+<script src="character-style.js?v=498"></script>
+<script src="campaign-opponents.js?v=498"></script>
+<script src="campaign-dialogue.js?v=498"></script>
+<link rel="stylesheet" href="character-style.css?v=498">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=497">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=497">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=497">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=498">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=498">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=498">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=497">
-<link rel="stylesheet" href="ruler-style.css?v=497">
-<link rel="stylesheet" href="gameplay-polish.css?v=497">
-<link rel="stylesheet" href="storybook.css?v=497">
-<link rel="stylesheet" href="outfitter.css?v=497">
+<link rel="stylesheet" href="city-board.css?v=498">
+<link rel="stylesheet" href="ruler-style.css?v=498">
+<link rel="stylesheet" href="gameplay-polish.css?v=498">
+<link rel="stylesheet" href="storybook.css?v=498">
+<link rel="stylesheet" href="outfitter.css?v=498">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5824,7 +5824,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 497;
+const GAME_VERSION = 498;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7919,14 +7919,12 @@ function practiceMenu(after){
     <div class="prac-lvl" role="group" aria-label="Opponent strength"><button class="btn${tough ? ' ghost' : ''}" data-lvl="0" aria-pressed="${!tough}">Gentle</button><button class="btn${tough ? '' : ' ghost'}" data-lvl="1" aria-pressed="${tough}">Tough</button></div>
     <p class="muted prac-lvlnote">${tough ? 'Tough: a full-strength enemy that punishes mistakes.' : 'Gentle: a relaxed enemy, for learning the rule.'}</p>
     <div class="prac-list">${PRACTICE.map(L => `<button class="trow prac-row" data-prac="${L.id}"><span><b>${L.name}${won(L.id)}</b><small>${L.desc}</small></span><i aria-hidden="true">›</i></button>`).join('')}
-      <button class="trow prac-row" id="pracol"><span><b>Friend-match rules</b><small>Builds, powers, the Crown Meter and checkmate to win, against the computer.</small></span><i aria-hidden="true">›</i></button>
-      <button class="trow prac-row" id="pracrv"><span><b>Rivals ladder</b><small>Eight silly opponents, each tougher than the last. Beat one to unlock the next.</small></span><i aria-hidden="true">›</i></button></div>
+      <button class="trow prac-row" id="pracol"><span><b>Friend-match rules</b><small>Builds, powers, the Crown Meter and checkmate to win, against the computer.</small></span><i aria-hidden="true">›</i></button></div>
     <button class="btn ghost" id="pracno">Close</button>`, '#pracno', after);
   m.classList.add('prac-modal');
   m.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { try{ localStorage.setItem('crownfall-prac-tough', b.dataset.lvl); }catch(e){} m.remove(); practiceMenu(after); });
   m.querySelectorAll('[data-prac]').forEach(b => b.onclick = () => { m.remove(); practiceStart(b.dataset.prac); });
   m.querySelector('#pracol').onclick = () => { m.remove(); olSoloStart(); };   // v454
-  m.querySelector('#pracrv').onclick = () => { m.remove(); rivalsOpen(); };   // v491
 }
 function practiceResult(){
   const r = MATCH.result, L = PRACTICE.find(x => x.id === MATCH.practice) || PRACTICE[0], log = B && B.log;
@@ -9985,8 +9983,7 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   const m = modal(`<button class="olx" id="olno" aria-label="Close">✕</button><h2>Play a friend</h2><div class="olhub"><p class="olmsg">Loading your friends…</p></div>`, null);
   m.classList.add('olmodal', 'olhubmodal');
   m.querySelector('#olno').onclick = () => m.remove();
-  let p; try{ p = await olProfile(); }catch(e){ const h = m.querySelector('.olhub'); if(!h) return; h.innerHTML = `<p class="olmsg">${olEsc(olFail(e))}</p><button class="btn" id="olretry">Try again</button><button class="btn ghost" id="olrv2">Rivals ladder</button><button class="btn ghost" id="olsolo2">Practice friend rules offline</button>`;
-    h.querySelector('#olrv2').onclick = () => { m.remove(); rivalsOpen(); };
+  let p; try{ p = await olProfile(); }catch(e){ const h = m.querySelector('.olhub'); if(!h) return; h.innerHTML = `<p class="olmsg">${olEsc(olFail(e))}</p><button class="btn" id="olretry">Try again</button><button class="btn ghost" id="olsolo2">Practice friend rules offline</button>`;
     h.querySelector('#olretry').onclick = () => { m.remove(); olHub(); }; h.querySelector('#olsolo2').onclick = () => { m.remove(); olSoloStart(); }; return; }   // v466
   if(!p.name && olMatches().length){   // v464: played by link without a name yet: your matches first, the name only for adding friends
     const games = olMatches(), el = m.querySelector('.olhub'); if(!el) return;
@@ -10011,7 +10008,6 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
     <div class="olfeedbox"></div>
     <div class="oltabs"><button class="btn ghost olsm" id="olranks">Rankings</button><button class="btn ghost olsm" id="olhist">History</button><button class="btn ghost olsm" id="olstats">Stats</button><button class="btn ghost olsm" id="olhow">Guide</button></div>
     <button class="oladdrow" id="oladd"><span aria-hidden="true">+</span> Add a friend</button>
-    <button class="oladdrow olrivals" id="olrivals">${(() => { const st = rivalsState(), n = RIVALS.filter(R => st.beat[R.id]).length, nx = rivalNext(st); return `${rivalFace(nx || RIVALS[RIVALS.length - 1])}<span><b>Rivals ladder</b><small>${nx ? `${n} of ${RIVALS.length} beaten · next: ${olEsc(nx.name.split(',')[0])}` : 'All rivals beaten'}</small></span>`; })()}</button>
     <button class="oladdrow olsolo" id="olsolo">Practice a build vs the computer</button>
     <div class="olcodeline"><span>Your code <b class="olfc">${olCodeFmt(p.code)}</b></span><span class="olcb"><button class="btn ghost olsm" id="olsharefc">${navigator.share ? 'Share' : 'Copy invite'}</button><button class="btn ghost olsm" id="olcopyfc">Copy code</button></span></div>
     ${alerts === 'default' ? '<button class="oladdrow olalert" id="olalerts">🔔 Turn on challenge alerts</button>' : alerts === 'denied' ? '<p class="muted oltip">Challenge alerts are off for Crownfall in your phone’s settings.</p>' : ''}
@@ -10021,7 +10017,6 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   q('#oladd').onclick = () => { m.remove(); olAddFriend(); };
   q('#olranks').onclick = () => { m.remove(); olRanks(() => olHub()); };
   q('#olsolo').onclick = () => { m.remove(); olSoloStart(); };
-  q('#olrivals').onclick = () => { m.remove(); rivalsOpen(); };   // v491
   q('#olhist').onclick = () => { m.remove(); olHistory(() => olHub()); };
   if(fr.length) olFeedShow(q('.olfeedbox'), fr);
   fr.forEach(([uid]) => olReq(`/users/${uid}/live`, 'GET').then(l => { if(!olLiveFresh(l) || !m.isConnected) return;   // v480: who's playing right now

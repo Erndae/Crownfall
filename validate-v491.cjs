@@ -12,6 +12,6 @@ for(let i=0;i<RIVALS.length;i++){ const R=RIVALS[i]; assert(builds.includes(R.bu
 assert.equal(RIVALS[7].id,'kevin');
 assert(/daily\|rivals\)\)\$/.test(src),'rivals kept in save codes');
 for(const id of ['rv_first','rv_half','rv_all']) assert(src.includes(`{id:'${id}'`));
-assert(src.includes("id=\"olrivals\"")&&src.includes("id=\"pracrv\""));
+assert(src.includes("id=\"rivalsb\""),"Rivals is on the main menu");   // v498: only there
 assert(!/stag\.webp/.test(src.slice(a,b)));
 console.log('PASS: v491 Rivals ladder: 8 rivals in order, real builds, joke lines, saved, achievements.');
