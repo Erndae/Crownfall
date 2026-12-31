@@ -1,6 +1,6 @@
 // Crownfall offline cache. Bump VERSION when you upload a new index.html.
 // Music in soundtrack/ is cached on demand.
-const VERSION = 'crownfall-v496';
+const VERSION = 'crownfall-v497';
 // v229: the first visit downloads only what the first session needs (the page once, scripts, icons, land and crown art,
 // portraits, Crown City's walk-in). Later art (the other Lands' walk-ins, the ending paintings) is cached the first time
 // it is shown, and topped up quietly a little after launch on a good connection, so the game still works offline.
@@ -16,22 +16,24 @@ const FILES = [
   './assets/intro/outfit/oak.webp',
   './assets/intro/outfit/raven.webp',
   './assets/intro/outfit/slate.webp',
-  './outfitter.css?v=496', './storybook.css?v=496', './assets/cards/playbooks.webp', './assets/relics/mythic.webp',
+  './outfitter.css?v=497', './storybook.css?v=497', './assets/cards/playbooks.webp', './assets/relics/mythic.webp',
   './assets/relics/commonwealth.webp',
   './assets/opponents/crown-city.webp', './assets/opponents/road-company.webp', './assets/intro/outfit/satchel-return.webp', './assets/opponents/road-opponents.webp', './assets/intro/bg-street.webp',
   './assets/intro/fig-city.webp', './assets/splash/crown-city-night.webp', './assets/splash/royal-courtyard.webp', './assets/splash/road-to-the-crown.webp',
-  './gameplay-polish.js?v=496', './gameplay-polish.css?v=496', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
-  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=496',
-  './character-style.js?v=496', './character-style.css?v=496', './campaign-opponents.js?v=496', './campaign-dialogue.js?v=496',
-  './city-board.css?v=496', './ruler-style.css?v=496', './downtown-journey.webp', './index.html',
-  './manifest.webmanifest?v=5', './cf-icon-192.png?v=496', './cf-icon-512.png?v=496', './cf-touch-180.png?v=496',
-  './cf-favicon-32.png?v=496', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
+  './gameplay-polish.js?v=497', './gameplay-polish.css?v=497', './assets/rulers/raven.webp', './assets/rulers/stag.webp',
+  './assets/rulers/owl.webp', './assets/rulers/lion.webp', './assets/rulers/fox.webp', './piece-designs.js?v=497',
+  './character-style.js?v=497', './character-style.css?v=497', './campaign-opponents.js?v=497', './campaign-dialogue.js?v=497',
+  './city-board.css?v=497', './ruler-style.css?v=497', './downtown-journey.webp', './index.html',
+  './manifest.webmanifest?v=5', './cf-icon-192.png?v=497', './cf-icon-512.png?v=497', './cf-touch-180.png?v=497',
+  './cf-favicon-32.png?v=497', './crownfall-logo.webp', './crown-city.webp', './iron-kingdom.webp',
   './olympian-court.webp', './shattered-realm.webp', './fallen-throne.webp', './spray-paint-crown.webp',
   './iron-circlet.webp', './olive-wreath.webp', './moonstone-tiara.webp'
 ];
 const LATER = [
   './assets/rivals/penny.webp', './assets/rivals/reginald.webp', './assets/rivals/tilly.webp', './assets/rivals/grub.webp',
   './assets/rivals/dj.webp', './assets/rivals/grandma.webp', './assets/rivals/snackula.webp', './assets/rivals/kevin.webp',
+  './assets/rivals/coach.webp', './assets/rivals/shellby.webp', './assets/rivals/barnacle.webp', './assets/rivals/gazpacho.webp',
+  './assets/rivals/snoozle.webp', './assets/rivals/souffle.webp', './assets/rivals/sprinkles.webp', './assets/rivals/tusk.webp',
   // v461: the later Lands' opponent faces come after the first session (each Land's faces are also fetched when first shown)
   './assets/opponents/iron-kingdom.webp', './assets/opponents/olympian-court.webp', './assets/opponents/shattered-realm.webp', './assets/opponents/fallen-throne.webp',
   './assets/intro/outfit/charm-street.webp',   // v460: only shown once the Crown City crown is earned
