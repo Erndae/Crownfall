@@ -5,10 +5,10 @@ const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__d
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=491&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 const a=src.indexOf('const RIVALS = ['),b=src.indexOf('function rivalsState');
 const builds=Object.keys(eval('('+src.slice(src.indexOf('const OL_BUILDS = {')+18,src.indexOf('const OL_POW')).trim().replace(/;$/,'')+')'));
-const RIVALS=eval(src.slice(a+15,b).trim().replace(/;$/,''));
-assert.equal(RIVALS.length,8); assert.equal(new Set(RIVALS.map(r=>r.id)).size,8);
+const RIVALS=eval(src.slice(a+15,src.indexOf('const RIVAL_LADDERS')>0&&src.indexOf('const RIVAL_LADDERS')<b?src.indexOf('const RIVAL_LADDERS'):b).trim().replace(/;$/,''));
+assert(RIVALS.length>=8); assert.equal(new Set(RIVALS.map(r=>r.id)).size,RIVALS.length);
 for(let i=0;i<RIVALS.length;i++){ const R=RIVALS[i]; assert(builds.includes(R.build),R.id); if(i) assert(R.r>RIVALS[i-1].r);
-  for(const k of ['hi','hit','cap','chk','win','lose']){ assert(R[k]&&R[k].length,R.id+' '+k); for(const l of R[k]) assert(!/\b(try|should|tip|remember to|protect your|watch out|careful)\b/i.test(l),l); } }
+  for(const k of ['hi','hit','cap','chk','win','lose','rehi','relose'].filter(k=>k in R||!/^re/.test(k))){ assert(R[k]&&R[k].length,R.id+' '+k); for(const l of R[k]) assert(!/\b(try|should|tip|remember to|protect your|watch out|careful)\b/i.test(l),l); } }
 assert.equal(RIVALS[7].id,'kevin');
 assert(/daily\|rivals\)\)\$/.test(src),'rivals kept in save codes');
 for(const id of ['rv_first','rv_half','rv_all']) assert(src.includes(`{id:'${id}'`));
