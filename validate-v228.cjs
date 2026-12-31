@@ -24,7 +24,7 @@ E("B={board:Array(64).fill(null),swaps:1,log:[],moveCount:9,bounty:{id:7,pay:3}}
 assert(src.includes("B.fallenArmy = !!(P && P.fallenArmy);")&&src.includes("if(endingWin && B.fallenArmy) unlockAch('sa_mirror', false);"));
 clear();E("MATCH={};storyAchsAtEnd('true');MATCH=null");assert(!got('sa_true'),'nothing from a Crown Match');
 // the screen
-assert(src.includes("${show ? a.name : 'Hidden achievement'}")&&src.includes('<h2 style="font-size:24px;margin-top:6px">Story achievements</h2>'));
+assert(src.includes("${show ? a.name : 'Hidden achievement'}")&&(src.includes('<h2 style="font-size:24px;margin-top:6px">Story achievements</h2>')||src.includes("sec('Story'")));   // v499: sections
 // Crown Command code is gone, the turn and promotion helpers that lived beside it remain
 for(const gone of ['CROWN_COMMAND','cmdState','cmdTap','cmdMoveCommit','crownChoiceFlow','CMD_INFO','CROWN_POWERS','wisdomMove','kingLevelUp'])assert.equal(E(`typeof ${gone}`),'undefined',gone);
 for(const live of ['endTurn','enemyPromoPick','promoPick','gambitCheck','gambitDo','crownTactics','crownTacticsText','initiativeOffer'])assert.equal(E(`typeof ${live}`),'function',live);

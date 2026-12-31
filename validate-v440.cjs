@@ -5,7 +5,7 @@ const src=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__d
 assert(/const GAME_VERSION = (\d+);/.test(src)&&+RegExp.$1>=440&&sw.includes("'crownfall-v"+RegExp.$1+"'"));
 const t=src.slice(src.indexOf('function title(){'),src.indexOf('/* v262 SAVE CODE'));
 assert(t.includes('<div class="tplay">')&&t.includes('<div class="tgrid">'));
-for(const id of ['olb','pracb','lands','fgb','achb','customCharacter','new','how','tsettings','campaign-record'])assert(t.includes(`id="${id}"`),id);
+for(const id of (t.includes('id="recb"')?['olb','pracb','recb','customCharacter','new','tsettings']:['olb','pracb','lands','fgb','achb','customCharacter','new','how','tsettings','campaign-record']))assert(t.includes(`id="${id}"`),id);   // v499: one Records button
 assert(t.includes("n > 1 ? n + ' matches going' : n ? '1 match going' : 'Challenge a friend'"));
 assert(t.includes(`<button class="tlink tnew" id="new">`),'New Campaign under the footer');
 assert(!t.includes('new-campaign-row'),'no New Campaign row');

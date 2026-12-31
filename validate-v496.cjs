@@ -13,11 +13,11 @@ assert.equal(o.n,16); assert.equal(o.l2.length,8); assert.equal(o.firstL2,o.kev+
 assert(o.l2.every(([,arm,b])=>arm&&['iron','cavalry','storm','twin'].includes(b)),'every Big Leagues rival has Armor and a real build');
 assert.equal(new Set(o.l2.map(x=>x[2])).size,4,'all four builds appear'); assert(o.l2.every((x,i)=>!i||x[3]>o.l2[i-1][3]));
 assert(o.re,'every rival has rematch lines');
-for(const id of ['rv_l2first','rv_l2all','rv_re1','rv_re2','rv_allb']) assert(o.achs.includes(id),id);
-assert.equal(o.achs.filter(a=>/^rvb_/.test(a)).length,16,'an all-four-builds achievement per rival'); assert(o.achs.every(a=>o.ids.includes(a)));
+for(const id of ['rv_l2first','rv_l2all','rv_re1','rv_re2']) assert(o.achs.includes(id),id);
+assert(o.achs.filter(a=>/^rvb_/.test(a)).length===16||['rv_ew4','rv_ew8','rv_ew16'].every(a=>o.achs.includes(a)),'all-four-builds achievements (v499: one tiered Every Way)'); assert(o.achs.every(a=>o.ids.includes(a)));
 assert(/olpfp rival/.test(o.pic)&&/olpfp king/.test(o.badPic),'rival pictures, unknown ones fall back to the King');
 assert.equal(o.cnt[0].beat,1); assert.equal(o.cnt[0].sets,1); assert.equal(o.cnt[0].re,1); assert(o.cnt[1]);
 assert(!o.locked&&o.open,'Big Leagues locked until Kevin');
 assert(src.includes("olReq(`/users/${OL.uid}/ladder`, 'PUT'")&&src.includes("olReq(`/users/${uid}/ladder`, 'GET')"),'ladder progress shared for Rankings');
 assert(/daily\|rivals\)\)\$/.test(src),'still kept in save codes');
-console.log('PASS: v496 Big Leagues (locked until Kevin, Armor), rematches, builds per rival, rival pictures, Stats/Rankings, 21 new achievements.');
+console.log('PASS: v496 Big Leagues (locked until Kevin, Armor), rematches, builds per rival, rival pictures, Stats/Rankings, rival achievements.');

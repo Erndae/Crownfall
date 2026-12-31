@@ -1710,3 +1710,27 @@ body[data-pack] #app .trivals b{font-family:var(--display)!important;font-varian
 .olpfp.rival{display:block;width:100%;height:100%}
 .olpfp.rival .rvface{width:100%;height:100%;border-width:2px;box-shadow:none;font-size:12px;display:flex;align-items:center;justify-content:center}
 .rvrank{color:#ffe48a}
+
+/* v499 trim: Records hub and grouped Practice */
+.rec-list .trow{display:flex;align-items:center;gap:10px}
+.rec-list .tic{flex:none;width:30px;height:30px;display:grid;place-items:center}
+.rec-list .tic svg{width:26px;height:26px}
+.rec-list .trow>span:nth-child(2){flex:1;min-width:0;text-align:left}
+.prac-learn{border-color:#ffd23d88!important;background:linear-gradient(90deg,#ffd23d1f,transparent)!important}
+.prac-n{font-style:normal}
+.achsec{border:2px solid color-mix(in srgb,var(--cc) 45%,transparent);border-radius:12px;margin:8px 0;background:#ffffff08;overflow:hidden}
+.achsec>summary{list-style:none;display:flex;flex-direction:column;gap:6px;padding:10px 12px;cursor:pointer}
+.achsec>summary::-webkit-details-marker{display:none}
+.achsec>summary:focus-visible{outline:3px solid #ffd23d;outline-offset:-3px}
+.achsec-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.achsec-t b{font-size:18px}
+.achsec-t b::before{content:'▸ ';color:var(--cc)}
+.achsec[open] .achsec-t b::before{content:'▾ '}
+.achsec-t small{font-weight:700;opacity:.85}
+.achbar{display:block;height:6px;border-radius:4px;background:#0006;overflow:hidden}
+.achbar i{display:block;height:100%;background:var(--cc,#ffd23d);border-radius:4px}
+.achbar.big{height:8px;margin:2px 0 6px;--cc:#ffd23d}
+.achsec .achnote{margin:0 12px 6px;font-size:13px}
+.achsec .achgroup{margin:6px 8px 10px}
+.rec-list .trow{display:grid!important;grid-template-columns:34px 1fr auto;align-items:center;column-gap:10px}
+.prac-n.zero{color:inherit;opacity:.6}

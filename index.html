@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="gameplay-polish.js?v=498"></script>
-<script src="piece-designs.js?v=498"></script>
-<script src="character-style.js?v=498"></script>
-<script src="campaign-opponents.js?v=498"></script>
-<script src="campaign-dialogue.js?v=498"></script>
-<link rel="stylesheet" href="character-style.css?v=498">
+<script src="gameplay-polish.js?v=499"></script>
+<script src="piece-designs.js?v=499"></script>
+<script src="character-style.js?v=499"></script>
+<script src="campaign-opponents.js?v=499"></script>
+<script src="campaign-dialogue.js?v=499"></script>
+<link rel="stylesheet" href="character-style.css?v=499">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,9 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="Crownfall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="cf-touch-180.png?v=498">
-<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=498">
-<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=498">
+<link rel="apple-touch-icon" href="cf-touch-180.png?v=499">
+<link rel="icon" type="image/png" sizes="32x32" href="cf-favicon-32.png?v=499">
+<link rel="icon" type="image/png" sizes="192x192" href="cf-icon-192.png?v=499">
 <style>html,body{margin:0;background:#1c1c1e}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}img{max-width:100%}[hidden]{display:none!important}/* Guard markers stay inside the square; the board never changes size. */
 .guard-mark{position:absolute;left:3%;top:2%;z-index:5;color:#fff4bd;background:#34270c;border:1px solid #f5cf66;border-radius:4px;font:bold clamp(12px,3vw,19px)/1.1 system-ui;padding:0 2px;pointer-events:none;text-shadow:0 1px #000}
 .guard-brief{padding:8px 10px;border-left:3px solid #f5cf66;background:rgba(56,43,16,.9);color:#fff1ca;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
@@ -2242,11 +2242,11 @@ body[data-pack="gauntlet"] .pblind .sigchip{display:none}
 .scoring-total b{color:var(--brass);font-size:clamp(18px,5vw,26px)}
 @media(prefers-reduced-motion:reduce){.scoring-sequence.bump{animation:none}}
 </style>
-<link rel="stylesheet" href="city-board.css?v=498">
-<link rel="stylesheet" href="ruler-style.css?v=498">
-<link rel="stylesheet" href="gameplay-polish.css?v=498">
-<link rel="stylesheet" href="storybook.css?v=498">
-<link rel="stylesheet" href="outfitter.css?v=498">
+<link rel="stylesheet" href="city-board.css?v=499">
+<link rel="stylesheet" href="ruler-style.css?v=499">
+<link rel="stylesheet" href="gameplay-polish.css?v=499">
+<link rel="stylesheet" href="storybook.css?v=499">
+<link rel="stylesheet" href="outfitter.css?v=499">
 <div id="app"></div>
 <div id="rotateOv" aria-live="polite"><i aria-hidden="true">📱</i><b>Rotate your phone</b><span>Crownfall battles are designed for portrait play.</span></div>
 
@@ -5824,7 +5824,7 @@ async function cloudInit(){
 let onTitle = false;
 // ===== build number: the ONE place the version lives. Shown on the title screen and in How to play;
 // the site build reads it to name the service-worker cache 'crownfall-v' + GAME_VERSION. +1 every published update.
-const GAME_VERSION = 498;
+const GAME_VERSION = 499;
 const VERSION_LABEL = () => `v${GAME_VERSION}`;
 const has = id => RUN.relics.includes(id);
 const bossAt = a => RUN.bosses[(a-1) % RUN.bosses.length];
@@ -7913,18 +7913,46 @@ function practiceStart(id){
 // v415 · Practice strength: Gentle (rating 900, for learning a rule) or Tough (rating 1450, a full-strength enemy to drill against)
 const PRAC_RATING = {gentle:900, tough:1450};
 const pracTough = () => { try{ return localStorage.getItem('crownfall-prac-tough') === '1'; }catch(e){ return false; } };
-function practiceMenu(after){
+/* v499 Practice, grouped: Learn the rules on top, then a few rows; the hazards and the enemy's tricks each open their own list */
+const PRAC_GROUPS = [{id:'hz', name:'Board hazards', desc:'Crumbling floors, fog, arrow slits, temple altars and toll squares.', ids:['crumble', 'fog', 'arrow', 'altar', 'toll']},
+  {id:'foe', name:'Enemy tricks', desc:'Elite traits, enemy powers, the dead rising and other ways to win.', ids:['traits', 'powers', 'dead', 'goal']}];
+/* v499 RECORDS: Journey, Field guide, Achievements and campaign records behind one main-menu button */
+function recordsHub(inC){
+  const got = Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length, fg = (() => { try{ return Object.keys(ACH.fg || {}).length; }catch(e){ return 0; } })();
+  const m = modal(`<h2>Records</h2>
+    <div class="prac-list rec-list">
+      <button class="trow prac-row" data-r="journey"><span class="tic" aria-hidden="true">${TICON.crown}</span><span><b>Journey</b><small>${inC ? `${worldCrowns()} of ${WORLD_TOTAL} World Crowns · your Lands and Rulers` : 'Your Lands and Rulers'}</small></span><i aria-hidden="true">›</i></button>
+      <button class="trow prac-row" data-r="ach"><span class="tic" aria-hidden="true">${TICON.trophy}</span><span><b>Achievements</b><small>${got} of ${ACHS.length} unlocked</small></span><i aria-hidden="true">›</i></button>
+      <button class="trow prac-row" data-r="fg"><span class="tic" aria-hidden="true">${TICON.book}</span><span><b>Field guide</b><small>${fg} found · everything you’ve met on the road</small></span><i aria-hidden="true">›</i></button>
+      <button class="trow prac-row" data-r="rec"><span class="tic" aria-hidden="true">${TICON.prac}</span><span><b>Campaign records</b><small>Best runs, wins and totals</small></span><i aria-hidden="true">›</i></button>
+    </div><button class="btn ghost" id="olno">Close</button>`, '#olno');
+  m.classList.add('prac-modal', 'rec-modal');
+  m.querySelector('#olno').onclick = () => m.remove();
+  const go = {journey:() => inC ? landsScreen(title) : goMode('campaign', 'journey'), ach:() => inC ? achScreen() : goMode('campaign', 'ach'), fg:() => fgGuide(), rec:() => campaignRecord()};
+  m.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { m.remove(); go[b.dataset.r](); });
+}
+function practiceMenu(after, grp){
   const tough = pracTough(), won = id => (ACH.pracWon && ACH.pracWon[id] ? ' <em class="prac-won">✓ won</em>' : '') + (ACH.pracTough && ACH.pracTough[id] ? ' <em class="prac-won prac-tw">✓ tough</em>' : '');
-  const m = modal(`<h2>Practice</h2><p class="muted" style="margin:0 0 6px">Try one rule at a time. No lives, money or campaign progress are at stake.</p>
+  const G = PRAC_GROUPS.find(g => g.id === grp), wonN = ids => ids.filter(id => ACH.pracWon && ACH.pracWon[id]).length;
+  const row = L => `<button class="trow prac-row" data-prac="${L.id}"><span><b>${L.name}${won(L.id)}</b><small>${L.desc}</small></span><i aria-hidden="true">›</i></button>`;
+  const P = id => PRACTICE.find(L => L.id === id);
+  const list = G ? G.ids.map(id => row(P(id))).join('')
+    : `<button class="trow prac-row prac-learn" id="praclearn"><span><b>Learn the rules</b><small>How Crownfall plays: moves, cards, Brilliance, lives and Lands.</small></span><i aria-hidden="true">›</i></button>
+      ${PRAC_GROUPS.map(g => `<button class="trow prac-row" data-grp="${g.id}"><span><b>${g.name} <em class="prac-won prac-n${wonN(g.ids) ? '' : ' zero'}">${wonN(g.ids)} of ${g.ids.length} won</em></b><small>${g.desc}</small></span><i aria-hidden="true">›</i></button>`).join('')}
+      ${['bomb', 'armor', 'free'].map(id => row(P(id))).join('')}
+      <button class="trow prac-row" id="pracol"><span><b>Friend-match rules</b><small>Builds, powers, the Crown Meter and checkmate to win, against the computer.</small></span><i aria-hidden="true">›</i></button>`;
+  const m = modal(`<h2>${G ? G.name : 'Practice'}</h2><p class="muted" style="margin:0 0 6px">${G ? 'Pick one to try.' : 'Try one rule at a time. No lives, money or campaign progress are at stake.'}</p>
     <div class="prac-lvl" role="group" aria-label="Opponent strength"><button class="btn${tough ? ' ghost' : ''}" data-lvl="0" aria-pressed="${!tough}">Gentle</button><button class="btn${tough ? '' : ' ghost'}" data-lvl="1" aria-pressed="${tough}">Tough</button></div>
     <p class="muted prac-lvlnote">${tough ? 'Tough: a full-strength enemy that punishes mistakes.' : 'Gentle: a relaxed enemy, for learning the rule.'}</p>
-    <div class="prac-list">${PRACTICE.map(L => `<button class="trow prac-row" data-prac="${L.id}"><span><b>${L.name}${won(L.id)}</b><small>${L.desc}</small></span><i aria-hidden="true">›</i></button>`).join('')}
-      <button class="trow prac-row" id="pracol"><span><b>Friend-match rules</b><small>Builds, powers, the Crown Meter and checkmate to win, against the computer.</small></span><i aria-hidden="true">›</i></button></div>
-    <button class="btn ghost" id="pracno">Close</button>`, '#pracno', after);
+    <div class="prac-list">${list}</div>
+    <button class="btn ghost" id="pracno">${G ? 'Back' : 'Close'}</button>`, G ? null : '#pracno', G ? null : after);
   m.classList.add('prac-modal');
-  m.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { try{ localStorage.setItem('crownfall-prac-tough', b.dataset.lvl); }catch(e){} m.remove(); practiceMenu(after); });
+  if(G) m.querySelector('#pracno').onclick = () => { m.remove(); practiceMenu(after); };
+  m.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { try{ localStorage.setItem('crownfall-prac-tough', b.dataset.lvl); }catch(e){} m.remove(); practiceMenu(after, grp); });
   m.querySelectorAll('[data-prac]').forEach(b => b.onclick = () => { m.remove(); practiceStart(b.dataset.prac); });
-  m.querySelector('#pracol').onclick = () => { m.remove(); olSoloStart(); };   // v454
+  m.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { m.remove(); practiceMenu(after, b.dataset.grp); });
+  { const x = m.querySelector('#pracol'); if(x) x.onclick = () => { m.remove(); olSoloStart(); }; }   // v454
+  { const x = m.querySelector('#praclearn'); if(x) x.onclick = () => { m.remove(); howTo(false); }; }   // v499: How to play lives here now
 }
 function practiceResult(){
   const r = MATCH.result, L = PRACTICE.find(x => x.id === MATCH.practice) || PRACTICE[0], log = B && B.log;
@@ -8516,8 +8544,11 @@ const RIVAL_ACHS = [
   {id:'rv_l2all', name:'Hall of Fame', desc:'Beat Mr. Tusk, Retired Champion.'},
   {id:'rv_re1', name:'No Hard Feelings', desc:'Win the rematch against every rival on The Ladder.'},
   {id:'rv_re2', name:'Grudge Champion', desc:'Win the rematch against every rival in the Big Leagues.'},
-  {id:'rv_allb', name:'Every Rival, Every Build', desc:'Beat all 16 rivals with all four builds.'},
-  ...RIVALS.map(R => ({id:'rvb_' + R.id, name:`${rivalShort(R)}: All Four Builds`, desc:`Beat ${R.name} with all four builds.`}))];
+  /* v499: one tiered achievement for beating rivals with all four builds (was one per rival) */
+  {id:'rv_ew4', name:'Every Way: Bronze', desc:'Beat 4 different rivals with all four builds.', need:4},
+  {id:'rv_ew8', name:'Every Way: Silver', desc:'Beat 8 different rivals with all four builds.', need:8},
+  {id:'rv_ew16', name:'Every Way: Gold', desc:'Beat all 16 rivals with all four builds.', need:16}];
+function rivalTiers(quiet){ try{ const n = rivalCounts(rivalsState()).sets; for(const a of RIVAL_ACHS) if(a.need && n >= a.need && !ACH[a.id]){ if(quiet){ ACH[a.id] = Date.now(); saveAch(); } else rivalAch(a.id); } }catch(e){} }
 ACHS.push(...RIVAL_ACHS);
 function rivalAch(id){ try{ const a = RIVAL_ACHS.find(x => x.id === id); if(!a || ACH[id]) return; ACH[id] = Date.now(); saveAch(); achShow.q.push(a); achShow(); olFeed(`unlocked ${a.name}`); }catch(e){} }
 const rivalOf = () => { try{ return olOn() && olSolo() && RIVALS.find(R => R.id === MATCH.online.rival) || null; }catch(e){ return null; } };
@@ -8567,7 +8598,7 @@ function rivalPick(id, re){
     ${won ? `<div class="rvmode" role="radiogroup" aria-label="Match"><button role="radio" class="rvm${re ? '' : ' on'}" data-re="0" aria-checked="${!re}">Normal</button><button role="radio" class="rvm${re ? ' on' : ''}" data-re="1" aria-checked="${re}">Rematch · tougher${st.re[id] ? ' ✓' : ''}</button></div>` : ''}
     <p class="olmsg">Pick your build:</p>
     <div class="rvbuilds">${RIVAL_BUILDS.map(k => `<button class="btn ghost olsm${b[k] ? ' rvdone' : ''}" data-b="${k}">${OL_BUILDS[k].name}${b[k] ? ' ✓' : ''}</button>`).join('')}</div>
-    ${won && !rivalAllB(st, R) ? '<p class="muted rvhint">✓ = beaten with that build. Get all four for an achievement.</p>' : ''}
+    ${won && !rivalAllB(st, R) ? '<p class="muted rvhint">✓ = beaten with that build. Get all four to count toward Every Way.</p>' : ''}
     <button class="btn ghost" id="rvback">Back</button>`, '#rvback');
   m.classList.add('olmodal', 'rvmodal');
   m.querySelector('#rvback').onclick = () => { m.remove(); rivalsOpen(R.L); };
@@ -8594,7 +8625,7 @@ function rivalResult(m){
   if(first){ rivalAch('rv_first'); if(RIVALS.filter(x => x.L === 1 && st.beat[x.id]).length >= 4) rivalAch('rv_half'); if(R.id === 'kevin') rivalAch('rv_all');
     if(R.L === 2) rivalAch('rv_l2first'); if(R.id === 'tusk') rivalAch('rv_l2all'); olFeed(`beat ${rivalShort(R)} on the Rivals ladder`); }
   if(reFirst){ if(RIVALS.filter(x => x.L === 1).every(x => st.re[x.id])) rivalAch('rv_re1'); if(RIVALS.filter(x => x.L === 2).every(x => st.re[x.id])) rivalAch('rv_re2'); }
-  if(won && !before && rivalAllB(st, R)){ rivalAch('rvb_' + R.id); if(C.sets === C.total) rivalAch('rv_allb'); }
+  if(won && !before && rivalAllB(st, R)) rivalTiers();
   if(won) rivalsSync();
   const pool = won ? (re ? R.relose : R.lose) : R.win, quote = pool[Math.floor(Math.random() * pool.length)];
   const box = document.createElement('div'); box.className = 'rvres';
@@ -8604,7 +8635,7 @@ function rivalResult(m){
   if(first && R.id === 'kevin') notes.push('You beat The Ladder. <b>Ladder Legend!</b> The Big Leagues are open.');
   if(first && R.id === 'tusk') notes.push('You beat the Big Leagues. <b>Hall of Fame!</b>');
   if(reFirst) notes.push(`Rematch won against <b>${rivalShort(R)}</b>`);
-  if(won && mine && !before) notes.push(rivalAllB(st, R) ? 'Beaten with <b>all four builds!</b>' : `Builds beaten: ${RIVAL_BUILDS.filter(k => st.builds[R.id] && st.builds[R.id][k]).length} of 4`);
+  if(won && mine && !before) notes.push(rivalAllB(st, R) ? `Beaten with <b>all four builds!</b> Every Way: ${C.sets} of 16` : `Builds beaten: ${RIVAL_BUILDS.filter(k => st.builds[R.id] && st.builds[R.id][k]).length} of 4`);
   box.innerHTML = `${rivalFace(R)}<p>“${quote}”</p>${notes.map(t => `<p class="rvunlock">${t}</p>`).join('')}`;
   const h = m.querySelector('h2'); if(h) h.after(box);
   const sub = m.querySelector('p.muted'); if(sub) sub.textContent = `Rivals · ${rivalShort(R)}${re ? ' · Rematch' : ''}`;
@@ -10008,7 +10039,6 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
     <div class="olfeedbox"></div>
     <div class="oltabs"><button class="btn ghost olsm" id="olranks">Rankings</button><button class="btn ghost olsm" id="olhist">History</button><button class="btn ghost olsm" id="olstats">Stats</button><button class="btn ghost olsm" id="olhow">Guide</button></div>
     <button class="oladdrow" id="oladd"><span aria-hidden="true">+</span> Add a friend</button>
-    <button class="oladdrow olsolo" id="olsolo">Practice a build vs the computer</button>
     <div class="olcodeline"><span>Your code <b class="olfc">${olCodeFmt(p.code)}</b></span><span class="olcb"><button class="btn ghost olsm" id="olsharefc">${navigator.share ? 'Share' : 'Copy invite'}</button><button class="btn ghost olsm" id="olcopyfc">Copy code</button></span></div>
     ${alerts === 'default' ? '<button class="oladdrow olalert" id="olalerts">🔔 Turn on challenge alerts</button>' : alerts === 'denied' ? '<p class="muted oltip">Challenge alerts are off for Crownfall in your phone’s settings.</p>' : ''}
     ${olIOSBrowser() ? '<p class="muted oltip">On iPhone, alerts only reach Crownfall opened from your Home Screen.</p>' : ''}
@@ -10016,7 +10046,7 @@ async function olHub(){   // v449: friends first with a gold Challenge each; you
   const q = sel => m.querySelector(sel);
   q('#oladd').onclick = () => { m.remove(); olAddFriend(); };
   q('#olranks').onclick = () => { m.remove(); olRanks(() => olHub()); };
-  q('#olsolo').onclick = () => { m.remove(); olSoloStart(); };
+  { const x = m.querySelector('#olsolo'); if(x) x.onclick = () => { m.remove(); olSoloStart(); }; }   // v499: the practice row moved to Practice only
   q('#olhist').onclick = () => { m.remove(); olHistory(() => olHub()); };
   if(fr.length) olFeedShow(q('.olfeedbox'), fr);
   fr.forEach(([uid]) => olReq(`/users/${uid}/live`, 'GET').then(l => { if(!olLiveFresh(l) || !m.isConnected) return;   // v480: who's playing right now
@@ -10462,7 +10492,7 @@ function title(){
         ${campaignInfo ? `<small>${campaignInfo}</small>` : ''}
         <p>${run ? chapter : finished ? 'Start '+ngLabel(ngLevel()+1) : camp.ready || camp.cont}</p>
       </div><button class="btn contbtn tmaincta" id="cont">Continue Campaign</button>` : ''}
-      ${camp.cont ? '' : `<button class="btn contbtn tmaincta" id="new">New Campaign<small>Five lands · claim the crowns</small></button>`}
+      ${camp.cont ? '' : `<button class="btn contbtn tmaincta" id="new">New Campaign<small>Claim the crowns</small></button>`}
     </div>
     <div class="tplay">   <!-- v440: the ways to play, then your collection -->
       <button class="tplaybtn${olOpen() ? ' live' : ''}" id="olb"><span class="tic">${TICON.duel}</span><b>Play a friend</b><small>${(() => { const n = olMatches().length; return n > 1 ? n + ' matches going' : n ? '1 match going' : 'Challenge a friend'; })()}</small></button>
@@ -10472,15 +10502,13 @@ function title(){
         return `<button class="trivals${nx ? '' : ' done'}" id="rivalsb">${rivalFace(R)}<span><b>Rivals ladder</b><small>${nx ? (n ? `${nx.L === 2 ? 'Big Leagues · ' : ''}Next up: ${olEsc(nx.name.split(',')[0])}` : `Beat ${RIVALS.length} silly rivals. First up: ${olEsc(nx.name.split(',')[0])}`) : 'Hall of Fame · all 16 rivals beaten'}</small></span><span class="rvcount" aria-label="${n} of ${RIVALS.length} beaten">${n}/${RIVALS.length}</span></button>`; })()}
     </div>
     <div class="tgrid">
-      <button class="ttile" id="lands"><span class="tic">${TICON.crown}</span><b>Journey</b><small>${inC ? `${worldCrowns()} of ${WORLD_TOTAL} crowns` : 'Campaign'}</small></button>
-      <button class="ttile" id="fgb"><span class="tic">${TICON.book}</span><b>Field guide</b><small>${(() => { try{ return Object.keys(ACH.fg || {}).length; }catch(e){ return 0; } })()} found</small></button>
-      <button class="ttile" id="achb"><span class="tic">${TICON.trophy}</span><b>Achievements</b><small>${inC ? `${Object.keys(ACH).filter(k => ACHS.some(a => a.id === k)).length} / ${ACHS.length}` : 'See them all'}</small></button>
+      <button class="ttile" id="recb"><span class="tic">${TICON.trophy}</span><b>Records</b><small>Journey · achievements</small></button>   <!-- v499: Journey, Field guide, Achievements and Records in one place -->
       <button class="ttile character-menu" id="customCharacter"><span class="runner-portrait" aria-hidden="true">${runnerPortrait()}</span><b>${inC ? 'Character' : 'Customize'}</b><small>${inC && worldCrowns() ? runnerTitle() : 'Your runner'}</small></button>
     </div>
     ${inC && hardWon() ? `<p class="titlehard">${hardMarkHTML()}</p>` : ''}
     ${bringOn() ? `<div class="tinstall" id="tbring"><button class="tinsgo" id="tbringgo"><span aria-hidden="true">⇩</span><span><b>Played in Safari before?</b><small>Bring my progress: paste your save code</small></span></button><button class="tinsx" id="tbringx" aria-label="No thanks">✕</button></div>` : ''}
     ${installNudgeOn() ? `<div class="tinstall" id="tinst"><button class="tinsgo" id="tinsgo"><span aria-hidden="true">⬇</span><span><b>Add Crownfall to your Home Screen</b><small>Full screen, works offline, and your-move alerts</small></span></button><button class="tinsx" id="tinsx" aria-label="Not now">✕</button></div>` : ''}
-    <div class="tfoot"><button class="tlink" id="how">How to play</button><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button><button class="tlink" id="campaign-record">Records</button></div>${camp.cont ? '<button class="tlink tnew" id="new">Start a new campaign</button>' : ''}
+    <div class="tfoot"><button class="btn ghost savecodebtn tsetbtn" id="tsettings">Settings<small>Music, sound, speed · Save code · ${backupAgo()}</small></button></div>${camp.cont ? '<button class="tlink tnew" id="new">Start a new campaign</button>' : ''}
     ${inC && hasCampaign() && backupStale() ? `<button class="tbacknudge" id="tback">Back up now<small>${saveBadgeText()} · ${backupAgo()}</small></button>` : `<p class="savebadge">${saveBadgeText()} · ${backupAgo()}</p>`}
     <div class="gver" id="gver">Crownfall ${VERSION_LABEL()}</div>
   </section>`;
@@ -10494,20 +10522,17 @@ function title(){
   { const db = $('#dailyb'); if(db) db.onclick = () => dailyOpen(); }
   { const rb = $('#rivalsb'); if(rb) rb.onclick = () => rivalsOpen(); }   // v491   // v472
   try{ dailyAlertSync(); }catch(e){}   // v474   // v464: always the friends screen; your matches are listed at the top   // v437 (v447: the friends hub)
-  { const fb = $('#fgb'); if(fb) fb.onclick = () => fgGuide(); }   // v407
+  { const rb = $('#recb'); if(rb) rb.onclick = () => recordsHub(inC); }   // v499
   setTimeout(() => { try{ if(!document.querySelector('.modal') && $('#pracb')) whatsNew(); }catch(e){} }, 900);   // v409
-  $('#campaign-record').onclick = () => campaignRecord();
   { const tb = $('#tback'); if(tb) tb.onclick = () => saveCodeScreen(); }   // v440
   { const g = $('#tbringgo'), x = $('#tbringx'); if(g) g.onclick = () => saveCodeScreen(); if(x) x.onclick = () => { try{ localStorage.setItem(BRING_KEY, '1'); }catch(e){} $('#tbring')?.remove(); }; }   // v468
   { const g = $('#tinsgo'), x = $('#tinsx'); if(g) g.onclick = () => installHelp(); if(x) x.onclick = () => { installSnooze(7); $('#tinst')?.remove(); }; }   // v460
-  $('#how').onclick = () => howTo(false);
   $('#tsettings').onclick = () => titleSettings();   // v304: music, sound, speed, volume and Save code live in one window
   setTimeout(backupNudge, 900);   // v285
   if(inC){
     if(kingTrainRefunded > 0){ const r = kingTrainRefunded; kingTrainRefunded = 0; setTimeout(() => showTip(`<b>King Training retired: +$${r} refunded</b><br>The King no longer trains. Your King grows through World Crowns.`), 600); }
     if(worldCrowns() > 0 && coachSeen().crown) coach('journey'); }
-  $('#achb').onclick = () => inC ? achScreen() : goMode('campaign', 'ach');
-  $('#lands').onclick = () => inC ? landsScreen(title) : goMode('campaign', 'journey');
+
   updateNotice(); treasuryNotice();
   // (v304: the settings buttons moved into titleSettings())
 }
@@ -10846,33 +10871,29 @@ function circuitSelect(startLand, startCircuit, offered=false){
   draw();
   if(coachSeen().score) coach('circuit');
 }
-function achScreen(){
+function achScreen(){   // v499: grouped into sections with progress bars; Rivals and the Daily puzzle show here too
   sceneMusic('menu');
   setLandBg(null);
   leaveBoard();
   onTitle = false;
+  try{ rivalTiers(true); }catch(e){}
   const total = ACHS.filter(a => ACH[a.id]).length;
-  app.innerHTML = `<section class="screen">
+  const row = (a, hide) => { const got = !!ACH[a.id], show = got || !hide; return `<div class="ach ${got ? 'got' : ''}"><span class="badge">${got ? '★' : '?'}</span><span><b>${show ? a.name : 'Hidden achievement'}</b><small>${show ? a.desc : 'Keep playing the campaign to find it.'}</small></span></div>`; };
+  const sub = (name, col, list, hideKey) => `<div class="achgroup" style="--cc:${col}"><h3>${name}</h3>${list.map(a => row(a, hideKey && a.hidden)).join('')}</div>`;
+  const sec = (title, note, list, inner, col) => { const got = list.filter(a => ACH[a.id]).length, pct = list.length ? Math.round(100 * got / list.length) : 0;
+    return `<details class="achsec" style="--cc:${col}"><summary><span class="achsec-t"><b>${title}</b><small>${got} of ${list.length}</small></span><span class="achbar" aria-hidden="true"><i style="width:${pct}%"></i></span></summary>
+      ${note ? `<p class="muted achnote">${note}</p>` : ''}${inner}</details>`; };
+  const camp = ACHS.filter(a => CIRCUITS.some(c => c.id === a.c)), dp = ACHS.filter(a => /^dp_/.test(a.id));
+  app.innerHTML = `<section class="screen achscreen">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:30px">Achievements</h2><button class="btn ghost" id="aback" style="width:auto;padding:8px 12px;font-size:13px">Back</button></div>
-    <p class="muted" style="margin:0">${total} of ${ACHS.length} unlocked. Circuit achievements only count while playing that circuit.</p>
-    ${CIRCUITS.map(c => `<div class="achgroup" style="--cc:${c.col}"><h3>${c.name}</h3>
-      ${ACHS.filter(a => a.c === c.id).map(a => `<div class="ach ${ACH[a.id] ? 'got' : ''}"><span class="badge">${ACH[a.id] ? '★' : '?'}</span><span><b>${a.name}</b><small>${a.desc}</small></span></div>`).join('')}
-    </div>`).join('')}
-    <h2 style="font-size:24px;margin-top:6px">Style achievements</h2>
-    <p class="muted" style="margin:0">These only count while you play in that board style.</p>
-    ${PACKS.map(x => `<div class="achgroup" style="--cc:${PACK_COL[x.id]}"><h3>${x.name}</h3>
-      ${PACK_ACHS.filter(a => a.pk === x.id).map(a => `<div class="ach ${ACH[a.id] ? 'got' : ''}"><span class="badge">${ACH[a.id] ? '★' : '?'}</span><span><b>${a.name}</b><small>${a.desc}</small></span></div>`).join('')}
-    </div>`).join('')}
-    <h2 style="font-size:24px;margin-top:6px">Friend match achievements</h2>
-    <p class="muted" style="margin:0">Earned in matches against friends (not practice).</p>
-    <div class="achgroup" style="--cc:#ff3d9a"><h3>Play a friend</h3>
-      ${FRIEND_ACHS.map(a => `<div class="ach ${ACH[a.id] ? 'got' : ''}"><span class="badge">${ACH[a.id] ? '★' : '?'}</span><span><b>${a.name}</b><small>${a.desc}</small></span></div>`).join('')}
-    </div>
-    <h2 style="font-size:24px;margin-top:6px">Story achievements</h2>
-    <p class="muted" style="margin:0">The Hunger, the endings and New Game+. These count anywhere in the campaign; some stay hidden until you earn them.</p>
-    <div class="achgroup" style="--cc:#d9707a"><h3>The Crown of Crowns</h3>
-      ${STORY_ACHS.map(a => { const show = ACH[a.id] || !a.hidden; return `<div class="ach ${ACH[a.id] ? 'got' : ''}"><span class="badge">${ACH[a.id] ? '★' : '?'}</span><span><b>${show ? a.name : 'Hidden achievement'}</b><small>${show ? a.desc : 'Keep playing the campaign to find it.'}</small></span></div>`; }).join('')}
-    </div>
+    <p class="muted" style="margin:0 0 4px">${total} of ${ACHS.length} unlocked. Tap a section to open it.</p>
+    <div class="achbar big" aria-hidden="true"><i style="width:${Math.round(100 * total / ACHS.length)}%"></i></div>
+    ${sec('Campaign', 'Circuit achievements only count while playing that circuit.', camp, CIRCUITS.map(c => sub(c.name, c.col, ACHS.filter(a => a.c === c.id))).join(''), '#ffd23d')}
+    ${sec('Story', 'The Hunger, the endings and New Game+. Some stay hidden until you earn them.', STORY_ACHS, sub('The Crown of Crowns', '#d9707a', STORY_ACHS, true), '#d9707a')}
+    ${sec('Board styles', 'These only count while you play in that board style.', PACK_ACHS, PACKS.map(x => sub(x.name, PACK_COL[x.id], PACK_ACHS.filter(a => a.pk === x.id))).join(''), '#7fa7d9')}
+    ${sec('Friends', 'Earned in matches against friends (not practice).', FRIEND_ACHS, sub('Play a friend', '#ff3d9a', FRIEND_ACHS), '#ff3d9a')}
+    ${sec('Rivals', 'Earned on the Rivals ladder.', RIVAL_ACHS, sub('Rivals', '#ffd23d', RIVAL_ACHS), '#e8b83a')}
+    ${dp.length ? sec('Daily puzzle', '', dp, sub('Daily puzzle', '#ff8a3d', dp), '#ff8a3d') : ''}
   </section>`;
   $('#aback').onclick = title;
 }
@@ -11020,7 +11041,7 @@ const COACH = {
   damage:     {pri:8,  target:'.pscore .sc',        text:() => ['Protect your score', `Enemy captures can take points away. Your score can fall, but never below 0.`]},
   crown:      {pri:7,  target:null,                 text:() => ['World Crowns', `Each Land has one World Crown: defeat its Ruler to claim it. Collect all 4 to unlock The Fallen Throne.`]},
   card:       {pri:5,  target:'#cardSlots .gmc:not(.empty)', text:() => [`${UI.card}s`, `One-use powers that change the board or your plan. Tap one during a round to play it. You can hold 2.`]},
-  journey:    {pri:4,  target:'#lands, #sty2',      text:() => ['Journey', `Track your Lands, crowns, Rulers and progress here.`]},
+  journey:    {pri:4,  target:'#recb, #lands, #sty2', text:() => ['Records', `Your Journey, crowns, Rulers and achievements live here.`]},
   swap:       {pri:3,  target:'#swapBtn',           text:() => ['Swap', `Trade places with two of your touching pieces. It's free: no move used and the enemy doesn't reply. You get 1 per round.`]},
   shop:       {pri:2,  target:null,                 text:() => [UI.shop, `Spend your cash here. <b>${UI.tiles}</b> bend the rules for your whole army (hold up to 5). You can also recruit pieces, train a piece type and buy extra lives.`]},
   promo:      {pri:2,  target:null,                 text:() => ['Promotion', `Get a Pawn to the far side and promote it to a <b>Queen</b>, Rook, Bishop or Knight. It stays in your army after the round.`]},

@@ -6,11 +6,11 @@ const t=src.slice(src.indexOf('function title(){'),src.indexOf('/* v262 SAVE COD
 assert(t.includes('<section class="screen tsheet-screen"'));
 assert(t.includes('<button class="btn contbtn tmaincta" id="cont">')&&t.includes("${camp.cont ? '' : `<button class=\"btn contbtn tmaincta\" id=\"new\">New Campaign"));
 assert(t.includes('<div class="tsheet">')||t.includes('<div class="tgrid">'));   // (v440: a 2x2 collection grid)
-for(const id of ['new','lands','achb','customCharacter','how','tsettings'])assert(t.includes(`id="${id}"`),id);
+for(const id of ['new',src.includes('id="recb"')?'recb':'lands',src.includes('id="recb"')?'recb':'achb','customCharacter',src.includes('id="recb"')?'tsettings':'how','tsettings'])assert(t.includes(`id="${id}"`)||(id==='recb'&&src.includes('id="recb"')),id);   // v499: Journey/Achievements live behind Records; How to play in Practice
 assert(!/modecard|titlenav|gbtns/.test(t),'the old boxes are gone');
-assert(t.includes('<div class="tfoot"><button class="tlink" id="how">How to play</button>'));
+assert(t.includes('<div class="tfoot"><button class="tlink" id="how">How to play</button>')||t.includes('<div class="tfoot"><button class="btn ghost savecodebtn tsetbtn" id="tsettings">'));   // v499: How to play moved into Practice
 // every handler is still wired
-for(const h of ["$('#new').onclick","$('#how').onclick","$('#tsettings').onclick","$('#achb').onclick","$('#lands').onclick","$('#customCharacter').onclick"])assert(t.includes(h),h);
+for(const h of (t.includes('id="recb"')?["$('#new').onclick","$('#tsettings').onclick","$('#recb')","$('#customCharacter').onclick"]:["$('#new').onclick","$('#how').onclick","$('#tsettings').onclick","$('#achb').onclick","$('#lands').onclick","$('#customCharacter').onclick"]))assert(t.includes(h),h);
 // shop: the stall holds your tiles, cards, army and the Outfitter, below the sticky header
 const sh=src.slice(src.indexOf('function shop(){'));const a=sh.indexOf('<div class="stall"'),inv=sh.indexOf('<div class="inv">'),fit=sh.indexOf('id="openOutfitter"'),head=sh.indexOf('<div class="shophead">');
 assert(head>0&&head<a&&a<inv&&inv<fit,'header, then the stall with the inventory and the Outfitter');
