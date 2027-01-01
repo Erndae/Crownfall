@@ -333,3 +333,7 @@ body[data-pack=throne],[data-story-land=throne]{--stage-light:sepia(.12) saturat
 .chal-body{display:grid;gap:8px;padding:0 10px 10px}
 .chal-body .master-list{margin:2px 0 0}
 @media (prefers-reduced-motion:reduce){.chal-drawer>summary::after{transition:none}}
+/* v500 back-view satchel: the strap bends to each outfit's shoulder, the bag itself stays put */
+.back-bag-body,.back-bag-strap{position:absolute;inset:0}
+.back-bag-body{clip-path:inset(40.69% 0 0)}
+.back-bag-strap{transform-origin:0 40.69%;clip-path:inset(0 0 59.31% 0)}
